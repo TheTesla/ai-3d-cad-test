@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_freecad_glm_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 142352,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 15377.668351250744,
+  "volume_ref": 15377.7,
+  "volume_err_rel": 2.0580938148370206e-06,
+  "bbox": [
+    39.99812,
+    39.99906,
+    43.5
+  ],
+  "bbox_ref": [
+    40,
+    40,
+    43.5
+  ],
+  "bbox_err_mm": 0.0018799999999998818,
+  "sharp_frac_45": 0.008781049792064741,
+  "smooth_frac_30": 0.9752397811996553,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}

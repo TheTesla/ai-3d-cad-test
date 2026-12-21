@@ -82,3 +82,8 @@ experiments/analyze_complex.py erzeugt docs/COMPLEX_BENCHMARK.md + complex_summa
 
 E12: Beide Modelle lösten die komplexe D1-Aufgabe in allen 7 Tools je einmal (Single-Shot, T=0,2, max_tokens 32768, Cheatsheet). GLM 7/7, DeepSeek 6/7; GLM Median 2170 Tokens/2,4 s, DeepSeek 6483/17,3 s. Einziger Fehler: DeepSeek/OpenSCAD erzeugt doppeltes Top-Level-union() (ungeschnitten) + difference()-Kopie -> Bohrungen wieder zugedeckt, Volumen +23,1%, 10/14 Probes (spec_volume). Dokumentiert in docs/COMPLEX_LLM.md, Figur fig_e12_llm_d1.png, Publikation Abschnitt 4.12 + Abstract/Limitationen/Anhang, FINDINGS F13-F15, CONCLUSION; verify_publication ok (8 Bilder). Zwischencommit bf564bc gepusht.
 
+## Goal Checkpoint 17 — 2026-12-21T14:41:09+01:00
+**Phase:** Goal-Zyklus 17: E12 auf organischem D3-Griff (alle 7 Tools)
+
+E12 für D3 erweitert (Kugelketten-Griff): 14 Zellen generiert/gebaut/validiert. Ergebnis: GLM 5/7, DeepSeek 6/7 (zusammen je 12/14 über D1+D3). Fehler: GLM/OpenSCAD syntax, GLM/CadQuery mesh (2 Körper, 11,9% Volumen), GLM/xyzcadrs+fuzzy runtime; sonst ok. Figur fig_e12_llm_d3.png, docs/COMPLEX_LLM.md aktualisiert (D1+D3+Gesamt).
+

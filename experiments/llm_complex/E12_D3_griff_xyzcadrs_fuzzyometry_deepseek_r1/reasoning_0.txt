@@ -1,0 +1,65 @@
+We need to produce part.py for xyzcadrs_fuzzyometry. Need union of spheres and cylinder. Use min for exact union. Need field function returns 1 if sdf<0 else 0. Bounding box guard. Need parameters at top. Need ensure output out.stl.
+
+Let's think about dimensions: Base cylinder radius 20, height 6 z 0..6. Sphere radius 7 centers z=8,12.5,17,21.5,26. Wait sphere center z=8 with r=7 reaches z=1, overlaps base (z<=6) yes overlap 1..6 region. Top sphere z=26 r=7 reaches 33. Arc spheres radius 5.5 centered on semicircle radius12 around (0,26) in XZ plane: theta 0 => x=12,z=26, theta180 => x=-12,z=26; top theta90 => z=38 radius5.5 => top 43.5. Bounding box x? Arc x from -12 to 12 plus radius 5.5 => ±17.5 less than 20 base, y max base 20, z min 0 max43.5. So bbox 40 x40 x43.5 exact. Good.
+
+Need use fuzzyometry body fz_sphere and fz_circle etc. Could use exact min. Need field returns integer in numba jitted function. For loop over angles? Numba can handle static loops. Need import math? Inside njit, use math? Numba supports math.cos/sin. But use precomputed maybe parameters. We can just define explicit list? Better parametric: loop over 13 spheres angle = i*pi/12. Numba supports math.cos. Need import math outside. However numba njit can handle math. Yes.
+
+Need cylinder SDF: max(sqrt(x^2+y^2)-20, abs(z-3)-3) since z from0 to6 center z=3 r? fz_circle needs x,y but can just compute manually. The cheatsheet suggests max(fz_circle((x-cx,y-cy),r), abs(z-cz)-h/2). Use fzb.fz_circle and abs. fzb.fz_circle expects 2D tuple. But inside field, fine.
+
+Need union: min of all sphere SDFs and cylinder. But fuzzyometry fz_sphere returns SDF. Could use cmb.fz_or_chamfer with small r for smooth blends? Spec says all spheres overlap, sharp edges allowed. Exact min is robust and determines volume approx. Use min to avoid pitfalls. The volume given ca 15378. Maybe union exact. Let's check volume? Not necessary.
+
+Need bounding box guard: if x<-25 etc. Could check max(abs(x), abs(y), abs(z))>50 return 0. But bounding box guard must not clip. Use if x < -25 or x > 25 or y < -25 or y >25 or z < -1 or z>45. Or max(abs(x),abs(y),abs(z-22)) > 45. Simpler: if z<0 or z>44.5 or abs(x)>20.5 or abs(y)>20.5 return 0? But near base exactly radius20. Use bounds slightly larger: if x<-21 or x>21 or y<-21 or y>21 or z<-0.1 or z>44 return 0. But bounding guard should be generous: if max(abs(x),abs(y)) >22 or z<0 or z>44 return 0. Wait top z=43.5, guard z>44. Good. Need render resolution: 0.2? Acceptance watertight, 1 body. Resolution 0.4-0.6 prototype. Larger STL okay. Use res=0.4 maybe. At 0.4 may be watertight. Use 0.3? The task expects file output, not runtime measured maybe. Could use 0.4. Spec FDM 0.4 nozzle. Bounding box 40x40x43.5. STL resolution 0.4 might round bbox? render_and_save likely samples. If res=0.4, max z maybe 43.6? Acceptance likely checks approximate? The instruction says bounding box 40x40x43.5. To be safe use finer 0.2? 40x40x43.5 / 0.2^3 = 2.175M voxels, manageable? xyzcadrs may be fast. But maybe larger STL. Cheatsheet says 0.4-0.6 prototype. It says acceptance watertight. Use 0.4 mm. However bounding top might be 43.6 due grid. Hmm.
+
+Maybe use res=0.25 for precise. 40/0.25=160, 44/0.25=176 => 4.5M cells. Could be okay. But we don't want too slow. The evaluation likely runs script with timeout maybe. xyzcadrs Rust fast. 0.4 is fine. Could use 0.3. Let's decide 0.35 or 0.4. "Resolution 0.4–0.6 mm prototype" suggests use 0.4. Good.
+
+Need ensure one closed body. All spheres overlapping: distance between sphere centers along stem: 4.5, radii sum=14 => overlap. Stem bottom center z=8 r=7 reaches z=1, base to z=6, overlap 5 mm. Arc spheres radius 5.5 spaced: chord length = 2*12*sin(7.5°)=3.13 < 11 overlap. Arc center at theta0 x=12,z=26. Stem top sphere center (0,0,26) r7; arc first at (12,0,26) r5.5; distance=12, sum=12.5 overlap 0.5 mm. Good. Other arc theta180 x=-12,z=26 same.
+
+Need field. Use fzb.fz_sphere((x-cx,y-cy,z-cz), r). We'll loop.
+
+Potential Numba issue: list of tuples inside njit? Better explicit loops and compute centers. But fzb.fz_sphere calls numba? It is numba-jitted. Can use from inside njit? The example uses fzb.fz_cuboid inside @njit field, so yes functions are jitted and callable. For loop with math.cos inside njit:
+
+from math import pi, cos, sin
+
+@njit
+def field(p):
+    x, y, z, params = p
+    if abs(x)>22 or abs(y)>22 or z<-1 or z>44.5:
+        return 0
+    # base cylinder
+    s = max(fzb.fz_circle((x,y),20.0), abs(z-3.0)-3.0)
+    # stem spheres
+    for i in range(5):
+        cz = 8.0 + i*4.5
+        sp = fzb.fz_sphere((x,y,z-cz),7.0)
+        if sp < s: s = sp
+    # arc
+    for i in range(13):
+        theta = i * (pi/12.0)
+        cx = 12.0 * cos(theta)
+        cz = 26.0 + 12.0 * sin(theta)
+        sp = fzb.fz_sphere((x-cx,y,z-cz),5.5)
+        if sp < s: s = sp
+    return 1 if s < 0.0 else 0
+
+Does fzb.fz_sphere accept tuple (x-cx, y-cy, z-cz)? Cheatsheet: fzb.fz_sphere((x-cx,y-cy,z-cz), r). Yes.
+
+fzb.fz_circle((x,y), r) returns SDF for circle in xy plane. Good.
+
+Potential issue: math.pi and cos in numba; `pi` imported constant. Numba can compile global `pi`. Should. `cos` and `sin` from math supported.
+
+Alternatively precompute centers arrays as globals? Could use numpy? Not needed.
+
+Need check params unused warning? Fine.
+
+Maybe use `fzb.fz_sphere((x, y, z - cz), 7.0)` where z-cz is third coord. fz_sphere likely centered at origin and takes 3D point, yes.
+
+Need maybe guard `max(abs(x),abs(y)) > 22` and z guard. Fine.
+
+Need render call:
+render_and_save(field, "out.stl", 0.4)
+
+No `if __name__...` required but can.
+
+Need only part.py. No README license. Output sentinel.
+
+Let's ensure no extra prose. final.

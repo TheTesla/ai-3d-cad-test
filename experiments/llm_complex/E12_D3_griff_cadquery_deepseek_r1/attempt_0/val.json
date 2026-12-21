@@ -1,0 +1,41 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_cadquery_deepseek_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 39320,
+  "watertight": true,
+  "components": 2,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 13547.629126726388,
+  "volume_ref": 15377.7,
+  "volume_err_rel": 0.11900810090414125,
+  "bbox": [
+    40.0,
+    39.98756790161133,
+    43.5
+  ],
+  "bbox_ref": [
+    40,
+    40,
+    43.5
+  ],
+  "bbox_err_mm": 0.012432098388671875,
+  "sharp_frac_45": 0.058952187182095626,
+  "smooth_frac_30": 0.9335028823329943,
+  "probes_correct": 13,
+  "probes_total": 14,
+  "probe_acc": 0.9285714285714286,
+  "failed_probes": [
+    {
+      "p": [
+        0,
+        0,
+        36
+      ],
+      "want": "solid",
+      "note": "Bogenscheitel"
+    }
+  ]
+}

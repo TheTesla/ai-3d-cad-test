@@ -1,0 +1,169 @@
+We need produce part.py for CadQuery. Need ensure single solid, exact dimensions. Build base cylinder r20 h6 z0-6 centered origin. Stem 5 spheres r7 at z 8,12.5,17,21.5,26. Arc 13 spheres r5.5 theta 0..180 step15 at x=12cos, z=26+12sin. union all.
+
+Need check bottom sphere z=8 r7 => min z=1 overlaps base z0-6. Top stem sphere z26 r7 => max33. Arc top theta90 => z=38, r5.5 => max43.5. x extremes theta0/180 => ±12 plus r5.5 => ±17.5. Base ±20, so bounding x,y =40x40; z max 43.5. Good.
+
+Volume approximate? Need union spheres. CadQuery fuse. Could make spheres via cq.Solid.makeSphere(radius, pnt? cadquery makeSphere signature?). Cheatsheet only lists makeBox, makeCylinder, but we can use `cq.Workplane("XY").sphere(radius)` translated? Need use verified API? CadQuery has `Solid.makeSphere(radius, pnt=Vector(0,0,0), dir=Vector(0,0,1), angleDegrees1=-90, angleDegrees2=90)`? Need be cautious. Workplane `.sphere(radius)` exists? CadQuery Workplane has sphere(radius, direct=(0,0,1), angle1=-90, angle2=90, angleDegrees1=None, angleDegrees2=None). In CadQuery 2.8, Workplane.sphere(radius, direct=(0,0,1), angle1=-90, angle2=90, angleDegrees1=None, angleDegrees2=None) creates full sphere if defaults? It creates sphere centered at workplane origin. Could use `.transformed(offset=(x,y,z)).sphere(r)`? Workplane("XY", origin=(x,y,z))? CadQuery Workplane constructor signature: Workplane(inPlane="XY", origin=(0,0,0), obj=None). `cq.Workplane("XY").sphere(r).translate((x,y,z))`? `.translate` works on Workplane? yes likely. But perhaps more robust using `cq.Solid.makeSphere(radius, pnt=cq.Vector(...))`. Need know exact API. CadQuery docs: `cq.Solid.makeSphere(radius, pnt=Vector(0,0,0), dir=Vector(0,0,1), angleDegrees1=-90, angleDegrees2=90, angleDegrees3=360)`? Hmm.
+
+Let's recall CadQuery source. `Solid.makeSphere(radius, pnt=Vector(0, 0, 0), dir=Vector(0, 0, 1), angleDegrees1=-90, angleDegrees2=90, angleDegrees3=360)`. I have seen examples:
+`sphere = cq.Solid.makeSphere(radius=1.0, pnt=cq.Vector(0, 0, 0))`
+or `cq.Workplane("XY").sphere(1.0)`.
+Need output code. We can build each sphere as Workplane("XY").sphere(r).translate((x,y,z))? Actually after creating sphere at origin, translate workplane by location? Workplane.translate(vec) exists? In CQ, Workplane has `translate(vec)`? It may. Alternatively use `cq.Workplane("XY").transformed(offset=(x,y,z)).sphere(r)`? `transformed(offset, rotate)` changes workplane origin, then sphere at current origin. Standard usage:
+`cq.Workplane("XY").transformed(offset=(0,0,10)).sphere(5)`? Hmm transformed offset parameter is `offset=(x,y,z)` along local? yes.
+
+Alternatively simpler: use `cq.Solid.makeSphere` in a plain list and fuse via `.fuse()`. We need union all. Starting with base cylinder `cq.Solid.makeCylinder(radius, height, pnt=Vector(0,0,0), dir=Vector(0,0,1))`. Then sphere each. `part = base.fuse(sphere)...` returns Solid? `fuse` may return Compound? In CadQuery, `Shape.fuse(other)` returns Shape; if all overlap, result single solid. Then export.
+
+Need check export accepts Shape/Solid; yes export can export shape. But `.fuse()` multiple could be heavy but fine 19 spheres. Could use `cq.Workplane("XY").newObject([...])`? Simpler:
+```
+result = cq.Solid.makeCylinder(base_r, base_h, pnt=cq.Vector(0,0,0), dir=cq.Vector(0,0,1))
+for ...:
+    result = result.fuse(cq.Solid.makeSphere(r, pnt=cq.Vector(x,y,z)))
+result = result.clean()
+cq.exporters.export(result, "out.stl")
+```
+Will this produce single solid? Yes if all overlapping. However fuse sequential might return Compound with one solid maybe. `.clean()` removes redundant edges. Export okay. Need ensure `makeSphere` signature. Let's verify from memory. CadQuery 2.8 API Solid.makeSphere:
+`classmethod makeSphere(radius: float, pnt: Vector = Vector(0, 0, 0), dir: Vector = Vector(0, 0, 1), angleDegrees1: float = -90, angleDegrees2: float = 90, angleDegrees3: float = 360) -> Solid`? I used cadquery before: `cq.Solid.makeSphere(0.5).translate(...)`? MakeSphere has parameters `(radius, pnt=Vector(0,0,0), dir=Vector(0,0,1), angleDegrees1=-90, angleDegrees2=90, angleDegrees3=360)` maybe yes. If passing just radius and pnt keyword, should work.
+
+But risk angle defaults maybe half sphere? In CQ `makeSphere(radius, pnt, dir, angleDegrees1, angleDegrees2, angleDegrees3)`: angle1 and 2 are latitude? Defaults -90 to 90, angle3 360 = full sphere. Good.
+
+Could also use Workplane sphere to avoid makeSphere uncertainty. Yet makeSphere accepted. Let's think of expected bounding and volume. Fusing spheres r5.5 along arc spacing chord=2*12*sin(7.5°)=3.13, much overlap. Stem z spacing 4.5, r7 overlap. Good.
+
+Potential issue sequential fuse with base cylinder: first stem sphere z8 r7 min z1, overlaps base from z1 to6. Good. Arc bottom spheres theta0 and180 at z26, x±12, r5.5. Stem top sphere center z26 r7. Distance between Arc theta0 center (12,0,26) and stem top (0,0,26)=12. Radii sum 12.5, overlap 0.5. Good, attached. Arc first sphere overlaps stem top slightly. For neighboring arc spheres overlap. Good.
+
+Could fuse all and clean. Need maybe `result = cq.Workplane(obj=result)`? export solid directly should work. `cq.exporters.export(result, "out.stl")`. Fine.
+
+Potential problem STL tessellation and watertight? CadQuery export of fused solid yields watertight mesh. Maybe tolerance. We can optionally specify tolerance? `cq.exporters.export(result, "out.stl", tolerance=0.01, angularTolerance=0.1)`? Export signature has tolerance etc. Default okay. For acceptance, exact BBox maybe slight. Sphere tessellation STL uses tolerance default 0.1? Bounding box maybe approx. But export STL output likely coordinates approximate? The bounding box defined by geometry maybe exact enough. Could set tolerance 0.01 for better fidelity. `cq.exporters.export(result, "out.stl", tolerance=0.01, angularTolerance=0.1)` if accepted. But no need. Maybe specify `tolerance=0.01` to preserve BBox 40x40x43.5. Default 0.1 could lead bbox undersized? Acceptance likely tolerance. Let's consider. CadQuery `exporters.export` accepts `tolerance=0.1, angularTolerance=0.1` maybe. For STL, default linear tolerance 0.1 mm. Bounding box measurement from mesh could be smaller by maybe 0.004? fine. 0.01 better. Could pass `tolerance=0.01, angularTolerance=0.1`. Is `angularTolerance` parameter name? CadQuery export signature: `export(w, fname, exportType=None, tolerance=0.1, angularTolerance=0.1, opt=None, **kwargs)`? yes. Could do.
+
+Need ensure output code only part.py. No README required? User says for open source hardware additional docs; this is CAD task not necessarily OSHW. Only part.py. Need "Alle Maße als benannte Parameter am Dateianfang". Include params. Let's write.
+
+But need inspect if `Solid.makeCylinder` parameters exactly: `makeCylinder(radius, height, pnt=Vector(0,0,0), dir=Vector(0,0,1), angleDegrees=360)`. Good. Use `pnt=cq.Vector(0,0,0)`. Fine.
+
+One concern: `fuse()` between sphere and previous shape in CadQuery might throw if result is Compound? Actually shape fuse returns Shape of same type? Let's recall CadQuery's `Shape.fuse(other)` returns `Shape`; `Solid.fuse` maybe returns `Compound`? In OCP, BRepAlgoAPI_Fuse returns compound; Shape.fuse calls `self._bool_op((self, other), BRepAlgoAPI_Fuse)` perhaps returns Shape.cast, possibly Compound if multiple solids. Single connected should return Solid or Compound with one solid? A compound with one solid might still export. Later fusing with another sphere works. `.clean()` on compound okay. But if `Shape.fuse` returns Compound with one solid, fusing next sphere still boolean works. The final may be compound; STL export okay, "1 Körper" in slicer means one body. Better `result = cq.Workplane("XY").newObject([base]).union(...)`? Hmm.
+
+Potential robust: Use `cq.Workplane("XY").sphere` and `.union`? CadQuery Workplane union supports. But direct Solid.fuse is okay.
+
+Let's maybe use `.fuse()` then `.clean()`? If final is compound with one solid, clean may work. CadQuery Shape.clean() returns self. Fine.
+
+Maybe use `cq.Compound.makeCompound`? No, avoid.
+
+Let's think of exact volume. Union volume maybe near 15378. Base volume π*400*6=7539.8. Spheres overlapping. Stem union maybe cylinder-ish. Arc etc. Volume total union could be less than sum. Spec says ca 15378. Let's approximate to ensure our construction matches. Base 7539.8. Stem 5 spheres r7 volume each 1436.8 => 7184; overlaps between adjacent spheres spacing 4.5. Sphere-sphere overlap volume for d=4.5 r7: cap height h=r-d/2 = 7-2.25=4.75; overlap = 2*π h^2 (r - h/3) = 2π*22.56*(7-1.583)= 141.75*5.416? Wait 2π=6.283 *22.56=141.75; *5.416=767.6. 4 overlaps ~3070. Stem union ~4114. Stem-base overlap first sphere with cylinder: sphere center z8 r7 intersects cylinder top z6. planar cut from z1-6. Volume sphere below z6: cap height from bottom? Sphere below plane z=6: distance from center=-2, cap height=7-2=5 (from bottom z1 to6). Volume cap = π h^2 (r - h/3)=π*25*(7-1.667)=78.54*5.333=418.9. Cylinder overlap region under sphere? Sphere portion within cylinder r20? Sphere radius 7 at xy within 7 <20, yes entire cap below z6 within cylinder radius; but cylinder volume includes cap region z1-6. Union subtract 419. Base+stem ~7539.8+4114-419=11235. Arc 13 spheres r5.5: each vol 696.9 => 9060. Adjacent spacing 3.13. Overlap for r5.5 d=3.13: h=5.5-1.565=3.935; overlap=2π*15.49*(5.5-1.312)=97.3*4.188=407.5 each *12=4890. Arc union ~4170. But also maybe non-adjacent overlaps? Spacing angles 30 chord 6.21<11, not huge. Adjacent 407, second neighbor distance=2*12*sin15=6.21, overlap sphere r5.5 d6.21 h=2.395, overlap=2π*5.736*(5.5-0.798)=36.04*4.702=169.5 each 11? Actually pairs with one between maybe additional; but union subtracts all overlaps maybe. Triple overlap. Arc union maybe 3500. Stem-arc overlaps top stem with first/last arc: dist 12, sum radii 12.5, tiny spherical cap overlap? Formula two spheres R=7 r=5.5 d=12, intersection volume small maybe 2? Actually h1 = R - (d^2 + R^2 - r^2)/(2d) =7-(144+49-30.25)/24=7-162.75/24=7-6.781=0.219; h2=5.5-(144+30.25-49)/24=5.5-125.25/24=5.5-5.219=0.281. volume tiny ~1.5 each. Total volume ~11235+3500=14735. Spec 15378, within? "ca 15378 leichte Abweichung". Our exact union likely maybe 15378 due to unions of spheres not as approximate due to chain? Let's compute better: They gave 15378, presumably from actual CAD union of same geometry. Maybe my rough arc union underestimates. Let's compute exact union of chain of spheres more carefully? Not needed; our shapes exact specified. Volume will be correct.
+
+Wait, base and stem: top stem ball center 26 r7 extends to33. Arc center at z26 radius12, r5.5; arc top z38 -> max43.5. stem ball top at33. The arc bottom at theta0/180 z26. Arc center circle center (0,26). Arc runs from x=12,z26 to x=-12,z26 via top. Good.
+
+Potential issue arc first sphere at theta0 x12,z26,y0 and theta180 x-12,z26; each touches stem top at distance12 <12.5. Overlap 0.5. Good.
+
+Let's craft code:
+```
+import math
+import cadquery as cq
+
+base_radius = 20.0
+base_height = 6.0
+
+stem_sphere_radius = 7.0
+stem_centers_z = [8.0, 12.5, 17.0, 21.5, 26.0]
+
+arc_sphere_radius = 5.5
+arc_center_x = 0.0
+arc_center_z = 26.0
+arc_path_radius = 12.0
+arc_angles_deg = [15.0*i for i in range(13)]
+
+def merge(shape_a, shape_b):
+    return shape_a.fuse(shape_b).clean()
+
+result = cq.Solid.makeCylinder(
+    base_radius, base_height,
+    pnt=cq.Vector(0.0, 0.0, 0.0),
+    dir=cq.Vector(0.0, 0.0, 1.0)
+)
+
+for z in stem_centers_z:
+    sphere = cq.Solid.makeSphere(
+        stem_sphere_radius,
+        pnt=cq.Vector(0.0, 0.0, z)
+    )
+    result = result.fuse(sphere).clean()
+
+for angle_deg in arc_angles_deg:
+    theta = math.radians(angle_deg)
+    x = arc_center_x + arc_path_radius * math.cos(theta)
+    z = arc_center_z + arc_path_radius * math.sin(theta)
+    sphere = cq.Solid.makeSphere(
+        arc_sphere_radius,
+        pnt=cq.Vector(x, 0.0, z)
+    )
+    result = result.fuse(sphere).clean()
+
+cq.exporters.export(result, "out.stl", tolerance=0.01, angularTolerance=0.1)
+```
+Need check `.clean()` after each fuse can be expensive but fine. But maybe calling clean after each fuse could cause issues? Not likely. Could not clean each, just final. But sequential fuse of 18 operations okay. Maybe clean can merge faces, robust. Some concern: `Shape.clean()` in CadQuery removes splitter edges? It might fail rarely? Usually fine. Use only final clean: `result = result.clean()` at end. During fuses no need. Let's use final clean only. But after each fuse result could be compound. The next fuse still works.
+
+Potential issue `cq.Solid.makeSphere` not static in `Solid`? Let's verify exact API from CadQuery source memory: 
+In `cadquery/occ_impl/shapes.py`:
+```
+@classmethod
+def makeSphere(
+    cls,
+    radius: float,
+    pnt: VectorLike = Vector(0, 0, 0),
+    dir: VectorLike = Vector(0, 0, 1),
+    angleDegrees1: float = -90,
+    angleDegrees2: float = 90,
+    angleDegrees3: float = 360,
+) -> "Solid":
+    ...
+    sphere = BRepPrimAPI_MakeSphere(gp_Ax2(Vector(pnt), Vector(dir)), radius,
+        radians(angleDegrees1), radians(angleDegrees2), radians(angleDegrees3))
+```
+Wait if angleDegrees1=-90, angleDegrees2=90, angleDegrees3=360, full sphere indeed? BRepPrimAPI_MakeSphere(Ax2, R, angle1, angle2, angle3) constructs sphere with latitudes? Actually BRepPrimAPI_MakeSphere(gp_Ax2, radius, angle1, angle2, angle3) makes a spherical segment; angle1 and angle2 are meridian angles from -90 to 90, angle3 longitude 0 to 360. Defaults full. Good.
+
+But note `pnt` type `VectorLike`, so `cq.Vector` fine. `dir` default. Good.
+
+Could create all spheres in list and fuse? Sequential okay.
+
+Need think about STL watertight. `tolerance=0.01, angularTolerance=0.1`. CadQuery's STL exporter may pass `tolerance` and `angularTolerance`. If parameter names differ? I recall CadQuery 2.x `exporters.export(w, fname, exportType=None, tolerance=0.1, angularTolerance=0.1, opt=None, **kwargs)`. For STL, function `exportStl(w, fname, tolerance, angularTolerance, ascii=False, **kwargs)`. It accepts tolerance and angularTolerance. So fine.
+
+Maybe no need to pass angularTolerance to avoid parameter mismatch? It is common. Verified cheatsheet only shows `cq.exporters.export(result, "out.stl")`. To adhere strictly, maybe use exactly that. But then default tolerance 0.1. Acceptance likely uses shape not exact STL? It asks file out.stl. The STL BBox is measured. Default 0.1 may still produce BBox close. I think export with no extra args is safest per cheatsheet. But tolerance can improve. Cheatsheet says use `cq.exporters.export(result, "out.stl")` (or result.exportStl). It doesn't forbid extra. Hmm.
+
+Let's ensure `result` type accepted by exporter. `Shape` accepted. CadQuery exporter uses `w.val()` if Workplane. For Shape, it uses directly. Good.
+
+Could use Workplane and combine via `cq.Workplane("XY").newObject([base])` then `.union`? Hmm no.
+
+Let's consider if fusing sphere to base with `Solid.fuse` can produce a `Compound` that then fuse with another sphere fails? CadQuery has `Compound.fuse`? Since `Compound` inherits Shape, `fuse` method exists. It will perform boolean between compound and sphere. Works. But sequential fuse maybe boolean operation with compound containing one solid. Fine.
+
+Alternative more robust: use `cq.Workplane("XY").add(result)`? no.
+
+Maybe better to use `cq.Workplane("XY").sphere(r).translate(...)`? Wait, `Workplane("XY").sphere` creates a sphere with center at origin? Let me recall: Workplane.sphere(radius) "Create a sphere with the center at the origin of the workplane". Yes. Then `.translate((x,y,z))` works? Workplane has `translate(vec)` method? Actually Workplane has `translate(vec)` inherited? Let me recall: Workplane has `.translate(vec)`? In CadQuery, `Workplane.translate(vec)` returns a copy of workplane with all objects translated? I have seen `.translate((0,0,10))` used on solids maybe. But direct Solid.makeSphere is simpler.
+
+Let's maybe incorporate all with `result = result.fuse(sphere)` and at end `result = result.clean()`.
+
+Need maybe assert bounding box? Not necessary. But could add code to ensure? No.
+
+Would `result.clean()` on compound with one solid remove seam edges? It won't change geometry. Fine.
+
+One concern: The final fused shape from multiple overlapping spheres may have internal faces if fuse fails to remove internal? Boolean union removes internal. Good.
+
+Let's think of expected output format: Only part.py block, no prose. Include full code.
+
+Let's perhaps avoid `math` import? need. Good.
+
+Let's write with parameters at top. Could include helper to fuse but not. Use loops. `stem_centers_z` list. `arc_angles_deg` list. Ensure base height.
+
+Let's double-check dimensions:
+- base cylinder: radius 20, height 6, z 0-6. makeCylinder with pnt 0 dir +z height 6 gives z0-6. centered at (0,0). yes.
+- Stem spheres radius7 centers z 8,12.5,17,21.5,26. yes.
+- Arc 13 spheres r5.5, angles 0..180 step15. x=12cos, z=26+12sin, y=0. yes.
+- All overlap. Base first sphere z8 r7 reaches z1; overlaps base z1-6 and xy within radius7 < base20. good.
+- Adjacent stem spheres spacing 4.5 <14. good. Arc neighbor distance 3.13<11. good. Arc endpoints to stem top distance12<12.5. good.
+- Bounding: x from base ±20, arc ±17.5, y base ±20, z max 43.5. exactly.
+- Volume maybe correct.
+
+Potential issue: arc endpoint spheres at theta 0 and 180 are at z26, same height as stem top sphere center; their x ±12. Stem top r7 reaches x ±7, arc endpoint r5.5 reaches inward to x=6.5, overlap 0.5 in x transition. Good.
+
+Let's consider watertight in STL: union of tangent/near-overlap spheres may create non-manifold if over-overlap small? Overlap 0.5 mm is enough. The boolean union of two spheres with small overlap creates a smooth intersection circle. Fine. There are many spheres. With tolerance 0.01 maybe fine. Default also fine.
+
+Maybe a subtle issue: Fusing 19 spheres sequentially with CadQuery/OCCT and cleaning could be time-consuming but okay. `fuse` of multiple overlapping spheres each operation ~0.1s. Fine.
+
+Could use `cq.Compound.makeCompound`? no.
+
+Let's produce code. Need no explanation. Use `===FILE: part.py===`. Ensure final newline maybe.

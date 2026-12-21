@@ -1,0 +1,256 @@
+We need to produce part.py for xyzcadrs 0.4.1 that creates the organic grip. Need only file block(s). Spec says part.py. Need ensure render_and_save call. Need bounding opaque.
+
+Let's examine geometry and volume target.
+
+Base cylinder radius20 height6 z0-6 center 0. Volume cylinder = pi*400*6 = 7539.82.
+
+Stem balls radius7 at z=8,12.5,17,21.5,26. Sphere radius7 volume = 4/3 pi 343 = 1436.755. Five spheres overlapping? Centers spaced 4.5, radius 7. Overlap substantial. Then arc balls radius5.5 at 13 positions around semicircle radius12 center (0,26), angles 0..180. Some overlap with stem top sphere at z=26? Arc endpoints: theta=0: x=12,z=26. theta=90: x=0,z=38. theta=180:x=-12,z=26. The top stem sphere at (0,0,26) r7. Arc spheres along semicircle radius12 with radius5.5. Distance from stem center at top? Arc nearest point to origin? At theta? Arc circle radius12 centered (0,26), stem sphere center (0,26), so distance from stem center to arc centers = 12. Radii 7+5.5=12.5, so overlaps by 0.5 all along arc with top sphere! Interesting. "Der Bogen sitzt oben auf dem Stiel auf." Overlaps all arc spheres with top sphere just slightly. Arc adjacent centers chord = 2*12*sin(7.5°)=3.132, radius5.5, huge overlap. This creates torus-like arch. Volume expected 15378. Let's estimate: cylinder 7539.8 + union of stem spheres and arc spheres. Five stem spheres radius7 spaced 4.5. Need union volume. Each sphere overlaps neighbors. Could estimate capsule-ish. Let's compute maybe union about 5*1436.8 minus overlaps. Sphere-sphere overlap distance d=4.5, r=7. Overlap volume = pi*(4r+d)*(2r-d)^2/12? For equal spheres: V_overlap=π(4r+d)(2r-d)^2/12. 2r-d = 9.5. 4r+d =32.5. square 90.25*32.5=2933.125 *π/12=767.8. Four adjacent overlaps => minus 4*768=3072. But triple overlaps etc. union maybe 7184-3072 + triple... maybe 4500-5000. Wait base cylinder overlaps stem ball at z=8 r7 extends z=1 to15; cylinder top z6. Overlap cap. Stem bottom sphere center z8, radius7 extends to z1, intersects cylinder z0-6 over cap region. Volume? Sphere portion below z6: distance center to plane 2, cap height 5, volume cap = π h^2 (r - h/3) = π*25*(7-1.667)=418.9. Subtract from total union with cylinder, but sphere portion inside cylinder radius? Since cylinder radius20, whole sphere within radius? sphere cross-section x,y up to radius sqrt(49-(z-8)^2). At z6 radius sqrt(49-4)=6.7 well within 20. So overlap is cap 5? Wait sphere part z<=6 corresponds distance from center in z >2 downward: cap height 7-2=5, volume 418.9. So stem spheres add 7183.8-418.9 minus inter overlaps. Adjacent overlap 767.8 each*4 = 3071.2, plus triple overlaps. What is union maybe 3700? Hmm 7183.8 - 418.9 - 4*767.8 = 3693. Triple overlaps add back. Since centers collinear spaced 4.5 and r7, triple intersection of balls at z =? Balls centers at 8,12.5,17. Intersection of first and third: distance 9, overlap lens relatively small, and middle includes it? Since middle center at 12.5, any point in both first and third likely in middle? Ball first & third overlap around z=12.5. Distance from middle along radial: at z? For equal balls, intersection of first & third has radial max at z=12.5: sqrt(r^2 - 4.5^2)=sqrt(49-20.25)=5.362. Middle ball at z=12.5 has radius7, so includes entire lens of first & third? At other z, check point satisfying both first and third also satisfies middle due convexity symmetry? For collinear centers, middle ball covers intersection if spacing equal and radius enough. likely yes. So no triple extra beyond pairwise maybe none. Wait union along a line can be seen as envelope radius; intersections of non-adjacent may occur if spacing total 9<14. First and third balls overlap, but their intersection is contained in middle ball if middle ball covers it? Let's verify a point at x radial 5.36, z=12.5: middle dist 5.36 <7 included. Points off z: intersection first and third cross-section radius min of sqrt(r²-(z-8)²), sqrt(r²-(z-17)²). At z=10, first radius sqrt(49-4)=6.708; third radius sqrt(49-49)=0; so intersection only axis point (0,0,10). Middle dist sqrt((10-12.5)^2)=2.5 <7. yes. At z 9, third doesn't contain (distance 8>7). So overlap only between z 10 and 15. Middle covers. So union of 3 is sum volumes - adjacent pair overlaps? Inclusion-exclusion includes intersection first-third but that's subset middle and also subset intersections with middle? Actually I1∩I2 and I2∩I3 overlap etc. Let's trust volume.
+
+Arc: 13 balls radius5.5 along semicircle. All near top stem. Arc ball volume 4/3π*166.375=697.0. 13*697=9061. But huge overlaps; forms tube around semicircle radius12 with cross-section radius5.5. Arc length π*12=37.7. Tube volume ≈ area*length = π*5.5² *37.7=3583. Plus end caps sphere-ish and curvature. Since balls sampled every 3.13 with overlap, union approximates tube ~3600. Then overlap with top stem sphere: arc balls overlap with top sphere slightly (distance 12, radii sum12.5) - volume maybe small. Also arc endpoints at z26, x±12; top stem sphere centered z26 r7; arc balls r5.5. This overlap lens small. Arc endpoint balls maybe also overlap with stem second ball at z21.5? Distance from arc endpoint (12,26) to stem ball (0,21.5): sqrt(144+20.25)=12.82 >12.5 no. Top ball at (0,26): distance12 overlap0.5. Arc spheres at theta small? distance from top stem center always 12, same overlap 0.5 for every arc ball! Wait all arc centers are distance12 from (0,26), so every arc ball overlaps top sphere by lens of 0.5 depth. That's a ring-like shallow overlap across all 13 balls, but union arc tube is at distance 12 from center; cross-section radius5.5, inner radius from center = 6.5, while stem sphere radius7. So arc tube penetrates 0.5 into stem sphere all around semicircle. Overlap volume along half torus between radius6.5 and sphere boundary approx. Could be maybe ~? Cross-sectional lens area between circle radius5.5 centered distance12 and circle radius7 at origin; lens depth0.5. The overlap cross-section area small: formula for circle intersection. d=12, r1=7,r2=5.5. Lens area: r1² cos⁻¹((d²+r1²-r2²)/(2 d r1)) + r2² cos⁻¹((d²+r2²-r1²)/(2 d r2)) - 0.5 sqrt((-d+r1+r2)(d+r1-r2)(d-r1+r2)(d+r1+r2)).
+Compute first arg (144+49-30.25)/(168)=162.75/168=0.96875; acos=0.2506 rad; *49=12.28.
+second arg (144+30.25-49)/(132)=125.25/132=0.94886; acos=0.3212; *30.25=9.717.
+sqrt factor: (-12+12.5)=0.5; (12+7-5.5)=13.5; (12-7+5.5)=10.5; (12+12.5)=24.5. product .5*13.5*10.5*24.5 =? 0.5*13.5=6.75*10.5=70.875*24.5=1736.44 sqrt=41.67; half=20.835. area=12.28+9.717-20.835=1.162 mm². Arc path length 37.7 around radius12? Overlap volume approx area * length along arc =1.162*37.7=43.8 mm³. Small.
+
+Total volume estimate: cylinder 7539.8 + stem union above cylinder + arc union outside stem.
+
+Let's compute target 15378. Cylinder 7539.8. Difference 7838.2. If stem balls union including below z6 maybe 5 spheres minus overlaps etc. Let's calculate properly.
+
+Stem chain union of 5 equal spheres r=7 centers spaced 4.5 along z. Since chain convex-ish, union volume can compute via cross-sectional radius as max over spheres at each z. For z along axis, union cross-section radius R(z) = max_i sqrt(r²-(z-z_i)²) for |z-z_i|<r. The envelope switches at midpoint z between centers. Because spheres centers spacing 4.5. So the chain is segmented by Voronoi midplanes: sphere i contributes from midpoint previous (z_i-2.25) to midpoint next (z_i+2.25), except ends. Volume = integrate π R² dz. For each sphere interior segment between ±2.25 around center contributes ∫_{-2.25}^{2.25} π(r² - t²) dt. Ends: first from z_i-7 to z_i+2.25 (lower half length7 plus upper 2.25), last from z_i-2.25 to z_i+7. For middle spheres symmetric ±2.25. Wait first-sphere bottom extends to z=1, but base cylinder handles z<=6. Union with cylinder: for z<=6, stem may be inside cylinder (radius20) so no extra volume; for z>6, use stem cross-section radius if any. The cylinder radius20 dominates for z 0-6, all stem within. So stem contribution above z=6.
+
+Let's integrate stem above z6. Centers z: 8, 12.5,17,21.5,26. Midplanes at 6.125? Between first and base? First sphere extends from z1 to15. At z=6, sphere cross-section radius sqrt(49-(6-8)^2)=sqrt45=6.708. Since z between 6 and midpoint to next at z=10.25, first sphere defines envelope? But other spheres maybe? Second at12.5 extends down to5.5. At z=6, dist to second 6.5, radius sqrt(49-42.25)=2.598, so first dominates. At z=6.125? Not relevant with base. For z from 6 up to midpoint between first and second at z=10.25, first sphere envelope. Then second dominates 10.25 to 14.75, third 14.75 to 19.25, fourth 19.25 to 23.75, fifth 23.75 to 33. Ends.
+
+So stem volume above z6:
+Sphere1 portion z=6 to10.25, t=z-8 from -2 to 2.25. ∫ π(49-t²) dt = π[49t - t³/3] from -2 to 2.25.
+At 2.25:49*2.25=110.25; t³=11.3906/3=3.7969 =>106.4531.
+At -2: -98 -(-8/3?) formula 49*(-2) - (-8)/3 = -98 + 2.6667=-95.3333.
+diff =201.7865 π =633.78.
+Sphere2 segment -2.25 to2.25: 2*(49*2.25 - 11.3906/3)=2*106.4531=212.9063π=668.86. Sphere3,4 same each 668.86*3? Actually spheres2,3,4 middle= three *668.86. Sphere5 segment from -2.25 to +7 (top end). ∫ from -2.25 to 7: [49t - t³/3]. At 7:343 -343/3 =228.6667. At -2.25: -110.25 +3.7969=-106.4531. diff335.1198π =1052.8.
+Sum stem above z6: sphere1 633.78 + spheres2-4 3*668.86=2006.58 + sphere5 1052.8 =3693.16. This matches earlier union sum rough. So base+stem=7539.8+3693.2=11233.0. Target15378 -> arc adds ~4145. Arc tube volume maybe ~3600-4100. good.
+
+Our model exact union of primitives will have volume around target (likely 15378 exact!). Acceptance allows slight deviation. Need no smoothing, all comparisons.
+
+Need check bounding box expected 40x40x43.5. Cylinder radius20 => x,y ±20, so width40. Z max? Arc top: center (0,26) radius12 at 90° => z center 38, ball radius5.5 => z max 43.5. Z min0. So height43.5. x extent: cylinder ±20, arc balls x max at endpoints ±12 plus radius5.5=±17.5, stem radius7. So x width 40 from base. y width 40 from base. Bounding box 40x40x43.5 correct. So guard can be abs(x)<=20.1? Wait base radius20 gives x up to20 exactly. Arc at x maybe around? Cylinder drives ±20. y ±20. z 0..43.5. Guard abs(x)>20.5 etc.
+
+Need generate field. Important: xyzcadrs render_and_save signature from cheatsheet: render_and_save(field, "out.stl", 0.5). params in tuple p = (x,y,z,params). In example function field(p): x,y,z,params=p. It must be numba njit. Need perhaps no loops? Could unroll or predefine computations. Numba supports loops and math. "no Python lists/strings" inside field. We can hardcode arc balls? Could use loops with angles? Numba supports np? Avoid dependencies. Use math? Numba supports math. But field receives one tuple. Could calculate loop over i from0 to12 with theta = i*pi/12 and sin/cos inside loop. Is math supported with njit? Yes. But maybe simpler to test union sphere check. Using `math.cos` inside njit allowed. Could also precompute constants at module level arrays? Might complicate. Hardcode cos/sin values? We can loop, math is fine. But ensure no lists.
+
+Need account "Alle Kugeln überlappen" yes. The arc balls overlap each other, stem balls overlap, arc top ball overlaps stem top ball by 0.5 (yes all arc centers distance12, radii 5.5+7=12.5). So one connected.
+
+Potential issue: arc endpoint balls at theta 0 and 180 centered (±12,0,26) r5.5, and cylinder? no. connected via arc chain to top stem ball via slight overlap. Good.
+
+Need include base cylinder plus spheres. Function returns 1 if inside any. Bounding guard.
+
+Resolution res_mm? Cheatsheet suggests 0.4–0.6 prototypes. Need STL watertight and volume. At res 0.4 maybe accurate, file size moderate. Bounding box 40x40x43.5. Volume ~15k. Surface area maybe ~? STL triangles maybe lots. render_and_save field, "out.stl", 0.4. Could use 0.4 or 0.35. Need balance. Acceptance likely based STL measured. Resolution matters for bounding box and volume. At res 0.4, lattice spacing 0.4, bounding box perhaps close. Volume error few %. Target 15378; acceptable maybe slight. Could choose 0.3 for better accuracy, but speed maybe slower. xyzcadrs Rust renderer likely fast. Grid ~ 100x100x110 at 0.4 =1.1m evaluations. At 0.25 ~ 160x160x174=4.4m. Numba? render_and_save Rust? It likely samples implicit. 0.4 okay. Cheatsheet says 0.4–0.6 for prototypes. Use 0.4.
+
+Need maybe use params? Example p includes params but not used. We can ignore. Need all dimensions named parameters at file start. Good.
+
+Potential syntax: no numpy needed except numba. Use `import math` and `from numba import njit`, `from xyzcadrs import render_and_save`. For numba, globals constants accessible and compiled. Could define constants at top and use in njit. Or place local constants inside field. Named parameters at file top required. Use Python variables at module level:
+BASE_R=20.0...
+ARC_N=13? Loops with constant. Numba supports range(ARC_N) with global constant? It may treat as frozen? Usually global constants okay. But to be safe assign local variables inside function? Could define parameters at top, then inside field use them directly. Numba can compile global floats/ints. Fine. No Python lists.
+
+Need be careful tuple p may contain params maybe type? We unpack. Could do `x, y, z, _ = p`? Numba maybe underscores fine. Use `params`. Good.
+
+Bounding guard: `if abs(x) > 20.6 or abs(y) > 20.6 or z < -0.1 or z > 43.7: return 0`. Since cylinder x,y max20. Maybe use GUARD=21.0, ZMIN=-0.1, ZMAX=44.0. Fine. Could check z<0 or z>43.5? If guard too tight could clip boundary; use margin.
+
+Inside cylinder: `x*x+y*y < BASE_R*BASE_R and 0.0 < z < BASE_H`. Base starts z0. Should include z=0? Use `z >= 0.0 and z <= BASE_H`? Field with boundary equality rarely matters. For solid, `z > 0.0 and z < BASE_H`. Bounding min z maybe 0 from cylinder fallback? The renderer samples centered lattice? If it samples exactly z=0 maybe outside then min z maybe >0. But STL bounding box acceptance likely tolerance. Usually use z >=0.0. In comparisons, `0.0 <= z < BASE_H`. Numba supports chained? Use explicit `z >= 0.0 and z <= BASE_H`. Need cylinder top exactly6. Use <=. Fine.
+
+Spheres stem: centers z = 8 + i*4.5 for i 0..4. Could loop. Need compare `dx*dx+dy*dy+(z-ST...)**2 < r*r`. For union accumulate boolean. Function can early return if any primitive inside? Numba supports return inside loop? Yes. Simpler:
+```
+if base: return 1
+for i in range(STEM_N):
+    cz = STEM_Z0 + i*STEM_STEP
+    if ... <= rr: return 1
+for i in range(ARC_N):
+    theta = i * ARC_STEP
+    cx = ARC_R * math.cos(theta)
+    cz = ARC_CZ + ARC_R * math.sin(theta)
+    dx = x - cx
+    dy = y # since y=0
+    dz = z - cz
+    if dx*dx + y*y + dz*dz <= ARC_BALL_R2: return 1
+return 0
+```
+`math.cos` each evaluation inside loop expensive for millions eval. Better precompute arc centers at module level? Can't use lists due numba maybe tuples? We can hardcode 13 cos/sin values? Or use recurrence? Since numba compiling math.cos calls each sample for every arc sphere = huge slow. Precompute constants in global tuple? Numba can handle tuples of floats? It might compile. But cheatsheet says no Python lists/strings. It mentions primitive patterns; doesn't forbid tuples. However safest: hardcode arc center coordinates computed numerically in function? Could define local variables with precomputed cx and cz for 13 balls and sequential ifs. That's verbose but robust and fast. Or use math.cos at module level to generate? The field cannot take arrays. Numba can access global numpy arrays? Could use `np.array` global maybe not allowed? Better hardcode.
+
+But all measurements named parameters at file top. We can derive arc center coordinates from radius and angles at module top using math? Then use in field? Numba may treat global computed floats as constants. Could define a global tuple ARC_CENTERS = tuple(...). But no lists? Module-level list generation maybe okay? "Primitive patterns (analytic, numba-compatible; no Python lists/strings)" likely inside field. To avoid any issue, precompute constants manually. Need exact coordinates for theta multiples of 15°, radius12. Let's compute cos/sin.
+
+Angles: 0: cos1, sin0 -> (12, 26)
+15: cos=0.9659258263 -> x=11.5911099156; sin=0.2588190451 -> z=26+3.105828541=29.105828541
+30: cos=0.8660254038 -> x=10.3923048454; sin0.5 -> z=32
+45: cos0.7071067812 -> x=8.48528137424; z=26+8.48528137424=34.48528137424
+60: cos0.5 -> x=6; sin0.8660254038 -> z=36.3923048454
+75: cos0.2588190451 -> x=3.10582854123; sin0.9659258263 -> z=37.5911099156
+90: cos0 -> x=0; sin1 -> z=38
+105: cos=-0.2588190451 -> x=-3.10582854123; sin0.9659258263 -> z=37.5911099156
+120: cos=-0.5 -> x=-6; sin0.8660254038 -> z=36.3923048454
+135: cos=-0.7071067812 -> x=-8.48528137424; z=34.48528137424
+150: cos=-0.8660254038 -> x=-10.3923048454; z=32
+165: cos=-0.9659258263 -> x=-11.5911099156; z=29.105828541
+180: cos=-1 -> x=-12; z=26.
+
+Symmetry x sign. Could hardcode z values and use ± x. But order maybe. Need not exact to many decimals? Use double enough.
+
+Could also avoid hardcoding by computing arc centers in loop using math.cos/sin, but performance concern. Is performance truly issue? render_and_save evaluates field perhaps millions. Each evaluation loops 5 stem +13 arc, with cos/sin each ~ maybe 1m*13 trig =13m trig ~seconds to tens. Numba compiles math.sin to intrinsic? It may be fast but unnecessary. Hardcode is better.
+
+We can structure field using helper inline? Numba functions can call another njit function? Could define `@njit` sphere helper, but overhead maybe. Simpler direct.
+
+Could use early returns. Need check base first. For base cylinder returns 1 for all inside. Then stem. Then arc.
+
+Potential optimization: early x/y/z guard for spheres? not necessary.
+
+Need ensure base cylinder and stem union at z≤6. If base returns 1, no need check stem. Good.
+
+Stem balls centers: z=8,12.5,17,21.5,26. Hardcode or loop with constant. Loop of 5 is fine, no trig. Could hardcode too for speed but loop small. Use loop maybe Numba unrolls? Not necessarily. Fine. But globals? Use `STEM_N` etc. Could declare local constants inside function. But at module top named parameters. In field, use global variables. Numba supports reading globals as constants if types frozen? Yes. But if global variables assigned at module level, Numba treats them as constants (compile time). That's common.
+
+Need maybe because `render_and_save` expects field signature with `p` tuple length 4. Good.
+
+Potential issue: field returns int. `return 1 if ... else 0`.
+
+Now think about watertight. xyzcadrs renderer from implicit field should create closed surface. Union of comparisons. Fine.
+
+Let's think if acceptance volume about 15378. Our exact union of ball chains discrete spheres (not continuous tube) has volume maybe a bit less than continuous tube. Target 15378 likely generated by same discrete ball union. Let's verify target roughly. Compute arc chain union volume accurately? Could estimate. Target difference after base+stem =15378 - (7539.82+3693.16)=4144.?? 15378-11232.98=4145.02. Arc union outside stem and maybe some arc balls overlap with stem top sphere. The arc chain is 13 spheres radius5.5 along circle radius12 spanning 180, spacing chord3.132. Union cross-section along arc path. For a chain of spheres along a curved path, volume can be computed similar segmented tube. Each sphere contributes region around its center up to midplanes. Because spacing3.132 < r, union envelope mostly continuous. Since curvature radius12 > r5.5, approximate straight chain of 13 spheres length total along arc 37.7. For straight chain of N=13 radius5.5 spaced3.132, union volume? Formula using cross-sectional integration along centerline: for each sphere, partition at midplanes ±1.566. Middle spheres contribute ∫_{-1.566}^{1.566} π(r²-t²) dt. Ends contribute half plus up to midpoint. Let's compute straight chain union volume.
+
+r=5.5, r²=30.25, half spacing h=1.566 (arc chord/2=1.566). For middle sphere segment symmetric ±h: volume = π[ r² t - t³/3 ]_{-h}^{h} = 2π(r²h - h³/3). h=1.566; h³=3.84; /3=1.28; r²h=30.25*1.566=47.37; diff46.09*2π=289.6. Ends: from -r to h? For first sphere lower end extends -r to +h (if path starts at center), volume = π([r² t - t³/3]_{-r}^{h}). At h:47.37-1.28=46.09. At -r: -r³ + r³/3 = -(2/3)r³ = -(2/3)*166.375=-110.917. diff156.? Wait 46.09 - (-110.917)=157.007π=493.25. Last similar 493.25. Middle 11 spheres? 13 total, ends2, middle11: 11*289.6=3185.6 +986.5=4172.1. Curvature slightly? The target arc contribution ~4145 including overlap with stem (~44) and curvature effects. 4172-44=4128, close to4145. Curvature could slightly increase? Actually sphere union along curved path maybe overlaps differently. Target 15378 seems plausible. Great.
+
+Our construction exactly follows spec.
+
+Need maybe resolution volume slightly lower/higher due sampling. Fine.
+
+Now file formatting. Only part.py content. Need include perhaps comments. Ensure no extra files. The prompt says output files in format. We'll provide just part.py.
+
+Let's write code:
+
+```
+import math
+from numba import njit
+from xyzcadrs import render_and_save
+
+# Parameters...
+BASE_RADIUS = 20.0
+BASE_HEIGHT = 6.0
+STEM_BALL_RADIUS = 7.0
+STEM_Z0 = 8.0
+STEM_Z_STEP = 4.5
+STEM_COUNT = 5
+ARC_BALL_RADIUS = 5.5
+ARC_RADIUS = 12.0
+ARC_CENTER_Z = 26.0
+ARC_COUNT = 13
+GUARD_XY = 21.0
+GUARD_ZMIN = -0.5
+GUARD_ZMAX = 44.0
+
+@njit
+def field(p):
+    x, y, z, params = p
+    if x < -GUARD_XY or x > GUARD_XY or y < -GUARD_XY or y > GUARD_XY or z < GUARD_ZMIN or z > GUARD_ZMAX:
+        return 0
+    # base cylinder
+    if x*x + y*y <= BASE_RADIUS*BASE_RADIUS and 0.0 <= z <= BASE_HEIGHT:
+        return 1
+    # stem
+    for i in range(STEM_COUNT):
+        cz = STEM_Z0 + i * STEM_Z_STEP
+        dz = z - cz
+        if x*x + y*y + dz*dz <= STEM_BALL_RADIUS*STEM_BALL_RADIUS:
+            return 1
+    # arc spheres hardcoded
+    rr = ARC_BALL_RADIUS * ARC_BALL_RADIUS
+    if (x - 12.0)**2 + y*y + (z - 26.0)**2 <= rr: return 1
+    ...
+    return 0
+
+render_and_save(field, "out.stl", 0.4)
+```
+
+Need be careful `**2` with numba okay, but use products maybe. Hardcoded spheres:
+for each center (cx, cz): compute `(x - cx)*(x - cx) + y*y + (z - cz)*(z - cz) <= ARC_BALL_RADIUS*ARC_BALL_RADIUS`.
+Note y=0 plane but balls are 3D spheres, so y². Good.
+
+List 13 centers. We can maybe use symmetric pairs to shorten with variable:
+```
+for sign? 
+```
+No, hardcode.
+
+Potential issue repeated `ARC_BALL_RADIUS` global. Fine.
+
+Numba supports `<=` and `**2` yes. Use multiplication.
+
+Maybe define `ARC_R2 = ARC_BALL_RADIUS*ARC_BALL_RADIUS` at module top, but inside loop use local `rr = ...`. Good.
+
+Could define z values from module top and use? Hardcode constants in if. Fine.
+
+Need include all dimensions named parameters at file beginning. The hardcoded arc centers are derived from ARC_RADIUS and angles, but they appear as constants in field. To adhere parametric, maybe define arc coordinates at top as named tuple? Hmm rule: "Alle Maße als benannte Parameter am Dateianfang (parametrisch), dann verwenden." We have named parameters for radii, heights, counts. Hardcoded arc center coordinates are not parameters but derived geometry. Could be acceptable. But to be more parametric, compute at top using `math`:
+
+```
+ARC_CX = (12.0, 11.5911099156, ..., -12.0)
+ARC_CZ = (26.0, 29.105828541, ..., 26.0)
+```
+Then in field loop `cx = ARC_CX[i]; cz = ARC_CZ[i]`. Can Numba access global tuple indexing with loop index? It can handle heterogeneous? Tuple of floats homogeneous, and index is dynamic but Numba supports tuple indexing with int? It might compile but can fail? Actually Numba supports `Tuple` indexing with an integer (dynamic?) I think static only? Not sure. Safer hardcode ifs. Or use `math.cos`? Hmm.
+
+Use local tuple? In njit, constructing tuple maybe supported. But dynamic indexing of tuple likely supported via `literal_unroll`? Not sure. Avoid.
+
+Could hardcode using `cz` values but define global constants for each arc center? Too many. It's okay.
+
+Need consider numba `range(STEM_COUNT)` where STEM_COUNT global int. Supported.
+
+Could include `math` import even if not used? Not needed but okay. If not using math, remove. Hardcoded values no math. Remove `import math`.
+
+Potential issue: `params` unused; numba fine.
+
+Potential issue: `render_and_save(field, "out.stl", 0.4)` resolution maybe expects float not int. Good.
+
+Could maybe use res=0.35 for volume accuracy. Cheatsheet says 0.4-0.6. Use 0.4. Bounding box at res0.4 may be off by up to0.2. Acceptance likely tolerance. Volume error maybe <1%. Fine.
+
+Let's double-check guard: x/y ±21 covers base ±20, arc max x endpoint12+5.5=17.5, stem ±7. z max 38+5.5=43.5. Guard max44. z min0. guard zmin -0.5. Good.
+
+Wait arc at theta 75/105 z centers 37.591 plus radius5.5 => z43.091. Top at90 z38+5.5=43.5. Good.
+
+Bounding x: base radius20 at z0-6. Arc max x maybe at theta0: x center12 +5.5=17.5; at theta small center 11.59+5.5=17.09; so base dominates. y: sphere y ±7 or arc y±5.5, base ±20. Good.
+
+Could there be issue with base cylinder being written as `x*x + y*y <= r2 and 0 <= z <= 6`. Good.
+
+Now, because field returns early for cylinder, for z<=6 entire cylinder solid. Stem ball at z8 extends into z1 etc, but union already includes cylinder; no issue. For z>6 stem spheres considered.
+
+Need ensure stem ball at z8 with radius7 includes z1..15. For z6..15 yes. Overlap with base at z6 top. Good.
+
+Now maybe use strict `<` vs `<=`. Doesn't matter.
+
+Need maybe check connectedness: base cylinder top z6 and bottom stem ball center z8 r7: overlap z1-6, substantial. Stem balls overlap. Top stem ball at z26 r7 and arc balls centered distance12 from top center (0,26) with r5.5: overlap 0.5 all around. So connected. Great.
+
+Let's consider if arc spheres only overlap top stem sphere and not stem 4th ball? Top stem ball included. Good.
+
+Now final output just file block.
+
+Need ensure no prose. Use ===FILE: part.py===. Good.
+
+Let's craft complete code with comments. Keep within allowed file.
+
+Potential issue with Numba: chained comparison? We use explicit. `0.0 <= z <= BASE_HEIGHT` is chained Python, numba supports? Better use `z >= 0.0 and z <= BASE_HEIGHT`. We'll use explicit.
+
+Potential issue: boolean operator `and` in numba with comparisons works. Good.
+
+Let's produce.
+
+Wait "Erstelle organisches Griff-Bauteil (Freiform)" target xyzcadrs; code only. Good.
+
+Double-check hardcoded coordinates:
+- theta0: cx=12.0 cz=26.0
+- 15: cx=11.5911099156 cz=29.1058285412
+- 30: cx=10.3923048454 cz=32.0 (26+6=32)
+- 45: cx=8.48528137424 cz=34.4852813742
+- 60: cx=6.0 cz=36.3923048454
+- 75: cx=3.10582854123 cz=37.5911099156
+- 90: cx=0.0 cz=38.0
+- 105: cx=-3.10582854123 cz=37.5911099156
+- 120: cx=-6.0 cz=36.3923048454
+- 135: cx=-8.48528137424 cz=34.4852813742
+- 150: cx=-10.3923048454 cz=32.0
+- 165: cx=-11.5911099156 cz=29.1058285412
+- 180: cx=-12.0 cz=26.0
+
+Good.
+
+Maybe use `rr` local variable before arc. Numba may complain variable `rr`? no.
+
+Let's write concise but full.

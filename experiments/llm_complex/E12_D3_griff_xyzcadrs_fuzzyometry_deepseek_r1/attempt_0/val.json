@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_xyzcadrs_fuzzyometry_deepseek_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 90332,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": true,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 15374.554864207947,
+  "volume_ref": 15377.7,
+  "volume_err_rel": 0.00020452576081300415,
+  "bbox": [
+    39.99802017211914,
+    39.99809646606445,
+    43.49293129348755
+  ],
+  "bbox_ref": [
+    40,
+    40,
+    43.5
+  ],
+  "bbox_err_mm": 0.007068706512448841,
+  "sharp_frac_45": 0.010871009166186954,
+  "smooth_frac_30": 0.9813355178674223,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}

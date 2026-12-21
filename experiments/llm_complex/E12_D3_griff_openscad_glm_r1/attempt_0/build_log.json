@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "/home/shelmert/ai-cad-lab/tools/squashfs-root/AppRun",
+    "-o",
+    "out.stl",
+    "part.scad"
+  ],
+  "timeout_s": 180,
+  "max_rss_mb_cap": 1843.2,
+  "memory_limit_mb": 4096.0,
+  "preflight_ok": true,
+  "guard": "ok",
+  "time_s": 0.203,
+  "peak_rss_mb": 3.6,
+  "exit_code": 1,
+  "timed_out": false,
+  "oom_guard_killed": false,
+  "stdout": "",
+  "stderr": "ERROR: Parser error: syntax error in file part.scad, line 26\nCan't parse file 'part.scad'!\n\n",
+  "cwd": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_openscad_glm_r1/attempt_0",
+  "out_stl_exists": false
+}

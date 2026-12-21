@@ -1,0 +1,27 @@
+We need to produce part.py for FreeCAD headless. Construct base cylinder r20 h6 z0-6. Stem: 5 spheres r7 at z 8,12.5,17,21.5,26. Arc: 13 spheres r5.5 at x=12*cos(theta), z=26+12*sin(theta), y=0, theta 0..180 step 15. All fused into single solid. Check bounding box: x range? Base cylinder -20 to 20. Arc x from 12 to -12 plus r5.5: -17.5 to 17.5. Stem r7: -7 to 7. So x 40. y: base -20 to 20; spheres -7..7 etc => 40. z: base 0 to 6. Lowest sphere stem z=8 r7 => z min 1. So overall z min 0, max arc top at z=26+12+5.5 = 43.5. Good.
+
+Volume approx: base cylinder π*400*6 = 7539.8. spheres overlap etc. Spec says ~15378. Let's just fuse.
+
+Use Part.makeCylinder(20,6, Vector(0,0,0), Vector(0,0,1)). Spheres with Part.makeSphere(r, Vector). Fuse iteratively. Potential performance okay with 19 spheres. Use shape = shape.fuse(sphere) maybe. Ensure single solid: all overlap? stem sphere z=8 r7 extends down to 1, overlaps base (top 6) yes. Stem balls spacing 4.5 < 2r=14. Arc first sphere theta0 at x=12,z=26,r5.5; distance to stem top sphere at (0,0,26) r7: centers 12, sum radii 12.5 -> overlap 0.5. Good. Adjacent arc spheres chord distance: 2*12*sin(7.5°)=3.13 < 11. Fine. Last stem sphere z26 center same as arc circle center? arc theta90 at x0 z38, not overlap center. Fine.
+
+Fuse all and removeSplitter. Export.
+
+Need print maybe. Just code. Parametric parameters at top.
+
+Potential issue Part.makeSphere signature: Part.makeSphere(radius, [pnt, dir, angle1, angle2, angle3]) — with pnt as second positional is fine (center). Yes.
+
+Fusing multiple shapes: start with cylinder, loop fuse. May be slow but fine. Could use Part.makeCompound then fuse? Better iterative fuse. Actually a single `base.fuse([...])`? FreeCAD Shape.fuse accepts list? Part.Shape.fuse(shape) only one? There is multiFuse maybe. Safest iterative.
+
+Could use `shape = shape.removeSplitter()` after fuse.
+
+Check validity and print.
+
+ExportStl default. Good.
+
+Use math.radians.
+
+Ensure not r=... Let's write clean.
+
+Maybe boolean fuse can produce CompSolid? Usually fuse of overlapping solids yields solid. Check `shape.Solids` count. Could use shape.removeSplitter() to merge. Fine.
+
+Let's produce just part.py. No README required? The task is not explicitly OSHW; only part.py requested. Output only part.py.

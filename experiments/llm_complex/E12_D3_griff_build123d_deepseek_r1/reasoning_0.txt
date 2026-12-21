@@ -1,0 +1,109 @@
+We need to produce part.py for build123d 0.15.0. Need organic handle: base cylinder r20 h6 z0-6 center (0,0). Stem: 5 spheres radius 7 centers z=8,12.5,17,21.5,26. Arch: 13 spheres r5.5 centers in XZ plane on semicircle around (0,26) radius 12, theta 0...180 step 15, x=12 cos theta, z=26+12 sin theta. All unioned.
+
+Check bounding box: Base disc radius 20 => x,y -20..20. z 0..6. Stem spheres r7 at z=8,12.5,17,21.5,26; max z = 26+7=33, but arch top = 26+12+5.5 = 43.5. So bounding box z max 43.5. x extents: base ±20; arch x max at theta 0 = 12+5.5=17.5, within ±20. y extents: base ±20, spheres r7 => ±7, arch ±5.5. Thus bounding box 40 x 40 x 43.5. Good.
+
+Volume acceptance ~15378. Let's sanity volume? Union spheres overlapping plus cylinder. Cylinder volume π*400*6 = 7539.8. Stem spheres 5 * 4/3π*343 = 5*1436.76=7183.8 but overlap. Arch spheres 13 * 4/3π*166.375 = 13*696.91=9059.8 but overlaps and overlap with stem maybe. Total naive 23783, union maybe ~15378 plausible? Need check. But just build exact.
+
+Need ensure single connected closed solid. Base cylinder top z=6. Stem first sphere center z=8 radius 7 -> bottom z=1, overlaps base (z 1-6) with cylindrical radius at z: sphere radius at z=6 is sqrt(49-4)=6.7? Actually center z=8, dz=2, radius sqrt(49-4)=6.7, within base radius 20, so overlaps. Stem spheres centers spacing 4.5, radius 7, huge overlap. Top stem sphere center 26 radius 7, top z 33. Arch sphere at theta 0 center x=12,z=26 radius 5.5: distance to stem top center (0,26) =12, sum radii 12.5, overlap 0.5. Hmm overlap small but positive. Also arch sphere at theta 180 center x=-12,z=26, distance 12, sum 12.5. Arch intermediate spheres along semicircle spacing chord: radius 12, angle 15 deg => chord=2*12*sin(7.5°)=3.132; radius 5.5 huge overlap. Great. Is arch attached at endpoints to stem top sphere only? Yes distance 12 vs sum 12.5. So connected. Maybe for robustness, stem top sphere radius7 and arch 5.5 gives 12.5>12. Also maybe other stem spheres? Center stem z21.5, arch endpoints z26 x±12 distance sqrt(144+20.25)=12.816 > 12.5 no. Top only. Overlap 0.5 along line at theta 0 and 180. That's enough for union? In CAD boolean, two spheres overlapping by 0.5 should union. But if tangent-ish numeric maybe okay. Need exact.
+
+Could use build123d Sphere(radius) and Pos. Algebra API: Sphere(radius) centered at origin? likely yes. Union via +. Need combine all. Could use reduce or sum. BuildPart with spheres at Locations.
+
+Build123d Sphere signature likely `Sphere(radius, arc_size1=-90, arc_size2=90, arc_size3=360, rotation=(0,0,0), align=(Align.CENTER, Align.CENTER, Align.CENTER), mode=Mode.ADD)`? In builder, Sphere(radius) centered at origin? Need check build123d 0.15.0 API. Cheatsheet only shows Box, Cylinder. Sphere should be available. We need be careful align default. In build123d, Sphere default align=(Align.CENTER, Align.CENTER, Align.CENTER), centered at origin. Cylinder default align maybe centered? In example they specify align MIN. For cylinder base, use `Cylinder(radius, height, align=(Align.CENTER, Align.CENTER, Align.MIN))` at z0.
+
+Could do builder:
+from build123d import *
+import math
+with BuildPart() as p:
+    Cylinder(base_radius, base_height, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    with Locations((0,0,z)) for each stem: Sphere(stem_radius)
+    for theta in ...: with Locations((x,0,z)): Sphere(arch_radius)
+export_stl(p.part, "out.stl")
+
+Need know `Locations` takes tuples or list. Example `with Locations((0, 0, 5)):`. For multiple, `with Locations(*positions):`? In build123d, `Locations` accepts *pts: `Locations((0,0,0), (10,0,0))` maybe. Could loop separately:
+for z in stem_z:
+    with Locations((0,0,z)):
+        Sphere(stem_radius)
+Within BuildPart context. For arch similarly.
+
+Need ensure no mode issue. Default Sphere mode=Mode.ADD. Good.
+
+Could also use algebra:
+part = Cylinder(...) 
+for ...: part += Pos(...) * Sphere(...)
+But maybe builder easiest.
+
+Potential issue: multiple union of spheres may leave internal faces? BuildPart automatically fuses additive operations? In build123d, in BuildPart, each additive shape is fused with the part. Should result single solid. Could call `part = p.part.clean()`? Not necessary, but perhaps clean removes coplanar faces? No. Fusing many spheres could be okay. Export STL directly.
+
+Need maybe use `Pos` algebra to be safe with Locations. Let's think build123d exact. In builder:
+with BuildPart() as p:
+    Cylinder(20, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    with Locations((0, 0, 8)):
+        Sphere(7)
+...
+Would `Sphere(7)` inside Locations place center at location? Yes because Sphere centered at origin by default, location moves it. In build123d, Sphere align default? Let me recall build123d objects_3d.py: class Sphere(BasePartObject): def __init__(self, radius, arc_size1=-90, arc_size2=90, arc_size3=360, rotation=(0,0,0), align=(Align.CENTER, Align.CENTER, Align.CENTER), mode=Mode.ADD): ... So center at origin. Good.
+
+Cylinder default align=(Align.CENTER, Align.CENTER, Align.CENTER)? In build123d, Cylinder(radius, height, ..., align=(Align.CENTER, Align.CENTER, Align.CENTER))? Wait cheatsheet example: Box align=(CENTER,CENTER,MIN) puts base z=0. For Cylinder maybe same. They show Cylinder(1.5,5, align=(CENTER,CENTER,MAX), mode=SUBTRACT) with Locations z=5. So using align MIN at no location gives z 0..6. Good.
+
+Need check output volume maybe we can estimate and perhaps adjust? Not allowed to alter spec. Acceptance says ~15378. Let's estimate union volume to see if our construction matches. Let's compute rough.
+
+Base cylinder volume 7539.82.
+Stem spheres: radius7, centers 8,12.5,17,21.5,26 spacing d=4.5. Union of 5 identical spheres along line. Volume of union of spheres radius R with overlap. For two spheres distance d, intersection lens volume = π(4R+d)(2R-d)^2/12. For R=7,d=4.5: 4R+d=32.5, 2R-d=9.5, squared 90.25, product 2933.125, *π/12 = 768.14. For chain, only adjacent pairs overlap? Distance between centers 9 (skip one) < 14, so also second-neighbor overlap! Need inclusion-exclusion more complex. Actually distance 9 < 14, overlap exists. Third neighbor distance 13.5 <14, slight overlap. Hmm. Union volume maybe lower. Let's approximate with union. But given total target 15378, let's see.
+
+Arch spheres radius 5.5, 13 along semicircle chord 3.132. Many overlaps. Closed chain? Semicircle endpoints not overlapping each other (distance 24 > 11), but overlap with stem endpoints. Volume of arch maybe tubular. Approx if sweep spheres around semicircle radius 12, tube radius 5.5, centerline length π*12=37.7, cross section π*5.5²=95.03 => volume ~3583 if no end caps and continuous; but spheres discrete and spacing 3.13 < radius, volume near swept tube plus bumpy. Actually chain of spheres densely spaced approximates tube; volume maybe swept tube ~? At centerline radius 12, bend radius large vs tube 5.5, volume tube = area*length = π*5.5² * π*12 = 3583. plus endpoints hemispherical maybe included in spheres. But discrete spheres spacing gives near tube, maybe ~3600. Wait 13 spheres each 696.9 naive 9059 but huge overlap. So arch union ~3600-4000.
+
+Stem chain radius 7 along length 18 from z8 to26. Swept capsule-ish: cylinder radius7 length18 volume π*49*18=2770 + two hemispheres 2*(2/3π*343)=1436.8 => 4207. But discrete spheres spacing 4.5 less than radius, union maybe ~4500? Actually spheres overlap enough. Target total 15378 minus base 7540 = 7838 for stem+arch. If arch ~3600, stem ~4200 gives 7800. Great target plausible. So exact spec matches.
+
+Need maybe include `from build123d import *` and `import math`.
+
+Potential issue `export_stl` with p.part. Good.
+
+Let's think if there is any issue of one body: union in BuildPart. We could maybe after construction check `len(p.part.solids())`? Not needed. We should not print. Only output file.
+
+Need decide if maybe `Locations((0,0,z))` where z list. Fine.
+
+Let's write:
+
+from build123d import *
+import math
+
+# Parameters
+base_radius = 20.0
+base_height = 6.0
+
+stem_radius = 7.0
+stem_center_z = [8.0, 12.5, 17.0, 21.5, 26.0]
+
+arch_radius = 5.5
+arch_center = (0.0, 26.0)  # x,z
+arch_path_radius = 12.0
+arch_angles_deg = [i * 15.0 for i in range(13)]
+
+with BuildPart() as part_builder:
+    Cylinder(base_radius, base_height, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    for z in stem_center_z:
+        with Locations((0.0, 0.0, z)):
+            Sphere(stem_radius)
+    for angle_deg in arch_angles_deg:
+        theta = math.radians(angle_deg)
+        x = arch_center[0] + arch_path_radius * math.cos(theta)
+        z = arch_center[1] + arch_path_radius * math.sin(theta)
+        with Locations((x, 0.0, z)):
+            Sphere(arch_radius)
+
+export_stl(part_builder.part, "out.stl")
+
+Check names conflict? `arch_center` etc. Fine.
+
+Need avoid using `part` variable conflicting? okay.
+
+Potential issue in build123d, Sphere path: `Sphere(radius)` might need `align`? Default centered. Fine.
+
+Could use `Mode.ADD` default.
+
+Need maybe `clean()` not needed. Could call `part_builder.part = part_builder.part.clean()`? In builder API, `p.part` is property maybe cannot assign. Could just export. No need.
+
+Need check if multiple additive spheres in BuildPart context require `mode=Mode.ADD`; default. Good.
+
+Now output only file block. Since task asks part.py only. No README etc.
+
+Let's final with exact sentinel.

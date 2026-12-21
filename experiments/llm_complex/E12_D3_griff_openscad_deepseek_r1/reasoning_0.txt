@@ -1,0 +1,72 @@
+We need to produce OpenSCAD code. Need check geometry. Need output ONLY file blocks, no prose. Need understand task in German.
+
+We need create organic handle part in mm, Z up:
+1) Base disc: cylinder radius 20, height 6, z 0 to 6, center x=0 y=0.
+2) Stem: chain of 5 spheres radius 7, centers x=0,y=0,z = 8, 12.5, 17, 21.5, 26 (overlapping, vertical stem).
+3) Arch/bow: chain of 13 spheres radius 5.5. Centers in XZ plane y=0 on semicircle around (x=0,z=26) radius 12: theta=0,15,...180, x=12*cos(theta), z=26+12*sin(theta). Arch sits atop stem.
+All spheres overlap so one connected closed body; sharp edges allowed.
+Build volume 220x220x250. FDM. Acceptance bbox 40 x 40 x 43.5 mm; watertight; 1 body; volume approx 15378 mm^3.
+
+Need write part.scad, uses parameters at top. Need ensure output out.stl via openscad -o out.stl part.scad. In OpenSCAD file no need write command, just geometry.
+
+Need check bbox: base disc radius 20 => x,y extent 40, z 0 to 6. Stem spheres radius 7: z 8±7 = 1 to 15; subsequent to 26+7=33. Max radius xy 7 at x=0 so within ±7. Arch spheres radius 5.5 centered on semicircle radius 12 around (0,26): theta=0 => x=12, z=26; theta=90 => x=0,z=38; theta=180 => x=-12,z=26. Extents with radius 5.5: x from -17.5 to 17.5 (within base 20), z max 38+5.5=43.5, z min at endpoints 26-5.5=20.5, y ±5.5. So bbox 40 x 40 x 43.5 exactly. Good.
+
+Need volume? Let's estimate. Base cylinder vol = pi*400*6 = 7539.8. Stem 5 spheres r=7 overlapping. Sphere vol 1436.76 each; 5 = 7183.8 but overlaps reduce. Centers spacing 4.5 (< diameter 14). Union maybe capsule-ish with separate spheres? Since spheres radius 7 and spacing 4.5, overlap substantial. Arch 13 spheres r=5.5, sphere vol 696.9 each = 9060; overlap. Total union maybe 15378. Good.
+
+Need make code simple union of cylinders and spheres. Use $fn maybe 64 or higher. Need ensure watertight. OpenSCAD spheres and cylinders union works. Note spheres at z=8 r=7: bottom at z=1, cylinder top at z=6; overlap z 1-6? Sphere centered z=8 extends to z=1, so intersects cylinder z0-6 for z1-6, connected. Wait cylinder radius 20, sphere radius 7; sphere bottom part within cylinder. Yes.
+
+Need ensure stem sphere at z=26 radius 7 extends z=19 to 33. Arch sphere at theta=90 x=0,z=38 radius 5.5 extends z=32.5 to 43.5; stem top sphere extends to 33, overlap 0.5. At theta=0 and 180 x=±12,z=26 r=5.5; adjacent arch spheres overlap: spacing between centers 15° on radius12: chord = 2*12*sin(7.5°)=3.131 mm < 11, so overlap. Semicircle endpoints at x±12,z=26; stem sphere r=7 at x=0,z=26, distance 12, sum radii 12.5 -> overlap 0.5. Good connection.
+
+Need parameterize. Could use for loops. OpenSCAD supports cos/sin with degrees. Need maybe `for (i=[0:4]) translate([0,0,stem_z[i]]) sphere(r=stem_r);` Arrays in OpenSCAD 2021.01 yes. Simpler use loop with i and z = 8 + i*4.5. Arch loop for i=[0:12] theta=i*15.
+
+Need global $fn. Note `$fn = 64;` at top. Adding high $fn maybe sphere facets. Bounding box exact? For sphere, vertices at equators? OpenSCAD sphere with $fn=64 has max extents perhaps exactly radius along axes? Need watertight and bbox maybe approximate; acceptance likely tolerance. If $fn=128 maybe more accurate. Volume acceptance approx. Use $fn=96? OpenSCAD render might be okay. Need no syntax errors.
+
+Potential issue: OpenSCAD `sphere(r=...)` with `$fn=64` creates sphere with radius? yes.
+
+Need maybe all in union. Code:
+
+$fn = 64;
+
+// Parameters
+base_r = 20;
+base_h = 6;
+stem_r = 7;
+stem_z0 = 8;
+stem_dz = 4.5;
+stem_n = 5;
+arch_r = 5.5;
+arch_radius = 12;
+arch_center_z = 26;
+arch_n = 13;
+arch_angle_step = 15;
+
+union() {
+    cylinder(h = base_h, r = base_r, center = false);
+    for (i = [0 : stem_n - 1])
+        translate([0, 0, stem_z0 + i * stem_dz])
+            sphere(r = stem_r);
+    for (i = [0 : arch_n - 1]) {
+        theta = i * arch_angle_step;
+        translate([arch_radius * cos(theta), 0, arch_center_z + arch_radius * sin(theta)])
+            sphere(r = arch_r);
+    }
+}
+
+Need OpenSCAD syntax: inside for, declaring `theta = i * arch_angle_step;` in block? In OpenSCAD 2021.01, variable assignment inside loop block? In implicit union of for, can use `for (i=[...]) { theta = ...; translate(...) sphere(...); }` I think yes: assignments in statement blocks are allowed? OpenSCAD supports `let`? Actually in OpenSCAD, you can assign variables within a block? Example:
+for (i = [0:10]) {
+  angle = i * 36;
+  rotate([0,0,angle]) ...
+}
+Yes, OpenSCAD allows assignment as a statement inside a block? I think yes: `a = 1;` is valid within block? It is valid at module level; within `{}` I believe yes as a child statement? Hmm. OpenSCAD language: assignment statements are allowed in any scope. It may produce warning but works. To be safe, avoid local assignment by inline: `translate([arch_radius * cos(i * arch_angle_step), 0, arch_center_z + arch_radius * sin(i * arch_angle_step)]) sphere(r = arch_r);`. Use that.
+
+Also guarantee closed manifold: union of spheres and cylinder. OpenSCAD handles overlapping meshes in union when exporting STL? `openscad -o out.stl` does CGAL union if needed? For STL export, OpenSCAD computes union via CGAL for top-level union? It will generate single mesh. Good.
+
+Need output only file block. Ensure no prose.
+
+Let's check if need `$fn` high enough. At $fn=64, cylinder radius 20 polygon might have bbox slightly less than 40 depending vertices? For cylinder, $fn=64 includes vertex at angle 0 and maybe at 90? Since 64 divisible by 4, has vertices at 0,90,180,270 so exact x/y extents ±20. Spheres at axes include vertices? Sphere `$fn=64` with rings maybe vertices at axes? OpenSCAD sphere uses rings; for $fn divisible by 4, has exact extremes. Good. Arch spheres: extents max z at theta=90 center z=38 plus sphere top z 43.5; sphere top vertex exact. Good.
+
+Volume? $fn 64 approximates sphere volume close.
+
+Need consider OpenSCAD `$fn` as variable at top: must be `$fn = 64;` not `$fn=64;` fine.
+
+Output final only.

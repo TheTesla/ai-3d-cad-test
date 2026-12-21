@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "/home/shelmert/ai-cad-lab/.venv/bin/python",
+    "part.py"
+  ],
+  "timeout_s": 300,
+  "max_rss_mb_cap": 1843.2,
+  "memory_limit_mb": 4096.0,
+  "preflight_ok": true,
+  "guard": "ok",
+  "time_s": 1.017,
+  "peak_rss_mb": 168.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "oom_guard_killed": false,
+  "stdout": "[   0.0000] running rust implementation xyzcadrs 0.4.1 (replacing xyzcad version 0.7.3)\n[   0.0000] Compiling\n[   0.4170] Searching initial point on surface\n[   0.4175] Walking over entire surface\n[   0.4442] Converting corners into points\n[   0.4611] Converting corners into cubes\n[   0.4761] Converting coordinates into relations\n[   0.5149] Searching all marching cubes edges, cut by surface\n[   0.5161] Approximating exact coordinates of the cuts\n[   0.5306] Material 1\n[   0.5665]   Calculating closed surface: 45223 polygons, 28 repaired\n[   0.5769] wrote out.stl\n                               cubes                       45165\n                           materials                           1\n                         cube points                       89850\n                          cube edges                      224903\n                      surface points                       45196\n                      filtered cubes                       45165\n                            polygons                       45251\n                   repaired polygons                          28\n                   triangles written                       90388\n[   0.5769] Done.\n",
+  "stderr": "",
+  "cwd": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_xyzcadrs_deepseek_r1/attempt_0",
+  "out_stl_exists": true
+}

@@ -1,251 +1,448 @@
 {
-  "models": {
+  "parts": {
+    "D1_lagerbock": {
+      "models": {
+        "glm": {
+          "n": 7,
+          "ok": 7,
+          "median_tokens": 2170,
+          "median_latency_s": 2.38,
+          "errors": {
+            "ok": 7
+          }
+        },
+        "deepseek": {
+          "n": 7,
+          "ok": 6,
+          "median_tokens": 6483,
+          "median_latency_s": 17.305,
+          "errors": {
+            "ok": 6,
+            "spec_volume": 1
+          }
+        }
+      },
+      "tools": {
+        "openscad": {
+          "n": 2,
+          "ok": 1,
+          "errors": [
+            "spec_volume",
+            "ok"
+          ]
+        },
+        "cadquery": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "build123d": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "freecad": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "solidcraft": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "xyzcadrs": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "xyzcadrs_fuzzyometry": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "cells": {
+        "build123d_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0003828006705321942,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 3216,
+          "latency_s": 7.891
+        },
+        "build123d_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 9.438675487971709e-05,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 1966,
+          "latency_s": 2.064
+        },
+        "cadquery_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 9.438125450289024e-05,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 9342,
+          "latency_s": 24.913
+        },
+        "cadquery_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.008494992402909542,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 2081,
+          "latency_s": 2.38
+        },
+        "freecad_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 2.837657052102231e-05,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 6483,
+          "latency_s": 25.07
+        },
+        "freecad_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 2.837657052102231e-05,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 2170,
+          "latency_s": 2.478
+        },
+        "openscad_deepseek": {
+          "spec_ok": false,
+          "error_class": "spec_volume",
+          "probe_acc": 0.7142857142857143,
+          "volume_err_rel": 0.23070899060234054,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 4594,
+          "latency_s": 13.689
+        },
+        "openscad_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.00010620193150265021,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 1795,
+          "latency_s": 1.663
+        },
+        "solidcraft_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.00026993547776624514,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 4990,
+          "latency_s": 17.305
+        },
+        "solidcraft_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0002741681479672545,
+          "bbox_err_mm": 0.0,
+          "tokens_total": 2219,
+          "latency_s": 2.342
+        },
+        "xyzcadrs_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0003273791028086629,
+          "bbox_err_mm": 2.8228761550508352e-08,
+          "tokens_total": 12163,
+          "latency_s": 50.778
+        },
+        "xyzcadrs_fuzzyometry_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0002598593580896596,
+          "bbox_err_mm": 5.3405742050927074e-09,
+          "tokens_total": 6982,
+          "latency_s": 14.818
+        },
+        "xyzcadrs_fuzzyometry_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.009025271531307145,
+          "bbox_err_mm": 3.452301200468355e-08,
+          "tokens_total": 2602,
+          "latency_s": 2.7
+        },
+        "xyzcadrs_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0005647200579718507,
+          "bbox_err_mm": 2.5367739908688236e-08,
+          "tokens_total": 2365,
+          "latency_s": 2.702
+        }
+      }
+    },
+    "D3_griff": {
+      "models": {
+        "glm": {
+          "n": 7,
+          "ok": 5,
+          "median_tokens": 1838,
+          "median_latency_s": 1.612,
+          "errors": {
+            "ok": 5,
+            "syntax": 1,
+            "runtime": 1
+          }
+        },
+        "deepseek": {
+          "n": 7,
+          "ok": 6,
+          "median_tokens": 4491,
+          "median_latency_s": 7.765,
+          "errors": {
+            "ok": 6,
+            "mesh": 1
+          }
+        }
+      },
+      "tools": {
+        "openscad": {
+          "n": 2,
+          "ok": 1,
+          "errors": [
+            "ok",
+            "syntax"
+          ]
+        },
+        "cadquery": {
+          "n": 2,
+          "ok": 1,
+          "errors": [
+            "mesh",
+            "ok"
+          ]
+        },
+        "build123d": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "freecad": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "solidcraft": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "xyzcadrs": {
+          "n": 2,
+          "ok": 2,
+          "errors": [
+            "ok",
+            "ok"
+          ]
+        },
+        "xyzcadrs_fuzzyometry": {
+          "n": 2,
+          "ok": 1,
+          "errors": [
+            "ok",
+            "runtime"
+          ]
+        }
+      },
+      "cells": {
+        "build123d_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0005815699897122808,
+          "bbox_err_mm": 0.012432098388671875,
+          "tokens_total": 4491,
+          "latency_s": 7.765
+        },
+        "build123d_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0005815699897122808,
+          "bbox_err_mm": 0.012432098388671875,
+          "tokens_total": 1619,
+          "latency_s": 1.402
+        },
+        "cadquery_deepseek": {
+          "spec_ok": false,
+          "error_class": "mesh",
+          "probe_acc": 0.9285714285714286,
+          "volume_err_rel": 0.11900810090414125,
+          "bbox_err_mm": 0.012432098388671875,
+          "tokens_total": 7245,
+          "latency_s": 18.133
+        },
+        "cadquery_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0006002602579214888,
+          "bbox_err_mm": 0.012432098388671875,
+          "tokens_total": 1730,
+          "latency_s": 1.612
+        },
+        "freecad_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 2.0580938148370206e-06,
+          "bbox_err_mm": 0.0018799999999998818,
+          "tokens_total": 2644,
+          "latency_s": 2.61
+        },
+        "freecad_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 2.0580938148370206e-06,
+          "bbox_err_mm": 0.0018799999999998818,
+          "tokens_total": 1859,
+          "latency_s": 1.815
+        },
+        "openscad_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0020947667942335726,
+          "bbox_err_mm": 0.006599999999998829,
+          "tokens_total": 3408,
+          "latency_s": 6.944
+        },
+        "openscad_glm": {
+          "spec_ok": false,
+          "error_class": "syntax",
+          "probe_acc": null,
+          "volume_err_rel": null,
+          "bbox_err_mm": null,
+          "tokens_total": 1462,
+          "latency_s": 0.979
+        },
+        "solidcraft_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.001193737299387306,
+          "bbox_err_mm": 0.000392913818359375,
+          "tokens_total": 10245,
+          "latency_s": 20.24
+        },
+        "solidcraft_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0007133160471318581,
+          "bbox_err_mm": 0.0010471343994140625,
+          "tokens_total": 1838,
+          "latency_s": 1.516
+        },
+        "xyzcadrs_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.0003818839438724067,
+          "bbox_err_mm": 0.0011024192810040745,
+          "tokens_total": 10895,
+          "latency_s": 25.409
+        },
+        "xyzcadrs_fuzzyometry_deepseek": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.00020452576081300415,
+          "bbox_err_mm": 0.007068706512448841,
+          "tokens_total": 4236,
+          "latency_s": 5.107
+        },
+        "xyzcadrs_fuzzyometry_glm": {
+          "spec_ok": false,
+          "error_class": "runtime",
+          "probe_acc": null,
+          "volume_err_rel": null,
+          "bbox_err_mm": null,
+          "tokens_total": 2461,
+          "latency_s": 2.833
+        },
+        "xyzcadrs_glm": {
+          "spec_ok": true,
+          "error_class": "ok",
+          "probe_acc": 1.0,
+          "volume_err_rel": 0.000844103903604437,
+          "bbox_err_mm": 0.010864180946349222,
+          "tokens_total": 2115,
+          "latency_s": 2.614
+        }
+      }
+    }
+  },
+  "overall_models": {
     "glm": {
-      "n": 7,
-      "ok": 7,
-      "median_tokens": 2170,
-      "median_latency_s": 2.38,
+      "n": 14,
+      "ok": 12,
+      "median_tokens": 2023.5,
+      "median_latency_s": 2.2030000000000003,
       "errors": {
-        "ok": 7
+        "ok": 12,
+        "syntax": 1,
+        "runtime": 1
       }
     },
     "deepseek": {
-      "n": 7,
-      "ok": 6,
-      "median_tokens": 6483,
-      "median_latency_s": 17.305,
+      "n": 14,
+      "ok": 12,
+      "median_tokens": 5736.5,
+      "median_latency_s": 16.0615,
       "errors": {
-        "ok": 6,
-        "spec_volume": 1
+        "ok": 12,
+        "spec_volume": 1,
+        "mesh": 1
       }
-    }
-  },
-  "tools": {
-    "openscad": {
-      "n": 2,
-      "ok": 1,
-      "errors": [
-        "spec_volume",
-        "ok"
-      ]
-    },
-    "cadquery": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    },
-    "build123d": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    },
-    "freecad": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    },
-    "solidcraft": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    },
-    "xyzcadrs": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    },
-    "xyzcadrs_fuzzyometry": {
-      "n": 2,
-      "ok": 2,
-      "errors": [
-        "ok",
-        "ok"
-      ]
-    }
-  },
-  "cells": {
-    "build123d_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.0003828006705321942,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 3216,
-      "latency_s": 7.891,
-      "build_time_s": 1.624
-    },
-    "build123d_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 9.438675487971709e-05,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 1966,
-      "latency_s": 2.064,
-      "build_time_s": 1.621
-    },
-    "cadquery_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 9.438125450289024e-05,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 9342,
-      "latency_s": 24.913,
-      "build_time_s": 1.626
-    },
-    "cadquery_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.008494992402909542,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 2081,
-      "latency_s": 2.38,
-      "build_time_s": 1.824
-    },
-    "freecad_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 2.837657052102231e-05,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 6483,
-      "latency_s": 25.07,
-      "build_time_s": 0.406
-    },
-    "freecad_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 2.837657052102231e-05,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 2170,
-      "latency_s": 2.478,
-      "build_time_s": 0.406
-    },
-    "openscad_deepseek": {
-      "spec_ok": false,
-      "error_class": "spec_volume",
-      "probe_acc": 0.7142857142857143,
-      "volume_err_rel": 0.23070899060234054,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 4594,
-      "latency_s": 13.689,
-      "build_time_s": 2.232
-    },
-    "openscad_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.00010620193150265021,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 1795,
-      "latency_s": 1.663,
-      "build_time_s": 0.406
-    },
-    "solidcraft_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.00026993547776624514,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 4990,
-      "latency_s": 17.305,
-      "build_time_s": 0.609
-    },
-    "solidcraft_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.0002741681479672545,
-      "bbox_err_mm": 0.0,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 2219,
-      "latency_s": 2.342,
-      "build_time_s": 0.609
-    },
-    "xyzcadrs_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.0003273791028086629,
-      "bbox_err_mm": 2.8228761550508352e-08,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 12163,
-      "latency_s": 50.778,
-      "build_time_s": 1.018
-    },
-    "xyzcadrs_fuzzyometry_deepseek": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.0002598593580896596,
-      "bbox_err_mm": 5.3405742050927074e-09,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 6982,
-      "latency_s": 14.818,
-      "build_time_s": 2.237
-    },
-    "xyzcadrs_fuzzyometry_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.009025271531307145,
-      "bbox_err_mm": 3.452301200468355e-08,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 2602,
-      "latency_s": 2.7,
-      "build_time_s": 1.826
-    },
-    "xyzcadrs_glm": {
-      "spec_ok": true,
-      "error_class": "ok",
-      "probe_acc": 1.0,
-      "volume_err_rel": 0.0005647200579718507,
-      "bbox_err_mm": 2.5367739908688236e-08,
-      "watertight": true,
-      "components": 1,
-      "tokens_total": 2365,
-      "latency_s": 2.702,
-      "build_time_s": 1.014
     }
   }
 }

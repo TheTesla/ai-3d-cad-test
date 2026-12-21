@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_solidcraft_glm_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 46372,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 15366.730839822021,
+  "volume_ref": 15377.7,
+  "volume_err_rel": 0.0007133160471318581,
+  "bbox": [
+    39.998952865600586,
+    39.99978256225586,
+    43.5
+  ],
+  "bbox_ref": [
+    40,
+    40,
+    43.5
+  ],
+  "bbox_err_mm": 0.0010471343994140625,
+  "sharp_frac_45": 0.008467753529428678,
+  "smooth_frac_30": 0.9769257310445959,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}

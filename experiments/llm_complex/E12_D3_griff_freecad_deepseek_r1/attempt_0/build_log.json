@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "/home/shelmert/ai-cad-lab/tools/conda-cad/bin/freecadcmd",
+    "part.py"
+  ],
+  "timeout_s": 300,
+  "max_rss_mb_cap": 1843.2,
+  "memory_limit_mb": 4096.0,
+  "preflight_ok": true,
+  "guard": "ok",
+  "time_s": 1.928,
+  "peak_rss_mb": 195.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "oom_guard_killed": false,
+  "stdout": "valid: True\nvolume: 15381.79512909957\nsolids: 1\nbbox: 40.0 40.0 43.5\nFreeCAD 1.1.3, Libs: 1.1.3R20260725 (Git shallow)\n(C) 2001-2026 FreeCAD contributors\nFreeCAD is free and open-source software licensed under the terms of LGPL2+ license.\n\n",
+  "stderr": "",
+  "cwd": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D3_griff_freecad_deepseek_r1/attempt_0",
+  "out_stl_exists": true
+}
