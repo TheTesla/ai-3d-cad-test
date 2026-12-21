@@ -1,0 +1,134 @@
+We need to produce part.py for xyzcadrs+fuzzyometry. Need geometry.
+
+Let's parse spec:
+- Base plate: 80 X x 40 Y x 8 Z, x [-40,40], y [-20,20], z [0,8].
+- Bearing block: 30 X x 36 Y x 32 Z, x [-15,15], y [-18,18], z [8,40].
+- Cross hole: cylinder along Y, radius 10, axis through x=0, z=26; through entire block y -19 to 19.
+- Two ribs: boxes 12 X x 8 Y x 18 Z, right x [15,27], left x [-27,-15], y [-4,4], z [8,26].
+- Two mounting holes: along Z diameter 7 (radius 3.5) at (28,0), (-28,0), through base plate z 0..8.
+- One connected closed body. Volume ~51691 mm³.
+
+Let's compute volume to verify:
+Base plate: 80*40*8 = 25600.
+Block: 30*36*32 = 34560.
+Ribs: two * 12*8*18 = 2*1728 = 3456. Wait ribs overlap? Ribs x [15,27], block x [-15,15] adjacent, no overlap except boundary. y [-4,4] inside block y; z [8,26] within block z. So union with block touches face x=15 but no overlap volume. Good.
+Cross hole through block: cylinder radius 10, along Y length? Block y length 36. It also passes through? y from -19 to 19, block y [-18,18], subtract volume pi*100*36 = 11309.73. Does hole intersect ribs? Ribs y [-4,4], x [15,27]. Hole radius 10 around x=0, so extends x [-10,10]. Ribs start x=15, no. So just block. However hole at z=26 radius 10 extends z 16..36 inside block z 8..40. Good.
+Mounting holes: two * pi*3.5^2*8 = 2*pi*12.25*8 = 615.75. They are at x ±28, base only, not block (base x up to 40, block x ±15). Good.
+Total = 25600+34560+3456 - 11309.73 - 615.75 = 51690.52 ≈ 51691. Perfect.
+
+Need implement SDF with exact booleans; use min/max maybe robust. Need careful coordinate offset because fz_cuboid centered at origin, sizes full.
+
+Base plate center: (0, 0, 4), sizes (80,40,8).
+Block center: (0,0,24), sizes (30,36,32).
+Ribs: right center x=(15+27)/2=21, y=0, z=(8+26)/2=17, sizes (12,8,18). Left center x=-21.
+Cross hole: cylinder along Y radius 10, axis x=0, z=26, length enough y ±19 (or 40). SDF: max(sqrt(x²+(z-26)²)-10, abs(y)-19) or y half-length 19. Actually hole through entire block y ±18; extending ±19 ensures clean. Could use cylinder length 40? But might cut ribs? Radius 10 in x, z; ribs at x>=15, so no effect. Could use length 40 to be safe; however mounting holes? No. Use 40 or 19.5. Doesn't matter. We'll use 20 maybe through entire y? Wait cross hole should only through block, but base plate at z<=8, hole z range 16..36 no base. Ribs x beyond 15. So length 40 safe. But y length 40 gives hole from -20 to20, still no other geometry. Good. But check if any base? z 16..36 no. Fine.
+
+Mounting holes: along Z at x=±28, y=0, radius 3.5, through base z 0..8. Could cylinder length 20 centered z=4, so z [-6,14]. But if extends above base, at z 8..14 maybe could intersect block? x=28, block x ±15, no. Ribs x up to 27 with x=28 not. So safe. Use length 20 centered z=4. Or half length 10. Better exact: through entire base with y? Use max(circle(x-28,y), abs(z-4)-5) etc. Need ensure full through. length 20.
+
+Combination:
+body = union base, block, ribs: min(base, block, rib_r, rib_l). Because exact booleans and touching faces produce union connected. But if using min, at touching interface? Solid set union, connected. Good.
+Subtract cross hole: max(body, -cross_hole). Subtract mounting holes: max(..., -hole_r, -hole_l).
+We can use max/min directly as cheatsheet says exact booleans no blend. Need ensure no zero interior weirdness; using min/max no chamfer no r. Negative inside.
+
+Need field returns integer; bounding box guard. We need set guard covering entire part: x [-40,40], y [-20,20], z [0,40]. Guard if x outside slightly, y outside, z outside. E.g. if abs(x)>42 or abs(y)>22 or z < -2 or z > 42: return 0. But note z can negative? Guard. Use if x < -42 or x > 42 etc. In numba.
+
+Potential issue fz_circle for 2D or manually compute. Cheatsheet says use fz_circle((x-cx,y-cy), r) and combine with z slab. For cylinder along Z: max(sqrt((x-cx)^2+(y-cy)^2)-r, abs(z-cz)-h/2). Could use manual sqrt; okay. For cross hole along Y: max(sqrt(x^2+(z-26)^2)-10, abs(y)-19.5). Maybe cast floats.
+
+Need ensure out.stl generated with render_and_save(field, "out.stl", res_mm). Choose resolution 0.4 or 0.5. For precision maybe 0.4. Volume approx. Acceptance likely geometric. res 0.4 mm. Cheatsheet says resolution 0.4–0.6 prototype. Use 0.4? STL size may be large but okay? Part bounding 80x40x40, at 0.4 grid ~200*100*100 = 2M voxels, but maybe surface only. Should be okay. Maybe 0.5 to be safer runtime. Acceptance volume ~51691; resolution affects. 0.4 yields better. We'll use 0.4 or 0.45? Cheatsheet example 0.5. The task says FDM 0.4 nozzle. Use 0.4? render_and_save resolution likely voxel size? Need robust. Time maybe okay for 2M. Could use 0.5. Bounding box exact ±40, ±20, z 0..40. At res 0.5 still exact? Maybe grid boundary. Use 0.4. We'll write.
+
+Need all dimensions named parameters at file start. In Python module top constants. Then @njit field. Need import. We can use additional helper @njit? Simpler within field.
+
+Need check fzb.fz_cuboid call signature: fzb.fz_cuboid((x,y,z), (sx,sy,sz), r=0.0). In numba jitted function, calling fuzzyometry bodies likely jitted. Use positional? Cheatsheet: `fzb.fz_cuboid((x, y, z - 2.5), (20.0, 10.0, 5.0), 0.0)`. Use third positional 0.0. Ensure arrays? Tuples of floats. Fine.
+
+Could compute cuboid manually with max(abs(x-cx)-sx/2,...). But use API. Need avoid possible issue with named arguments in numba? Use positional as in example. Good.
+
+Let's write:
+
+from numba import njit
+from xyzcadrs import render_and_save
+from fuzzyometry import bodies as fzb
+from fuzzyometry import combinations as cmb
+
+# Parameters
+BASE_X = 80.0
+BASE_Y = 40.0
+BASE_Z = 8.0
+...
+Need all. Could list.
+
+@njit
+def field(p):
+    x, y, z, params = p
+    # guard
+    if x < -42.0 or x > 42.0 or y < -22.0 or y > 22.0 or z < -2.0 or z > 42.0:
+        return 0
+    base = fzb.fz_cuboid((x, y, z - BASE_Z/2.0), (BASE_X, BASE_Y, BASE_Z), 0.0)
+    block = fzb.fz_cuboid((x, y, z - (BASE_Z + BLOCK_Z/2.0)), (BLOCK_X, BLOCK_Y, BLOCK_Z), 0.0)
+    # block z [8,40] center 24: BASE_Z + BLOCK_Z/2 = 8+16=24.
+    # ribs z [8,26] center 17: BASE_Z + RIB_Z/2 = 8+9=17.
+    rib_r = fzb.fz_cuboid((x - RIB_CENTER_X, y, z - (BASE_Z + RIB_Z/2.0)), (RIB_X, RIB_Y, RIB_Z), 0.0)
+    rib_l = fzb.fz_cuboid((x + RIB_CENTER_X, y, z - (BASE_Z + RIB_Z/2.0)), (RIB_X, RIB_Y, RIB_Z), 0.0)
+    body = min(base, block, rib_r, rib_l)
+    # cross hole axis along y at x=0,z=26 radius 10
+    # use sqrt
+    cross_radial = (x*x + (z - HOLE_Z)**2)**0.5 - HOLE_R
+    cross_axial = abs(y) - CROSS_HOLE_HALF_LEN  # probably 20? Use 19.5? spec y -19..19; half 19.0? If half=19.0, length 38, y from -19 to19. Block y ±18, so sufficient. Use 19.0.
+    cross_hole = max(cross_radial, cross_axial)
+    body = max(body, -cross_hole)
+    # mounting holes along z radius 3.5 at x=±28, y=0
+    for each:
+      r1 = ((x - MOUNT_X)**2 + y*y)**0.5 - MOUNT_R
+      z1 = abs(z - BASE_Z/2.0) - (BASE_Z/2.0 + 1.0) maybe through base; if length 10 centered 4, half 5 -> z [-1,9]. Good.
+ Need ensure hole extends through entire base z 0..8; half length 5 centered 4 gives z [-1,9], yes. But if extends above base z 8..9, does it intersect block? x=28 no. Does it intersect rib? rib x [15,27], x=28 no; radius 3.5 extends x [24.5,31.5], so it overlaps rib region x 24.5..27? Wait mounting hole at x=28 radius 3.5 extends x from 24.5 to 31.5. Ribs x [15,27], y [-4,4], z [8,26]. The mounting hole only z [-1,9] if extended to 9. At z 8..9, it could slightly cut rib bottom at x 24.5..27, y within ±3.5. But spec mounting holes through base plate z 0..8; should not cut ribs above z=8. Better limit hole to z exactly [0,8] or maybe z [-1,9] would cut 1mm into rib if overlapping. Does it matter? Need avoid unintended cut. Use exact height BASE_Z=8 centered z=4 half=4; but for boolean, at z=8 boundary top face, max body,-hole should create open hole to top; fine. To ensure through, use half length = BASE_Z/2 + maybe 0.0? If exactly [0,8], through open at z=0 and8. Since solid base z [0,8], hole cylinder z [0,8], subtraction opens both faces. At z just outside base, body positive (outside anyway). No issue. Use half = BASE_Z/2 =4.0. But if coincident boundary numerical? It's fine SDF max. At z=8, hole's axial = 0, radial negative in center, so hole negative inside (since max(radial negative, 0)=0? Wait max(-3,0)=0 -> at exact endpoint sdf=0, not negative. At z=8 exactly, but solid top boundary at sdf=0 too. For z<8 inside, axial=abs(z-4)-4 = z-8 negative, so max(radial negative, negative) = radial negative if radial > negative? If radial=-3 (center), max(-3, z-8) where z-8 negative between -? Actually at z=7.9, axial=-0.1; max(-3,-0.1)=-0.1 negative. So hole inside. At z=8, axial=0, radial negative -> max(-3,0)=0, boundary. Good. Through. At z=0: axial=-4? abs(0-4)-4=0, radial negative -> max(-3,0)=0 boundary. Good. So through. Use half=BASE_Z/2. Could alternatively half=4.5 for safety; but that extends z -0.5 and 8.5 possibly cuts rib. At x=28 radius 3.5 overlaps rib x up to 27, at z 8..8.5 would cut. Avoid. Could maybe use half=4.0 exact. Good.
+
+However mounting holes at x=28 extend x [24.5,31.5]; ribs x [15,27] y [-4,4] z [8,26]. The base hole only z [0,8], no overlap with ribs z>=8 except boundary z=8. At z=8 hole boundary (0) might not cut rib bottom? At z=8, hole sdf=0, rib at x 24.5..27 maybe inside rib (rib z starts 8; at z=8 boundary 0). No volume cut. Fine.
+
+Could use body = max(body, -hole1, -hole2). For exact. Need make sure hole points at x=±28 y=0. Good.
+
+Potential issue with guard z > 42 etc.
+
+Need render_and_save(field, "out.stl", 0.4). Maybe params argument? Cheatsheet calls render_and_save(field, "out.stl", 0.5). Fine.
+
+Need include if __name__ == "__main__": render_and_save(...). This executes when run.
+
+Let's consider fz_cuboid returns negative inside exactly. For zero radius, corners sharp? Yes. At faces, zero. union min etc. At touching faces, if two boxes touch at x=15, union min is negative inside either; at x=15 plane, both zero? Actually block x up to15, rib x from15. At x=15 exactly both sdf maybe y/z constraints. Inside both boundaries? A point on plane x=15 with y=0 z=17: block sdf = max(|x|-15=0, |y|-18=-18, |z-24|-16=-7) = 0; rib sdf for right x in [15,27], at x=15 boundary 0. So union min=0 boundary. There is no gap. For x slightly <15 block negative; x slightly >15 rib negative. Good connected. SDF union min creates no air. Good.
+
+But ribs z [8,26], y [-4,4], x [15,27] and left [-27,-15]. They are attached to block side. The union is connected. Base is attached to block bottom z=8; base z [0,8], block z [8,40]. Similar touching face. Good.
+
+Volume target matches exact geometry.
+
+Let's consider whether cross hole y length half=19 leaves boundary at y=±19, block ends ±18; so hole extends beyond. Good through. But if cross_hole axial half=19, at y=19 outside block; fine. At y=±18 (block boundary), axial abs(18)-19=-1 negative. Good. Use half=19.5 or 19.0. Spec says through y -19 to19. Use 19.0.
+
+Maybe use fzb.fz_circle for mounting? Not necessary. Manual sqrt is valid. Need maybe use math.sqrt? `**0.5` works in numba. Fine.
+
+Could use min/max builtins in njit. Fine.
+
+Need named parameters at top. Include all.
+
+Let's produce final only file block. Ensure no extra prose. Use `===FILE: part.py===`. Good.
+
+Potential issue: "import submodules explicitly" yes.
+
+Let's write clean part.py.
+
+Double-check constants:
+BASE_X=80.0 BASE_Y=40.0 BASE_Z=8.0
+BLOCK_X=30.0 BLOCK_Y=36.0 BLOCK_Z=32.0
+HOLE_R=10.0 HOLE_Z=26.0
+CROSS_HOLE_HALF_Y=19.0
+RIB_X=12.0 RIB_Y=8.0 RIB_Z=18.0 RIB_CENTER_X=21.0
+MOUNT_X=28.0 MOUNT_R=3.5
+BASE_CENTER_Z=4.0 etc.
+
+Block center z = BASE_Z + BLOCK_Z/2 = 8+16=24.
+Rib center z = BASE_Z + RIB_Z/2 = 8+9=17.
+Mount hole center z = BASE_Z/2 = 4, half = BASE_Z/2 =4.
+
+Guard: max(abs(x), ...)? Cheatsheet uses. But bounding z not symmetric around 0. Use explicit.
+if x < -42 or x > 42 etc. Use floats.
+
+Maybe include `if z < -1.0 or z > 41.0`. Since part z 0..40. Use -1 to 41. Good.
+
+Use `return 1 if s < 0.0 else 0`.
+
+Let's finalize.

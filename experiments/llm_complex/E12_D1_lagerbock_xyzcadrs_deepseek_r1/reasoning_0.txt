@@ -1,0 +1,263 @@
+We need to produce part.py for xyzcadrs. Need exact geometry. Check volume approximate.
+
+Base plate: 80*40*8 = 25600.
+Lagerblock: 30*36*32 = 34560.
+Ribs: 2*12*8*18 = 3456.
+Union overlaps: Lagerblock overlaps base? Lagerblock z in [8,40], base z [0,8] touching no volume overlap. Ribs z [8,26], block already occupies x [-15,15]; ribs x [15,27] and [-27,-15] touch at x=±15 no overlap. Base and ribs touch at z=8? ribs z [8,26], base z [0,8], no overlap. So total before holes = 25600+34560+3456 = 63616.
+
+Cross hole cylinder radius 10 along Y through block: y from -19 to 19. Block y [-18,18], so through. Volume of hole inside block: pi*10^2*36 = 11309.7. But does cross hole intersect ribs? Hole axis x=0, radius 10: at x up to ±10, ribs start x ±15, so no. It might intersect base? axis z=26 radius 10, min z =16, base top 8, no. So removed 11309.7 -> 52306.3.
+
+Mounting holes: diameter 7 radius 3.5, through base z 0..8, at x=±28, y=0. 2*pi*3.5^2*8 = 2*307.876 = 615.75. -> 51690.5. Matches 51691. Great.
+
+So implement union: base, block, ribs, minus cross hole treating cylinder along Y with y range -19..19 (or maybe extend > to ensure clean? Spec says y -19 to 19, opening both sides. Since block y is [-18,18], using y range -19..19 cuts through. Fine. But in implicit field, outside block doesn't matter anyway. Could just subtract cylinder infinite along y via x,z radial condition and maybe y range -19<y<19. Better to limit but no matter. Exact volume: hole within block y -18..18 volume. y range -19..19 covers entirely.
+
+Mounting holes: cylinder along Z radius 3.5 at (±28,0), through base z 0..8. Use z range maybe -1 < z < 9 to ensure open. But if use >0 and <8, at boundaries implicit comparisons: inside base uses 0 <= z < 8? Boundary sampling doesn't matter much. Better to extend holes z from -1 to 9 to guarantee opening. Spec says through entire base; extending slightly into air doesn't alter solid. In volume integration, if hole extends z -1..9, it only removes where base exists z 0..8. Fine.
+
+Cross hole similarly y range can be -100..100 or -19..19. If block is within y ±18, either yields same removal. Use -19<y<19 per spec? At y boundary 18, hole active. Does it matter at exact boundary? no. Could use -100..100 to be safe, but spec says cylinder y -19 to19. Since block ends at 18, difference none. Use abs(y) < 19.
+
+Need bounding box guard: |x| <= 40, |y| <= 20, |z| <= 40. Careful strict vs <=. Use if abs(x) > 40.0 or abs(y) > 20.0 or z < 0.0 or z > 40.0: return 0. But note base x [-40,40], y[-20,20]. Strict half-size comparisons would make x=40 outside, but bounding box exactly 80. For voxel rendering, exact boundary differences negligible. Use <= or < accordingly. Typical use abs(x) < hx. Then max x slightly under 40. Bounding box approx. Fine.
+
+Parameters at top.
+
+Let's carefully consider constraints: numba @njit function takes tuple p. We can include params? Cheatsheet shows x,y,z,params = p, and render_and_save(field, "out.stl", res_mm). No params passed. Could ignore params. But must unpack 4 elements. In example p=(x,y,z,params). How render_and_save calls field? Presumably with x,y,z and params maybe empty. We just include `x, y, z, params = p`. We can use constants inside function? Numba @njit function can reference global constants? Numba supports globals as compile-time constants for simple scalars, but safest define inside function or use literal values. However task asks parameters at file start. We can define module-level constants and reference in @njit; numba supports reading global variables? Yes numba treats global and closure variables as constants. However there can be issues with modifying. Better pass via local variables? Since render_and_save likely only passes p tuple, cannot pass params. We can define constants at file top and reference inside @njit; numba handles globals of numeric types. To be extra safe, assign them to local variables inside field? Could define literals in field or use local constants. Yet rule "Alle Maße als benannte Parameter am Dateianfang (parametrisch), dann verwenden." We can define module-level constants and use them in the jitted function. Numba allows global constants. Let's ensure syntax.
+
+```python
+from numba import njit
+from xyzcadrs import render_and_save
+
+# Parameter (mm)
+PLATE_X = 80.0
+...
+@njit
+def field(p):
+    x, y, z, params = p
+    if abs(x) > 40.0 or ...
+```
+
+But if we use parameters, does numba resolve globals? Yes, numerical globals are compiled as constants. Should be fine. However there is subtlety: `abs(x)` on numba float, fine. Boolean operations with `and`, `or`, `not` are fine.
+
+Need careful define half-sizes and bounds to avoid floating pitfalls. Let's write:
+
+```
+HALF_PLATE_X = 40.0
+HALF_PLATE_Y = 20.0
+PLATE_Z0 = 0.0
+PLATE_Z1 = 8.0
+BLOCK_HX = 15.0
+BLOCK_HY = 18.0
+BLOCK_Z0 = 8.0
+BLOCK_Z1 = 40.0
+...
+```
+
+Inside field:
+
+```
+    if abs(x) > 40.0 or abs(y) > 20.0 or z < 0.0 or z > 40.0:
+        return 0
+
+    base = abs(x) < 40.0 and abs(y) < 20.0 and 0.0 <= z < 8.0
+    block = abs(x) < 15.0 and abs(y) < 18.0 and 8.0 <= z < 40.0
+    rib_r = 15.0 < x < 27.0 and abs(y) < 4.0 and 8.0 <= z < 26.0
+    rib_l = -27.0 < x < -15.0 and abs(y) < 4.0 and 8.0 <= z < 26.0
+    solid = base or block or rib_r or rib_l
+
+    # Querbohrung entlang Y, Radius 10, Achse x=0, z=26
+    cross_hole = (x*x + (z - 26.0)*(z - 26.0) < 10.0*10.0) and (-19.0 < y < 19.0)
+    # Montagebohrungen entlang Z, D=7
+    mount_r = 3.5
+    mount_hole = (((x - 28.0)**2 + y*y < mount_r*mount_r) or ((x + 28.0)**2 + y*y < mount_r*mount_r)) and (-1.0 < z < 9.0)
+    return 1 if (solid and not cross_hole and not mount_hole) else 0
+```
+
+Wait: `mount_hole` z range -1 to 9. Fine. For cross hole, at y exactly ±18. The block boundary uses abs(y) < 18, so hole extends to that. Fine.
+
+But consider holes interacting with base? Cross hole z min 16, no. Mount hole at x=±28, y=0; base only. Ribs? rib x from 15 to 27, mounting hole radius 3.5 centered x=28: extends x from 24.5 to 31.5, y ±3.5. It could intersect rib? Rib right x in [15,27], y in [-4,4], z 8..26. Mount hole z -1..9, so z 8..9 overlaps rib bottom marginally. Wait, mount hole extends z up to 9, and rib starts z=8, x in [15,27], y[-4,4]. Hole at x=28 radius 3.5 includes x up to 24.5 and y up to 3.5. So it could cut a tiny part of rib in z 8..9. Is that intended? Spec: Montagebohrungen durch die gesamte Grundplatte (z=0..8). The hole should only go through base, not into rib. Our extension z up to 9 could clip rib at z 8..9! That would alter volume slightly and geometry. Need limit hole to base z 0..8 exactly, or avoid cutting ribs. But if we limit to z<8, does it guarantee through hole? Base z 0..8. At z=8 boundary rib. In implicit solid, base is z < 8 and rib starts z >= 8. Hole z < 8 will cut base fully up to top. Since base top at 8, okay. Could use -1 < z < 8.0 (inside base only) or 0 <= z < 8. At z below 0 no solid. To ensure open bottom, starting -1 doesn't matter (no solid below 0), ending at 8 avoids rib. However topological opening at top: base top is z=8, at z just below 8 hole removed, so opening. The rib doesn't cover the entire hole area? Let's check rib overlap with hole: rib x max 27, hole x min 24.5, y ±3.5 (within rib y ±4), so rib would cover some top of hole if its z extends down to 8. Wait, rib z in [8,26], x in [15,27], y[-4,4]. The mounting hole at (28,0) radius 3.5: part of the circle x<=27 lies under rib footprint! The rib sits on base? Wait ribs: z in [8,26], x [15,27], y[-4,4]. Base top z=8. So the rib bottom z=8 touched base top. If mounting hole at x=28 r=3.5, the hole's left edge x=24.5 extends under the rib (x 15..27, y ±4). Thus, if the hole is only through base z 0..8, the top of the hole at z=8 is partially covered by the rib above! But the spec says holes through entire base, z=0..8. Does "durch die gesamte Grundplatte" imply only base; the rib above could block part of the opening at top. But acceptance: "alle Bohrungen durchgängig". Hmm, is the hole supposed to pass through base, but rib overlaps partially above, blocking a portion? Let's analyze geometry and volume acceptance.
+
+Volume calculation we matched: base 25600 + block 34560 + ribs 3456 = 63616. Subtract cross hole 11309.7 = 52306.3. Subtract two mounting holes through base: each full circular cylinder π*3.5²*8 = 307.876, total 615.75 -> 51690.5. This matches 51691 exactly. That assumes mounting holes remove full cylinders through base only, not accounting for rib overlap. If ribs were above, they already counted full rib volume; mounting holes only remove from base (z 0..8). If the holes extended into ribs, the volume would be lower. So target volume 51691 confirms holes remove only base, not ribs. But then is the hole "durchgängig" if rib overhangs part of it at top? Hmm, let's check exact intersection of hole circle with rib footprint. Hole center (28,0), r=3.5. Rib right x [15,27], y [-4,4]. Intersection where x<27 (distance in x from center >1) and |y|<4. Circle x^2 + y^2 < 3.5² relative center: at x=27 (dx=-1), y² < 12.25 -1 = 11.25 -> |y| <3.354. So a significant sliver of the hole (left side) is covered by rib from z=8 upward. That would mean the mounting hole is not open at top for that sliver, i.e., partially blocked by rib. But the spec explicitly defines ribs at x [15,27] and y[-4,4], z[8,26]. It also states mounting holes through entire base z=0..8. So indeed the rib sits over part of the mounting hole. Is that intended? Let's reread: "Zwei Verstärkungsrippen: Quader je 12 (X) x 8 (Y) x 18 (Z), rechts x in [15,27] und links x in [-27,-15], jeweils y in [-4,4], z in [8,26] (seitlich am Lagerblock)." "Zwei Montagebohrungen: Durchgangslöcher entlang Z, Durchmesser 7, bei (x=28, y=0) und (x=-28, y=0), durch die gesamte Grundplatte (z=0..8)." Hmm. The mounting holes are at x=28, radius 3.5, so indeed overlap x [24.5, 27] with rib x up to 27. But maybe they intend hole only through the base plate; the rib above is separate and doesn't matter? Acceptance "alle Bohrungen durchgängig" could mean through base only. But if a screw goes through from top, rib blocks part. Yet the hole center x=28 is outside rib x max 27, so the center 1 mm beyond rib edge. A screw of diameter 7 would collide with rib on one side? Actually screw radius 3.5, rib starts at x<=27, so 1 mm overlap radially. Might be intentional? The volume target exactly matches hole through base only. Let's verify volume if holes cut through ribs too: subtract additional intersection volume from rib(s). Intersection area of hole circle with rectangle x<27 (i.e., dx < -1 from center) times z overlap 8..9? Wait hole if z 0..8 only no rib. If hole through all z, rib overlap in z 8..26, height 18, so extra volume ~ area_sliver*18*2. Area of circle segment x<-1 relative center: for r=3.5, segment area = r² arccos(d/r) - d sqrt(r²-d²) with d=1: 12.25*acos(0.2857) - 1*sqrt(11.25) = 12.25*1.281 - 3.354 = 15.69 - 3.354 = 12.34 mm². Times 18 = 222 mm³ per rib, two = 444 mm³. Target difference would be ~51247, not 51691. So spec volume definitely uses holes only through base. Thus implement holes z 0..8 only, even though partial overlap under rib. Wait, if rib exists above the hole, then the hole isn't "through" in the sense of open to top over full circle. But the target volume given is authoritative, and the geometry description explicitly says holes through base z=0..8. The rib is above base. We should follow exact coordinates. The hole cylinder is specified "durch die gesamte Grundplatte (z=0..8)" — so its z extent is 0..8. That's what we do.
+
+But careful: If we subtract hole for z in 0..8 and rib starts at z=8, the implicit model at z=8 boundary: base and rib union. Our hole subtraction applies z < 8, not z >=8. So the rib remains intact above. Good. In rendering, voxelization might smooth boundaries? But field is implicit, marching cubes at res. The hole top boundary at z=8: below is hollow, above is rib solid in the overlapping region; outside rib is air. This creates a step/cavity? Actually for the part of hole not under rib, above z=8 is air, so hole opens to top. For the part under rib, above z=8 is solid rib (bottom face at z=8). So bottom of rib forms a ceiling over that sliver. That's consistent with geometry. Does it create a closed internal void? No, the hole is open from bottom (z=0) and open at top except partially covered. It's a through hole from bottom to top on the main portion (circle center x=28 outside rib), so not internal.
+
+Acceptance bounding box 80 x 40 x 40: our z max block = 40. Good.
+
+Need output only part.py. Maybe also README? Task says "Erstelle ein ... Bauteil". Not open source hardware requiring docs; only part.py. So output single file.
+
+Let's ensure file format exactly:
+===FILE: part.py===
+...
+===END FILE===
+
+Check numba usage with chained comparisons? Numba supports chained comparisons? I think yes, but to be safe avoid chained comparisons or use standard. Use explicit `and`.
+
+Potential issue: `@njit` with globals: if constants are floats, okay. But local functions with `abs` and booleans. Let's write constants.
+
+We can avoid relying on globals by putting parameter values inside function? Rule says named parameters at top. We can define them and also inside field use them. Numba supports globals. Let's confirm: Numba can compile functions referencing global variables; it captures them as constants. For numeric scalars, yes.
+
+Need ensure `render_and_save` import. `from xyzcadrs import render_and_save`. Call with res_mm = 0.5 maybe. Cheatsheet says 0.4–0.6 for prototypes. 0.5 gives good detail. Volume approx. The target ~51691. Resolution 0.5 fine. But maybe for holes D7 radius 3.5, res 0.5 okay. Could use 0.4 for precision, but file size and time. Use 0.5 as example. Maybe 0.4 better for "Präzision" but 0.5 is common. Let's use RES_MM = 0.5.
+
+Need ensure output file name exactly "out.stl". `render_and_save(field, "out.stl", RES_MM)`.
+
+Bounding-box guard: If abs(x) > 40.0 or abs(y) > 20.0 or z < 0.0 or z > 40.0: return 0. Since base uses abs(x)<40, etc. For z=0, guard allows z=0, base condition `z >= 0.0` includes z=0? `0.0 <= z < 8.0` includes 0. That's fine. At exact y=20 excluded by base abs(y)<20. Bbox slightly under. That's typical.
+
+Should we use `<=` for exact bounds? In implicit modeling, strict vs non-strict on measure-zero surfaces doesn't matter for marching cubes except boundary sampling at exact plane. Usually okay.
+
+Let's think about volume exactness with comparisons and resolution. The renderer samples field at grid points? Or marching cubes? Volume close. Target approx. Our analytic volume matches.
+
+Let's write code:
+
+```
+from numba import njit
+from xyzcadrs import render_and_save
+
+# --- Parameter (alle Maße in mm) ---
+PLATE_HX = 40.0
+PLATE_HY = 20.0
+PLATE_Z0 = 0.0
+PLATE_Z1 = 8.0
+
+BLOCK_HX = 15.0
+BLOCK_HY = 18.0
+BLOCK_Z0 = 8.0
+BLOCK_Z1 = 40.0
+
+RIB_X_IN = 15.0
+RIB_X_OUT = 27.0
+RIB_HY = 4.0
+RIB_Z0 = 8.0
+RIB_Z1 = 26.0
+
+CROSS_HOLE_R = 10.0
+CROSS_HOLE_Z = 26.0
+CROSS_HOLE_Y_MIN = -19.0
+CROSS_HOLE_Y_MAX = 19.0
+
+MOUNT_HOLE_R = 3.5
+MOUNT_HOLE_X = 28.0
+MOUNT_Z0 = 0.0
+MOUNT_Z1 = 8.0
+
+RES_MM = 0.5
+
+@njit
+def field(p):
+    x, y, z, params = p
+    if abs(x) > PLATE_HX or abs(y) > PLATE_HY or z < PLATE_Z0 or z > BLOCK_Z1:
+        return 0
+    base = (abs(x) < PLATE_HX) and (abs(y) < PLATE_HY) and (PLATE_Z0 <= z) and (z < PLATE_Z1)
+    block = (abs(x) < BLOCK_HX) and (abs(y) < BLOCK_HY) and (BLOCK_Z0 <= z) and (z < BLOCK_Z1)
+    rib_right = (RIB_X_IN < x) and (x < RIB_X_OUT) and (abs(y) < RIB_HY) and (RIB_Z0 <= z) and (z < RIB_Z1)
+    rib_left = (-RIB_X_OUT < x) and (x < -RIB_X_IN) and (abs(y) < RIB_HY) and (RIB_Z0 <= z) and (z < RIB_Z1)
+    solid = base or block or rib_right or rib_left
+
+    dz = z - CROSS_HOLE_Z
+    cross_hole = ((x*x + dz*dz) < CROSS_HOLE_R*CROSS_HOLE_R) and (CROSS_HOLE_Y_MIN < y) and (y < CROSS_HOLE_Y_MAX)
+
+    dx_r = x - MOUNT_HOLE_X
+    dx_l = x + MOUNT_HOLE_X
+    mount_hole = (((dx_r*dx_r + y*y) < MOUNT_HOLE_R*MOUNT_HOLE_R) or ((dx_l*dx_l + y*y) < MOUNT_HOLE_R*MOUNT_HOLE_R)) and (MOUNT_Z0 <= z) and (z < MOUNT_Z1)
+
+    return 1 if (solid and (not cross_hole) and (not mount_hole)) else 0
+
+if __name__ == "__main__":
+    render_and_save(field, "out.stl", RES_MM)
+```
+
+Check numba handling of `not cross_hole` on bool. Yes.
+
+One nuance: `PLATE_Z0 <= z` with z maybe negative? Guard returns 0 for z<0. Fine. MOUNT_Z0=0; hole active z>=0. At z=0 boundary maybe included; okay.
+
+Potential issue: `field` references global constants of type float. In numba, globals are frozen at compile time. That's fine.
+
+Need check all conditions. Cross hole y range -19 to 19. Block y ±18, so no issue. Cross hole z axis 26 radius 10 -> z 16..36, block z 8..40, so cuts through fully in z. Ribs z 8..26, x 15..27, not intersect cross hole because radius 10, max x=10. Good.
+
+Mounting holes at x=±28, y=0, r=3.5, z 0..8. Base x max 40, y ±20, so holes fully inside base. Good.
+
+Let's maybe consider that the rigs overlap base? Rib z0=8, base z1=8, they touch at plane. In implicit function, base condition z<8, rib condition z>=8, so union covers continuous z? At z exactly 8, rib true for x in rib, base false; for x in rib, yes. At z=7.999 base true. At z=8.001 rib true. So connected. Similarly block z0=8. Good. There might be a zero-thickness seam? In implicit sampled at discrete points, the union of base (up to z<8) and rib (z>=8) has points at z=8. At z between 8 and ... it's fine. There's no gap because thresholds meet at 8. The iso-surface at z=8 inside base/rib? The union is solid for all z from 0 to 40 in appropriate x,y. At z=8, the field is 1 for rib/block because they use z >= 8. For base-only regions x outside block/rib, z=8 is outside (base z<8), so top surface of base at z=8. Fine. For x in rib/block, z=8 is inside, continuous. Good.
+
+Check base height 8 and z=8 boundary: base uses z<8, block/rib uses 8<=z. So for x in block, there is no gap at z=8. Perfect.
+
+Could there be a gap between ribs and block? Ribs x from 15 to 27, block x<15. At x=15 boundary: rib uses x>15, block uses x<15. At exactly x=15, both false! That's a potential zero-thickness seam at x=15 in the implicit field. Since we use strict inequalities `abs(x) < 15` and `15 < x`, at x=15 exactly neither is inside. In sampled grid, if a grid plane falls exactly at x=15, it might create a tiny crack? In implicit modeling with marching cubes, measure-zero plane isn't usually an issue because field evaluated at grid points; if grid points at x=15 exactly and y,z within rib, field would be 0 at that plane, creating a thin gap? Wait, at x=15, block condition abs(x)<15 false; rib condition 15<x false. So at x=15, the field is 0 everywhere (unless base/other). If the grid has a plane exactly at x=15, then all points on that plane inside the rib/block height would be 0, potentially creating an internal void/crack in the voxel grid! This is a serious issue with strict inequalities and touching primitives aligned at exact parameter boundaries. We need to ensure overlapping or inclusive conditions at shared boundaries. Similarly at z=8, base strict < and rib >=, so z=8 is inside due to rib, fine. At x=15, we should use overlapping union: block x in [-15,15], rib right x in [15,27], so at x=15 both include. Use `abs(x) <= BLOCK_HX` and `RIB_X_IN <= x` maybe. But the spec says x in [-15,15] and rib x in [15,27]; inclusive boundaries. We should use inclusive for shared boundaries to avoid cracks. Also base and block share z=8; use base z <= 8 or block z >= 8, already block includes 8. At x=15, both should include. At x=-15 similarly.
+
+Also at y boundaries? Block and ribs share at x=15 only; y rib inside block y range. We need union solid. Use inclusive conditions at touching interfaces: block `abs(x) <= BLOCK_HX` and rib `x >= RIB_X_IN`. But then for outer bounding box maybe inclusive at x=40? Using <= at x=40 adds measure-zero; fine. But the bounding guard currently `abs(x) > 40` returns 0, so x=40 allowed and base `abs(x) <= 40` includes boundary. Bounding box exactly 80? With marching cubes, surface at 40 maybe. Usually no issue. Could keep base strict <40 for outer, but internal interfaces inclusive.
+
+Similarly z=8: base top and block bottom. If base uses z < 8 and block uses z >= 8, at z=8 block covers only x within block; for base area outside block, z=8 is outside, which is correct (top surface). For x within block, z=8 inside via block. Good. For ribs at x>15, z>=8 includes z=8; at x=15 exactly, rib includes if we use >=. So fine.
+
+What about rib z=8 and base top at z=8? At x in rib, z=8 inside rib. Good. Base z<8 ready. So no gap.
+
+What about cross hole and mount hole boundaries? Holes use `<` for radius, meaning points exactly on cylinder surface are solid, which is standard. At hole axis etc. fine.
+
+Let's adjust block x condition to `abs(x) <= BLOCK_HX`? But if block includes x=15, then union with rib at x=15 is solid. Similarly y? Block y ±18, ribs y ±4. No touching at y. Base y ±20.
+
+Block if we use `abs(x) < BLOCK_HX` and rib `RIB_X_IN - epsilon <= x` could overlap. Simpler: use `abs(x) <= BLOCK_HX` for block and `RIB_X_IN <= x` for rib. At x=15 both true. But if block uses <=, then at x=15, y within ±18, z 8..40, solid extends to x=15, and rib starts at 15. Good. Outer block at x=15 is spec boundary. Fine. Similarly left: `-RIB_X_IN >= x`? Left rib x in [-27,-15]. Condition `-RIB_X_OUT <= x <= -RIB_X_IN`. Since -RIB_X_IN = -15. So `x <= -15` and `x >= -27`. Block includes x=-15 via abs<=15. Good.
+
+Need also check z=8 at rib and block: use `z >= BLOCK_Z0` and `z >= RIB_Z0` inclusive. Base top uses z < PLATE_Z1 or <=? If base uses z <= 8, then at z=8 entire base area solid, adding measure-zero top plane; no issue. But if block/rib use >=8, overlap at z=8. Overlap okay (union). Use inclusive for touching. For base, `PLATE_Z0 <= z <= PLATE_Z1` maybe. But then at z=8 base solid everywhere; at z=8.001 only block/rib. That's correct. Since implicit, exact boundary plane not matter. To avoid any crack, use inclusive on both. However if we use <= at base z1=8 and block z0=8, then at z=8 both true (union). Fine. Bounding box guard z > 40 -> return 0; block uses z <= 40. At z=40 included. Good.
+
+But careful: if we use inclusive `z <= PLATE_Z1` for base and inclusive `z >= BLOCK_Z0`, the union solid includes z=8 across entire base; that's just the top surface. Fine. Holes: if mounting hole uses `z >= MOUNT_Z0` and `z <= MOUNT_Z1` (inclusive 8), then at z=8 it would subtract from base plane, but rib above at z>=8 might be affected? If mount hole condition is inclusive z<=8, at z=8 it removes from rib too (since rib exists at z=8). That would create a zero-thickness slice at z=8 in rib, not good? Actually at z=8, rib solid would be removed where hole, leaving a measure-zero gap at bottom of rib. Better to make mount hole strictly `z < 8.0` to not cut rib at z=8. But if base includes z<=8, then hole z<8 removes base up to but not including 8; at z=8 base plane remains, potentially closing hole at top for the portion outside rib! Hmm, this is subtle. We need hole open at top. Let's think.
+
+We want mounting hole through base z in [0,8]. The hole should remove material from base for z between 0 and 8. At the top surface z=8, the hole opening should be open. In implicit field, at exactly z=8 outside rib, if base includes z=8, then field would be solid at z=8 unless hole subtracts at z=8. If field is solid at z=8, that could create a thin membrane closing the hole? In marching cubes, a single grid plane of solid at z=8 might create a surface. Better to have hole subtract at z=8 too, but not affect rib. Since rib exists at z=8, we cannot subtract at z=8 without cutting rib. But wait, rib at z=8 exists only for x in [15,27], y[-4,4]. The hole at x=28 r3.5 partially overlaps x<27; the center portion x>27 outside rib. At z=8, for x outside rib, base top surface should have hole opening. If base includes z=8 and mount hole only z<8, then at z=8 the hole region outside rib becomes solid (because base includes z=8, mount hole false). That could close the hole at the top with a zero-thickness lid? Actually base solid at z=8 everywhere, so for the hole region outside rib, at z=8 field=1, while at z=7.99 hole region field=0. That's a vertical discontinuity; marching cubes might create a surface at z=8, closing the hole? A zero-thickness solid plane is not physically meaningful but could affect STL watertightness? Marching cubes samples at grid points; if a grid plane coincides with z=8, all grid points there are solid (outside rib), and points above at z=8.5 are outside (air), points below at z=7.5 are outside (hole). So the grid has isolated solid points at z=8 surrounded by air, which marching cubes may create tiny artifacts or a thin sheet. To avoid, we should not include the top boundary plane in base if hole subtracts below. Better use base z < 8 and hole z < 8, and rely on rib/block starting at z>=8. Then at z=8 outside rib, base false, hole false, so field=0 -> open. Inside rib, rib true -> solid. Good. So base should be strict `z < 8` to allow open top. But then at x=15 interface, block and rib need overlap. For z=8 at block/rib, they use z>=8, so solid. For base only regions, z=8 is air. That's correct: top surface at z=8.
+
+Thus: base `0 <= z < 8` (or z >? bottom z=0? At z=0 bottom surface. If base strict >0, bottom open? Doesn't matter; outside below is air. Use z >=0 and z<8; at z=0 solid, bottom surface at z=0; okay. Holes use z >=0 and z<8; at z=0, hole removes; if hole condition includes z=0, then at bottom plane hole area becomes air, opening. Good. Use `0 <= z < 8` for both base and mount hole. At z=0, hole removes, so open bottom. Fine.
+
+At x=15 interface, use inclusive overlap: block `abs(x) <= 15`, rib `15 <= x`. But block includes x=15 and rib includes x=15. At x=15, z>=8, solid. Good. At z=8, block/rib use `z >= 8`, so solid. At x=15, base below z=8 is solid for abs(x)<... base abs(x)<=40, so base includes x=15 too. So no gap.
+
+What about block top z=40: use `z <= 40`? If block uses `z < 40`, top at z=40 open; bounding box guard allows z<=40. With `z <= 40`, solid at z=40, top surface closed. Either. For consistency, can use `z <= 40` but then bounding guard `z > 40` return 0; includes 40. Maybe use strict `< BLOCK_Z1` to match typical. But exact bounding 40. No issue. To avoid a grid plane at z=40 being solid/air? Marching cubes needs boundary; strict < gives air at z=40, surface just below. Fine. Bounding box maybe 39.9. Target 40. Could use <= to be exact? In implicit modeling, whether surface at 40 or 39.9 not critical. I'd use `<` for outer bounds (base x,y, block z) and inclusive for internal shared interfaces. But then at block top z=40, field 0, solid up to 39.99. Bounding box ~40. Good.
+
+Let's decide conditions:
+
+Bounding guard:
+```
+if abs(x) > 40.0 or abs(y) > 20.0 or z < 0.0 or z > 40.0:
+    return 0
+```
+But for block x can be up to 15, y up to18, z up to40. Rib x up to27, y4. Base x40,y20,z8. Guard okay.
+
+Base:
+```
+base = (abs(x) < PLATE_HX) and (abs(y) < PLATE_HY) and (z >= PLATE_Z0) and (z < PLATE_Z1)
+```
+Block:
+```
+block = (abs(x) <= BLOCK_HX) and (abs(y) <= BLOCK_HY) and (z >= BLOCK_Z0) and (z < BLOCK_Z1)
+```
+Wait block y spec [-18,18]; using <= at y boundaries internal? No other part shares y boundary except? Base y ±20, no. Could use < for y. But if we use <= for y, adds boundary. Fine. Use <= to be safe at x=15. We only need x inclusive. Let's set block x `abs(x) <= BLOCK_HX`, block y `abs(y) <= BLOCK_HY`. That's okay.
+
+Ribs:
+```
+rib_right = (x >= RIB_X_IN) and (x <= RIB_X_OUT) and (abs(y) <= RIB_HY) and (z >= RIB_Z0) and (z < RIB_Z1)
+rib_left = (x >= -RIB_X_OUT) and (x <= -RIB_X_IN) and (abs(y) <= RIB_HY) and (z >= RIB_Z0) and (z < RIB_Z1)
+```
+At x=15 both block and rib true. At x=-15 both. At rib outer x=27, inclusive; okay. z at 8 inclusive via >=. z top at 26 strict <; fine.
+
+Cross hole: cylinder along Y radius 10, axis x=0,z=26. Use `< r*r`. y range -19<y<19. Since block y <=18, included. Should we use `abs(y) < 19.0`. Fine.
+
+Mount hole: radius 3.5, z 0 <= z < 8. At z=8, hole false; rib/block above solid. At z just below 8, hole true. That gives open top where no rib. At z=8, for hole region outside rib, base false (since z<8 false) and rib/block false, so field=0. So open. Good.
+
+But wait, for the portion of mount hole under rib (x<27), at z=8 rib is solid (z>=8), so field=1. Thus the hole is capped by rib bottom at z=8 in that sliver. Correct per geometry. The center portion x>27 is open. The hole is through base for entire circle, but top opening partially blocked by rib. That's spec.
+
+Now check volume again with these exact conditions. At shared interfaces measure zero no effect.
+
+One more issue: The base plate and block: block x in [-15,15], y [-18,18], z [8,40]. Base z [0,8]. They touch at z=8. We have block z>=8 and base z<8, so at z=8 block exists, base not. Connected. For x within block, at z=7.99 base solid, at z=8.0 block solid. No gap. At x=15, block and rib both include, no gap. Good.
+
+What about rib x from 15 to27 and block x to 15: at x=15, both inclusive. At x=15.001, rib solid, block false; at x=14.999, block solid, rib false. Continuous union. Good.
+
+Numba and boolean chain: `and` with comparisons, fine. Use parentheses.
+
+Could we define `params` unused; numba may warn? No.
+
+Should we include `if __name__ == "__main__":`? Cheatsheet says script must call render_and_save. Usually yes. When run, it executes. Fine.
+
+Potential issue: Numba compilation time and global constants. It's okay.
+
+Let's produce final file.
+
+Double-check exact output format: one block only. No extra prose.
+
+Let's write file with German comments okay.
+
+One consideration: `render_and_save(field, "out.stl", RES_MM)` res_mm=0.5. If task acceptance checks volume approximately, resolution might cause volume variation. 0.5 should yield close. Could use 0.4 for better accuracy. The cheatsheet says 0.4–0.6 for prototypes. The part is 80x40x40, volume 51691. At res 0.4, STL bigger but more accurate. Use 0.4? Time maybe okay (grid ~200x100x100 = 2M points, numba fast). 0.5 -> 160x80x80=1M. Both fine. Precision task, use 0.4. The example uses 0.5. Let's use 0.4 to improve hole shape and volume. But larger STL maybe acceptable. Cheatsheet says finer = slower, bigger STL. 0.4 still prototype. I'll set RES_MM = 0.5? Target volume "ca. 51691". At 0.4 volume likely within ~0.5%. 0.5 also. Use 0.4 for precision. But if renderer uses res_mm at 0.4, grid dimensions: x -40..40 -> 200 steps, y -20..20 -> 100, z 0..40 ->100. 2 million evaluations of numba, very fast. STL maybe large but okay. Use 0.5 is also fine. I'll choose 0.4 because "Präzision" and holes D7 need decent resolution. The cheatsheet explicitly 0.4–0.6. 0.4 is acceptable. Let's set RES_MM = 0.4.
+
+Wait, resolution 0.4 and mount hole radius 3.5 -> diameter 7 resolves ~17.5 cells, good. Cross hole D20 ~50 cells. Good.
+
+Need maybe use bounding guard with >=? If guard `abs(x) > PLATE_HX` allows x=40, base `abs(x) < 40` false at x=40, so air. fine. y same. z guard allows z=40, block z <40 false at 40, air. fine.
+
+Now write final.

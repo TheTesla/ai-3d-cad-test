@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_build123d_deepseek_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 1598,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 51670.742830455834,
+  "volume_ref": 51690.53,
+  "volume_err_rel": 0.0003828006705321942,
+  "bbox": [
+    80.0,
+    40.0,
+    40.0
+  ],
+  "bbox_ref": [
+    80,
+    40,
+    40
+  ],
+  "bbox_err_mm": 0.0,
+  "sharp_frac_45": 0.3400083437630371,
+  "smooth_frac_30": 0.6599916562369629,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}

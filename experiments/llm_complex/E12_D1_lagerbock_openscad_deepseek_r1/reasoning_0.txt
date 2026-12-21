@@ -1,0 +1,104 @@
+We need to produce part.scad OpenSCAD code matching spec. Need think through geometry, check dimensions, volume.
+
+Spec:
+1) base plate 80 X x 40 Y x 8 Z, x [-40,40], y[-20,20], z[0,8].
+2) bearing block 30 X x36 Y x32 Z, x[-15,15], y[-18,18], z[8,40].
+3) transverse bore along Y, radius 10, axis through x=0,z=26; through entire block (y -19 to 19), opening both Y sides.
+4) two reinforcing ribs: each 12 X x8 Y x18 Z, right x[15,27], left x[-27,-15], y[-4,4], z[8,26] (side of block).
+5) two mounting holes along Z, diameter 7, at (x=28,y=0) and (x=-28,y=0), through base plate z 0..8.
+
+Everything union, subtract holes. Ensure bore passes through block and ribs? Bore axis z=26 radius 10, along Y. Block y [-18,18]; cylinder length 38 centered at y=0 gives y -19..19. Ribs are at y[-4,4], x ±[15,27], z[8,26], so bore radius 10 centered x=0, z=26: at z 26, radius horizontal extends x ±10; ribs begin at x=15, might not intersect bore because bore x range ±10, ribs x>=15. But bore could intersect? At z=26, bore bottom? Circle centered (x=0,z=26), r 10: extends z [16,36] and x [-10,10]. Ribs x [15,27] no overlap. Block x [-15,15], so bore opens sides y only? Wait cylinder along Y with radius 10; through block's Y bounding faces (±18), so yes opening on Y faces. But block has x [-15,15], bore x ±10 within block, z 16..36 within block z 8..40. Good.
+
+Volumes:
+Base plate: 80*40*8 = 25600.
+Block: 30*36*32 = 34560.
+Ribs: 2*12*8*18 = 3456. But note ribs intersect block? They touch at x=±15 boundary (coincident faces). In OpenSCAD union, adjacent touching solids okay? They share a face, union should produce valid manifold. However ribs y [-4,4] subset, z [8,26]. They touch side of block exactly x=15 plane. Union works if exactly aligned. Also ribs sit on base plate z=8 face, and base top z=8. Good.
+Bore volume removed: cylinder r=10, length 38 (y -19..19) through block. But total material cross-section only block for bore? It passes through block only; block y [-18,18], extends length 36. Cylinder y -19..19 length 38. Removed volume inside block = pi*100*36 = 11309.73355. Wait if cylinder only extends from y=-19 to 19, length 38, but within block y range [-18,18] length 36. It also intersects nothing outside block? At y -19..-18 and 18..19, x z circle region, no material (base? z 16..36, no). Good.
+Mount holes: each d=7 r=3.5, through base plate z 0..8. Cylinder h maybe 10 from z=-1 to z=9. Removed volume per hole = pi*3.5^2*8 = 307.876, total 615.752. Need ensure holes at x±28,y0 within base plate x ±40 y±20 yes. Are they under ribs? x 28 beyond rib x max 27, but base only. Holes ±28 not intersect block/ribs. Good.
+
+Total volume = 25600 + 34560 + 3456 - 11309.73355 - 615.75216 = let's compute: 25600+34560=60160; +3456=63616. minus 11309.73355 = 52306.26645; minus 615.75216 = 51690.51429. matches ~51691. Great.
+
+Need OpenSCAD code. Need care: bore cylinder along Y. In OpenSCAD cylinder default along Z. Use rotate([90,0,0])? rotate around X by 90 maps Z axis to -Y? Let's check: rotation [90,0,0] maps vector (0,0,1) to (0,-1,0)? Right-hand rotation about X by +90: y' = y cos - z sin = -z; z' = y sin + z cos = y. So (0,0,1)->(0,-1,0). Along -Y direction but centered cylinder can use rotate and translate; if cylinder centered along Z with center=true, rotated around X gives centered Y. Use `translate([0,0,26]) rotate([90,0,0]) cylinder(h=38, r=10, center=true);` Cylinder originally z from -19 to 19; after rotate y -> z? Let's derive: original point (x,y,z) with cylinder centered z [-19,19]; rotation X +90: new (x, -z, y). So axis along Y, y_new = -z_old spans [-19,19]. center at origin then translated to z=26? Wait translate [0,0,26]: new z = y_old + 26. For cylinder axis along Y, radial coordinate includes y_old; radius in x-z plane after rotation? Original cylinder radial in x-y: radius x^2 + y_old^2 <= 100. After rotation, new x = x_old, new y = -z_old (axis), new z = y_old + 26. So radial x^2 + (z-26)^2 <=100. Perfect. Axis x=0 z=26 along Y. Length 38 y [-19,19]. Good.
+
+Mount holes: `translate([28,0,-1]) cylinder(h=10, d=7, center=false);` and -28. Wait cylinder h=10 from z=-1 to z=9, through base z 0..8. Yes. Use $fn=64 maybe.
+
+Code:
+
+$fn = 64;
+// parameters
+plate_x = 80; etc.
+Maybe define numeric named params. Need ensure centered cubes. Use translate so coordinates exact.
+
+Could use cube with center? Let's write explicit.
+
+```
+$fn = 64;
+
+// Grundplatte
+plate_x = 80;
+plate_y = 40;
+plate_z = 8;
+
+// Lagerblock
+block_x = 30;
+block_y = 36;
+block_z = 32;
+block_z0 = plate_z;
+
+// Querbohrung
+bore_r = 10;
+bore_z = 26;
+bore_len = 38; // y -19..19
+
+// Rippen
+rib_x = 12;
+rib_y = 8;
+rib_z = 18;
+rib_z0 = plate_z; // 8
+rib_x_offset = 15; // inner face aligned to block x=15
+// y -4..4
+
+// Montagebohrungen
+mount_d = 7;
+mount_x = 28;
+mount_y = 0;
+
+difference() {
+    union() {
+        // Grundplatte x[-40,40] y[-20,20] z[0,8]
+        translate([-plate_x/2, -plate_y/2, 0])
+            cube([plate_x, plate_y, plate_z]);
+        // Lagerblock x[-15,15] y[-18,18] z[8,40]
+        translate([-block_x/2, -block_y/2, block_z0])
+            cube([block_x, block_y, block_z]);
+        // Rippen right x[15,27], left x[-27,-15], y[-4,4], z[8,26]
+        translate([block_x/2, -rib_y/2, rib_z0])
+            cube([rib_x, rib_y, rib_z]);
+        translate([-block_x/2 - rib_x, -rib_y/2, rib_z0])
+            cube([rib_x, rib_y, rib_z]);
+    }
+    // Querbohrung
+    translate([0, 0, bore_z])
+        rotate([90, 0, 0])
+            cylinder(h = bore_len, r = bore_r, center = true);
+    // Montagebohrungen
+    translate([mount_x, mount_y, -1])
+        cylinder(h = plate_z + 2, d = mount_d);
+    translate([-mount_x, mount_y, -1])
+        cylinder(h = plate_z + 2, d = mount_d);
+}
+```
+
+Check rib right x [15,27] since translate x=15 cube width 12. left translate x = -15 -12 = -27 width 12 => [-27,-15]. z 8..26 yes rib_z=18 starting 8. y -4..4.
+
+One concern OpenSCAD `$fn=64` global creates cylinder 64 facets. Volume slightly less than pi approximation by ~0.1%? Acceptance volume "ca". With 64 facets, area = (n/2) r^2 sin(2π/n)=32*100*sin(0.09817)=32*100*0.098017=313.65 vs pi*100=314.159, 0.16% lower. Bore volume removed 36*313.65=11291.4 vs 11309.7; holes area n/2*12.25*sin = 32*12.25*0.098017=38.412? pi*12.25=38.485, removed per hole 307.3 vs 307.9. Total volume becomes ~51707, still ~51691 maybe off 16 mm³ (0.03%). Accept "ca." likely fine. If use $fn=128 or 256 closer. Cheatsheet suggests $fn 64. Could use 128 for better. But performance okay. With 128 error ~0.04%, volume diff ~4.5 mm³. $fn=256 negligible. No requirement on facet count. Minimal example uses $fn=64. Use 128 or 64? Acceptance maybe automated volume tolerance perhaps 1%. 64 is fine. Bounding box exactly? Cylinder along Y extends y ±19, but block is y ±18, base y ±20. Base dominates Y=40, so bounding box 80x40x40. The bore cylinder subtract extends y ±19 within base y ±20? Wait cylinder region at z 16..36, y ±19. Outside block y ±18 to ±19 there is no material. Subtract doesn't enlarge. Bounding box: union base x [-40,40] y[-20,20] z[0,8], block x[-15,15] y[-18,18] z[8,40], ribs x up to 27, z 8..26. So bbox 80,40,40. Good.
+
+Wait possible issue: OpenSCAD difference with cylinder longer than block along Y; yes subtracts. Mount holes cylinder from z -1 to 9. Good.
+
+Could use `$fn = 128;`. All dimensions named. Need only file block. No prose. Ensure output only.
+
+Check if any nuance: "keine zusätzlichen Körper" Everything union. Good.
+
+Need perhaps mention only part.scad. The target says datei part.scad. Provide block.
+
+Use no comments? Comments fine. No extra. Let's final.

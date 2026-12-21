@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "/home/shelmert/ai-cad-lab/.venv/bin/python",
+    "part.py"
+  ],
+  "timeout_s": 180,
+  "max_rss_mb_cap": 1843.2,
+  "memory_limit_mb": 4096.0,
+  "preflight_ok": true,
+  "guard": "ok",
+  "time_s": 1.621,
+  "peak_rss_mb": 307.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "oom_guard_killed": false,
+  "stdout": "",
+  "stderr": "",
+  "cwd": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_build123d_glm_r1/attempt_0",
+  "out_stl_exists": true
+}

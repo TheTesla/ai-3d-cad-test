@@ -1,0 +1,436 @@
+[
+  {
+    "run_id": "E12_D1_lagerbock_openscad_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "openscad",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_openscad_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.scad"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 1.663,
+    "usage": {
+      "completion_tokens": 509,
+      "prompt_tokens": 1286,
+      "total_tokens": 1795,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:10:48"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_cadquery_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "cadquery",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_cadquery_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.38,
+    "usage": {
+      "completion_tokens": 727,
+      "prompt_tokens": 1354,
+      "total_tokens": 2081,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:10:50"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_build123d_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "build123d",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_build123d_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.064,
+    "usage": {
+      "completion_tokens": 632,
+      "prompt_tokens": 1334,
+      "total_tokens": 1966,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:10:52"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_freecad_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "freecad",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_freecad_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.478,
+    "usage": {
+      "completion_tokens": 768,
+      "prompt_tokens": 1402,
+      "total_tokens": 2170,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:10:55"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_solidcraft_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "solidcraft",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_solidcraft_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.342,
+    "usage": {
+      "completion_tokens": 774,
+      "prompt_tokens": 1445,
+      "total_tokens": 2219,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:10:57"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_xyzcadrs_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "xyzcadrs",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.702,
+    "usage": {
+      "completion_tokens": 908,
+      "prompt_tokens": 1457,
+      "total_tokens": 2365,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:11:00"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_xyzcadrs_fuzzyometry_glm_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "xyzcadrs_fuzzyometry",
+    "model": "glm",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_fuzzyometry_glm_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 2.7,
+    "usage": {
+      "completion_tokens": 857,
+      "prompt_tokens": 1745,
+      "total_tokens": 2602,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model_id": "glm-5.3-flash",
+    "error": null,
+    "generated": "2026-12-21T14:11:03"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_openscad_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "openscad",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_openscad_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.scad"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 13.689,
+    "usage": {
+      "completion_tokens": 3243,
+      "prompt_tokens": 1351,
+      "total_tokens": 4594,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2558
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:11:16"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_cadquery_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "cadquery",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_cadquery_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 24.913,
+    "usage": {
+      "completion_tokens": 7898,
+      "prompt_tokens": 1444,
+      "total_tokens": 9342,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7167
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:11:41"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_build123d_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "build123d",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_build123d_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 7.891,
+    "usage": {
+      "completion_tokens": 1789,
+      "prompt_tokens": 1427,
+      "total_tokens": 3216,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1251
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:11:49"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_freecad_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "freecad",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_freecad_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 25.07,
+    "usage": {
+      "completion_tokens": 4994,
+      "prompt_tokens": 1489,
+      "total_tokens": 6483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4314
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:12:14"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_solidcraft_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "solidcraft",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_solidcraft_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 17.305,
+    "usage": {
+      "completion_tokens": 3454,
+      "prompt_tokens": 1536,
+      "total_tokens": 4990,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2686
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:12:31"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_xyzcadrs_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "xyzcadrs",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 50.778,
+    "usage": {
+      "completion_tokens": 10625,
+      "prompt_tokens": 1538,
+      "total_tokens": 12163,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9670
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:13:22"
+  },
+  {
+    "run_id": "E12_D1_lagerbock_xyzcadrs_fuzzyometry_deepseek_r1",
+    "experiment": "E12",
+    "task": "D1_lagerbock",
+    "tool": "xyzcadrs_fuzzyometry",
+    "model": "deepseek",
+    "workdir": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_fuzzyometry_deepseek_r1",
+    "ok_api": true,
+    "files": [
+      "part.py"
+    ],
+    "parse_meta": {
+      "method": "sentinel",
+      "n_blocks": 1
+    },
+    "latency_s": 14.818,
+    "usage": {
+      "completion_tokens": 5154,
+      "prompt_tokens": 1828,
+      "total_tokens": 6982,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4152
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "model_id": "deepseek-v4.1-flash-1214",
+    "error": null,
+    "generated": "2026-12-21T14:13:37"
+  }
+]

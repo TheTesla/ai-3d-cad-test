@@ -1,0 +1,89 @@
+We need to produce part.py using solidcraft API. Need construct part.
+
+Let's carefully check geometry and volume to verify ~51691.
+
+Base plate: 80*40*8 = 25600.
+Bearing block: 30*36*32 = 34560. Region z 8..40. Overlaps? Base z0..8, block starts z8, so no overlap.
+Ribs: each 12*8*18 = 1728, two = 3456. But ribs: x [15,27] and [-27,-15], y[-4,4], z[8,26]. They touch bearing block at x=15/-15, rest sit on base plate at z=8. So no overlap with block (open interval), touch faces. Fine.
+Sum before holes = 25600+34560+3456=63616.
+Cross hole: radius 10 along Y through block, length effectively 36 (block y -18..18; specified through y -19..19 cut). Volume cylinder = pi*100*36 = 11309.73. Does it intersect ribs? Ribs z 8..26, hole axis z=26 radius 10, so hole extends z 16..36, x -10..10. Ribs x ≥15, no intersection. Base? hole z min 16 >8. So cut only block.
+Mounting holes: diameter 7, radius 3.5, through base z 0..8, each volume pi*12.25*8=307.876, two = 615.75.
+Total = 63616 - 11309.73 - 615.75 = 51690.52 ≈ 51691. Good.
+
+Need construct using solidcraft commands. Use box for base, block, ribs, join. Cylinder cut along Y or hole. Spec says cylinder along Y radius10 axis through x=0,z=26, y -19..19. Use cylinder with base [0,-19,26]? axis Y, base = centre of bottom. Need orientation. For axis "Y", base is center of bottom circle at y coordinate presumably, radius extends in X/Z plane. height 38, base=[0,-19,26], operation="cut", targets=["Part"]. Need ensure cylinder is cut from existing joined body. Could do all boxes join, then cuts.
+
+But how to create multiple boxes on same body? `box(... body_name="Part")` creates new body? Cheatsheet says box with body_name names new bodies. We want one Part. Could create first box body_name="Part", then other boxes perhaps operation? Box API maybe has operation? Cheatsheet only shows box(... corner, body_name). It says cylinder operation join adds to targets=["Part"], body_name names new bodies. For boxes, maybe each call with body_name="Part" might create a new body named Part? Could conflict. Safer: create base with body_name="Part", then create each additional box with body_name="Tool" and combine join, or box maybe accepts operation? Cheatsheet: `box(length=X, width=Y, height=Z, corner=[x,y,z])` or center. No operation shown. We can create Tools then combine(target="Part", tools=["Tool"], operation="join"). But naming each Tool same might be issue if sequential: create Tool, combine join, then recreate Tool? Or use unique names Tool1, Tool2.
+
+Alternative use cylinder operations join. But boxes can create body_name="Tool1", etc then combine target Part tools all. Need know exact command signatures. We can rely on cheatsheet. combine(target="Part", tools=["Tool"], operation="join"). Could create all boxes as separate bodies Base? First box body_name="Part", next body_name="Block", RibR, RibL, then combine(target="Part", tools=["Block","RibR","RibL"], operation="join"). Then cut cylinder with operation="cut", targets=["Part"]. Then mounting holes. For mounting holes simplest cylinder cuts along Z radius 3.5 at x ±28 y0 z0..8. Or hole API. Using cylinders robust.
+
+Need consider `hole(position=...)` default through entire body? Position on top face and direction. But could accidentally go through block? At x ±28 no. Cylinder cut explicit.
+
+Need ensure cylinder base semantics. For axis "Y", base=[x, y_min, z], height 38, centered at x=0,z=26. Good.
+
+Potential issue combine: after join, tools maybe remain? combine likely consumes. Should be okay. Could also maybe box supports body_name only. We'll use separate names.
+
+Need create out.stl in cwd using os.path.abspath("out.stl").
+
+Need all dimensions as named parameters at top. Good.
+
+Let's draft:
+
+import os
+import solidcraft as sc
+
+# Parameters
+base_x=80.0; base_y=40.0; base_z=8.0
+base_corner=[-base_x/2, -base_y/2, 0.0]
+block_x=30.0; block_y=36.0; block_z=32.0
+block_corner=[-block_x/2, -block_y/2, base_z]
+rib_x=12.0; rib_y=8.0; rib_z=18.0
+rib_right_corner=[block_x/2, -rib_y/2, base_z]  # x 15
+rib_left_corner=[-block_x/2 - rib_x, -rib_y/2, base_z] # -27
+bore_radius=10.0
+bore_z=26.0
+bore_y_min=-19.0; bore_y_max=19.0; bore_length=38.0
+mount_d=7.0; mount_r=3.5
+mount_x=28.0; mount_y=0.0
+
+with sc.session() as d:
+    d.cmd.solid.box(length=base_x, width=base_y, height=base_z, corner=base_corner, body_name="Part")
+    d.cmd.solid.box(length=block_x, width=block_y, height=block_z, corner=block_corner, body_name="Block")
+    d.cmd.solid.box(length=rib_x, width=rib_y, height=rib_z, corner=rib_right_corner, body_name="RibRight")
+    d.cmd.solid.box(length=rib_x, width=rib_y, height=rib_z, corner=rib_left_corner, body_name="RibLeft")
+    d.call("solid.combine", target="Part", tools=["Block","RibRight","RibLeft"], operation="join")  # Or d.cmd.solid.combine?
+    
+Cheatsheet says `combine(target="Part", tools=["Tool"], operation="join"|"cut"|"intersect")`; likely `d.cmd.solid.combine`. And `cylinder(...); d.cmd.solid.cylinder(...)`. Use d.cmd.solid.combine. But in cheatsheet combine listed alongside functions maybe accessed via d.cmd.solid.combine. Yes.
+
+Then cut bore:
+d.cmd.solid.cylinder(radius=bore_radius, height=bore_length, base=[0.0, bore_y_min, bore_z], axis="Y", operation="cut", targets=["Part"])
+Then holes:
+d.cmd.solid.cylinder(radius=mount_r, height=base_z, base=[mount_x, mount_y, 0.0], axis="Z", operation="cut", targets=["Part"])
+and -mount_x. Note cylinder height base_z from z=0 to 8 exactly; to ensure clean through cut could extend beyond: height=base_z + 2, base z=-1. Spec through plate; extended is fine but avoid cutting ribs? At x ±28 no. y0 no ribs? Ribs x 15..27 and -27..-15, mounting at 28 just outside. Extended cylinder z -1..9 still x±28 radius 3.5 (x 24.5..31.5), may clip rib? Ribs x 15..27, y -4..4, z 8..26. At x 24.5..27 and z up to 9 would intersect rib slightly! Oh important. If extended z to 9, it cuts a notch in rib above base plate! So use exactly z 0..8 to avoid cutting ribs above z8. But the cylinder at x=28 radius 3.5 extends into x=24.5, ribs y -4..4 and x up to 27. Wait original mounting hole through base plate z=0..8 radius 3.5 at x=28: This hole is only through base plate, but its circular footprint overlaps in XY with rib footprint x 15..27, y[-4,4]! Specifically for x between 24.5 and 27, y within sqrt(3.5^2-(x-28)^2), at z 0..8 only base plate exists (rib starts z=8). So no conflict with rib as long as cut exactly z<=8. But boundary at z=8 touches rib bottom. Numerical tolerance could nick? Not volume. If cylinder exactly height=8 base z=0, okay. The mounting holes in base plate at x=28: base x extends to 40 so plenty. Distance to rib edge at x=27: hole extends to 24.5, overlaps footprint but only in base layer. Since ribs sit on base from z=8 upward, the hole under rib near edge could undercut part of rib? No, hole terminates at z=8, rib occupies z>=8, so rib has overhang over portion of hole? Wait rib sits across base plate at z=8, x 15..27. The hole in base plate at x 28 radius 3.5 spans x 24.5..31.5. So for x 24.5..27, a portion of base plate is void through z0..8 beneath the rib footprint. But rib itself starts at z=8 and ends z=26, so it's supported by base plate elsewhere (x15..24.5 etc). The spec defines exactly this; yes. Extending hole z>8 would cut rib, not allowed. So use exact height=8. But cutting exactly coplanar bottom face of ribs: if cut operation Boolean subtract cylinder occupying z[0,8], it touches rib bottom at z=8, shouldn't remove material from rib except tolerance maybe no. Good.
+
+Could instead use hole API on top face z=8, position [28,0,8], diameter 7, depth=8 or to z=0. But position lies on top face? At [28,0,8], top face of base plate, yes. However rib bottom? Rib doesn't cover exact point [28,0], since rib to x27. So top face exists. `hole` through default maybe through all body? If "through" default from top face might go through rib if overlapping? At position x28 no rib. Direction downward. But cylinder explicit is safer.
+
+Potential issue cylinder axis orientation for "Y": height from base center along +Y. Use base y=-19 to 19. That cuts beyond block y ±18 by 1mm, ensures through. Good.
+
+Need `combine` after creating bodies. Does combine with tools list and target Part maybe remove tools. Good.
+
+Could also use `d.cmd.solid.combine` to join all at once. Does the combine support list of tools yes.
+
+Need maybe call `d.measure` optional. Not required.
+
+Need only part.py output. Ensure no README required? Task is mechanical part not open source hardware. Only part.py needed to generate out.stl. The user asks all file blocks, allowed names. We can output only part.py.
+
+Let's think if there is any subtle issue with body naming: The first box body_name="Part". Then second body_name="Block". `combine(target="Part", tools=["Block",...], operation="join")`. Good.
+
+Would `cylinder` operation="cut", targets=["Part"] automatically cut without separate combine. Yes.
+
+Potential tolerance: use exact dimensions.
+
+Let's maybe use `corner` with lists.
+
+Let's include main guard? The script can run top-level. Fine. Ensure Python syntax.
+
+One concern: `d.cmd.solid.box` might default operation "new". body_name. Fine.
+
+Could combine blocks by creating all as separate and combine. Good.
+
+Let's write final with only part.py block.

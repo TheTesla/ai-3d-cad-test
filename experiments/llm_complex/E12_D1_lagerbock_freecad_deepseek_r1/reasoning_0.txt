@@ -1,0 +1,153 @@
+We need produce part.py FreeCAD script. Need ensure geometry meets spec. Let's design carefully.
+
+Spec:
+- Base plate: box 80 x 40 x 8, x [-40,40], y [-20,20], z [0,8]. makeBox(80,40,8, Vector(-40,-20,0)).
+- Bearing block: 30 x 36 x 32, x [-15,15], y [-18,18], z [8,40]. makeBox(30,36,32, Vector(-15,-18,8)).
+- Cross bore: cylinder along Y, radius 10, axis through x=0,z=26; through entire block y -19 to 19. Cylinder default along Z. Need along Y. makeCylinder(10, 38, Vector(0,-19,26), Vector(0,1,0)) — length 38 from y=-19 to 19. Since direction (0,1,0). Cut from fused solid. This removes also potentially through ribs? Ribs z [8,26], y [-4,4], x [15,27]. Bore radius 10 at x=0 means within |x|<=10, so doesn't touch ribs x>=15. Good.
+- Two ribs: 12 X x 8 Y x 18 Z, right x [15,27], y [-4,4], z [8,26]; left x [-27,-15], same y,z. makeBox(12,8,18, Vector(15,-4,8)) and Vector(-27,-4,8). They contact bearing block at x=±15, z 8..26, y -4..4, base at z=8. Fused.
+- Two mounting holes: through Z, diameter 7 (radius 3.5), at (x=28,y=0) and (-28,0), through base z=0..8. Cylinder radius 3.5 height maybe 8 or 10 to ensure through; base center at z=-1? Spec through entire base. Use height 10 starting z=-1 to z=9 so robust. But make sure no issue. Cylinder axis Z. Cut after fuse. At x=±28, y=0, not touching bearing block (x ±15) or ribs (x up to ±27, y -4..4); hole radius 3.5 means extends x 24.5 to 31.5, y -3.5..3.5; rib x [15,27], y [-4,4], z [8,26]. Mounting hole through base z0..8: it will intersect rib at z=8 only? Wait hole from z=-1 to 9 would cut into rib at z=8..9, x 24.5..27, y -3.5..3.5. That would alter rib and possibly shape. Must only cut base plate or through base z=0..8. Since rib starts at z=8, hole should end at z=8. Could make cylinder height 8 from z=0 to 8 (cut exactly). But boolean coplanar top at z=8 with rib bottom: if hole cylinder goes z=0..8, it might leave seam but base hole through. To ensure through base and not cut rib, use height 8 exactly from z=0. Or slightly from -0.1 to 8? That reaches 8.1 maybe cuts rib. Better exactly to z=8. If using z=-0.1 height=8.1 ends at 8.0. Could use height 8, z=0. Cut through base only. Does cylinder top at z=8 coincide with base top where rib contacts for x range 24.5..27 y -3.5..3.5; because rib covers region z 8..26, union with base means solid above; hole cut cylinder only up to z=8 won't remove above. Good. But cylinder top at z=8, exact coplanar face; boolean should still create through hole in base. Yes.
+
+Actually the hole at x=28 radius 3.5: x range 24.5..31.5, y range -3.5..3.5. It's within base x [-40,40], y [-20,20]. Rib occupies x [15,27], y [-4,4]. So overlap x 24.5..27 and y [-3.5,3.5] and z at 8 plane. If hole cut only z 0..8, no rib material removed. Good.
+
+Need volume check: Let's compute expected volume ~51691. Let's verify our solid volume.
+
+Base: 80*40*8 = 25600.
+Block: 30*36*32 = 34560.
+Ribs: each 12*8*18 = 1728; two 3456.
+Total before cuts = 25600+34560+3456 = 63616.
+Bore cut: cylinder radius 10 length through block y? It cuts only where solid. Block y [-18,18], bore length 38. Volume removed from block = pi*100*36 = 11309.73? Wait block y dimension 36, bore through y entire block, so removed cylinder within block = pi*100*36 = 11309.7. But bore z center 26 radius 10 extends z 16..36, x -10..10. It intersects base? Base top z=8, no. Ribs x from 15, no. So remove 11309.7. Mounting holes: each pi*3.5^2*8 = pi*12.25*8 = 307.876; two = 615.75. Are mounting holes away from other holes? Yes. Total volume = 63616 - 11309.73 - 615.75 = 51690.5 mm^3. Matches 51691. Good. So geometry exactly as intended.
+
+Need code robust. Use Fuse and cut. Potential issue makeCylinder along Y with direction. Part.makeCylinder(radius, height, pnt, dir) base center at pnt, extends height in dir. Use Vector(0,-19,26), Vector(0,1,0), height 38. Good.
+
+Need fuse all solids into one, then cut bore and holes. Could call base.fuse(block).fuse(ribR).fuse(ribL) then cut bore, hole1, hole2. Or use Part.makeCompound? Must single solid. Fuse. Maybe need removeSplitter. Let's code:
+
+import FreeCAD as App
+import Part
+
+# parameters...
+base = Part.makeBox(base_x, base_y, base_z, App.Vector(-40,-20,0))
+block = Part.makeBox(block_x, block_y, block_z, App.Vector(-15,-18,8))
+rib_r = Part.makeBox(rib_x, rib_y, rib_z, App.Vector(15,-4,8))
+rib_l = Part.makeBox(rib_x, rib_y, rib_z, App.Vector(-27,-4,8))
+solid = base.fuse(block).fuse(rib_r).fuse(rib_l)
+# bore
+bore = Part.makeCylinder(bore_r, bore_len, App.Vector(0,-19,26), App.Vector(0,1,0))
+solid = solid.cut(bore)
+# mounting holes
+for x in (28,-28):
+    hole = Part.makeCylinder(hole_r, base_z, App.Vector(x,0,0), App.Vector(0,0,1))
+    solid = solid.cut(hole)
+solid = solid.removeSplitter()
+print(...)
+solid.exportStl("out.stl")
+
+Need maybe after removeSplitter check isValid. If removeSplitter could fail? Usually okay. Could assign shape = solid.removeSplitter() but maybe if removeSplitter not available? It is. Use single Solid. Good.
+
+Need think about fusing: base extends z0..8, block z8..40. They share face at z=8 within x[-15,15], y[-18,18]. Fuse produces union. Ribs share face with block x=±15, z8..26 y -4..4 and with base z=8. So fuse. The bore cylinder extends y -19..19, block is y -18..18. It protrudes 1mm beyond both sides, so completely cuts through. Good.
+
+Mounting holes: cylinder z=0..8 exactly. At z=0 bottom and z=8 top. Cutting through base. The top face of hole at z=8 coincides with top of base. But in fused solid, at those positions, only base material below z=8; no block/rib above except partly rib for x near ±27? Wait fused solid includes rib above z=8, which lies directly above base. For hole cylinder z 0..8, it is adjacent to rib bottom at z=8 from x 24.5..27, y -3.5..3.5. The cut removes base material up to z=8 under rib, leaving rib overhanging? Hmm is that an issue? Let's visualize: mounting hole at x=28, radius 3.5. Rib extends x from 15 to 27, y -4..4, z 8 to 26. The hole (cylinder radius 3.5) in base x range 24.5..31.5, y -3.5..3.5, z 0..8. The rib above z=8 occupies x up to 27, y -4..4. Therefore the hole cuts base material underneath part of rib (x 24.5..27, y -3.5..3.5). But rib is solid above z=8 and connects along z=8 plane? After cutting only below z=8, the rib remains attached to base around the hole where base exists outside cylinder, and attached to block at x=15. So rib may have a small overhang over part of hole, but still connected. Is that acceptable? Spec says mounting holes through base plate z=0..8, ribs z=8..26. They may overlap in XY: rib x [15,27], y [-4,4]; hole center x=28 radius 3.5 -> x range 24.5..31.5, overlaps x 24.5..27 and y -3.5..3.5. So per spec, the hole is through base only, and rib sits above part of it. Actually the hole extends into the rib region in XY. If you drill through base, the rib overhang remains. Geometry is exactly per spec. However expected volume calculation didn't subtract any rib; hole volume = 307.9 per hole, only base thickness 8. Good. So our cut z=0..8 is correct. If we cut z=-1..9 we'd also remove rib material and volume lower (~ maybe additional ~?); acceptance volume expects only base. So must cut exactly 8 height.
+
+Need consider cylinder height 8, starting at z=0: bottom face coincides with base bottom. That's standard. Top face at z=8 and may create a hole face. Fine.
+
+Potential issue: cutting a cylinder whose height exactly equals base and top coincides with top/base interface could result in non-manifold? In BRep, subtracting a cylinder that ends at same z as top face creates a through hole, with top face opening. Since top face may not exist entirely at z=8 where rib above? At overlap with rib, fused shape has no face at z=8? Actually in union, internal shared face is removed; rib sits on base. At region under rib x 15..27, y -4..4, the base top face z=8 is internal and merged with rib bottom face. So cutting cylinder z 0..8 in that region removes base under rib, creating a new bottom face of rib at z=8 over part of hole. That's still a valid solid: the hole's ceiling is rib bottom at z=8 for overlap region, while open for rest. Wait that means the hole isn't a simple through-hole in base? It is through base; in the overlap region, the rib acts as ceiling at z=8, but the cylinder side from z 0..8 intersects rib bottom. The hole is open through the base from z=0 to 8, and above z=8 the rib material exists over only part of the hole cross-section (x<27). For the hole cross-section x 24.5..27, it's blocked by rib at z=8 upward; for x>27, it's open above. But "durch die gesamte Grundplatte (z=0..8)" means through base only, so yes. But is the hole "through" if part of its top is covered by rib? It's through base. It might still be considered through. The acceptance says "alle Bohrungen durchgängig" likely they check volume/geometry. The mounting hole is through base; though rib above partially covers top, the hole itself is open from z=0 to z=8 across all cross-section? Wait if rib bottom is at z=8 and hole cut ends at z=8, for x<27 and y within, the top of hole is the rib bottom (part of solid) not open to air. But at z=8, the hole boundary ends. The hole is a blind? No, it goes from z=0 to z=8; at z=8, for part of cross-section there is rib material, so the hole is "through the base" but not through to free space above at those points. Does "Durchgangslöcher entlang Z ... durch die gesamte Grundplatte (z=0..8)" demand it pass through base only. Since base is 0..8, yes. The rib is not base. Could be fine. But maybe "durchgängig" checking all holes open? The cylinder is open at z=0 and z=8 for much of cross-section (x>27? Actually x from 27 to 31.5; and y -3.5..3.5, only outside rib x>27 or y beyond ±4 none; rib y -4..4 covers all y of hole, so only x>27 part open above). Hmm partial obstruction by rib at top might be weird but spec explicitly defines rib x [15,27] and hole center x=28 radius 3.5 -> overlap. Did spec intend that? Let's check: rib x [15,27], hole at 28 diameter 7 radius 3.5 -> hole edge at x=24.5, so significant overlap. Maybe yes; it's an overlap in design. The expected volume 51691 uses hole only through base (z 0..8) and ribs full. If the hole were cut through all z, it would cut rib too and volume maybe lower by the intersection volume of hole and rib: overlap area? Let's compute intersection of circle radius 3.5 centered 28 with rib x<=27 (x 24.5..27), y ±sqrt(3.5^2-(x-28)^2), x 24.5..27, and rib z 8..26. That would remove 12? Wait z thickness 18 from rib, plus base 8 = 26 height in overlap, but only for circle part x<=27; would reduce volume more than expected. Acceptance volume ~51691 matches our no rib cut. Let's verify precise expected volume:
+Base 25600
+Block 34560
+Ribs 3456
+Sum 63616
+Bore: radius 10, length? Cylinder cuts through block y full 36. Volume = π*100*36 = 11309.73355
+Holes: two * π*(3.5)^2*8 = 2*307.87608 = 615.75216
+63616 - 11309.73355 - 615.75216 = 51690.5143. They say ca. 51691. Yes exactly. So our geometry matches.
+
+Need maybe parameterize all dimensions. We can write clear.
+
+Need only part.py? The task says ZIEL freecad, datei part.py. No extra docs required? It's not explicitly open source hardware. Output only part.py. Could include print statements. Fine.
+
+Let's ensure code uses no syntax issues. FreeCAD `Part.makeBox(length, width, height, pnt)` where pnt is corner. Yes.
+
+Potential issue `shape.exportStl("out.stl")` on a shape with multiple solids? We'll have single solid. `fuse` might produce a compound with one solid. removeSplitter.
+
+Let's maybe verify isSolid? Could print.
+
+Need maybe if `solid.isValid()` false due to degeneracy, but should be fine. Could avoid removeSplitter? It helps clean coplanar seams. removeSplitter may create a valid shape. Let's include.
+
+Let's produce exactly file block.
+
+Wait output format allowed file names: part.py, etc. We need `===FILE: part.py===`. Good.
+
+Let's craft code:
+```
+import FreeCAD as App
+import Part
+
+# ---- Parameters (mm) ----
+# Base plate
+base_len_x = 80.0
+base_len_y = 40.0
+base_h = 8.0
+base_x0 = -40.0
+base_y0 = -20.0
+base_z0 = 0.0
+
+# Bearing block
+block_x = 30.0
+block_y = 36.0
+block_z = 32.0
+block_x0 = -15.0
+block_y0 = -18.0
+block_z0 = 8.0
+
+# Cross bore along Y
+bore_r = 10.0
+bore_len = 38.0
+bore_y0 = -19.0
+bore_axis_x = 0.0
+bore_axis_z = 26.0
+
+# Ribs
+rib_x = 12.0
+rib_y = 8.0
+rib_z = 18.0
+rib_y0 = -4.0
+rib_z0 = 8.0
+rib_right_x0 = 15.0
+rib_left_x0 = -27.0
+
+# Mounting holes
+mount_r = 3.5
+mount_xs = (28.0, -28.0)
+mount_y = 0.0
+mount_h = base_h
+mount_z0 = 0.0
+
+# Build...
+```
+Need define z coordinates as numbers maybe fine.
+
+Then:
+```
+base = Part.makeBox(base_len_x, base_len_y, base_h, App.Vector(base_x0, base_y0, base_z0))
+block = Part.makeBox(block_x, block_y, block_z, App.Vector(block_x0, block_y0, block_z0))
+rib_right = Part.makeBox(rib_x, rib_y, rib_z, App.Vector(rib_right_x0, rib_y0, rib_z0))
+rib_left = Part.makeBox(rib_x, rib_y, rib_z, App.Vector(rib_left_x0, rib_y0, rib_z0))
+shape = base.fuse(block).fuse(rib_right).fuse(rib_left)
+```
+Could fuse sequentially in variable; okay.
+
+Bore:
+```
+bore = Part.makeCylinder(bore_r, bore_len, App.Vector(bore_axis_x, bore_y0, bore_axis_z), App.Vector(0,1,0))
+shape = shape.cut(bore)
+```
+Mount:
+```
+for x in mount_xs:
+    hole = Part.makeCylinder(mount_r, mount_h, App.Vector(x, mount_y, mount_z0), App.Vector(0,0,1))
+    shape = shape.cut(hole)
+```
+Then `shape = shape.removeSplitter()`
+
+Print check. Export. Maybe `if not shape.isValid(): raise RuntimeError`. Good.
+
+Need consider removeSplitter could cause volume change? No.
+
+Let's final.

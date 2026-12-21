@@ -1,0 +1,35 @@
+We need to produce build123d script. Need calculate volume maybe. Let's design algebra API robust.
+
+Base plate: Box 80,40,8 centered, z 0..8.
+Block: Box 30,36,32, z 8..40 centered.
+Bore along Y radius 10, axis through x=0,z=26. Cylinder default axis Z; need rotate around X 90 deg to align Y. Use Rot(90,0,0) maybe. Or Cylinder(radius, height, rotation=(90,0,0))? In build123d, Cylinder(radius, height, rotation=(90,0,0)) perhaps. Algebra: Pos(0,0,26) * Rot(90,0,0) * Cylinder(10, 38). Cylinder centered default align center all? Cylinder(radius,height) centered origin along Z. Rot X 90 maps Z to? Rot(90,0,0) rotates about X by 90: Z axis -> -Y? Either way length 38 extends y ±19. Good.
+
+Ribs: Box 12,8,18 at right x 15..27 => center x21, y0, z 8..26 => center z17. Box(12,8,18, align=(CENTER,CENTER,MIN)) with Pos(21,0,8). left Pos(-21,0,8).
+
+Mount holes: diameter 7 radius 3.5 at x=±28,y=0 through base z=0..8. Subtract Cylinder(3.5, 8 maybe 10) at z center 4. Use Cylinder(3.5, 10) Pos(±28,0,4). Need ensure only through base but also block? At x=28 outside block/ribs. Fine.
+
+Volume check: base 80*40*8=25600. block 30*36*32=34560. ribs 2*12*8*18=3456. sum 63616. Bore subtract: cylinder radius10 length through block 36? Bore opening through block y -18..18 plus maybe beyond; volume inside block circular cylinder length 36 minus portions? Also bore at z 26 radius10, intersects block z 8..40 and x width30. Circle radius 10, x ±? block width x ±15, radius 10 entirely within block x, z from 16 to36 within 8..40. So subtract pi*100*36=11309.7. Holes subtract 2*pi*3.5^2*8 = 2*307.876*8? pi*12.25=38.4845*8=307.876 each, *2=615.75. Volume=63616 -11309.73 -615.75 =51690.5. matches 51691. Great.
+
+Note block overlaps base? block z8..40 sits on base no overlap. Ribs z8..26 sit on base and touch block x ±15. Ribs x15..27 and -27..-15. Touch at plane, union connected.
+
+Bore cylinder y length 38 from -19 to 19, subtract. It's okay beyond block y ±18 by 1. At z 26 radius 10 extends z 16..36. Through entire block y ±18; yes.
+
+Potential issue algebra unions: Boxes separate touching faces can fuse with `+` into single solid if coincident faces. Should work in OpenCascade fuse. Could use BuildPart. Algebra simpler.
+
+Need import. Use `part = base + block + rib_r + rib_l - bore - hole_r - hole_l`. Are boxes touching? Ribs touch block at x=±15 and base at z=8. Coincident surfaces fuse. base top z=8, block bottom z=8; rib bottom z=8. Should fuse.
+
+Hole cylinders: need align center. `Pos(28, 0, 4) * Cylinder(3.5, 8)` default centered at origin, z ±4 => z0..8. To avoid coplanar face boolean issues, height 10 centered z=4 => z -1..9. Could use. Bore y length 38.
+
+Rot: In build123d, `Rot(90, 0, 0)` returns Location rotation. Or `Rot(X=90)`? Check build123d API: `Rot(x: float = 0, y: float = 0, z: float = 0)` maybe `Rot(90, 0, 0)`. Position `Pos(0,0,26) * Rot(90,0,0) * Cylinder(10, 38)`. Cylinder centered along Z length 38. After rotation about X, axis along Y. Good. Rotation direction irrelevant symmetric.
+
+Need file only part.py? User asks no extra. Output part.py.
+
+Ensure export_stl(part, "out.stl"). Need maybe `part` variable is Part. Fine.
+
+Let's think of build123d exact syntax. Import `from build123d import *`.
+
+Named params at top. Use Align.CENTER, Align.MIN. For boxes perhaps `Box(base_x, base_y, base_z, align=(Align.CENTER, Align.CENTER, Align.MIN))` at origin. Then Pos for others. For block Pos(0,0,8)*Box(block_x,... align MIN). Ribs Pos(±21,0,8). Holes Pos(±28,0,4)*Cylinder(radius, 10). Bore.
+
+Let's ensure no issues with using Rot after Pos, `Pos(0, 0, bore_z) * Rot(90, 0, 0) * Cylinder(bore_r, bore_len)`. Need perhaps `Rot(90, 0, 0)` valid.
+
+Final.

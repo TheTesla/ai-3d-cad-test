@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_glm_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 128092,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 51661.3393209018,
+  "volume_ref": 51690.53,
+  "volume_err_rel": 0.0005647200579718507,
+  "bbox": [
+    80.0,
+    40.0,
+    40.00000002536774
+  ],
+  "bbox_ref": [
+    80,
+    40,
+    40
+  ],
+  "bbox_err_mm": 2.5367739908688236e-08,
+  "sharp_frac_45": 0.01573348322559827,
+  "smooth_frac_30": 0.9771206112273471,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}

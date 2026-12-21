@@ -1,0 +1,212 @@
+We need produce part.py for CadQuery. Need ensure geometry, single solid, dimensions, out.stl. Need output only sentinel block likely part.py. Let's reason geometry/volume.
+
+Need construct base plate 80x40x8 x [-40,40], y[-20,20], z[0,8].
+Lagerblock 30x36x32 x[-15,15], y[-18,18], z[8,40].
+Querbohrung along Y radius 10 axis x=0 z=26, through entire block y -19 to 19. Cylinder along Y radius 10, length maybe 40 centered at y=0? Cut all. Axis at x=0 z=26. Note cylinder cuts block and perhaps air outside block? It doesn't intersect base since z range 16..36, base top 8. So only Lagerblock. Should make through both Y sides. Use cylinder dir (0,1,0) or (0,-1,0), height 40 at y=-20, center x=0 z=26.
+
+Ribs: boxes 12x8x18, right x[15,27], left[-27,-15], y[-4,4], z[8,26]. They sit with face at x=15 / -15 adjacent to Lagerblock; z 8..26. Note cross hole may cut into ribs? The hole radius 10 axis x=0 z=26, spans x [-10,10] only, ribs x starts at 15 so not affected. Fine.
+
+Mounting holes: through Z diameter 7 at x=±28 y=0 through base z=0..8. Need ensure ribs don't overlap holes? Holes at x=±28. Ribs x [15,27] (right) so just outside by 1mm from hole edge? Hole radius 3.5 centered 28, x spans 24.5..31.5; rib x [15,27], y[-4,4]. That means hole overlaps rib region x 24.5..27 and y around 0! Wait mounting holes through base plate z 0..8, ribs start z=8 to 26, so they don't affect rib at z≥8, but cut through base z0..8. Rib footprint begins at z=8, so hole top at z=8 and rib above. Hole intersects block only z<=8. Fine. At z=8, rib starts immediately above hole; hole is blind from top? Let's consider union base + rib + block, then cut through holes along z from z=-1 to 9. If cut cylinder height 10 from z=-1 to 9 at x=±28 y=0, it will cut base plus bottom 1mm of rib (since rib x spans to 27, hole cylinder x range 24.5..31.5, overlap x 24.5..27 and y within ±3.5). But specification says mounting holes through entire base plate z=0..8, and rib z starts 8. Is that okay? A hole through z 0..8 only, if union block above starts at z=8, drilling through base could be exactly depth 8, not cutting rib above z=8. However standard through hole through entire base from bottom to top exits at z=8; since rib occupies area above at x 24.5..27, the hole's top opening is partially blocked by rib overhang? Wait rib's bottom face is at z=8. Hole cylindrical void up to z=8 meets rib bottom. But hole region for x 24.5..27, y±3.5 at z=8 is covered from above by rib material at z=8..26. The hole is still "through entire base plate" but on top, part of opening covered by rib. Specification perhaps expected exact volumes. Need volume check.
+
+Let's calculate specified volume approx 51691. Compute base 80*40*8=25600. Block 30*36*32=34560. Sum =60160. Wait base+block union overlap? Base z0-8 and block z8-40 touch at plane, no volume overlap. sum 60160. Ribs each 12*8*18=1728, two =3456, sum 63616. Note ribs x from 15 to27 touch block x=15 face; no overlap volume. total before holes =63616.
+Cross hole volume through block: cylinder radius10 length 36? Through block y -18..18 =36. Volume full cylinder π*100*36=11309.7. But cross hole may break out through side? Block x [-15,15], radius10 centered x0, so cylinder entirely within x ±10, so through along y only, full circle within block; length 36. Cross hole cuts block entirely. 63616 - 11309.7 = 52306.3. Mounting holes each through base thickness 8: area π*3.5^2=38.4845 *8=307.876 each, total 615.75. 52306.3-615.75=51690.6. Matches ~51691. Great! So mounting holes only cut base 8mm, no rib overlap beyond z=8. Note expected volume confirms holes z 0..8 only. If cut cylinder z -1..9 it would remove extra small volume from rib overlap? Let's see rib overlaps hole x range 24.5..27, y ± sqrt(12.25...), z 8..9, would subtract maybe ~25? Then volume less than 51691. So must cut holes exactly through base z=0..8, or perhaps cut before union ribs? Could build base with holes then fuse block/ribs. But clean easiest: make base box, cut holes through base (z all) while separate, then union block, ribs. Since holes only base. Or union all and cut cylinder from z=-1 to 8 exactly? At z=8 coplanar issues maybe okay but cylinder top at 8 would exactly meet rib; cut might leave. Better cut base before fusing ribs/block. But base and block touch at z=8, and block doesn't cover x ±28 holes anyway. Ribs do cover x up to 27. So cutting base separately avoids rib cut.
+
+Need ensure single solid. We can construct with cq.Solid.makeBox and fuse. Need use exact coordinates. Let's craft with warplane or makeBox. Parametric constants at top.
+
+Option:
+import cadquery as cq
+
+# Parameters
+base_x = 80.0... etc
+base = cq.Workplane("XY").box(base_x, base_y, base_h, centered=(True, True, False)) gives x[-40,40], y[-20,20], z[0,8]. Yes.
+
+block = cq.Workplane("XY").box(block_x, block_y, block_h, centered=(True, True, False)).translate((0,0,base_h))? Wait height 32 from z8 to 40. Workplane("XY").box(..., centered=(True,True,False)) sits z 0..32. Translate to z=8.
+
+ribs maybe cq.Workplane("XY").box(12,8,18, centered=(True,True,False)).translate((21,0,8)) for right center x = (15+27)/2=21, y=0, z=8. left center x=-21. Could make union.
+
+Cross hole cylinder along Y. Could use cq.Solid.makeCylinder(radius, height, pnt, dir). Need direction. For cylinder along Y starting at y=-20 to y=20: pnt = cq.Vector(0, -block_y/2 -1? or -20, 26), dir=(0,1,0), height maybe 40. Actually center axis y =0, z=26. If make cylinder radius 10 height 40 pnt=(0,-20,26), dir=(0,1,0). It cuts block through y -18..18. Could cut after fusing all. But if cylinder extends y -20..20, no ribs (ribs y [-4,4] but x 15..27 so axis cylinder radius influences x only ±10, no). Fine.
+
+Need perhaps "Querbohrung ... y von -19 bis 19" means cylinder length 38 centered y=0. We can set cross_len = 38 and pnt y=-19, height=38. It fully passes block ±18 by 1mm. Good. Cross hole cut.
+
+Mounting holes: We can cut from base before fusing. Method with cq.Workplane:
+base = cq.Workplane("XY").box(80,40,8, centered=(True,True,False))
+base = base.faces(">Z").workplane().pushPoints([(28,0),(-28,0)]).hole(7)
+Wait `pushPoints` after `faces(">Z").workplane()`: Workplane face top at z=8, local plane orientation maybe XY, hole goes downward through? hole(d) on workplane: default depth? Actually .hole(diameter) cuts through all? In CadQuery, `hole(diameter, depth=None)`: if depth None, through all. On top face, cuts downward. The example uses `res.faces(">Z").workplane().hole(3)` through hole. For pushPoints with hole(7) works. Does it go through base only? Base alone, yes through all. Great. Then fuse with block and ribs. Need booleans via Workplane.union? In CadQuery Workplane has `.union(other)`, `.cut(other)`. Or combine. Need keep single solid.
+
+Alternatively build base shape:
+base_wp = ...
+base_wp = base_wp.faces(">Z").workplane().pushPoints(hole_pts).hole(hole_d)
+block_wp = ...
+rib_r = ...
+rib_l = ...
+result = base_wp.union(block_wp).union(rib_r).union(rib_l)
+Then cut cross hole using cq.Workplane? Could use `result = result.cut(cq.Workplane("XZ")....?)` But easiest create cylinder solid and cut: `cross_hole = cq.Workplane("XZ").center(0, z_axis?)` Wait orientation of XZ and extrusion. Need not complicate. Use cq.Solid.makeCylinder and wrap as Workplane? `result.cut(cq.Workplane(obj=cyl))`? Does Workplane accept obj? In CadQuery, `cq.Workplane("XY").newObject([cyl])`? Common usage `result = result.cut(cq.Workplane().add(cq.Solid.makeCylinder(...)))`? Actually API has `cq.Workplane(obj=obj)`? Let's recall CadQuery 2.x: Workplane constructor `Workplane(inPlane="XY", origin=(0,0,0), obj=None)` maybe. But to avoid uncertainty, use fluently with workplane plane orientation.
+
+Could use `cq.Solid.makeCylinder` and then `result.val().cut(cyl)`? Workplane.val returns Shape. `shape = result.val().cut(cyl)` returns Shape? Then export? `cq.exporters.export(result, "out.stl")` expects Workplane or Shape. We can export shape? Usually `cq.exporters.export(result, "out.stl")` accepts Shape or Workplane. But can construct result as Workplane around shape maybe `cq.Workplane("XY").newObject([result_shape])`? Safer to use Workplane operations.
+
+Need know exact Workplane methods. We can use `cq.Workplane("XY").box(...)` and union. For cylinder along Y, define a plane with normal along Y. `cq.Workplane("XZ")` has normal? In CadQuery, named planes: XY normal +Z, YZ normal +X, XZ normal -Y? Need orientation and center. Could create cylinder on a workplane perpendicular to Y and extrude. But axis coordinates need center x=0,z=26. Workplane "XZ" origin (0,0,0), normal maybe -Y. `.center(0, 26)`? Wait local coordinates on XZ plane: local X may be X, local Y may be Z. Need offset along Y. Could use `.workplane(offset=...)`. But uncertain sign.
+
+Simpler use `cq.Solid.makeCylinder(radius, height, pnt=, dir=)` then combine with `.fuse` / `.cut` on Shape. Could do all with Shape and use cq.exporters.export(shape, "out.stl"). Need guarantee single solid. Let's recall CadQuery Shape API: `Solid.makeBox(length, width, height, pnt=Vector(0,0,0))`; `Solid.makeCylinder(radius, height, pnt=Vector(0,0,0), dir=Vector(0,0,1))`; `fuse` and `cut` are methods on Shape returning Shape? In CadQuery, `workplane.val()` returns Shape. Shape has `fuse(*toFuse)` and `cut(*toCut)`? I believe yes: `Shape.fuse(toFuse)` returns Shape, `Shape.cut(toCut)` returns Shape. It may return Compound or Solid. We can also use `cq.Workplane` union/cut with objects.
+
+Let's recall common CadQuery usage:
+```python
+import cadquery as cq
+box = cq.Solid.makeBox(1,1,1)
+cyl = cq.Solid.makeCylinder(0.5, 2)
+result = box.cut(cyl)
+cq.exporters.export(result, "out.stl")
+```
+Yes likely.
+
+But need ensure `makeBox(l,w,h,pnt=Vector(...))` dimensions along X,Y,Z from pnt to pnt+(l,w,h). If use pnt at min corner: base at (-40,-20,0) with (80,40,8). Good.
+block at (-15,-18,8) with (30,36,32).
+ribs: right (15,-4,8) with 12,8,18; left (-27,-4,8) with 12,8,18.
+Cylinder along Y: `cq.Solid.makeCylinder(10, 38, pnt=cq.Vector(0, -19, 26), dir=cq.Vector(0,1,0))`. Cylinder centered on axis? `makeCylinder` pnt is base center and dir axis; radius around axis. It creates from pnt along dir height. Axis through x=0,z=26, y from -19 to 19. Correct.
+Mounting holes cylinders along Z: radius 3.5, height maybe 8 or 10? We need cut only base. If cutting base before fusing, can make height 10 from z=-1 to 9 through base. Since base alone, cuts through base and air. Then fuse block/ribs. Or cut with height 8 exactly pnt z=0 to 8. To avoid coplanar artifacts, height 10 pnt z=-1; base alone so okay. After cutting, base has through holes. Then fuse block, ribs. Wait block and ribs at z>=8, and holes only in base shape. Fusion will not fill holes except rib touching at top? Fusing solids doesn't fill void below z=8; ribs start at z=8. At the interface, rib bottom covers some hole opening from above, but base hole remains void z=0..8. Volume of base with holes plus ribs = exactly expected 51691. Good.
+
+Cross hole: Need cut after fusing block maybe. Could cut cross cylinder from fused result after union. It only intersects block. Use `result.cut(cross_cyl)`. Volume expected. Could also cut block before union, simpler. Block cut cylinder then fuse with base and ribs. Does cylinder intersect ribs? No, radius 10 x±10, ribs start x=15. No. So cut block separately. Then union base+block+ribs. This avoids cutting everything.
+
+Need check single solid: base and block touch at z=8 along area x[-15,15], y[-18,18]; they share a face, fuse yields connected solid. Ribs right x 15..27 touch block x=15 face, y[-4,4], z[8,26]; share face. Left similarly. Base and ribs share bottom z=8 over footprints (but rib footprint maybe partly overlaps mounting hole, base top face there has hole cut. Wait rib bottom at z=8: For right rib x 15..27, y -4..4. Mounting hole at x=28,y=0 radius 3.5 cuts base top in region x 24.5..31.5, y within sqrt. Rib bottom footprint covers x up to27, y ±4, so a portion of rib bottom face over the mounting hole has no base material below at z=8. That's okay: rib is still connected to base over most footprint, and to block side. Fusing base-with-hole and rib: rib bottom area over hole is exposed downward? It creates an overhang over part of hole. But still one connected solid. The hole through base z0..8 is partially covered from above by rib material at z=8? Wait our rib is solid from z=8 to26. The base hole exists z0..8. At z=8 plane, the rib covers area x 24.5..27, y±3.5. That means the hole void is capped at z=8 by rib material. Is the hole still "through-hole"? It runs from bottom z=0 to top z=8, but top opening is partially blocked by rib directly above at z=8, leaving maybe an opening on remaining part? The whole circular hole cross-section at top z=8 has rib covering a segment x 24.5..27 and y within circle. But the hole still goes from z=0 to z=8; at the top plane z=8 there is solid rib over part. The hole is a cylindrical void ending at z=8; it doesn't need to continue through rib per spec, only "durch die gesamte Grundplatte (z=0..8)". The volume calculation matched cutting only base, so yes.
+
+But does this create a closed internal void? No, hole is open at bottom z=0 and open at top where not covered. It's a through hole of base. Fine.
+
+Need volume maybe verify with our shape operations. Let's compute exact volume if cross hole cuts block. Cylinder radius 10 length 38 but block y [-18,18], so total cut length 36. It is fully inside x/z cross-section? Block x [-15,15], z[8,40]. Cylinder axis z=26 radius10 means z [16,36], x[-10,10]. All within x ±15, z 8..40. So no breakout except Y. Volume = π100*36=11309.734. Block vol 34560. Base vol 25600, holes =2 π3.5^2*8 = 615.752. Ribs 3456. total = 25600 -615.752 +34560 -11309.734 +3456 =? 25600+34560+3456=63616. minus 615.752+11309.734=11925.486 => 51690.514. Expected 51691. Yes.
+
+Now code robust. Need note `makeBox` parameter order maybe `length, width, height` and pnt. Check CadQuery's cq.Solid.makeBox(length, width, height, pnt=None, dir=None). It likely accepts pnt as Vector or tuple. Good.
+
+Potential issue Shape.cut and fuse with multiple shapes. Let's recall `Shape.fuse(*toFuse)` returns Shape. Could use `base_cut = base.cut(hole1, hole2)` maybe supports varargs. To be safe, sequential cuts:
+```
+base = cq.Solid.makeBox(...)
+hole1 = cq.Solid.makeCylinder(...)
+base = base.cut(hole1)
+base = base.cut(hole2)
+```
+Then block:
+```
+block = cq.Solid.makeBox(...)
+cross = cq.Solid.makeCylinder(...)
+block = block.cut(cross)
+rib_r = ...
+rib_l = ...
+result = base.fuse(block, rib_r, rib_l)  # or sequential
+result = result.clean()
+```
+Does `.clean()` exist on Shape? Maybe yes but not necessary. Maybe `fuse` returns Compound containing solids? On connected shapes it returns a single solid? In OpenCascade boolean fuse of touching solids returns a compound/solid maybe. CadQuery's `Shape.fuse` returns Shape (compound). Export STL okay. But acceptance requires single solid. Boolean fuse of solids sharing faces should produce one solid. Maybe we can use `.fuse` and then `cq.Workplane("XY").add(result)`? Hmm.
+
+Let's check common CadQuery 2 API. In CadQuery, `Workplane.union(other)` etc. In Shape, I think `fuse` returns `Compound`? For example:
+```
+result = shape1.fuse(shape2)
+```
+Yes. Could use Workplane:
+```
+result = cq.Workplane("XY").newObject([base]).union(cq.Workplane("XY").newObject([block]))...
+```
+But less certain. Shape methods known.
+
+Maybe use `cq.Compound.makeCompound`? But avoid separate bodies. Fuse should be fine. If fuse returns compound with one solid, export still watertight.
+
+Need maybe if base and block touch exactly at z=8, fuse boolean may have coplanar face issues. OCC handles. Could overlap slightly? But spec dimensions exact. Better ensure fusion of touching solids works. Since block bottom z=8 and base top z=8, coplanar. OCC fuse handles shared face. If concerned, can union with small overlap? That would change internal geometry but not exterior? Overlapping by e.g., 0.01 might not change outer volume? It would double count overlap, boolean union removes duplicate; exact outer shape if block starts at 8 and base ends at8, overlap changes nothing if we extend block down to 7.99? No, internal overlap union yields same outer geometry because base covers x full and block within x[-15,15], y[-18,18]. Extending block downward into base doesn't change outer shape. But volume union same. Could overlap by small epsilon to avoid coplanar face issues. But ribs also touch block and base. Extending ribs into base or block could avoid coplanar. But exact spec says z 8.., x 15..; small overlap inside existing material doesn't alter exterior. But keep exact is fine. Boolean operations support.
+
+Need also maybe base holes cut before fuse with layer at z=8; block doesn't cover holes x±28. Ribs cover some hole top; fuse will treat rib touching base top over part where hole exists? The rib bottom face at z=8 has part over air (hole) and part over base. Fusing rib and base where base top is cut hole: OCC might have issues because rib bottom covers a hole boundary; but should produce valid solid. Let's think: base shape is a box with two cylindrical holes through z. At z=8 top face has circular openings. Rib bottom face is rectangular at z=8 and overlaps one circular opening partially. After union, internal interface includes part of rib bottom over hole void (exposed bottom face) and part over base material (fused). This is valid; it makes rib overhang over hole. The hole top becomes partially covered. Fine.
+
+Could alternatively construct union first then cut mounting holes to depth exactly 8. But that risks cutting rib. If we cut cylinder from z=-1 to z=8 exactly, and rib starts at 8, boolean cut face coplanar with rib bottom might cut only base and not rib? Could be tricky. Cutting base separately is safer.
+
+Need maybe mounting hole diameter 7 = radius 3.5. Good.
+
+Let's produce part.py only? The task asks "Erstelle ... ZIEL-CAD-TOOL cadquery. Datei part.py..." Output allowed part.py etc. Not open source hardware requiring docs. Should only output part.py. Need no README? The instructions: "Bei Open Source Hardware-Aufgaben zusätzlich..." This is not explicitly OSHW. So just part.py.
+
+Let's ensure script export: `cq.exporters.export(result, "out.stl")`. If result is Shape, export works. If uncertain, wrap in Workplane? We can check CadQuery exporter accepts Shape: `export(w, fname, exportType=None, ...)`, if w is Workplane, extracts val; if Shape, uses directly? I know CadQuery `exporters.export(result, "out.stl")` where result can be Workplane or Shape; examples with `solid = cq.Solid.makeBox(...); cq.exporters.export(solid, 'box.stl')` yes.
+
+Potential code details:
+```
+import cadquery as cq
+
+# ---- Parameter (mm) ----
+BASE_L = 80.0
+BASE_W = 40.0
+BASE_H = 8.0
+BLOCK_L = 30.0
+BLOCK_W = 36.0
+BLOCK_H = 32.0
+RIB_L = 12.0
+RIB_W = 8.0
+RIB_H = 18.0
+CROSS_R = 10.0
+CROSS_Z = 26.0
+CROSS_LEN = 38.0  # y -19..19
+MOUNT_D = 7.0
+MOUNT_R = MOUNT_D / 2.0
+MOUNT_X = 28.0
+MOUNT_Y = 0.0
+```
+Coordinates:
+```
+base = cq.Solid.makeBox(BASE_L, BASE_W, BASE_H, cq.Vector(-BASE_L/2, -BASE_W/2, 0))
+# holes
+for sign in (-1,1):
+    h = cq.Solid.makeCylinder(MOUNT_R, BASE_H+2, cq.Vector(sign*MOUNT_X, MOUNT_Y, -1), cq.Vector(0,0,1))
+    base = base.cut(h)
+block = cq.Solid.makeBox(BLOCK_L, BLOCK_W, BLOCK_H, cq.Vector(-BLOCK_L/2, -BLOCK_W/2, BASE_H))
+cross = cq.Solid.makeCylinder(CROSS_R, CROSS_LEN, cq.Vector(0, -CROSS_LEN/2, CROSS_Z), cq.Vector(0,1,0))
+block = block.cut(cross)
+```
+Wait cross cylinder height = CROSS_LEN = 38, pnt y=-19, dir +Y, ends y=19. Good.
+
+Ribs:
+```
+rib_right = cq.Solid.makeBox(RIB_L, RIB_W, RIB_H, cq.Vector(BLOCK_L/2, -RIB_W/2, BASE_H))
+# x starts 15 -> 27, y -4..4, z 8..26
+rib_left = cq.Solid.makeBox(RIB_L, RIB_W, RIB_H, cq.Vector(-BLOCK_L/2 - RIB_L, -RIB_W/2, BASE_H))
+# -15-12=-27
+```
+Fuse:
+```
+result = base.fuse(block)
+result = result.fuse(rib_right)
+result = result.fuse(rib_left)
+```
+Potential after each fuse returns Shape. Or use `result = base.fuse(block, rib_right, rib_left)`. Sequential safe. Maybe `fuse` supports one arg. Use sequential.
+
+Should we call `.clean()`? `result = result.clean()` maybe Shape has clean. CadQuery Shape.clean? I think `.clean()` exists on Workplane and Shape? Workplane.clean() removes redundant edges. Shape.clean() maybe. Not necessary; avoid unknown.
+
+Could there be an issue with `Shape.cut` when cylinder extends beyond? Fine.
+
+Maybe `makeCylinder` direction and `pnt`: If pnt is center of bottom face. For cross, pnt=(0,-19,26), dir=(0,1,0), radius 10. Axis line through x=0,z=26. Yes.
+
+One nuance: `cq.Solid.makeBox` pnt expects a `Vector` or tuple. Using cq.Vector. Good.
+
+Need maybe set `result = cq.Workplane("XY").newObject([result])` if exporting? No.
+
+Let's maybe include assertion bounding box? Not necessary. Could compute. But script must run headless and export. Avoid extra prints. Could validate volume maybe not.
+
+Let's think if "Bounding-Box 80 x 40 x 40 mm" exactly. Base x ±40, y ±20, z 0..8. Block z 8..40. Ribs x right to 27, left -27, within base. Cross hole no protrusion. Mount holes within base. So bbox 80x40x40. Good.
+
+"Querbohrung ... durch den gesamten Lagerblock (y von -19 bis 19), Öffnung auf beiden Y-Seiten." Block y [-18,18]; cylinder length 38 centered y0. Cut through. Fine.
+
+Need no other bodies. Good.
+
+Let's produce only file block.
+
+Double-check if "Let's craft file with comments in German or English. Fine.
+
+Potential issue Workplane export if result is Shape. Let's be 100%: CadQuery exporters.export signature in 2.8: `export(w, fname, exportType=None, tolerance=0.1, angularTolerance=0.1, opt=None)`. It calls `w = w.val() if isinstance(w, Workplane) else w`. Then if exportType STL, `exportStl(w, fname, tolerance, angularTolerance, opt)`. So Shape works.
+
+Potential issue in Shape.fuse: In CadQuery, `Shape.fuse(*toFuse)` returns Shape? Let's recall from docs: 
+```
+box = cq.Solid.makeBox(1,1,1)
+sphere = cq.Solid.makeSphere(0.5)
+result = box.fuse(sphere)
+```
+Yes.
+
+One concern with base cut holes then fuse ribs: Because rib right overlaps mounting hole at z=8, fusing a solid whose bottom face partially spans hole opening. This is valid. But if boolean fuse creates a compound with disconnected? No, rib also touches block side at x=15 and base top over 15..24.5 etc. Definitely connected.
+
+Maybe if `base.fuse(block)` returns a compound with base and block not unified due to contact at only face? OCC fuse should unify. If not, `result` may be Compound with multiple solids? It fuses contacts. For safety could overlap block 0.1 into base? But then outer shape unchanged because block inside base footprint. Similarly ribs overlap into block/base by tiny amount. Let's avoid modifying spec? Internal overlap doesn't alter final outer boundary or volume? Wait union volume of overlapping volumes equals sum minus overlap, so final volume same as if touching at plane. Geometry outer is same. Overlap internal doesn't create external changes. It can improve robustness. Could extend block bottom to z=7.9 (height 32.1) so overlap base 0.1. But block top z=40 remains. x/y same. Since base covers full block footprint, no external change. Similarly ribs could overlap block by 0.1 in x (right start 14.9) and base by z 7.9, and left. But spec says rib x [15,27], z [8,26]. Overlap inside block/base doesn't change exterior because block covers x <=15 and base covers z<=8. Right rib starting x=14.9 inside block; external rib visible portion still begins x=15. Height starting z=7.9 inside base; external begins z=8. Top remains 26. So safe. But using exact coordinates is okay. Do we want small overlap? It might affect cross hole? Right rib start 14.9, cross hole radius x±10 no. Fine. But if we extend block down to z=7.9, cross hole axis z=26, radius 10; unaffected by bottom. No external. However volume calculation if our shape overlaps: boolean union subtracts overlap, final volume same exact as touching. So expected volume unchanged. But if using overlap, no issue. Yet maybe specification exact and "coordinates" perhaps acceptance checks bounding only and volume; internal overlap doesn't matter. Either is fine. I'd keep exact coordinates to align with spec. OCC robust.
+
+Let's include `result = base.fuse(block).fuse(rib_right).fuse(rib_left)` maybe chaining works if fuse returns Shape. Sequential.
+
+Could do `result = cq.Workplane("XY").newObject([base]).union(...).val()` but no.
+
+I think final.
+
+Need output exactly sentinel.

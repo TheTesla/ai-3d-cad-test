@@ -1,0 +1,68 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_openscad_deepseek_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 60,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 63616.0,
+  "volume_ref": 51690.53,
+  "volume_err_rel": 0.23070899060234054,
+  "bbox": [
+    80.0,
+    40.0,
+    40.0
+  ],
+  "bbox_ref": [
+    80,
+    40,
+    40
+  ],
+  "bbox_err_mm": 0.0,
+  "sharp_frac_45": 0.5333333333333333,
+  "smooth_frac_30": 0.4666666666666667,
+  "probes_correct": 10,
+  "probes_total": 14,
+  "probe_acc": 0.7142857142857143,
+  "failed_probes": [
+    {
+      "p": [
+        28,
+        0,
+        4
+      ],
+      "want": "void",
+      "note": "Montagebohrung rechts"
+    },
+    {
+      "p": [
+        -28,
+        0,
+        4
+      ],
+      "want": "void",
+      "note": "Montagebohrung links"
+    },
+    {
+      "p": [
+        0,
+        0,
+        26
+      ],
+      "want": "void",
+      "note": "Querbohrung Mitte"
+    },
+    {
+      "p": [
+        0,
+        10,
+        26
+      ],
+      "want": "void",
+      "note": "Querbohrung"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "stl": "/home/shelmert/ai-cad-lab/experiments/llm_complex/E12_D1_lagerbock_xyzcadrs_fuzzyometry_glm_r1/attempt_0/out.stl",
+  "stl_exists": true,
+  "load_ok": true,
+  "triangles": 129032,
+  "watertight": true,
+  "components": 1,
+  "sliver_removed": false,
+  "repaired_faces": 0,
+  "filled_loops": 0,
+  "volume": 51224.00893115282,
+  "volume_ref": 51690.53,
+  "volume_err_rel": 0.009025271531307145,
+  "bbox": [
+    80.0,
+    40.0,
+    40.00000003452301
+  ],
+  "bbox_ref": [
+    80,
+    40,
+    40
+  ],
+  "bbox_err_mm": 3.452301200468355e-08,
+  "sharp_frac_45": 0.01534503069006138,
+  "smooth_frac_30": 0.9701934403868808,
+  "probes_correct": 14,
+  "probes_total": 14,
+  "probe_acc": 1.0,
+  "failed_probes": []
+}
