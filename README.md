@@ -11,7 +11,8 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `experiments/` — Harness, Tasks, Rohdaten (`results/`), generierter Code, STLs
 - `tools/` — Tool-Setup, Cheatsheets (verifizierte Minimalbeispiele), Wrapper
 - `literature/` — verifizierte Quellen (`references.json`, Notizen)
-- `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`)
+- `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`) und Vergleichsbilder (`figures/`)
+- `docs/VISUAL_ANALYSIS.md` — visuelle Auswertung der STL-Ergebnisse mit Bewertung
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
 
@@ -22,6 +23,7 @@ source .venv/bin/activate
 python experiments/harness.py --smoke            # Tool-Smoke-Tests
 python experiments/run_experiment.py --exp E1    # Baseline-Matrix
 python experiments/analyze.py                    # Kennzahlen/Tabellen
+xvfb-run -a .venv/bin/python experiments/render_figures.py  # Vergleichsbilder (STL + Bewertung)
 ```
 Modelle: `http://127.0.0.1:4000/v1` (OpenAI-kompatibel, beliebiger Key), IDs `glm-5.3-flash`,
 `deepseek-v4.1-flash-1214`. Kein GPU nötig; CAD-Builds sind CPU-Jobs.

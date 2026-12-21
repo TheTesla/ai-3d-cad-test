@@ -29,7 +29,8 @@ Jede Aufgabe definiert in `experiments/tasks.json`:
 
 ## 4. Druckbarkeit (FDM, 0.4 mm Düse, 45°-Regel)
 - `overhang_frac`: Flächenanteil mit Normale `nz < -cos(45°)` und Schwerpunkt `z > zmin + 0.25 mm`
-  (Boden auf Druckplatte ausgenommen). Soll ≤ 0.25.
+  (Boden auf Druckplatte ausgenommen). Soll ≤ 0.30 (tatsächlich in `validate.py` verwendete Grenze;
+  eine frühere Fassung nannte 0.25 – korrigiert).
 - `min_thickness_mm`: Voxel-EDT-Schätzung (Pitch 1.0 mm, `2·max(dist_to_outside)` bzw. 2×5 %-Quantil
   der lokalen Wanddicke; genaue Definition in `validate.py`; nur indikativ, da voxelbasiert).
   Soll ≥ 1.0 mm (typische 0.4-mm-Düse: ≥ 2 Perimeters ideal).
