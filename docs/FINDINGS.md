@@ -161,6 +161,14 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   vollständig koordinatenspezifizierten D1-Aufgabe dreht sich das Bild (n=7 je Modell, nur ein
   diskordantes Paar → keine Signifikanzaussage). Modellunterschiede sind aufgabenabhängig.
 
+## F16 Anspruchsvolles Ingenieurbauteil: E16 Getriebe-Zahnrad (alle 7 Tools)
+- D4 Stirnzahnrad (N=17→19, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher) in allen 7 Tools
+  identisch und erfolgreich (Basis + Variante); Punkte OpenSCAD 90,8, FreeCAD 89,3, xyzcadrs 88,0,
+  fuzzy 87,9, SolidCraft 85,9, build123d 81,2, CadQuery 81,0. E12-D3 (Organik): GLM 5/7, DeepSeek 6/7.
+- Nature-Stil-Manuskript `publication/NATURE_PAPER.md` formuliert Forschungsfrage, Erkenntnisse
+  (Semantikfehler statt Kompilierfehler; Aufgabenabhängigkeit von Modell/Kernel; Messdisziplin)
+  und Conclusion.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

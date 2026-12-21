@@ -102,3 +102,8 @@ Neues Manuskript publication/NATURE_PAPER.md/.html (englisch, Nature-Stil) mit k
 
 PUBLICATION.md §4.13 (E16 Zahnrad), FINDINGS F16, README/Nature-Link ergänzt; HTML neu gebaut; verify_publication ok.
 
+## Goal Checkpoint 21 — 2026-12-21T14:43:12+01:00
+**Phase:** Goal-Zyklus 21: Korrektur Integration E16/Nature-Link
+
+PUBLICATION.md §4.13 + FINDINGS F16 + README/Nature-Link nach korrigiertem Textanker eingefügt; HTML neu gebaut; verify_publication geprüft.
+

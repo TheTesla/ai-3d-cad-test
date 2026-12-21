@@ -544,6 +544,17 @@ dreht sich das Bild auf der streng koordinatenspezifizierten D1-Aufgabe; mit n=7
 nur einem diskordanten Paar ist das keine Signifikanzaussage (exakter McNemar p=1,0), sondern
 ein Hinweis, dass Modellunterschiede von Aufgabenklarheit und Fehlermechanismen abhängen.
 
+### 4.13 E16 Anspruchsvolles Bauteil: Getriebe-Zahnrad in allen 7 Tools
+**[EIGENE ERKENNTNIS]** Als anspruchsvolleres Antriebsteil wurde ein vereinfachtes Stirnzahnrad
+(N=17 Stufenzähne, Modul 2,5, Breite 12, Nabe Ø20×24, Bohrung Ø10 mit Passfeder-Nut, sechs
+Leichtbaulöcher) samt Variante N=19 identisch in **allen sieben** Tools implementiert (72
+Zahlelemente, Booleans; 10 Probes; analytisches Referenzvolumen). Alle sieben Tools bestehen Basis
+und Variante (Volumenfehler 0,17–0,28 %, Bbox 0,13–0,19 mm, wasserdicht, 1 Körper, deterministisch).
+Punkte: **OpenSCAD 90,8** (2,64 s, 70 MB), FreeCAD 89,3, xyzcadrs 88,0, xyzcadrs+fuzzy 87,9,
+SolidCraft 85,9, build123d 81,2, CadQuery 81,0 (476 MB). Details: `docs/AMBITIOUS_PARTS.md`,
+Abbildung `figures/fig_e16_d4_zahnrad.png`. Das englischsprachige Nature-Stil-Manuskript mit
+Forschungsfrage, Ergebnissen und Conclusion liegt als `publication/NATURE_PAPER.md` bei.
+
 ---
 
 ## 5. Diskussion

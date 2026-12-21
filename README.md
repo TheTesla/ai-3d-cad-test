@@ -11,7 +11,7 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `experiments/` — Harness, Tasks, Rohdaten (`results/`), generierter Code, STLs
 - `tools/` — Tool-Setup, Cheatsheets (verifizierte Minimalbeispiele), Wrapper
 - `literature/` — verifizierte Quellen (`references.json`, Notizen)
-- `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`) und Vergleichsbilder (`figures/`)
+- `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`), Nature-Stil-Manuskript (`NATURE_PAPER.md`/`.html`) und Vergleichsbilder (`figures/`)
 - `docs/VISUAL_ANALYSIS.md` — visuelle Auswertung der STL-Ergebnisse mit Bewertung
 - `docs/COMPLEX_BENCHMARK.md` — E11: komplexe Werkstücke, Punkte je CAD-Tool und Disziplin
 - `docs/COMPLEX_LLM.md` — E12: LLMs auf dem komplexen D1-Lagerbock (alle 7 Tools)
