@@ -112,3 +112,8 @@ PUBLICATION.md §4.13 + FINDINGS F16 + README/Nature-Link nach korrigiertem Text
 
 Leave-one-criterion-out für alle drei Disziplinen: Sieger bleiben überwiegend stabil; Abhängigkeiten (Zeit/RAM für FreeCAD, LOC für OpenSCAD, Mesh für xyzcadrs) dokumentiert in docs/SCORING_SENSITIVITY.md.
 
+## Goal Checkpoint 23 — 2026-12-21T14:43:26+01:00
+**Phase:** Goal-Zyklus 23: Schwellen-Sensitivität der E1-Ergebnisse
+
+spec_ok der 42 Primärzellen unter variierten Volumen-/Bbox-/Probe-Schwellen neu berechnet; Modellrichtung DeepSeek>GLM bleibt stabil, absolute Quoten variieren; docs/E1_SENSITIVITY.md.
+
