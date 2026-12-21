@@ -282,3 +282,18 @@ py_compile aller experiments/*.py und scripts/build_html.py OK; analyze_ambitiou
 
 Zyklen 47–56 abgeschlossen: N1 virtueller Slicer (Implementierung, 63-STL-Lauf, Auswertung, Figur, Integration in Publikation/Nature/FINDINGS/README, HTML), Umgebungsdokumentation, erweiterter Integritätscheck und Abschluss-QA. Ergebnis der Runde 37–56: 5 neue Werkstücke (D8–D12, inkl. Evolventenzahnrad mit Gleichung und Klemmplatte mit Verrundungen/Fasen) in allen 7 Tools, 49/49 Kombinationen spezifikationskonform, Tool-idiomatische Modellierung als Methodenlehre (OCC-Spline-OOM vermieden: 1,0 s/104 MB statt 32 s/1,8 GB), N1 zeigt echte Überhänge bei D8/D9. Arbeitsbaum sauber, alle Commits auf main gepusht; 56 Goal-Checkpoints im Log.
 
+## Goal Checkpoint 57 — 2026-12-21T15:58:53+01:00
+**Phase:** Goal-Zyklus 57: Baugruppen-Engine für echte Mehrtteil-Mechanismen (E17) implementiert
+
+experiments/assembly_engine.py: Teile-Registry (CadQuery-Quellen je Teil, Build+Wasserfestigkeitsvalidierung, Masse/BOM aus Materialdichte), starre Platzierung (T/R), exakte Interferenzvolumina per manifold3d-Booleschem Schnitt (neu installiert), Zustandsmodell mit Kinematik-Checks, Export gestellter STLs; experiments/render_assembly.py: VTK-Multi-Actor-Renderer (individuelle Farben, feste Kamera, z-Up) + Figuren-Composer. Test: Boolescher Box-Test 500 mm³ exakt.
+
+## Goal Checkpoint 58 — 2026-12-21T15:58:53+01:00
+**Phase:** Goal-Zyklus 58: E17-A1 Schraubstock (13 Teile) — Aufbau, Kinematik und Interferenzprüfung bestanden
+
+Parametrischer Parallel-Schraubstock: Grundkörper mit fester Backe und Spindelschutzrohr, bewegliche Backe, Mutter TR16×4 in fester Backe, Spindel mit Bund/Handgriffbohrung, Handgriff, 2 Führungsstangen Ø14, 2 Spannbacken mit V-Nuten+Spindel-Freiraum, 4 M6-Schrauben. Drei Zustände s=0/30/60 mm (θ=0/2700/5400°, 4 Gewindegänge Umschlingung konstant 16 mm, Stangenführung 26 mm) — alle Paare per Booleschem Schnitt geprüft: 0 Interferenzen (erst nach Konstruktionskorrekturen: Stangen unter die Backen verlegt, Spindel in beweglicher Backe gelagert mit Schutzrohr, Schraubenkopf-Position korrigiert). Mechanik-Überschlag: Steigungswinkel 5,20° < Reibwinkel 6,84° → selbsthemmend, η=0,426, Spannkraft ~6,7 kN bei 10 Nm.
+
+## Goal Checkpoint 59 — 2026-12-21T15:58:53+01:00
+**Phase:** Goal-Zyklus 59: E17-A1 Figur (drei Zustände + Explosion) und Dokumentation docs/ASSEMBLY_VISE.md
+
+Figur fig_e17_vise.png (2×2: geschlossen s=0, halb offen s=30, offen s=60, Explosionsdarstellung; z-Up-Kamera nach erstem Render korrigiert, Titel/Footer bereinigt), vision-Check ok; docs/ASSEMBLY_VISE.md mit Funktionsbeschreibung, 13-Pos-BOM (641372 mm³, 1673 g), Kinematik-/Zustandstabelle, Mechanik-Auslegung und Grenzen (Gewinde als Passzylinder, keine FEA).
+

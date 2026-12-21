@@ -1,0 +1,350 @@
+{
+ "mech": "vise",
+ "generated": "2026-12-21T15:57:44",
+ "parts": {
+  "grundkoerper": {
+   "ok": true,
+   "volume_mm3": 361525.8,
+   "mass_g": 448.3,
+   "bbox": [
+    235.0,
+    90.0,
+    84.0
+   ],
+   "triangles": 6596,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/grundkoerper/out.stl"
+  },
+  "bewegliche_backe": {
+   "ok": true,
+   "volume_mm3": 148161.6,
+   "mass_g": 183.7,
+   "bbox": [
+    26.0,
+    90.0,
+    69.8
+   ],
+   "triangles": 2544,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/bewegliche_backe/out.stl"
+  },
+  "mutter": {
+   "ok": true,
+   "volume_mm3": 8008.5,
+   "mass_g": 70.5,
+   "bbox": [
+    16.0,
+    30.0,
+    30.0
+   ],
+   "triangles": 1008,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/mutter/out.stl"
+  },
+  "spindel": {
+   "ok": true,
+   "volume_mm3": 29147.3,
+   "mass_g": 228.8,
+   "bbox": [
+    139.0,
+    25.6,
+    25.6
+   ],
+   "triangles": 2102,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/spindel/out.stl"
+  },
+  "handgriff": {
+   "ok": true,
+   "volume_mm3": 13542.5,
+   "mass_g": 106.3,
+   "bbox": [
+    15.0,
+    150.0,
+    15.0
+   ],
+   "triangles": 1508,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/handgriff/out.stl"
+  },
+  "fuehrungsstange_1": {
+   "ok": true,
+   "volume_mm3": 21542.4,
+   "mass_g": 169.1,
+   "bbox": [
+    140.0,
+    14.0,
+    14.0
+   ],
+   "triangles": 500,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/fuehrungsstange_1/out.stl"
+  },
+  "fuehrungsstange_2": {
+   "ok": true,
+   "volume_mm3": 21542.4,
+   "mass_g": 169.1,
+   "bbox": [
+    140.0,
+    14.0,
+    14.0
+   ],
+   "triangles": 500,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/fuehrungsstange_2/out.stl"
+  },
+  "backe_fest": {
+   "ok": true,
+   "volume_mm3": 17482.0,
+   "mass_g": 137.2,
+   "bbox": [
+    6.0,
+    84.0,
+    40.0
+   ],
+   "triangles": 2568,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/backe_fest/out.stl"
+  },
+  "backe_bew": {
+   "ok": true,
+   "volume_mm3": 17482.0,
+   "mass_g": 137.2,
+   "bbox": [
+    6.0,
+    84.0,
+    40.0
+   ],
+   "triangles": 2568,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/backe_bew/out.stl"
+  },
+  "schraube_f1": {
+   "ok": true,
+   "volume_mm3": 734.4,
+   "mass_g": 5.8,
+   "bbox": [
+    17.5,
+    10.6,
+    10.6
+   ],
+   "triangles": 1004,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_f1/out.stl"
+  },
+  "schraube_f2": {
+   "ok": true,
+   "volume_mm3": 734.4,
+   "mass_g": 5.8,
+   "bbox": [
+    17.5,
+    10.6,
+    10.6
+   ],
+   "triangles": 1004,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_f2/out.stl"
+  },
+  "schraube_m1": {
+   "ok": true,
+   "volume_mm3": 734.4,
+   "mass_g": 5.8,
+   "bbox": [
+    17.5,
+    10.6,
+    10.6
+   ],
+   "triangles": 1004,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_m1/out.stl"
+  },
+  "schraube_m2": {
+   "ok": true,
+   "volume_mm3": 734.4,
+   "mass_g": 5.8,
+   "bbox": [
+    17.5,
+    10.6,
+    10.6
+   ],
+   "triangles": 1004,
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_m2/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "closed_0mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 641372.0,
+    "bbox_mm": [
+     235.0,
+     150.0,
+     84.0
+    ],
+    "vars": {
+     "opening_mm": 0.0,
+     "spindle_angle_deg": 0.0,
+     "turns": 0.0,
+     "thread_engagement_mm": 16.0,
+     "rod_engagement_mm": 26.0,
+     "spindle_tip_x": -182.0,
+     "tip_inside_tube": true,
+     "jaw_face_parallel": true
+    },
+    "checks": {
+     "thread_eng_ge_15mm": true,
+     "rod_eng_ge_20mm": true
+    }
+   },
+   "mid_30mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 641372.0,
+    "bbox_mm": [
+     235.0,
+     150.0,
+     84.0
+    ],
+    "vars": {
+     "opening_mm": 30.0,
+     "spindle_angle_deg": 2700.0,
+     "turns": 7.5,
+     "thread_engagement_mm": 16.0,
+     "rod_engagement_mm": 26.0,
+     "spindle_tip_x": -152.0,
+     "tip_inside_tube": true,
+     "jaw_face_parallel": true
+    },
+    "checks": {
+     "thread_eng_ge_15mm": true,
+     "rod_eng_ge_20mm": true
+    }
+   },
+   "open_60mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 641372.0,
+    "bbox_mm": [
+     235.0,
+     150.0,
+     84.0
+    ],
+    "vars": {
+     "opening_mm": 60.0,
+     "spindle_angle_deg": 5400.0,
+     "turns": 15.0,
+     "thread_engagement_mm": 16.0,
+     "rod_engagement_mm": 26.0,
+     "spindle_tip_x": -122.0,
+     "tip_inside_tube": false,
+     "jaw_face_parallel": true
+    },
+    "checks": {
+     "thread_eng_ge_15mm": true,
+     "rod_eng_ge_20mm": true
+    }
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [
+   [
+    "backe_bew",
+    "bewegliche_backe"
+   ],
+   [
+    "backe_fest",
+    "grundkoerper"
+   ],
+   [
+    "fuehrungsstange_1",
+    "grundkoerper"
+   ],
+   [
+    "fuehrungsstange_2",
+    "grundkoerper"
+   ]
+  ]
+ },
+ "mechanics": {
+  "thread": "TR16x4",
+  "lead_angle_deg": 5.2,
+  "friction_angle_deg": 6.84,
+  "self_locking": true,
+  "efficiency_eta": 0.426,
+  "hand_torque_Nm": 10.0,
+  "clamping_force_N_estimate": 6698.0,
+  "assumption": "mu=0.12 lubricated steel/bronze, eta from screw formula [ANNAHME]"
+ },
+ "kinematics": [
+  {
+   "opening_mm": 0.0,
+   "spindle_angle_deg": 0.0,
+   "turns": 0.0,
+   "thread_engagement_mm": 16.0,
+   "rod_engagement_mm": 26.0,
+   "spindle_tip_x": -182.0,
+   "tip_inside_tube": true,
+   "jaw_face_parallel": true
+  },
+  {
+   "opening_mm": 30.0,
+   "spindle_angle_deg": 2700.0,
+   "turns": 7.5,
+   "thread_engagement_mm": 16.0,
+   "rod_engagement_mm": 26.0,
+   "spindle_tip_x": -152.0,
+   "tip_inside_tube": true,
+   "jaw_face_parallel": true
+  },
+  {
+   "opening_mm": 60.0,
+   "spindle_angle_deg": 5400.0,
+   "turns": 15.0,
+   "thread_engagement_mm": 16.0,
+   "rod_engagement_mm": 26.0,
+   "spindle_tip_x": -122.0,
+   "tip_inside_tube": false,
+   "jaw_face_parallel": true
+  }
+ ],
+ "parts_meta": {
+  "grundkoerper": {
+   "desc": "Grundplatte 170×90×14 mit fester Backe 25×90×84, hinterem Spindelschutzrohr Ø32/27, Muttertasche Ø30,3, Führungsbohrungen Ø14, 4 Befestigungsbohrungen Ø9",
+   "material": "Grauguss / PLA"
+  },
+  "bewegliche_backe": {
+   "desc": "Bewegliche Backe 26×90×69,8 mit 2 Führungsbohrungen Ø14,3 (Spiel 0,15), Spindelbohrung Ø17, 2 Gewindebohrungen M6",
+   "material": "Grauguss / PLA"
+  },
+  "mutter": {
+   "desc": "Gewindemutter TR16×4 in fester Backe, Ø30×16, Kernbohrung Ø16,2 (Spiel 0,1)",
+   "material": "Bronze"
+  },
+  "spindel": {
+   "desc": "Trapezgewindespindel TR16×4, Schaft Ø16×139 in beweglicher Backe gelagert, Bund Ø25,6×8, Handgriffbohrung Ø10,5",
+   "material": "Stahl"
+  },
+  "handgriff": {
+   "desc": "Handgriff Ø10×150 mit Endknäufen Ø15 (abgerundet)",
+   "material": "Stahl"
+  },
+  "fuehrungsstange_1": {
+   "desc": "Führungsstange Ø14×140, Passsitz in fester Backe, Gleitsitz (0,15) in beweglicher Backe",
+   "material": "Stahl"
+  },
+  "fuehrungsstange_2": {
+   "desc": "Führungsstange Ø14×140",
+   "material": "Stahl"
+  },
+  "backe_fest": {
+   "desc": "Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen",
+   "material": "Stahl"
+  },
+  "backe_bew": {
+   "desc": "Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen",
+   "material": "Stahl"
+  },
+  "schraube_f1": {
+   "desc": "Zylinderschraube M6×13,5 mit Kopf Ø10,6×4 (feste Backe, oben)",
+   "material": "Stahl"
+  },
+  "schraube_f2": {
+   "desc": "Zylinderschraube M6×13,5 (feste Backe, unten)",
+   "material": "Stahl"
+  },
+  "schraube_m1": {
+   "desc": "Zylinderschraube M6×13,5 (bewegliche Backe, oben)",
+   "material": "Stahl"
+  },
+  "schraube_m2": {
+   "desc": "Zylinderschraube M6×13,5 (bewegliche Backe, unten)",
+   "material": "Stahl"
+  }
+ }
+}
