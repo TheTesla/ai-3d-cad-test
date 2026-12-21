@@ -232,3 +232,23 @@ publication/PUBLICATION.md um Abschnitt 4.14 erweitert: D8–D10 (alle 7 Tools b
 
 NATURE_PAPER.md um Abschnitt 7 'Equation-driven geometry, fillets and chamfers (D8–D12)' erweitert; FINDINGS F18–F20, CONCLUSION-Absatz, DIALOG-Nachtrag inkl. Nutzer-Zwischenrufe (implizites Feld, volle Tool-Funktionalität statt Stufenzähne, Verrundungen/Fasen) und Tool-Auswahlmatrix um D8–D12 + Gleichungs-/Fillet-Empfehlungen ergänzt; reproduzierbarer HTML-Builder scripts/build_html.py erzeugt PUBLICATION.html und NATURE_PAPER.html; verify_publication ok (25 arXiv-IDs, 147 Runs, 44 Checkpoints); Bildlink-Prüfung ok. 10 Zyklen 37–46 abgeschlossen: D8–D12 in allen 7 Tools (49 Kombinationen, alle bestehen), Scoring, Figuren, Publikation und HTML aktualisiert.
 
+## Goal Checkpoint 47 — 2026-12-21T15:48:22+01:00
+**Phase:** Goal-Zyklus 47: N1 Virtueller Slicer implementiert (Schichtanalyse, Überhang/Brücke/Dünnwand)
+
+experiments/slice_analysis.py: horizontale Schnitte im Raster dz=0,2 mm/Pitch 0,25 mm über trimesh-Path2D + shapely (neu im venv installiert, 2.2.0), Auflagefläche der 1. Schicht, nicht gestützte Fläche je Schicht (>45°: weiter als dz von der Vorherschicht), Trennung echter Überhang (Gestaltradius ≥5 mm) vs. Brücke (<5 mm), Dünnwandanteil über morphologisches Öffnen (1,0-mm-Scheibe), Oberflächen-Überhang als Gegenprobe. Auf D12 getestet (fix: shapely.transform statt ops.transform; Dünnwand über Opening statt EDT-Band).
+
+## Goal Checkpoint 48 — 2026-12-21T15:48:22+01:00
+**Phase:** Goal-Zyklus 48: N1 über alle 63 E16-STLs (D4–D12 × 7 Tools) gelaufen
+
+Alle 63 Basis-STLs analysiert (0,5–8 s je STL, gesamt ~1 min in gpu run -g 0); Ergebnisse experiments/results/n1_slice.json. Befunde: D4/D5/D7/D11 praktisch stützenfrei (Überhang 0–0,4 mm²), D12 nur 58–103 mm² Fasenauslauf (Brücke), D6 ~1 282 mm² und D10 ~504 mm² Brücken, D8 ~2 518 mm² und D9 ~1 455 mm² echte Überhänge (obere Rohrplatte bzw. oberer Flansch). Erste-Schicht-Auflage 1 155–3 678 mm²; implizite Tools bis ~5 % kleinere Auflagefläche.
+
+## Goal Checkpoint 49 — 2026-12-21T15:48:22+01:00
+**Phase:** Goal-Zyklus 49: N1-Auswertung und docs/SLICER_VALIDATION.md geschrieben
+
+experiments/analyze_slice.py erzeugt Tabelle je Bauteil (Mittel über 7 Tools, Volumenspannweite, 1.-Schicht-Fläche, nicht gestützt getrennt in Überhang/Brücke, Oberflächen-Überhang, Dünnwand-‰, Islands) und Bewertung: D8/D9 nur mit Stützen/Umorientierung druckbar (aus spec_ok/Proxy nicht erkennbar), D6/D10 Brücken, übrige stützenfrei; Werkzeugspannweite Volumen 0,05–0,8 %.
+
+## Goal Checkpoint 50 — 2026-12-21T15:48:22+01:00
+**Phase:** Goal-Zyklus 50: N1-Figur fig_n1_slicer.png gerendert und geprüft
+
+Figur mit gestapelten Balken (Überhang rot/Brücke orange, Anteil der Schnittfläche) und drei Schichtflächen-Profilen (D8, D9, D6 mit markierten Überhangschichten); vision_analyze fand Überlappung von Überschrift und Legende — behoben (Legende eigene Zeile, Layout verschoben), neu gerendert.
+
