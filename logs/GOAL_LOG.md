@@ -97,3 +97,8 @@ E16 D4 Stirnzahnrad (vereinfachte Stufenzähne, N=17, Modul 2,5, Nabe, Passfeder
 
 Neues Manuskript publication/NATURE_PAPER.md/.html (englisch, Nature-Stil) mit klarer Forschungsfrage (Modell vs. CAD-Kernel vs. Evaluationsprotokoll vs. Disziplin), strukturierter Abstract, Hypothesen H1-H4, Ergebnissen (E1/E2/E3/E4/E5/E6/E9/E11/E12/E16), Diskussion, Conclusion, Methods, Limitations und verifizierter Referenzliste. Enthält neue E16-Zahnrad-Ergebnisse (alle 7 Tools bestehen; OpenSCAD 90,8 P.).
 
+## Goal Checkpoint 20 — 2026-12-21T14:42:58+01:00
+**Phase:** Goal-Zyklus 20: Integration E16/Nature-Paper in Publikation
+
+PUBLICATION.md §4.13 (E16 Zahnrad), FINDINGS F16, README/Nature-Link ergänzt; HTML neu gebaut; verify_publication ok.
+
