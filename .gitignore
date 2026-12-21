@@ -21,6 +21,7 @@ tools/*.AppImage
 
 # E11 transient build dirs (source is embedded in complex_benchmark.py; results in results/)
 experiments/complex_runs/
+experiments/ambitious_runs/
 
 # Generated geometry / build outputs
 *.stl
