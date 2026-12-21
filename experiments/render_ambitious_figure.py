@@ -9,7 +9,7 @@ import render_figures as rf
 import ambitious_benchmark as ab
 
 TOOLS, TOOL_SHORT = rf.TOOLS, rf.TOOL_SHORT
-RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json")]
+RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json", "ambitious_benchmark3.json", "ambitious_benchmark4.json")]
 SUM = os.path.join(ROOT, "experiments", "results", "ambitious_summary.json")
 CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4_zahnrad.png",
                        "title": "E16 D4 Getriebe — Zahnrad (N=17, Variante N=19) in allen 7 CAD-Tools",
@@ -22,7 +22,23 @@ CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4
                      "sub": "Faltenfilter: Innenrohr Ø24/Ø20×40, 24 radiale Faltenplatten 15×1,4×40, Endkappen Ø56×4; Variante Höhe 40→50."},
        "D7_kettenrad": {"center": (0, 0, 11.0), "diag": 97.0, "file": "fig_e16_d7_kettenrad.png",
                         "title": "E16 D7 Kettenantrieb — Kettenrad (12 Zähne) in allen 7 CAD-Tools",
-                        "sub": "Vereinfachtes Kettenrad mit 12 groben Zähnen, Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaulöchern; Variante 13 Zähne."}}
+                        "sub": "Vereinfachtes Kettenrad mit 12 groben Zähnen, Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaulöchern; Variante 13 Zähne."},
+       "D8_waermetauscher": {"center": (0, 0, 41.0), "diag": 128.0, "file": "fig_e16_d8_waermetauscher.png",
+                             "title": "E16 D8 Rohrbündel-Wärmetauscher in allen 7 CAD-Tools",
+                             "sub": "2 Rohrplatten Ø60×6, 7 Rohre Ø6 (1 zentral, 6 auf Teilkreis Ø36), 2 Stutzen Ø10/Ø6,4×10; Basis H=60, Variante H=72.",
+                             "row_labels": ("Basis H=60", "Variante H=72")},
+       "D9_flanschkupplung": {"center": (0, 0, 14.0), "diag": 90.0, "file": "fig_e16_d9_kupplung.png",
+                              "title": "E16 D9 Flanschkupplung in allen 7 CAD-Tools",
+                              "sub": "2 Flansche Ø50×8, Nabe Ø24×20, Bohrung Ø10 mit Passfeder-Nut, 4 Schraubenlöcher Ø5 auf Lochkreis Ø36; Basis L=20, Variante L=28.",
+                              "row_labels": ("Basis L=20", "Variante L=28")},
+       "D10_lagerbock": {"center": (0, 0, 26.0), "diag": 114.0, "file": "fig_e16_d10_lagerbock.png",
+                         "title": "E16 D10 Stehlager — Lagerbock in allen 7 CAD-Tools",
+                         "sub": "Grundplatte 80×26×8, Gehäusezylinder Ø36×26 (Achse Y), Bohrung Ø24, 2 Stützwangen, 2 Montagebohrungen Ø7; Basis Achshöhe 30, Variante 34.",
+                         "row_labels": ("Basis Achse z=30", "Variante Achse z=34")},
+       "D11_evolventenzahnrad": {"center": (0, 0, 13.0), "diag": 94.0, "file": "fig_e16_d11_evolventenrad.png",
+                                 "title": "E16 D11 Evolventen-Stirnzahnrad (echte Evolventenflanken, α=20°) in allen 7 CAD-Tools",
+                                 "sub": "Modul 3, N=15, α=20°, Breite 12 — Flanken aus der Evolventengleichung: BSpline (CadQuery/build123d/FreeCAD), natives gear.insert (SolidCraft), Polygon (OpenSCAD), implizites Feld mit inv(α_r) (xyzcadrs); Variante N=17.",
+                                 "row_labels": ("Basis N=15", "Variante N=17")}}
 
 
 def render_fixed(stl, center, diag, size=(360, 270)):
@@ -49,16 +65,16 @@ def main():
     d = ImageDraw.Draw(img)
     d.text((18, 12), cfg["title"], font=rf.FONT(25, True), fill=rf.DARK)
     d.text((18, 50), cfg["sub"], font=rf.FONT(14), fill=(80, 80, 80))
+    rl = cfg.get("row_labels", ("Basis", "Variante"))
     d.text((18, 74), "Rubrik (100): Genauigkeit 40 · Zeit 15 · RAM 10 · Parametrik 15 · LOC 10 · Mesh-Robustheit 10. "
-                     "Obere Zeile Basis (N=17), untere Zeile Variante (N=19).", font=rf.FONT(14), fill=(80, 80, 80))
+                     f"Obere Zeile {rl[0]}, untere Zeile {rl[1]}.", font=rf.FONT(14), fill=(80, 80, 80))
     for j, tool in enumerate(TOOLS):
         cx = LM + j * COLW
         d.text((cx + W/2 - d.textlength(TOOL_SHORT[tool], font=rf.FONT(17, True))/2, TOP - 28),
                TOOL_SHORT[tool], font=rf.FONT(17, True), fill=rf.DARK)
     for i, (variant, label) in enumerate([(False, "Basis"), (True, "Variante")]):
         ry = TOP + i * (CELLH + 12)
-        d.text((10, ry + H/2 - 12), label, font=rf.FONT(18, True), fill=rf.DARK)
-        d.text((10, ry + H/2 + 12), f"N={19 if variant else 17}", font=rf.FONT(14), fill=(90, 90, 90))
+        d.text((10, ry + H/2 - 12), rl[0] if not variant else rl[1], font=rf.FONT(16, True), fill=rf.DARK)
         for j, tool in enumerate(TOOLS):
             cx = LM + j * COLW
             r = recs.get((part, tool))

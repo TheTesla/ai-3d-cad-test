@@ -6,12 +6,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import ambitious_benchmark as ab
 import ambitious_benchmark2 as ab2
+import ambitious_benchmark3 as ab3
+import ambitious_benchmark4 as ab4
 
 TOOLS = ab.TOOLS
 TOOL_SHORT = ab.cb.TOOL_SHORT
-FIGMAP = {"D4_getriebe": "fig_e16_d4_zahnrad.png", "D5_pumpe": "fig_e16_d5_pumpe.png", "D6_filter": "fig_e16_d6_filter.png", "D7_kettenrad": "fig_e16_d7_kettenrad.png"}
-RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json")]
-PARTS_ALL = {**ab.PARTS, **ab2.PARTS}
+FIGMAP = {"D4_getriebe": "fig_e16_d4_zahnrad.png", "D5_pumpe": "fig_e16_d5_pumpe.png", "D6_filter": "fig_e16_d6_filter.png", "D7_kettenrad": "fig_e16_d7_kettenrad.png",
+          "D8_waermetauscher": "fig_e16_d8_waermetauscher.png", "D9_flanschkupplung": "fig_e16_d9_kupplung.png",
+          "D10_lagerbock": "fig_e16_d10_lagerbock.png", "D11_evolventenzahnrad": "fig_e16_d11_evolventenrad.png"}
+RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json", "ambitious_benchmark3.json", "ambitious_benchmark4.json")]
+PARTS_ALL = {**ab.PARTS, **ab2.PARTS, **ab3.PARTS, **ab4.PARTS}
 
 
 def summarize(rec, part_spec):

@@ -74,3 +74,75 @@ Geometrie: Faltenfilter: Innenrohr Ø24/Ø20×40, 24 radiale Faltenplatten 15×1
 
 **[EIGENE ERKENNTNIS]** Sieger: **OpenSCAD** (92.5 P.), vor SolidCraft (91.4 P.). Alle Tools: OpenSCAD, SolidCraft, FreeCAD, build123d, CadQuery, xyzcadrs, xyzcadrs+fuzzy.
 
+## D8 Rohrbündel-Wärmetauscher (Thermische Verfahrenstechnik)
+
+![D8 Rohrbündel-Wärmetauscher (Thermische Verfahrenstechnik)](../publication/figures/fig_e16_d8_waermetauscher.png)
+
+Geometrie: Rohrbündel-Wärmetauscher: 2 Rohrplatten Ø60×6, 7 Rohre Ø6 (1 zentral, 6 auf Teilkreis Ø36), 2 Stutzen Ø10/Ø6,4×10. Bbox [60, 60, 70] mm, Referenzvolumen 43971 mm³ (Variante: Bbox [60, 60, 82], Volumen 46346 mm³).
+
+| Rang | Tool | spec_ok | Probe-Acc | Vol-Fehler | Bbox mm | Zeit s | RSS MB | LOC | Variante | Punkte |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | FreeCAD | ✓ | 1.00 | 0.01% | 0.00 | 0.42 | 98 | 16 | ✓ | **97.8** |
+| 2 | OpenSCAD | ✓ | 1.00 | 0.16% | 0.00 | 4.87 | 76 | 18 | ✓ | **85.2** |
+| 3 | SolidCraft | ✓ | 1.00 | 0.11% | 0.00 | 1.33 | 165 | 17 | ✓ | **83.8** |
+| 4 | build123d | ✓ | 1.00 | 0.04% | 0.02 | 1.72 | 318 | 16 | ✓ | **81.1** |
+| 5 | CadQuery | ✓ | 1.00 | 0.04% | 0.02 | 1.73 | 468 | 16 | ✓ | **80.3** |
+| 6 | xyzcadrs | ✓ | 1.00 | 0.15% | 0.00 | 1.12 | 217 | 34 | ✓ | **78.9** |
+| 7 | xyzcadrs+fuzzy | ✓ | 1.00 | 0.15% | 0.00 | 1.12 | 217 | 35 | ✓ | **78.8** |
+
+**[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (97.8 P.), vor OpenSCAD (85.2 P.). Alle Tools: FreeCAD, OpenSCAD, SolidCraft, build123d, CadQuery, xyzcadrs, xyzcadrs+fuzzy.
+
+## D9 Flanschkupplung (Maschinenelemente/Antriebstechnik)
+
+![D9 Flanschkupplung (Maschinenelemente/Antriebstechnik)](../publication/figures/fig_e16_d9_kupplung.png)
+
+Geometrie: Flanschkupplung: 2 Flansche Ø50×8 (Abstand 4), Nabe Ø24×20, Bohrung Ø10 mit Passfeder-Nut 4×7, 4 Schraubenlöcher Ø5 auf Lochkreis Ø36. Bbox [50, 50, 20] mm, Referenzvolumen 30227 mm³ (Variante: Bbox [50, 50, 28], Volumen 33150 mm³).
+
+| Rang | Tool | spec_ok | Probe-Acc | Vol-Fehler | Bbox mm | Zeit s | RSS MB | LOC | Variante | Punkte |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | FreeCAD | ✓ | 1.00 | 0.77% | 0.00 | 0.43 | 101 | 12 | ✓ | **97.0** |
+| 2 | OpenSCAD | ✓ | 1.00 | 0.62% | 0.00 | 1.83 | 70 | 14 | ✓ | **87.1** |
+| 3 | SolidCraft | ✓ | 1.00 | 0.75% | 0.00 | 0.81 | 153 | 13 | ✓ | **86.8** |
+| 4 | xyzcadrs+fuzzy | ✓ | 1.00 | 0.05% | 0.00 | 0.81 | 176 | 25 | ✓ | **81.8** |
+| 5 | build123d | ✓ | 1.00 | 0.74% | 0.02 | 1.52 | 315 | 12 | ✓ | **81.5** |
+| 6 | xyzcadrs | ✓ | 1.00 | 0.05% | 0.00 | 0.91 | 174 | 24 | ✓ | **81.1** |
+| 7 | CadQuery | ✓ | 1.00 | 0.74% | 0.02 | 1.73 | 468 | 12 | ✓ | **80.3** |
+
+**[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (97.0 P.), vor OpenSCAD (87.1 P.). Alle Tools: FreeCAD, OpenSCAD, SolidCraft, xyzcadrs+fuzzy, build123d, xyzcadrs, CadQuery.
+
+## D10 Stehlager — Lagerbock (Maschinenelemente/Spanntechnik)
+
+![D10 Stehlager — Lagerbock (Maschinenelemente/Spanntechnik)](../publication/figures/fig_e16_d10_lagerbock.png)
+
+Geometrie: Stehlager: Grundplatte 80×26×8, Gehäusezylinder Ø36×26 (Achse Y, z=30), Bohrung Ø24, 2 Stützwangen 8×26×22, 2 Montagebohrungen Ø7. Bbox [80, 26, 48] mm, Referenzvolumen 34459 mm³ (Variante: Bbox [80, 26, 52], Volumen 36123 mm³).
+
+| Rang | Tool | spec_ok | Probe-Acc | Vol-Fehler | Bbox mm | Zeit s | RSS MB | LOC | Variante | Punkte |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | FreeCAD | ✓ | 1.00 | 0.00% | 0.00 | 0.41 | 86 | 10 | ✓ | **96.1** |
+| 2 | OpenSCAD | ✓ | 1.00 | 0.04% | 0.00 | 0.61 | 52 | 12 | ✓ | **93.3** |
+| 3 | SolidCraft | ✓ | 1.00 | 0.01% | 0.00 | 0.41 | 150 | 11 | ✓ | **92.5** |
+| 4 | build123d | ✓ | 1.00 | 0.01% | 0.00 | 1.52 | 309 | 10 | ✓ | **80.7** |
+| 5 | xyzcadrs+fuzzy | ✓ | 1.00 | 0.07% | 0.00 | 0.81 | 174 | 24 | ✓ | **79.7** |
+| 6 | CadQuery | ✓ | 1.00 | 0.01% | 0.00 | 1.72 | 460 | 10 | ✓ | **79.7** |
+| 7 | xyzcadrs | ✓ | 1.00 | 0.07% | 0.00 | 0.91 | 176 | 23 | ✓ | **79.0** |
+
+**[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (96.1 P.), vor OpenSCAD (93.3 P.). Alle Tools: FreeCAD, OpenSCAD, SolidCraft, build123d, xyzcadrs+fuzzy, CadQuery, xyzcadrs.
+
+## D11 Evolventen-Stirnzahnrad (echte Evolventenflanken, α=20°)
+
+![D11 Evolventen-Stirnzahnrad (echte Evolventenflanken, α=20°)](../publication/figures/fig_e16_d11_evolventenrad.png)
+
+Geometrie: Stirnzahnrad aus der Evolventen-Gleichung: Modul 3, N=15, α=20°, Breite 12, Nabe Ø20×26, Bohrung Ø10 mit Passfeder-Nut, 6 Leichtbaulöcher; Flanken über inv(α_r)=tan(α_r)−α_r — je Tool idiomatisch: BSpline (CadQuery/build123d/FreeCAD), natives gear.insert (SolidCraft), Polygon (OpenSCAD), implizites Feld (xyzcadrs). Bbox [50.609824251681346, 50.888597312320044, 26.0] mm, Referenzvolumen 19236 mm³ (Variante: Bbox [56.66492367669425, 56.90768181477435, 26.0], Volumen 24591 mm³).
+
+| Rang | Tool | spec_ok | Probe-Acc | Vol-Fehler | Bbox mm | Zeit s | RSS MB | LOC | Variante | Punkte |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | FreeCAD | ✓ | 1.00 | 0.06% | 0.02 | 1.02 | 126 | 34 | ✓ | **89.3** |
+| 2 | SolidCraft | ✓ | 1.00 | 0.03% | 0.00 | 1.64 | 183 | 13 | ✓ | **88.1** |
+| 3 | xyzcadrs | ✓ | 1.00 | 0.03% | 0.02 | 1.12 | 190 | 41 | ✓ | **85.5** |
+| 4 | xyzcadrs+fuzzy | ✓ | 1.00 | 0.03% | 0.02 | 1.12 | 203 | 42 | ✓ | **85.2** |
+| 5 | OpenSCAD | ✓ | 1.00 | 0.01% | 0.00 | 1.82 | 69 | 282 | ✓ | **83.8** |
+| 6 | build123d | ✓ | 1.00 | 0.04% | 0.02 | 2.03 | 330 | 38 | ✓ | **78.0** |
+| 7 | CadQuery | ✓ | 1.00 | 0.05% | 0.02 | 2.33 | 474 | 36 | ✓ | **76.6** |
+
+**[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (89.3 P.), vor SolidCraft (88.1 P.). Alle Tools: FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzy, OpenSCAD, build123d, CadQuery.
+

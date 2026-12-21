@@ -1,0 +1,3176 @@
+{
+  "generated": "2026-12-21T15:29:59",
+  "records": [
+    {
+      "part": "D10_lagerbock",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.42,
+          "peak_rss_mb": 309.1,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1968,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34454.97752437159,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00010301999271328108,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3346883468834688,
+            "smooth_frac_30": 0.6653116531165312,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 309.1,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1968,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34454.97752437159,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00010301999271328108,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3346883468834688,
+            "smooth_frac_30": 0.6653116531165312,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.421,
+        "peak_rss_mb": 307.6,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1968,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36118.97746403518,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 9.8276002090194e-05,
+          "bbox": [
+            80.0,
+            26.0,
+            52.0
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3346883468834688,
+          "smooth_frac_30": 0.6653116531165312,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.824,
+          "peak_rss_mb": 458.8,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1968,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34454.977468739286,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00010302160718466865,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3346883468834688,
+            "smooth_frac_30": 0.6653116531165312,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 460.5,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1968,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34454.977468739286,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00010302160718466865,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3346883468834688,
+            "smooth_frac_30": 0.6653116531165312,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 459.9,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1968,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36118.977390705935,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 9.827803210449358e-05,
+          "bbox": [
+            80.0,
+            26.0,
+            52.0
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3346883468834688,
+          "smooth_frac_30": 0.6653116531165312,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 80.2,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3548,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34457.427691412646,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 3.191518287470281e-05,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3340849304772642,
+            "smooth_frac_30": 0.6659150695227358,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 85.5,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3548,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34457.427691412646,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 3.191518287470281e-05,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3340849304772642,
+            "smooth_frac_30": 0.6659150695227358,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.406,
+        "peak_rss_mb": 87.2,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3548,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36121.427691412646,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 3.044499603937301e-05,
+          "bbox": [
+            80.0,
+            26.0,
+            52.0
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3340849304772642,
+          "smooth_frac_30": 0.6659150695227358,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.609,
+          "peak_rss_mb": 52.2,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1028,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34444.2295686144,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.0004149298900646213,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3359273670557717,
+            "smooth_frac_30": 0.6640726329442282,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.608,
+          "peak_rss_mb": 52.2,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1028,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34444.2295686144,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.0004149298900646213,
+            "bbox": [
+              80.0,
+              26.0,
+              48.0
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3359273670557717,
+            "smooth_frac_30": 0.6640726329442282,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.608,
+        "peak_rss_mb": 52.2,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1028,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36108.2295686144,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 0.00039581596349391144,
+          "bbox": [
+            80.0,
+            26.0,
+            52.0
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3359273670557717,
+          "smooth_frac_30": 0.6640726329442282,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.41,
+          "peak_rss_mb": 147.2,
+          "guard": "ok",
+          "loc": 11,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 13234,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34456.10843313754,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 7.020057615920479e-05,
+            "bbox": [
+              80.0,
+              26.0,
+              47.99966049194336
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.000339508056640625,
+            "sharp_frac_45": 0.03289506825852602,
+            "smooth_frac_30": 0.9671049317414739,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.409,
+          "peak_rss_mb": 149.6,
+          "guard": "ok",
+          "loc": 11,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 13234,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34456.10843313754,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 7.020057615920479e-05,
+            "bbox": [
+              80.0,
+              26.0,
+              47.99966049194336
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 0.000339508056640625,
+            "sharp_frac_45": 0.03289506825852602,
+            "smooth_frac_30": 0.9671049317414739,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.41,
+        "peak_rss_mb": 147.1,
+        "guard": "ok",
+        "loc": 11,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 12854,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36120.16006268064,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 6.553746663283299e-05,
+          "bbox": [
+            80.0,
+            26.0,
+            51.99995422363281
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 4.57763671875e-05,
+          "sharp_frac_45": 0.032415331155023076,
+          "smooth_frac_30": 0.967584668844977,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 169.1,
+          "guard": "ok",
+          "loc": 23,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 108940,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34435.91058833565,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00065634996504723,
+            "bbox": [
+              80.0,
+              26.0,
+              48.00000002536774
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.01587418150663974,
+            "smooth_frac_30": 0.978171470534239,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.814,
+          "peak_rss_mb": 175.5,
+          "guard": "ok",
+          "loc": 23,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 108940,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34435.91058833565,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00065634996504723,
+            "bbox": [
+              80.0,
+              26.0,
+              48.00000002536774
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.01587418150663974,
+            "smooth_frac_30": 0.978171470534239,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.813,
+        "peak_rss_mb": 175.7,
+        "guard": "ok",
+        "loc": 23,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 113292,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36098.9106750426,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 0.0006537960726338517,
+          "bbox": [
+            80.0,
+            26.0,
+            52.00000002536774
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 2.5367739908688236e-08,
+          "sharp_frac_45": 0.015817533453377115,
+          "smooth_frac_30": 0.9784450799703421,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D10_lagerbock",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D10_lagerbock",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 174.1,
+          "guard": "ok",
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 108940,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34435.91058833565,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00065634996504723,
+            "bbox": [
+              80.0,
+              26.0,
+              48.00000002536774
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.01587418150663974,
+            "smooth_frac_30": 0.978171470534239,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D10_lagerbock",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 174.5,
+          "guard": "ok",
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 108940,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 34435.91058833565,
+            "volume_ref": 34458.52744161754,
+            "volume_err_rel": 0.00065634996504723,
+            "bbox": [
+              80.0,
+              26.0,
+              48.00000002536774
+            ],
+            "bbox_ref": [
+              80,
+              26,
+              48
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.01587418150663974,
+            "smooth_frac_30": 0.978171470534239,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D10_lagerbock",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.813,
+        "peak_rss_mb": 176.2,
+        "guard": "ok",
+        "loc": 24,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D10_lagerbock/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 113292,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 36098.9106750426,
+          "volume_ref": 36122.52744161754,
+          "volume_err_rel": 0.0006537960726338517,
+          "bbox": [
+            80.0,
+            26.0,
+            52.00000002536774
+          ],
+          "bbox_ref": [
+            80,
+            26,
+            52
+          ],
+          "bbox_err_mm": 2.5367739908688236e-08,
+          "sharp_frac_45": 0.015817533453377115,
+          "smooth_frac_30": 0.9784450799703421,
+          "probes_correct": 10,
+          "probes_total": 12,
+          "probe_acc": 0.8333333333333334,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "solid",
+              "note": "Gehäusedeckel"
+            },
+            {
+              "p": [
+                0,
+                0,
+                50
+              ],
+              "want": "void",
+              "note": "über Gehäuse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.827,
+          "peak_rss_mb": 317.6,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6580,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43952.514675964485,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.000414398642097211,
+            "bbox": [
+              60.0,
+              59.98134994506836,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.018650054931640625,
+            "sharp_frac_45": 0.33191489361702126,
+            "smooth_frac_30": 0.6680851063829787,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.622,
+          "peak_rss_mb": 311.3,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6580,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43952.514675964485,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.000414398642097211,
+            "bbox": [
+              60.0,
+              59.98134994506836,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.018650054931640625,
+            "sharp_frac_45": 0.33191489361702126,
+            "smooth_frac_30": 0.6680851063829787,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.232,
+        "peak_rss_mb": 313.1,
+        "guard": "ok",
+        "loc": 16,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 6580,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46326.574465766746,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.00041439953287938317,
+          "bbox": [
+            60.0,
+            59.98134994506836,
+            82.0
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 0.018650054931640625,
+          "sharp_frac_45": 0.33191489361702126,
+          "smooth_frac_30": 0.6680851063829787,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.826,
+          "peak_rss_mb": 466.9,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6580,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43952.514675964485,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.000414398642097211,
+            "bbox": [
+              60.0,
+              59.98134994506836,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.018650054931640625,
+            "sharp_frac_45": 0.33191489361702126,
+            "smooth_frac_30": 0.6680851063829787,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.63,
+          "peak_rss_mb": 468.0,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6580,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43952.514675964485,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.000414398642097211,
+            "bbox": [
+              60.0,
+              59.98134994506836,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.018650054931640625,
+            "sharp_frac_45": 0.33191489361702126,
+            "smooth_frac_30": 0.6680851063829787,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.826,
+        "peak_rss_mb": 467.1,
+        "guard": "ok",
+        "loc": 16,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 6580,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46326.574465766746,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.00041439953287938317,
+          "bbox": [
+            60.0,
+            59.98134994506836,
+            82.0
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 0.018650054931640625,
+          "sharp_frac_45": 0.33191489361702126,
+          "smooth_frac_30": 0.6680851063829787,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 81.0,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 11936,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43965.22001699474,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.00012544871402565645,
+            "bbox": [
+              59.99718,
+              59.99858,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0028199999999998226,
+            "sharp_frac_45": 0.3325513851653262,
+            "smooth_frac_30": 0.6674486148346738,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.439,
+          "peak_rss_mb": 97.5,
+          "guard": "ok",
+          "loc": 16,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 11936,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43965.22001699474,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.00012544871402565645,
+            "bbox": [
+              59.99718,
+              59.99858,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0028199999999998226,
+            "sharp_frac_45": 0.3325513851653262,
+            "smooth_frac_30": 0.6674486148346738,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.408,
+        "peak_rss_mb": 78.6,
+        "guard": "ok",
+        "loc": 16,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 11936,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46339.96618850919,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.000125447168644269,
+          "bbox": [
+            59.99718,
+            59.99858,
+            82.0
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 0.0028199999999998226,
+          "sharp_frac_45": 0.3325513851653262,
+          "smooth_frac_30": 0.6674486148346738,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 4.867,
+          "peak_rss_mb": 73.2,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3356,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43900.14838905376,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0016053336040316106,
+            "bbox": [
+              60.0,
+              60.0,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3305522447357966,
+            "smooth_frac_30": 0.6694477552642034,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 4.865,
+          "peak_rss_mb": 76.3,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3356,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43900.14838905376,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0016053336040316106,
+            "bbox": [
+              60.0,
+              60.0,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3305522447357966,
+            "smooth_frac_30": 0.6694477552642034,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 4.866,
+        "peak_rss_mb": 73.3,
+        "guard": "ok",
+        "loc": 18,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3356,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46271.384089136795,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.001605238838393381,
+          "bbox": [
+            60.0,
+            60.0,
+            82.0
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3305522447357966,
+          "smooth_frac_30": 0.6694477552642034,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.436,
+          "peak_rss_mb": 165.1,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 86608,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43922.53319163979,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0010962495045392087,
+            "bbox": [
+              59.99514961242676,
+              59.9980583190918,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0048503875732421875,
+            "sharp_frac_45": 0.01117679660077591,
+            "smooth_frac_30": 0.9888232033992241,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.229,
+          "peak_rss_mb": 157.6,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 86608,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43922.53319163979,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0010962495045392087,
+            "bbox": [
+              59.99514961242676,
+              59.9980583190918,
+              70.0
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 0.0048503875732421875,
+            "sharp_frac_45": 0.01117679660077591,
+            "smooth_frac_30": 0.9888232033992241,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.428,
+        "peak_rss_mb": 162.0,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 95978,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46283.952880788456,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.0013340428068465986,
+          "bbox": [
+            59.998783111572266,
+            59.998573303222656,
+            82.0
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 0.00142669677734375,
+          "sharp_frac_45": 0.00987726353956115,
+          "smooth_frac_30": 0.9901227364604388,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.218,
+          "peak_rss_mb": 198.9,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 186760,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43903.971936784386,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0015183769580735971,
+            "bbox": [
+              60.0,
+              60.0,
+              70.00000002536774
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.012904262154636968,
+            "smooth_frac_30": 0.9821018062397373,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.016,
+          "peak_rss_mb": 217.0,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 186760,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43903.971936784386,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0015183769580735971,
+            "bbox": [
+              60.0,
+              60.0,
+              70.00000002536774
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.012904262154636968,
+            "smooth_frac_30": 0.9821018062397373,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.219,
+        "peak_rss_mb": 200.6,
+        "guard": "ok",
+        "loc": 34,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 202888,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46269.321198002515,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.0016497497114060298,
+          "bbox": [
+            60.0,
+            60.0,
+            82.00000002536774
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 2.5367739908688236e-08,
+          "sharp_frac_45": 0.011885046593851452,
+          "smooth_frac_30": 0.9835245718491648,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D8_waermetauscher",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D8_waermetauscher",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.219,
+          "peak_rss_mb": 204.2,
+          "guard": "ok",
+          "loc": 35,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 186760,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43903.971936784386,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0015183769580735971,
+            "bbox": [
+              60.0,
+              60.0,
+              70.00000002536774
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.012904262154636968,
+            "smooth_frac_30": 0.9821018062397373,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D8_waermetauscher",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 216.9,
+          "guard": "ok",
+          "loc": 35,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 186760,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 43903.971936784386,
+            "volume_ref": 43970.7360892919,
+            "volume_err_rel": 0.0015183769580735971,
+            "bbox": [
+              60.0,
+              60.0,
+              70.00000002536774
+            ],
+            "bbox_ref": [
+              60,
+              60,
+              70
+            ],
+            "bbox_err_mm": 2.5367739908688236e-08,
+            "sharp_frac_45": 0.012904262154636968,
+            "smooth_frac_30": 0.9821018062397373,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D8_waermetauscher",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.221,
+        "peak_rss_mb": 198.6,
+        "guard": "ok",
+        "loc": 35,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D8_waermetauscher/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 202888,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 46269.321198002515,
+          "volume_ref": 46345.78013540579,
+          "volume_err_rel": 0.0016497497114060298,
+          "bbox": [
+            60.0,
+            60.0,
+            82.00000002536774
+          ],
+          "bbox_ref": [
+            60,
+            60,
+            82
+          ],
+          "bbox_err_mm": 2.5367739908688236e-08,
+          "sharp_frac_45": 0.011885046593851452,
+          "smooth_frac_30": 0.9835245718491648,
+          "probes_correct": 8,
+          "probes_total": 11,
+          "probe_acc": 0.7272727272727273,
+          "failed_probes": [
+            {
+              "p": [
+                25,
+                0,
+                57
+              ],
+              "want": "solid",
+              "note": "Deckel-Rohrplatte"
+            },
+            {
+              "p": [
+                0,
+                22.5,
+                65
+              ],
+              "want": "solid",
+              "note": "Stutzen-Wand"
+            },
+            {
+              "p": [
+                0,
+                0,
+                62
+              ],
+              "want": "void",
+              "note": "über Deckplatte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.42,
+          "peak_rss_mb": 312.6,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6012,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30449.946759503247,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007372017354667095,
+            "bbox": [
+              50.0,
+              49.984458923339844,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.01554107666015625,
+            "sharp_frac_45": 0.33288977600354847,
+            "smooth_frac_30": 0.6671102239964516,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 315.3,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6012,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30449.946759503247,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007372017354667095,
+            "bbox": [
+              50.0,
+              49.984458923339844,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.01554107666015625,
+            "sharp_frac_45": 0.33288977600354847,
+            "smooth_frac_30": 0.6671102239964516,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.826,
+        "peak_rss_mb": 313.8,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3996,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33763.628336823196,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.018525014815340884,
+          "bbox": [
+            50.0,
+            49.984458923339844,
+            28.0
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.01554107666015625,
+          "sharp_frac_45": 0.332665999332666,
+          "smooth_frac_30": 0.667334000667334,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.833,
+          "peak_rss_mb": 467.5,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6012,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30449.946759503244,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007372017354666974,
+            "bbox": [
+              50.0,
+              49.984458923339844,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.01554107666015625,
+            "sharp_frac_45": 0.33288977600354847,
+            "smooth_frac_30": 0.6671102239964516,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.63,
+          "peak_rss_mb": 467.7,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 6012,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30449.946759503244,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007372017354666974,
+            "bbox": [
+              50.0,
+              49.984458923339844,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.01554107666015625,
+            "sharp_frac_45": 0.33288977600354847,
+            "smooth_frac_30": 0.6671102239964516,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.635,
+        "peak_rss_mb": 463.4,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3996,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33763.628336823196,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.018525014815340884,
+          "bbox": [
+            50.0,
+            49.984458923339844,
+            28.0
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.01554107666015625,
+          "sharp_frac_45": 0.332665999332666,
+          "smooth_frac_30": 0.667334000667334,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.434,
+          "peak_rss_mb": 100.9,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 10900,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30458.862012669924,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007666959629564174,
+            "bbox": [
+              49.99765,
+              49.99882,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.002349999999999852,
+            "sharp_frac_45": 0.33308868501529054,
+            "smooth_frac_30": 0.6669113149847095,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.431,
+          "peak_rss_mb": 95.5,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 10900,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30458.862012669924,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.007666959629564174,
+            "bbox": [
+              49.99765,
+              49.99882,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.002349999999999852,
+            "sharp_frac_45": 0.33308868501529054,
+            "smooth_frac_30": 0.6669113149847095,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.41,
+        "peak_rss_mb": 97.8,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 7236,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33773.54704446611,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.018824225899770796,
+          "bbox": [
+            49.99765,
+            49.99882,
+            28.0
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.002349999999999852,
+          "sharp_frac_45": 0.3329648056016215,
+          "smooth_frac_30": 0.6670351943983784,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.826,
+          "peak_rss_mb": 70.5,
+          "guard": "ok",
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3068,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30413.211213549603,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.0061566995963725345,
+            "bbox": [
+              50.0,
+              50.0,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3324641460234681,
+            "smooth_frac_30": 0.6675358539765319,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.825,
+          "peak_rss_mb": 68.2,
+          "guard": "ok",
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3068,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30413.2112135496,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.006156699596372414,
+            "bbox": [
+              50.0,
+              50.0,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3324641460234681,
+            "smooth_frac_30": 0.6675358539765319,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.622,
+        "peak_rss_mb": 61.0,
+        "guard": "ok",
+        "loc": 14,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2044,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33722.770906913436,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.017292495786609317,
+          "bbox": [
+            50.0,
+            50.0,
+            28.0
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33202870189171557,
+          "smooth_frac_30": 0.6679712981082844,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.816,
+          "peak_rss_mb": 152.6,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 35254,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30455.02723775004,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.0075400942206472026,
+            "bbox": [
+              49.996713638305664,
+              49.99980926513672,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0032863616943359375,
+            "sharp_frac_45": 0.035532610956676314,
+            "smooth_frac_30": 0.9644673890433237,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.814,
+          "peak_rss_mb": 152.8,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 35254,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30455.02723775004,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.0075400942206472026,
+            "bbox": [
+              49.996713638305664,
+              49.99980926513672,
+              20.0
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0032863616943359375,
+            "sharp_frac_45": 0.035532610956676314,
+            "smooth_frac_30": 0.9644673890433237,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.609,
+        "peak_rss_mb": 151.1,
+        "guard": "ok",
+        "loc": 13,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 30088,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33770.02438112633,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.018717960047814678,
+          "bbox": [
+            49.9998779296875,
+            50.0,
+            28.0
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.0001220703125,
+          "sharp_frac_45": 0.03170699282105823,
+          "smooth_frac_30": 0.9682930071789417,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 174.5,
+          "guard": "ok",
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 97792,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30212.06228081131,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.000497886953867352,
+            "bbox": [
+              49.99810600280762,
+              49.99810600280762,
+              20.000000012016297
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0018939971923828125,
+            "sharp_frac_45": 0.02063563481675393,
+            "smooth_frac_30": 0.9624850021815009,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 170.8,
+          "guard": "ok",
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 97792,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30212.06228081131,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.000497886953867352,
+            "bbox": [
+              49.99810600280762,
+              49.99810600280762,
+              20.000000012016297
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0018939971923828125,
+            "sharp_frac_45": 0.02063563481675393,
+            "smooth_frac_30": 0.9624850021815009,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.014,
+        "peak_rss_mb": 170.8,
+        "guard": "ok",
+        "loc": 24,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 106328,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33131.34182927579,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.0005487535025298101,
+          "bbox": [
+            49.99888610839844,
+            50.0,
+            27.99999996128082
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.0011138916015625,
+          "sharp_frac_45": 0.018765831515060317,
+          "smooth_frac_30": 0.9680485541594562,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D9_flanschkupplung",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.813,
+          "peak_rss_mb": 175.4,
+          "guard": "ok",
+          "loc": 25,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 97792,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30212.06228081131,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.000497886953867352,
+            "bbox": [
+              49.99810600280762,
+              49.99810600280762,
+              20.000000012016297
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0018939971923828125,
+            "sharp_frac_45": 0.02063563481675393,
+            "smooth_frac_30": 0.9624850021815009,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D9_flanschkupplung",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 175.6,
+          "guard": "ok",
+          "loc": 25,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 97792,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 30212.06228081131,
+            "volume_ref": 30227.111965512027,
+            "volume_err_rel": 0.000497886953867352,
+            "bbox": [
+              49.99810600280762,
+              49.99810600280762,
+              20.000000012016297
+            ],
+            "bbox_ref": [
+              50,
+              50,
+              20
+            ],
+            "bbox_err_mm": 0.0018939971923828125,
+            "sharp_frac_45": 0.02063563481675393,
+            "smooth_frac_30": 0.9624850021815009,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D9_flanschkupplung",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.015,
+        "peak_rss_mb": 171.1,
+        "guard": "ok",
+        "loc": 25,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D9_flanschkupplung/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 106328,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 33131.34182927579,
+          "volume_ref": 33149.532751480394,
+          "volume_err_rel": 0.0005487535025298101,
+          "bbox": [
+            49.99888610839844,
+            50.0,
+            27.99999996128082
+          ],
+          "bbox_ref": [
+            50,
+            50,
+            28
+          ],
+          "bbox_err_mm": 0.0011138916015625,
+          "sharp_frac_45": 0.018765831515060317,
+          "smooth_frac_30": 0.9680485541594562,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                20,
+                0,
+                16
+              ],
+              "want": "solid",
+              "note": "Flansch 2"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

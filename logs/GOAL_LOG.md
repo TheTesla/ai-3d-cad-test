@@ -182,3 +182,23 @@ Alle Markdown-Bildlinks in publication/*.md, docs/*.md und README.md geprüft: k
 
 10 Zyklen 27–36 abgeschlossen: D5 Pumpe, D6 Faltenfilter, D7 Kettenrad in allen 7 Tools; alle 14 Bilder-Links (inkl. fig_e16_d4..d7) valide; Tool-Auswahlmatrix, Nature-Paper, FINDINGS/CONCLUSION/DIALOG/README und HTML aktualisiert; alle Commits gepusht; Arbeitsbaum sauber.
 
+## Goal Checkpoint 37 — 2026-12-21T15:26:11+01:00
+**Phase:** Goal-Zyklus 37: E16 Teil 3 — neue Bauteile D8 Wärmetauscher, D9 Flanschkupplung, D10 Lagerbock definiert
+
+experiments/ambitious_benchmark3.py mit drei neuen anspruchsvollen Werkstücken (Rohrbündel-Wärmetauscher, Flanschkupplung, Stehlager) für alle 7 Tools angelegt: analytische Referenzvolumina (D8 43971/46346 mm³, D9 30227/33150 mm³, D10 34459/36123 mm³), Bbox, 11–12 Solid/Void-Probes, je eine parametrische Variante (H 60→72, L 20→28, Achshöhe 30→34). Nächster Schritt: Builds und Validierung aller 21 Tool×Bauteil-Kombinationen.
+
+## Goal Checkpoint 38 — 2026-12-21T15:37:21+01:00
+**Phase:** Goal-Zyklus 38: E16 D8–D10 in allen 7 Tools gebaut und validiert
+
+D8 Wärmetauscher, D9 Flanschkupplung, D10 Lagerbock: alle 21 Tool×Bauteil-Kombinationen bauen wasserdicht, 1 Körper, alle Probes 100 %, Bbox <0,02 mm, Volumenfehler 0,003–0,17 % (analytic. Referenz); Varianten bestehen (Volumenfehler bis 1,9 %). Zwei anfängliche Probe-Fehler (je 11/12 bei allen Tools) waren Spec-Fehler (Punkt in Flanschscheibe bzw. im Montageloch) und wurden korrigiert. Punktsieger: D8 FreeCAD 97,8, D9 FreeCAD 97,0, D10 FreeCAD 96,1.
+
+## Goal Checkpoint 39 — 2026-12-21T15:37:21+01:00
+**Phase:** Goal-Zyklus 39: D11 Evolventenzahnrad mit echter Evolventengleichung — idiomatische Modellierung je Tool
+
+Auf Anregung: keine Stufenzähne mehr, sondern die Evolventengleichung inv(α_r)=tan(α_r)−α_r, φ(r)=π/(2N)+inv(α)−inv(acos(r_b/r)); jedes Tool reizt seine Kurvenfähigkeit aus: CadQuery Edge.makeSpline, build123d Edge.make_spline, FreeCAD Part.BSplineCurve + ArcOfCircle (pro Flanke, 8 Punkte), SolidCraft natives gear.insert (module/teeth/pressure_angle), OpenSCAD polygon(), xyzcadrs implizites Feld mit derselben inv()-Formel. Befund: eine naive periodische Spline durch alle 270 Polygonpunkte kostete in FreeCAD/build123d 32–45 s und 1,8 GB RAM (OOM-Guard-Kill); die idiomatische Konstruktion mit Flanken-BSplines + echten Bögen braucht 1,0 s/104 MB (FreeCAD) bzw. 2,0 s (build123d).
+
+## Goal Checkpoint 40 — 2026-12-21T15:37:21+01:00
+**Phase:** Goal-Zyklus 40: D11 validiert — alle 7 Tools bestehen, FreeCAD führt
+
+D11 (M=3, N=15, α=20°, Breite 12, Nabe, Bohrung mit Nut, 6 Leichtbaulöcher; Variante N=17): alle 7 Tools wasserdicht, 1 Körper, 100 % Probes, Bbox-Fehler ≤0,024 mm, Volumenfehler ≤0,06 %; alle Varianten bestehen. Punkte: FreeCAD 89,3 vor SolidCraft 88,1, xyzcadrs 85,5, fuzzy 85,2, OpenSCAD 83,8, build123d 78,0, CadQuery 76,6.
+

@@ -1,0 +1,999 @@
+{
+  "generated": "2026-12-21T15:37:04",
+  "records": [
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.03,
+          "peak_rss_mb": 325.1,
+          "guard": "ok",
+          "loc": 38,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7800,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19243.676922346454,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0004090017609015616,
+            "bbox": [
+              50.62882995605469,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.019005704373341814,
+            "sharp_frac_45": 0.2846153846153846,
+            "smooth_frac_30": 0.7153846153846154,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.035,
+          "peak_rss_mb": 330.1,
+          "guard": "ok",
+          "loc": 38,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7800,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19243.676922346454,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0004090017609015616,
+            "bbox": [
+              50.62882995605469,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.019005704373341814,
+            "sharp_frac_45": 0.2846153846153846,
+            "smooth_frac_30": 0.7153846153846154,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.238,
+        "peak_rss_mb": 326.3,
+        "guard": "ok",
+        "loc": 38,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 7808,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24598.702084212666,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.00032623935493024864,
+          "bbox": [
+            56.680864334106445,
+            56.90768051147461,
+            26.0
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 0.015940657412194525,
+          "sharp_frac_45": 0.29439890710382516,
+          "smooth_frac_30": 0.7056010928961749,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.437,
+          "peak_rss_mb": 466.9,
+          "guard": "ok",
+          "loc": 36,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7244,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19226.84854079934,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0004658447901362581,
+            "bbox": [
+              50.626718521118164,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016894269436818377,
+            "sharp_frac_45": 0.2967053193447451,
+            "smooth_frac_30": 0.7032946806552549,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.231,
+          "peak_rss_mb": 473.6,
+          "guard": "ok",
+          "loc": 36,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7244,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19226.84854079934,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0004658447901362581,
+            "bbox": [
+              50.626718521118164,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016894269436818377,
+            "sharp_frac_45": 0.2967053193447451,
+            "smooth_frac_30": 0.7032946806552549,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.235,
+        "peak_rss_mb": 468.8,
+        "guard": "ok",
+        "loc": 36,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 7506,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24575.35348520482,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.000623250425455891,
+          "bbox": [
+            56.680864334106445,
+            56.90768051147461,
+            26.0
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 0.015940657412194525,
+          "sharp_frac_45": 0.29789501731947776,
+          "smooth_frac_30": 0.7021049826805222,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.018,
+          "peak_rss_mb": 103.9,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 12584,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19247.256475622777,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0005950897592797254,
+            "bbox": [
+              50.626720000000006,
+              50.8886,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016895748318660253,
+            "sharp_frac_45": 0.3027124390760754,
+            "smooth_frac_30": 0.6972875609239245,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.02,
+          "peak_rss_mb": 126.1,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 12584,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19247.256475622777,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0005950897592797254,
+            "bbox": [
+              50.626720000000006,
+              50.8886,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016895748318660253,
+            "sharp_frac_45": 0.3027124390760754,
+            "smooth_frac_30": 0.6972875609239245,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.016,
+        "peak_rss_mb": 113.1,
+        "guard": "ok",
+        "loc": 34,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 13024,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24603.0443506299,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.000502821152643001,
+          "bbox": [
+            56.68087,
+            56.90768,
+            26.0
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 0.015946323305747967,
+          "sharp_frac_45": 0.29985667485667483,
+          "smooth_frac_30": 0.7001433251433251,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.825,
+          "peak_rss_mb": 68.7,
+          "guard": "ok",
+          "loc": 282,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3132,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19233.69205551628,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.00011007526884690098,
+            "bbox": [
+              50.6098,
+              50.8886,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 2.4251681345788256e-05,
+            "sharp_frac_45": 0.3444018731375053,
+            "smooth_frac_30": 0.6555981268624946,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.825,
+          "peak_rss_mb": 69.1,
+          "guard": "ok",
+          "loc": 282,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3132,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19233.69205551628,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.00011007526884690098,
+            "bbox": [
+              50.6098,
+              50.8886,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 2.4251681345788256e-05,
+            "sharp_frac_45": 0.3444018731375053,
+            "smooth_frac_30": 0.6555981268624946,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.028,
+        "peak_rss_mb": 73.5,
+        "guard": "ok",
+        "loc": 318,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3276,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24588.56699321493,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 8.591236870858993e-05,
+          "bbox": [
+            56.665,
+            56.9076,
+            26.0
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 8.181477434732187e-05,
+          "sharp_frac_45": 0.34554334554334554,
+          "smooth_frac_30": 0.6544566544566545,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.635,
+          "peak_rss_mb": 182.1,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 41728,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19229.902763794256,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.00030706680868137777,
+            "bbox": [
+              50.60982322692871,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 1.7312653568524183e-06,
+            "sharp_frac_45": 0.0349086145194274,
+            "smooth_frac_30": 0.9650913854805726,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.635,
+          "peak_rss_mb": 182.8,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 41728,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19229.902763794256,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.00030706680868137777,
+            "bbox": [
+              50.60982322692871,
+              50.88859558105469,
+              26.0
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 1.7312653568524183e-06,
+            "sharp_frac_45": 0.0349086145194274,
+            "smooth_frac_30": 0.9650913854805726,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.829,
+        "peak_rss_mb": 191.2,
+        "guard": "ok",
+        "loc": 13,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 38422,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24583.85868729585,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.00027737946065674014,
+          "bbox": [
+            56.6649227142334,
+            56.90768051147461,
+            26.0
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 1.3032997401296598e-06,
+          "sharp_frac_45": 0.03716620686065275,
+          "smooth_frac_30": 0.9628337931393472,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.218,
+          "peak_rss_mb": 190.0,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 134896,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19240.98103620319,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0002688524133351988,
+            "bbox": [
+              50.59327507019043,
+              50.88191223144531,
+              25.9999999458313
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016549181490916,
+            "sharp_frac_45": 0.02386529869924485,
+            "smooth_frac_30": 0.9585458427232831,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.016,
+          "peak_rss_mb": 188.8,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 134896,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19240.98103620319,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0002688524133351988,
+            "bbox": [
+              50.59327507019043,
+              50.88191223144531,
+              25.9999999458313
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016549181490916,
+            "sharp_frac_45": 0.02386529869924485,
+            "smooth_frac_30": 0.9585458427232831,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.219,
+        "peak_rss_mb": 191.4,
+        "guard": "ok",
+        "loc": 41,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 152644,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24602.934281580423,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.0004983451051687324,
+          "bbox": [
+            56.68000411987305,
+            56.883811950683594,
+            25.99999993209839
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 0.023869864090755755,
+          "sharp_frac_45": 0.022025104163937003,
+          "smooth_frac_30": 0.9612693587694243,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D11_evolventenzahnrad",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.218,
+          "peak_rss_mb": 189.7,
+          "guard": "ok",
+          "loc": 42,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 134896,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19240.98103620319,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0002688524133351988,
+            "bbox": [
+              50.59327507019043,
+              50.88191223144531,
+              25.9999999458313
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016549181490916,
+            "sharp_frac_45": 0.02386529869924485,
+            "smooth_frac_30": 0.9585458427232831,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D11_evolventenzahnrad",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.017,
+          "peak_rss_mb": 203.4,
+          "guard": "ok",
+          "loc": 42,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 134896,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 19240.98103620319,
+            "volume_ref": 19235.80944241214,
+            "volume_err_rel": 0.0002688524133351988,
+            "bbox": [
+              50.59327507019043,
+              50.88191223144531,
+              25.9999999458313
+            ],
+            "bbox_ref": [
+              50.609824251681346,
+              50.888597312320044,
+              26.0
+            ],
+            "bbox_err_mm": 0.016549181490916,
+            "sharp_frac_45": 0.02386529869924485,
+            "smooth_frac_30": 0.9585458427232831,
+            "probes_correct": 12,
+            "probes_total": 12,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D11_evolventenzahnrad",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.223,
+        "peak_rss_mb": 194.6,
+        "guard": "ok",
+        "loc": 42,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D11_evolventenzahnrad/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 152644,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 24602.934281580423,
+          "volume_ref": 24590.679636750676,
+          "volume_err_rel": 0.0004983451051687324,
+          "bbox": [
+            56.68000411987305,
+            56.883811950683594,
+            25.99999993209839
+          ],
+          "bbox_ref": [
+            56.66492367669425,
+            56.90768181477435,
+            26.0
+          ],
+          "bbox_err_mm": 0.023869864090755755,
+          "sharp_frac_45": 0.022025104163937003,
+          "smooth_frac_30": 0.9612693587694243,
+          "probes_correct": 11,
+          "probes_total": 12,
+          "probe_acc": 0.9166666666666666,
+          "failed_probes": [
+            {
+              "p": [
+                26,
+                0,
+                6
+              ],
+              "want": "void",
+              "note": "über Zahnkopf"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
