@@ -46,6 +46,10 @@ checks = {
     "references.json": "literature/references.json",
     "GOAL_LOG.md": "logs/GOAL_LOG.md",
     "CRITIC_REVIEW.md": "docs/CRITIC_REVIEW.md",
+    "ambitious_summary.json": "experiments/results/ambitious_summary.json",
+    "n1_slice.json": "experiments/results/n1_slice.json",
+    "SLICER_VALIDATION.md": "docs/SLICER_VALIDATION.md",
+    "ENVIRONMENT.md": "docs/ENVIRONMENT.md",
 }
 ok = []
 for name, rel in checks.items():
@@ -60,5 +64,16 @@ import collections
 exp = collections.Counter(r.get("experiment", "?") for r in rows)
 lines.append(f"Runs in runs.jsonl: {len(rows)}; nach Experiment: {dict(exp)}")
 lines.append(f"Goal-Checkpoints: {len(re.findall(r'^## Goal', open(os.path.join(ROOT, 'logs', 'GOAL_LOG.md')).read(), re.M))}")
+# image links in the publication markdown must resolve
+bad_img = []
+for m in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", pub):
+    rel = m.group(1)
+    if rel.startswith("http"):
+        continue
+    if not os.path.exists(os.path.join(ROOT, "publication", rel)):
+        bad_img.append(rel)
+n_fig = len([f for f in os.listdir(os.path.join(ROOT, "publication", "figures")) if f.endswith(".png")])
+lines.append(f"Bildlinks in PUBLICATION.md: {len(re.findall(r'!\[', pub))} Links, fehlende: {bad_img if bad_img else 'keine'}; PNG-Dateien: {n_fig}.")
+print("image links problems:", bad_img, "figures:", n_fig)
 open(os.path.join(ROOT, "docs", "PUBLICATION_CHECK.md"), "w").write("\n".join(lines) + "\n")
 print("\n".join(lines[-4:]))

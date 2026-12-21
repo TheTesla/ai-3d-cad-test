@@ -262,3 +262,13 @@ PUBLICATION §4.15 beschreibt Methode und Befunde (stützenfrei D4/D5/D7/D11, Br
 
 scripts/build_html.py neu ausgeführt: PUBLICATION.html (87 kB) und NATURE_PAPER.html (26 kB) enthalten N1-Abschnitt und Abb. 18; verify_publication ok (25 arXiv-IDs, 147 Runs, 50 Checkpoints, keine fehlenden/nicht zitierten Quellen), Bildlink-Prüfung zuvor ohne Fehler.
 
+## Goal Checkpoint 53 — 2026-12-21T15:48:57+01:00
+**Phase:** Goal-Zyklus 53: Reproduzierbarkeits-/Umgebungsdokumentation docs/ENVIRONMENT.md erstellt
+
+Versionen erhoben und festgehalten: Host (Linux 7.0.0-43, Shared GPU Pool, 8-GB-Login-Shell, CPU-Jobs über gpu run -g 0), Python 3.12.3, Pakete (numpy 2.5.5, scipy 1.18.1, trimesh 5.2.5, shapely 2.2.0, pillow 13.0.0, numba 0.68.1, cadquery 2.8.0, build123d 0.15.0, solidcraft 0.68.0, xyzcadrs 0.4.1, fuzzyometry 0.0.11), Tools (OpenSCAD 2021.01, FreeCAD 1.1.3 Rev. 20260725), LLM-Endpunkt/Parameter, Reproduktionskommandos und Commit-Stand dokumentiert; Shapely als einzige nachinstallierte Abhängigkeit vermerkt.
+
+## Goal Checkpoint 54 — 2026-12-21T15:48:57+01:00
+**Phase:** Goal-Zyklus 54: verify_publication um neue Artefakte und Bildlink-Prüfung erweitert
+
+verify_publication.py prüft nun zusätzlich ambitious_summary.json, n1_slice.json, SLICER_VALIDATION.md, ENVIRONMENT.md sowie alle 18 Bildlinks in PUBLICATION.md gegen publication/figures (19 PNGs). Lauf: alle Artefakte OK, keine fehlenden Bildlinks, 25 arXiv-IDs ohne Probleme, 147 Runs in runs.jsonl, 52 Goal-Checkpoints.
+
