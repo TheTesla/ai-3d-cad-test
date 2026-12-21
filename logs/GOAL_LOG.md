@@ -122,3 +122,8 @@ spec_ok der 42 Primärzellen unter variierten Volumen-/Bbox-/Probe-Schwellen neu
 
 docs/DIALOG.md um E12-D3, E16-Getriebe, Nature-Manuskript und Sensitivitätsanalysen im Arbeitsstand ergänzt (weiterhin ohne Code/Tool-Logs).
 
+## Goal Checkpoint 25 — 2026-12-21T14:43:35+01:00
+**Phase:** Goal-Zyklus 25: Finaler QA und README-Aktualisierung
+
+README um E16/Sensitivitäts-/Dialog-Artefakte und Kommandos ergänzt; alle neuen Skripte kompilieren; verify_publication ok (37 Quellen, 147 Runs, 26 Goal-Checkpoints danach).
+

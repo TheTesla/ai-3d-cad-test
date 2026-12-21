@@ -14,7 +14,10 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`), Nature-Stil-Manuskript (`NATURE_PAPER.md`/`.html`) und Vergleichsbilder (`figures/`)
 - `docs/VISUAL_ANALYSIS.md` — visuelle Auswertung der STL-Ergebnisse mit Bewertung
 - `docs/COMPLEX_BENCHMARK.md` — E11: komplexe Werkstücke, Punkte je CAD-Tool und Disziplin
-- `docs/COMPLEX_LLM.md` — E12: LLMs auf dem komplexen D1-Lagerbock (alle 7 Tools)
+- `docs/COMPLEX_LLM.md` — E12: LLMs auf komplexen Werkstücken (D1/D3, alle 7 Tools)
+- `docs/AMBITIOUS_PARTS.md` — E16: anspruchsvolle Ingenieurbauteile (Getriebe/Zahnrad) in allen 7 Tools
+- `docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md` — Sensitivitätsanalysen
+- `docs/DIALOG.md` — bereinigtes Dialogprotokoll (ohne Code/Tool-Logs)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
 
@@ -32,6 +35,9 @@ xvfb-run -a .venv/bin/python experiments/render_complex_figures.py  # E11-Bilder
 .venv/bin/python experiments/run_complex_llm.py --stage generate  # E12 Modellaufrufe
 .venv/bin/python experiments/analyze_complex_llm.py                # E12-Tabellen
 xvfb-run -a .venv/bin/python experiments/render_e12_figure.py      # E12-Bild
+.venv/bin/python experiments/ambitious_benchmark.py  # E16 (Session: gpu run -g 0)
+.venv/bin/python experiments/analyze_ambitious.py
+xvfb-run -a .venv/bin/python experiments/render_ambitious_figure.py D4_getriebe
 ```
 Modelle: `http://127.0.0.1:4000/v1` (OpenAI-kompatibel, beliebiger Key), IDs `glm-5.3-flash`,
 `deepseek-v4.1-flash-1214`. Kein GPU nötig; CAD-Builds sind CPU-Jobs.
