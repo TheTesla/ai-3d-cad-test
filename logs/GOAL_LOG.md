@@ -87,3 +87,8 @@ E12: Beide Modelle lösten die komplexe D1-Aufgabe in allen 7 Tools je einmal (S
 
 E12 für D3 erweitert (Kugelketten-Griff): 14 Zellen generiert/gebaut/validiert. Ergebnis: GLM 5/7, DeepSeek 6/7 (zusammen je 12/14 über D1+D3). Fehler: GLM/OpenSCAD syntax, GLM/CadQuery mesh (2 Körper, 11,9% Volumen), GLM/xyzcadrs+fuzzy runtime; sonst ok. Figur fig_e12_llm_d3.png, docs/COMPLEX_LLM.md aktualisiert (D1+D3+Gesamt).
 
+## Goal Checkpoint 18 — 2026-12-21T14:42:19+01:00
+**Phase:** Goal-Zyklus 18: E16 anspruchsvolles Bauteil — Getriebe/Zahnrad (alle 7 Tools)
+
+E16 D4 Stirnzahnrad (vereinfachte Stufenzähne, N=17, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher; Variante N=19) identisch in allen 7 Tools implementiert, je 2 Basis-Builds + Variante validiert (wasserdicht, 1 Körper, Bbox ±1,5, Volumen ±5%, 10 Probes). Alle 7 bestehen Basis und Variante. Punkte: OpenSCAD 90,8 (#1, 2,6 s, 70 MB), FreeCAD 89,3, xyzcadrs 88,0, xyzcadrs+fuzzy 87,9, SolidCraft 85,9, build123d 81,2, CadQuery 81,0. Bugfix SolidCraft circular pattern/combine. Figur fig_e16_d4_zahnrad.png, docs/AMBITIOUS_PARTS.md.
+

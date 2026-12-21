@@ -1,0 +1,929 @@
+{
+  "generated": "2026-12-21T14:40:59",
+  "records": [
+    {
+      "part": "D4_getriebe",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.638,
+          "peak_rss_mb": 70.1,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2672,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17322.31793132832,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0021940901061436834,
+            "bbox": [
+              47.352900000000005,
+              47.5558,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.14709999999999468,
+            "sharp_frac_45": 0.3652694610778443,
+            "smooth_frac_30": 0.6347305389221557,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.637,
+          "peak_rss_mb": 70.2,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2672,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17322.31793132832,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0021940901061436834,
+            "bbox": [
+              47.352900000000005,
+              47.5558,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.14709999999999468,
+            "sharp_frac_45": 0.3652694610778443,
+            "smooth_frac_30": 0.6347305389221557,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.839,
+        "peak_rss_mb": 75.0,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2744,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21479.004529102316,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.0016278912832195492,
+          "bbox": [
+            52.3724,
+            52.552,
+            24.0
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.12760000000000105,
+          "sharp_frac_45": 0.3683187560738581,
+          "smooth_frac_30": 0.6316812439261419,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 3.456,
+          "peak_rss_mb": 465.7,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4684,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17328.769839525503,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.002567369495816364,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.3515513805863934,
+            "smooth_frac_30": 0.6484486194136067,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 3.261,
+          "peak_rss_mb": 475.7,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4684,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17328.769839525503,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.002567369495816364,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.3515513805863934,
+            "smooth_frac_30": 0.6484486194136067,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 3.27,
+        "peak_rss_mb": 462.8,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4764,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21487.471105428296,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.0020227121409687786,
+          "bbox": [
+            52.37241744995117,
+            52.55190658569336,
+            24.0
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.12758255004882812,
+          "sharp_frac_45": 0.3534844668345928,
+          "smooth_frac_30": 0.6465155331654072,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 3.258,
+          "peak_rss_mb": 335.2,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4784,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17329.274206035712,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.002596549951791318,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.3511705685618729,
+            "smooth_frac_30": 0.6488294314381271,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 3.264,
+          "peak_rss_mb": 331.8,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4784,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17329.274206035712,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.002596549951791318,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.3511705685618729,
+            "smooth_frac_30": 0.6488294314381271,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 3.469,
+        "peak_rss_mb": 332.7,
+        "guard": "ok",
+        "loc": 18,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4864,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21488.025865043488,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.0020485821808386823,
+          "bbox": [
+            52.37241744995117,
+            52.55190658569336,
+            24.0
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.12758255004882812,
+          "sharp_frac_45": 0.3530701754385965,
+          "smooth_frac_30": 0.6469298245614035,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.453,
+          "peak_rss_mb": 85.9,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8072,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17329.679957437504,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0026200249658477302,
+            "bbox": [
+              47.35286,
+              47.55572,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.14714000000000027,
+            "sharp_frac_45": 0.34390485629335976,
+            "smooth_frac_30": 0.6560951437066402,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.458,
+          "peak_rss_mb": 86.2,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8072,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17329.679957437504,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0026200249658477302,
+            "bbox": [
+              47.35286,
+              47.55572,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.14714000000000027,
+            "sharp_frac_45": 0.34390485629335976,
+            "smooth_frac_30": 0.6560951437066402,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 3.057,
+        "peak_rss_mb": 99.9,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 8080,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21488.261089002473,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.0020595513520448552,
+          "bbox": [
+            52.372420000000005,
+            52.5519,
+            24.0
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.1275799999999947,
+          "sharp_frac_45": 0.3452145214521452,
+          "smooth_frac_30": 0.6547854785478547,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.626,
+          "peak_rss_mb": 186.4,
+          "guard": "ok",
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 31054,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17332.592192495318,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0027885142393682893,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.04815268027736631,
+            "smooth_frac_30": 0.9518473197226337,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.626,
+          "peak_rss_mb": 185.6,
+          "guard": "ok",
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 31054,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17332.592192495318,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0027885142393682893,
+            "bbox": [
+              47.35285949707031,
+              47.55572509765625,
+              24.0
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.1471405029296875,
+            "sharp_frac_45": 0.04815268027736631,
+            "smooth_frac_30": 0.9518473197226337,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.835,
+        "peak_rss_mb": 190.4,
+        "guard": "ok",
+        "loc": 22,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 29432,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21491.17672472463,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.0021955158496629102,
+          "bbox": [
+            52.37241744995117,
+            52.55190658569336,
+            24.0
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.12758255004882812,
+          "sharp_frac_45": 0.050126846063241824,
+          "smooth_frac_30": 0.9498731539367582,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 185.3,
+          "guard": "ok",
+          "loc": 40,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 80908,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17312.949313301087,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0016520625520612523,
+            "bbox": [
+              47.310630798339844,
+              47.478546142578125,
+              23.999999927330016
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.18936920166015625,
+            "sharp_frac_45": 0.04781562597847761,
+            "smooth_frac_30": 0.9259405744796559,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 173.9,
+          "guard": "ok",
+          "loc": 40,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 80908,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17312.949313301087,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0016520625520612523,
+            "bbox": [
+              47.310630798339844,
+              47.478546142578125,
+              23.999999927330016
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.18936920166015625,
+            "sharp_frac_45": 0.04781562597847761,
+            "smooth_frac_30": 0.9259405744796559,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.014,
+        "peak_rss_mb": 185.7,
+        "guard": "ok",
+        "loc": 40,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 91000,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21477.822779839436,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.001572782908871941,
+          "bbox": [
+            52.326677322387695,
+            52.54963684082031,
+            23.999999927330016
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.1733226776123047,
+          "sharp_frac_45": 0.04690842490842491,
+          "smooth_frac_30": 0.9290989010989011,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D4_getriebe",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D4_getriebe",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 178.8,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 80908,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17312.949313301087,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0016520625520612523,
+            "bbox": [
+              47.310630798339844,
+              47.478546142578125,
+              23.999999927330016
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.18936920166015625,
+            "sharp_frac_45": 0.04781562597847761,
+            "smooth_frac_30": 0.9259405744796559,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D4_getriebe",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 185.5,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 80908,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 17312.949313301087,
+            "volume_ref": 17284.394412557045,
+            "volume_err_rel": 0.0016520625520612523,
+            "bbox": [
+              47.310630798339844,
+              47.478546142578125,
+              23.999999927330016
+            ],
+            "bbox_ref": [
+              47.5,
+              47.5,
+              24
+            ],
+            "bbox_err_mm": 0.18936920166015625,
+            "sharp_frac_45": 0.04781562597847761,
+            "smooth_frac_30": 0.9259405744796559,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D4_getriebe",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.02,
+        "peak_rss_mb": 180.9,
+        "guard": "ok",
+        "loc": 41,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D4_getriebe/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 91000,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21477.822779839436,
+          "volume_ref": 21444.095872355185,
+          "volume_err_rel": 0.001572782908871941,
+          "bbox": [
+            52.326677322387695,
+            52.54963684082031,
+            23.999999927330016
+          ],
+          "bbox_ref": [
+            52.5,
+            52.5,
+            24
+          ],
+          "bbox_err_mm": 0.1733226776123047,
+          "sharp_frac_45": 0.04690842490842491,
+          "smooth_frac_30": 0.9290989010989011,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    }
+  ]
+}

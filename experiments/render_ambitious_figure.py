@@ -1,0 +1,88 @@
+"""Render E16 ambitious workpiece comparison grid (base + variant) from ambitious_benchmark.json."""
+from __future__ import annotations
+import json, os, sys
+from PIL import Image, ImageDraw
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "experiments"))
+import render_figures as rf
+import ambitious_benchmark as ab
+
+TOOLS, TOOL_SHORT = rf.TOOLS, rf.TOOL_SHORT
+RES = os.path.join(ROOT, "experiments", "results", "ambitious_benchmark.json")
+SUM = os.path.join(ROOT, "experiments", "results", "ambitious_summary.json")
+CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4_zahnrad.png",
+                       "title": "E16 D4 Getriebe — Zahnrad (N=17, Variante N=19) in allen 7 CAD-Tools",
+                       "sub": "Vereinfachtes Stirnzahnrad (Stufenzähne, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher); identische Geometrie in jedem Tool, "
+                              "gleiche Kamera auf Soll-Bbox. Validiert: wasserdicht, 1 Körper, Bbox ±1,5 mm, Volumen ±5 %, 10 Probes, Determinismus."}}
+
+
+def render_fixed(stl, center, diag, size=(360, 270)):
+    h = diag / (2 * 3 ** 0.5)
+    cx, cy, cz = center
+    return rf.render_stl(stl, bounds=((cx-h, cx+h), (cy-h, cy+h), (cz-h, cz+h)), size=size)
+
+
+def main():
+    part = sys.argv[1] if len(sys.argv) > 1 else "D4_getriebe"
+    cfg = CFG[part]
+    data = json.load(open(RES))["records"]
+    summ = json.load(open(SUM))["parts"].get(part, [])
+    skey = {s["tool"]: s for s in summ}
+    recs = {(r["part"], r["tool"]): r for r in data}
+    W, H = 360, 270
+    COLW, CELLH, LM, TOP, FOOT = W + 8, H + 66, 150, 150, 62
+    width = LM + 7 * COLW + 10
+    height = TOP + 2 * (CELLH + 12) + FOOT
+    img = Image.new("RGB", (width, height), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.text((18, 12), cfg["title"], font=rf.FONT(25, True), fill=rf.DARK)
+    d.text((18, 50), cfg["sub"], font=rf.FONT(14), fill=(80, 80, 80))
+    d.text((18, 74), "Rubrik (100): Genauigkeit 40 · Zeit 15 · RAM 10 · Parametrik 15 · LOC 10 · Mesh-Robustheit 10. "
+                     "Obere Zeile Basis (N=17), untere Zeile Variante (N=19).", font=rf.FONT(14), fill=(80, 80, 80))
+    for j, tool in enumerate(TOOLS):
+        cx = LM + j * COLW
+        d.text((cx + W/2 - d.textlength(TOOL_SHORT[tool], font=rf.FONT(17, True))/2, TOP - 28),
+               TOOL_SHORT[tool], font=rf.FONT(17, True), fill=rf.DARK)
+    for i, (variant, label) in enumerate([(False, "Basis"), (True, "Variante")]):
+        ry = TOP + i * (CELLH + 12)
+        d.text((10, ry + H/2 - 12), label, font=rf.FONT(18, True), fill=rf.DARK)
+        d.text((10, ry + H/2 + 12), f"N={19 if variant else 17}", font=rf.FONT(14), fill=(90, 90, 90))
+        for j, tool in enumerate(TOOLS):
+            cx = LM + j * COLW
+            r = recs.get((part, tool))
+            if not r:
+                img.paste(rf.placeholder((W, H), "kein Lauf"), (cx, ry)); continue
+            vv = (r["variant"]["val"] if variant else r["base"][0]["val"]) or {}
+            stl = vv.get("stl")
+            if stl and os.path.exists(stl):
+                try: thumb = render_fixed(stl, cfg["center"], cfg["diag"], (W, H))
+                except Exception as e: thumb = rf.placeholder((W, H), f"Render-Fehler: {type(e).__name__}")
+            else: thumb = rf.placeholder((W, H), "kein STL")
+            s = skey.get(tool, {})
+            ok = s.get("spec_ok") if not variant else s.get("variant_ok")
+            col = rf.GREEN if ok else rf.ORANGE
+            img.paste(thumb, (cx, ry))
+            d.rectangle((cx, ry, cx+W-1, ry+H-1), outline=col, width=3)
+            y = ry + H + 4
+            if not variant:
+                status = f"spec_ok ✓ · {s.get('points',0):.1f} P. (Rang {s.get('rank','–')})" if ok else "spec ✗"
+                l1 = (f"Probes {vv.get('probe_acc',0):.2f} · Vol {100*(vv.get('volume_err_rel') or 0):.1f}% · "
+                      f"Bbox {vv.get('bbox_err_mm',0):.2f} mm")
+                l2 = f"Zeit {vv.get('time_s', 0):.0f}? · Nein" if False else f"Zeit {s.get('time_median_s') or 0:.2f} s · RSS {s.get('peak_rss_mb') or 0:.0f} MB · LOC {s.get('loc')}"
+            else:
+                status = "Variante ✓" if ok else "Variante ✗"
+                l1 = f"Probes {vv.get('probe_acc',0):.2f} · Vol {100*(vv.get('volume_err_rel') or 0):.1f}% · Bbox {vv.get('bbox_err_mm',0):.2f} mm"
+                l2 = f"Build {(r['variant'].get('time_s') or 0):.2f} s · RSS {r['variant'].get('peak_rss_mb') or 0:.0f} MB"
+            d.text((cx+4, y), status, font=rf.FONT(14, True), fill=col)
+            d.text((cx+4, y+20), l1, font=rf.FONT(12), fill=rf.DARK)
+            d.text((cx+4, y+36), l2, font=rf.FONT(12), fill=rf.DARK)
+    d.text((18, height - FOOT + 12), "Bewertung: alle sieben Tools bestehen Basis und Variante; Unterschiede in Build-Zeit, RAM, LOC und "
+                                     "Punkten. Details in docs/AMBITIOUS_PARTS.md.", font=rf.FONT(13), fill=(60, 60, 60))
+    out = os.path.join(ROOT, "publication", "figures", cfg["file"])
+    img.save(out, optimize=True)
+    print("wrote", out, img.size)
+
+
+if __name__ == "__main__":
+    main()
