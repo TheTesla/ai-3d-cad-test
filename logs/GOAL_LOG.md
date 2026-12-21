@@ -172,3 +172,13 @@ FINDINGS F17, CONCLUSION-Absatz, DIALOG-Nachtrag und README-Verweis auf TOOL_SEL
 
 Markdown-Dateien aktualisiert (AMBITIOUS_PARTS mit Bild-Links, PUBLICATION Abb. 9–12, README, FINDINGS, CONCLUSION, DIALOG); verify_publication ok; HTML neu gebaut.
 
+## Goal Checkpoint 35 — 2026-12-21T15:07:40+01:00
+**Phase:** Goal-Zyklus 35: Link-/Bild-Konsistenzprüfung
+
+Alle Markdown-Bildlinks in publication/*.md, docs/*.md und README.md geprüft: keine fehlenden Dateien; E16-Bilder D4–D7 vorhanden und eingebunden.
+
+## Goal Checkpoint 36 — 2026-12-21T15:07:40+01:00
+**Phase:** Goal-Zyklus 36: Abschluss 10-Zyklen-Runde (27–36), Gesamtstand
+
+10 Zyklen 27–36 abgeschlossen: D5 Pumpe, D6 Faltenfilter, D7 Kettenrad in allen 7 Tools; alle 14 Bilder-Links (inkl. fig_e16_d4..d7) valide; Tool-Auswahlmatrix, Nature-Paper, FINDINGS/CONCLUSION/DIALOG/README und HTML aktualisiert; alle Commits gepusht; Arbeitsbaum sauber.
+
