@@ -41,7 +41,7 @@ wasserdichte und deterministische Meshes; implizite Verfahren haben ~1,4 % Volum
 Speicherkollaterale; maximaler beobachteter RSS war 468 MB. Unsere Empfehlung ist ein
 verifikationsgetriebener Prozess: präzise Spezifikation mit Probes, semantisch getestete
 Cheatsheets, ausreichendes Token-Budget, 1–3 deterministische Reparaturrunden, unabhängiger
-Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein.
+Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein. In einem zusätzlichen Referenzbenchmark mit drei komplexeren Werkstücken (Lagerbock, Gehäuse mit Kühlrippen, organischer Griff) über **alle sieben** Tools gewinnt FreeCAD die Disziplinen Mechanik und Elektronik, xyzcadrs die Organik (glätteste Oberfläche: xyzcadrs+fuzzyometry).
 
 ---
 
@@ -472,6 +472,54 @@ GLM/OpenSCAD hat 2 Körper und Wanddicke p5 0,96 mm, GLM/CadQuery baut kein STL.
 Doku-Score 8/8. Judge-Mittel: GLM-Entwürfe 3,00/2,80 vs. DeepSeek 4,10/4,05 – mit objektiver
 Qualität konfundiert, kein isolierter Bias-Nachweis. [EIGENE ERKENNTNIS]*
 
+### 4.11 E11 Komplexe Werkstücke: Tool-Stärken je Disziplin
+**[EIGENE ERKENNTNIS]** Um über das triviale Box-mit-Loch aus E7 und die einfachen LLM-Aufgaben
+aus E1 hinauszugehen, habe ich drei komplexere Referenzwerkstücke in **allen sieben** Tools
+(OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzyometry) parametrisch
+implementiert und je zweimal plus einmal als parametrische Variante gebaut: **D1 Lagerbock**
+(Mechanik: Grundplatte, Lagerblock mit Querbohrung Ø20, Rippen, Montagebohrungen), **D2 Gehäuse**
+(Elektronik: Wände/Boden, 4 Bossen mit Sackbohrung, 4 Lüftungsschlitze, Kabelausschnitt,
+4 Kühlrippen) und **D3 Griff** (Organik: Basisscheibe, Stiel und Bogen aus 18 Kugeln/SDF-Blends).
+Bewertung: Exit 0 + STL, wasserdicht, 1 Körper, Bbox ±1,5 mm, Volumen ±5 % (±6 % Organik),
+14 Probes, Determinismus, Varianten-Build; 100-Punkte-Rubrik (Genauigkeit 40, Build-Zeit 15,
+RAM 10, Parametrik 15, LOC 10, Mesh-Robustheit 10). Details in `docs/COMPLEX_BENCHMARK.md`.
+
+| Tool | D1 Mechanik | D2 Gehäuse | D3 Organik | Ø Punkte | Ränge (D1/D2/D3) |
+|---|---|---|---|---|---|
+| FreeCAD | **98,6** | **97,2** | 87,0 | **94,3** | 1 / 1 / 3 |
+| SolidCraft | 81,3 | 86,5 | 84,7 | 84,2 | 3 / 3 / 4 |
+| OpenSCAD | 85,0 | 86,7 | 77,7 | 83,1 | 2 / 2 / 7 |
+| xyzcadrs | 74,7 | 81,7 | **88,9** | 81,8 | 6 / 5 / 1 |
+| build123d | 78,3 | 82,3 | 82,3 | 81,0 | 4 / 4 / 5 |
+| CadQuery | 77,9 | 81,1 | 78,9 | 79,3 | 5 / 6 / 6 |
+| xyzcadrs+fuzzy | 72,9 | 76,5 | 87,2 | 78,9 | 7 / 7 / 2 |
+
+*Tabelle E11: Punkte je Disziplin (alle sieben Tools in jeder Zeile). [EIGENE ERKENNTNIS]*
+
+![E11: 3 Disziplinen × 7 Tools — STL-Vergleich mit Bewertung](figures/fig_e11_complex.png)
+
+*Abbildung 6: E11 — alle 21 Referenzbauten (3 Werkstücke × 7 Tools) mit gleicher Kamera je Werkstück,
+Status und Kennzahlen. [EIGENE ERKENNTNIS]*
+
+![E11: Punkte-Matrix je Disziplin und Tool](figures/fig_e11_scores.png)
+
+*Abbildung 7: E11 — Ergebnis-Matrix; Spalten nach Gesamtmittel sortiert. [EIGENE ERKENNTNIS]*
+
+**[EIGENE ERKENNTNIS] Welches Tool ist für welche Aufgabe am besten?** Alle 21 Kombinationen
+bestehen `spec_ok` – die Unterschiede liegen in Zeit, Speicher, Code-Aufwand, Parametrik und
+Glätte. **Mechanik/Präzision:** FreeCAD (98,6 P.; 0,30 s, exakt) vor OpenSCAD (85,0) und
+SolidCraft (81,3); implizite Tools (xyzcadrs 74,7, fuzzy 72,9) brauchen mehr Code (22–24 LOC vs.
+12–15) und Zeit. **Elektronik/Gehäuse:** FreeCAD (97,2 P.; 0,61 s) vor OpenSCAD (86,7) und
+SolidCraft (86,5); CadQuery/build123d brauchen mehr RAM (321–464 MB). **Organik/Freiform:**
+xyzcadrs (88,9 P.; 0,81 s) vor xyzcadrs+fuzzy (87,2) und FreeCAD (87,0); xyzcadrs+fuzzy liefert
+die glätteste Oberfläche (0,7 % Kantenanteil >45° vs. 0,9–1.8 % B-Rep/xyzcadrs) zum Preis von
++3,3 % Volumen durch die SDF-Blends. **OpenSCAD** ist in D1/D2 stark (zweiter Platz), aber in D3
+mit 66,8 s (vs. 0,8–3,1 s) und 632 MB das langsamste Tool – CSG vieler Kugeln ist teuer.
+**build123d** (4/4/5) und **CadQuery** (5/6/6) sind mittig; **SolidCraft** ist der konsistenteste
+Allrounder (3/3/4). **Glätte/Organik-Spezialist** ist xyzcadrs+fuzzyometry. **Messhinweis:**
+FreeCAD zeigte in D1 nur 4 MB Peak-RSS (Messartefakt; D2/D3 100–188 MB); der Vorsprung bleibt
+auch ohne RAM-Punkte bestehen.
+
 ---
 
 ## 5. Diskussion
@@ -608,6 +656,10 @@ der Tool-Floor-Test (F9) und der OOM-Prozess (F12).
 9. **Menschliche Endprüfung.** Slicer-Prüfung und physischer Drucktest für Geometrie/Stabilität;
    Lizenz- und Sicherheitsprüfung für OSHW; bei sicherheitskritischen Bauteilen zusätzlich
    Ingenieurprüfung.
+10. **Tool-Wahl nach Disziplin.** Für maßhaltige Mechanik- und Elektronikteile sind
+    B-Rep/CSG-Tools (FreeCAD, OpenSCAD, SolidCraft, build123d, CadQuery) klar überlegen; für
+    organische/freiformige Bauteile mit glatten Übergängen sind implizite SDF-Tools (xyzcadrs,
+    xyzcadrs+fuzzyometry) die erste Wahl – mit Abstrichen bei Code-Aufwand und Volumenfehler.
 
 ---
 
@@ -729,8 +781,11 @@ Metriken liegen unter `/home/shelmert/ai-cad-lab`:
   `experiments/microbench.py`, `experiments/verify_refs.py`;
 - `experiments/reference/` (Referenzimplementierungen), `experiments/runs/` (pro Run),
   `experiments/defects/` (E5), `experiments/microbench/` (E7);
-- `publication/figures/*.png` (Vergleichsbilder, erzeugt mit `experiments/render_figures.py`),
-  `docs/VISUAL_ANALYSIS.md` (visuelle Auswertung und Bewertung);
+- `publication/figures/*.png` (Vergleichsbilder, erzeugt mit `experiments/render_figures.py` bzw.
+  `experiments/render_complex_figures.py`), `docs/VISUAL_ANALYSIS.md` (visuelle Auswertung und Bewertung);
+- `experiments/complex_benchmark.py` (E11-Referenzmodelle aller 7 Tools), `experiments/analyze_complex.py`,
+  `experiments/results/complex_benchmark.json`, `experiments/results/complex_summary.json`,
+  `docs/COMPLEX_BENCHMARK.md`;
 - `agents/roles/*.md`, `tools/cheatsheets/*.md`, `literature/references.json`,
   `literature/BIBLIOGRAPHY.bib`, `logs/GOAL_LOG.md`.
 Wiederholung (Beispiele):
@@ -745,6 +800,7 @@ cd ~/ai-cad-lab
 .venv/bin/python experiments/analyze.py
 .venv/bin/python experiments/verify_refs.py
 xvfb-run -a .venv/bin/python experiments/render_figures.py   # Vergleichsbilder (VTK offscreen)
+xvfb-run -a .venv/bin/python experiments/render_complex_figures.py  # E11-Bilder
 ```
 Für Batch-Läufe wurde die Slurm-Session `3001` (`srun --jobid 3001 --overlap`,
 `SLURM_MEM_PER_NODE=17425`) mit 2–3 Workern genutzt; jeder Tool-Lauf lief über den OOM-Guard.

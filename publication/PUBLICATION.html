@@ -49,7 +49,7 @@ wasserdichte und deterministische Meshes; implizite Verfahren haben ~1,4 % Volum
 Speicherkollaterale; maximaler beobachteter RSS war 468 MB. Unsere Empfehlung ist ein
 verifikationsgetriebener Prozess: präzise Spezifikation mit Probes, semantisch getestete
 Cheatsheets, ausreichendes Token-Budget, 1–3 deterministische Reparaturrunden, unabhängiger
-Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein.</p>
+Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein. In einem zusätzlichen Referenzbenchmark mit drei komplexeren Werkstücken (Lagerbock, Gehäuse mit Kühlrippen, organischer Griff) über <strong>alle sieben</strong> Tools gewinnt FreeCAD die Disziplinen Mechanik und Elektronik, xyzcadrs die Organik (glätteste Oberfläche: xyzcadrs+fuzzyometry).</p>
 <hr />
 <h2 id="1-einleitung">1. Einleitung</h2>
 <p><strong>[EIGENE ERKENNTNIS]</strong> Generative KI verspricht, Konstruktion für 3D-Druck und Open Source
@@ -797,6 +797,107 @@ ein belastbares Qualitätsmaß und ersetzen deterministische Metriken nicht.</p>
 GLM/OpenSCAD hat 2 Körper und Wanddicke p5 0,96 mm, GLM/CadQuery baut kein STL. Trotzdem 4×
 Doku-Score 8/8. Judge-Mittel: GLM-Entwürfe 3,00/2,80 vs. DeepSeek 4,10/4,05 – mit objektiver
 Qualität konfundiert, kein isolierter Bias-Nachweis. [EIGENE ERKENNTNIS]</em></p>
+<h3 id="411-e11-komplexe-werkstucke-tool-starken-je-disziplin">4.11 E11 Komplexe Werkstücke: Tool-Stärken je Disziplin</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Um über das triviale Box-mit-Loch aus E7 und die einfachen LLM-Aufgaben
+aus E1 hinauszugehen, habe ich drei komplexere Referenzwerkstücke in <strong>allen sieben</strong> Tools
+(OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzyometry) parametrisch
+implementiert und je zweimal plus einmal als parametrische Variante gebaut: <strong>D1 Lagerbock</strong>
+(Mechanik: Grundplatte, Lagerblock mit Querbohrung Ø20, Rippen, Montagebohrungen), <strong>D2 Gehäuse</strong>
+(Elektronik: Wände/Boden, 4 Bossen mit Sackbohrung, 4 Lüftungsschlitze, Kabelausschnitt,
+4 Kühlrippen) und <strong>D3 Griff</strong> (Organik: Basisscheibe, Stiel und Bogen aus 18 Kugeln/SDF-Blends).
+Bewertung: Exit 0 + STL, wasserdicht, 1 Körper, Bbox ±1,5 mm, Volumen ±5 % (±6 % Organik),
+14 Probes, Determinismus, Varianten-Build; 100-Punkte-Rubrik (Genauigkeit 40, Build-Zeit 15,
+RAM 10, Parametrik 15, LOC 10, Mesh-Robustheit 10). Details in <code>docs/COMPLEX_BENCHMARK.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>D1 Mechanik</th>
+<th>D2 Gehäuse</th>
+<th>D3 Organik</th>
+<th>Ø Punkte</th>
+<th>Ränge (D1/D2/D3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FreeCAD</td>
+<td><strong>98,6</strong></td>
+<td><strong>97,2</strong></td>
+<td>87,0</td>
+<td><strong>94,3</strong></td>
+<td>1 / 1 / 3</td>
+</tr>
+<tr>
+<td>SolidCraft</td>
+<td>81,3</td>
+<td>86,5</td>
+<td>84,7</td>
+<td>84,2</td>
+<td>3 / 3 / 4</td>
+</tr>
+<tr>
+<td>OpenSCAD</td>
+<td>85,0</td>
+<td>86,7</td>
+<td>77,7</td>
+<td>83,1</td>
+<td>2 / 2 / 7</td>
+</tr>
+<tr>
+<td>xyzcadrs</td>
+<td>74,7</td>
+<td>81,7</td>
+<td><strong>88,9</strong></td>
+<td>81,8</td>
+<td>6 / 5 / 1</td>
+</tr>
+<tr>
+<td>build123d</td>
+<td>78,3</td>
+<td>82,3</td>
+<td>82,3</td>
+<td>81,0</td>
+<td>4 / 4 / 5</td>
+</tr>
+<tr>
+<td>CadQuery</td>
+<td>77,9</td>
+<td>81,1</td>
+<td>78,9</td>
+<td>79,3</td>
+<td>5 / 6 / 6</td>
+</tr>
+<tr>
+<td>xyzcadrs+fuzzy</td>
+<td>72,9</td>
+<td>76,5</td>
+<td>87,2</td>
+<td>78,9</td>
+<td>7 / 7 / 2</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabelle E11: Punkte je Disziplin (alle sieben Tools in jeder Zeile). [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E11: 3 Disziplinen × 7 Tools — STL-Vergleich mit Bewertung" src="figures/fig_e11_complex.png" /></p>
+<p><em>Abbildung 6: E11 — alle 21 Referenzbauten (3 Werkstücke × 7 Tools) mit gleicher Kamera je Werkstück,
+Status und Kennzahlen. [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E11: Punkte-Matrix je Disziplin und Tool" src="figures/fig_e11_scores.png" /></p>
+<p><em>Abbildung 7: E11 — Ergebnis-Matrix; Spalten nach Gesamtmittel sortiert. [EIGENE ERKENNTNIS]</em></p>
+<p><strong>[EIGENE ERKENNTNIS] Welches Tool ist für welche Aufgabe am besten?</strong> Alle 21 Kombinationen
+bestehen <code>spec_ok</code> – die Unterschiede liegen in Zeit, Speicher, Code-Aufwand, Parametrik und
+Glätte. <strong>Mechanik/Präzision:</strong> FreeCAD (98,6 P.; 0,30 s, exakt) vor OpenSCAD (85,0) und
+SolidCraft (81,3); implizite Tools (xyzcadrs 74,7, fuzzy 72,9) brauchen mehr Code (22–24 LOC vs.
+12–15) und Zeit. <strong>Elektronik/Gehäuse:</strong> FreeCAD (97,2 P.; 0,61 s) vor OpenSCAD (86,7) und
+SolidCraft (86,5); CadQuery/build123d brauchen mehr RAM (321–464 MB). <strong>Organik/Freiform:</strong>
+xyzcadrs (88,9 P.; 0,81 s) vor xyzcadrs+fuzzy (87,2) und FreeCAD (87,0); xyzcadrs+fuzzy liefert
+die glätteste Oberfläche (0,7 % Kantenanteil &gt;45° vs. 0,9–1.8 % B-Rep/xyzcadrs) zum Preis von
++3,3 % Volumen durch die SDF-Blends. <strong>OpenSCAD</strong> ist in D1/D2 stark (zweiter Platz), aber in D3
+mit 66,8 s (vs. 0,8–3,1 s) und 632 MB das langsamste Tool – CSG vieler Kugeln ist teuer.
+<strong>build123d</strong> (4/4/5) und <strong>CadQuery</strong> (5/6/6) sind mittig; <strong>SolidCraft</strong> ist der konsistenteste
+Allrounder (3/3/4). <strong>Glätte/Organik-Spezialist</strong> ist xyzcadrs+fuzzyometry. <strong>Messhinweis:</strong>
+FreeCAD zeigte in D1 nur 4 MB Peak-RSS (Messartefakt; D2/D3 100–188 MB); der Vorsprung bleibt
+auch ohne RAM-Punkte bestehen.</p>
 <hr />
 <h2 id="5-diskussion">5. Diskussion</h2>
 <h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>
@@ -1009,6 +1110,10 @@ der Tool-Floor-Test (F9) und der OOM-Prozess (F12).</p>
 <li><strong>Menschliche Endprüfung.</strong> Slicer-Prüfung und physischer Drucktest für Geometrie/Stabilität;
    Lizenz- und Sicherheitsprüfung für OSHW; bei sicherheitskritischen Bauteilen zusätzlich
    Ingenieurprüfung.</li>
+<li><strong>Tool-Wahl nach Disziplin.</strong> Für maßhaltige Mechanik- und Elektronikteile sind
+    B-Rep/CSG-Tools (FreeCAD, OpenSCAD, SolidCraft, build123d, CadQuery) klar überlegen; für
+    organische/freiformige Bauteile mit glatten Übergängen sind implizite SDF-Tools (xyzcadrs,
+    xyzcadrs+fuzzyometry) die erste Wahl – mit Abstrichen bei Code-Aufwand und Volumenfehler.</li>
 </ol>
 <hr />
 <h2 id="7-limitationen-und-weitere-experimente">7. Limitationen und weitere Experimente</h2>
@@ -1120,8 +1225,11 @@ Metriken liegen unter <code>/home/shelmert/ai-cad-lab</code>:
   <code>experiments/microbench.py</code>, <code>experiments/verify_refs.py</code>;
 - <code>experiments/reference/</code> (Referenzimplementierungen), <code>experiments/runs/</code> (pro Run),
   <code>experiments/defects/</code> (E5), <code>experiments/microbench/</code> (E7);
-- <code>publication/figures/*.png</code> (Vergleichsbilder, erzeugt mit <code>experiments/render_figures.py</code>),
-  <code>docs/VISUAL_ANALYSIS.md</code> (visuelle Auswertung und Bewertung);
+- <code>publication/figures/*.png</code> (Vergleichsbilder, erzeugt mit <code>experiments/render_figures.py</code> bzw.
+  <code>experiments/render_complex_figures.py</code>), <code>docs/VISUAL_ANALYSIS.md</code> (visuelle Auswertung und Bewertung);
+- <code>experiments/complex_benchmark.py</code> (E11-Referenzmodelle aller 7 Tools), <code>experiments/analyze_complex.py</code>,
+  <code>experiments/results/complex_benchmark.json</code>, <code>experiments/results/complex_summary.json</code>,
+  <code>docs/COMPLEX_BENCHMARK.md</code>;
 - <code>agents/roles/*.md</code>, <code>tools/cheatsheets/*.md</code>, <code>literature/references.json</code>,
   <code>literature/BIBLIOGRAPHY.bib</code>, <code>logs/GOAL_LOG.md</code>.
 Wiederholung (Beispiele):</p>
@@ -1135,6 +1243,7 @@ Wiederholung (Beispiele):</p>
 .venv/bin/python experiments/analyze.py
 .venv/bin/python experiments/verify_refs.py
 xvfb-run -a .venv/bin/python experiments/render_figures.py   # Vergleichsbilder (VTK offscreen)
+xvfb-run -a .venv/bin/python experiments/render_complex_figures.py  # E11-Bilder
 </code></pre>
 <p>Für Batch-Läufe wurde die Slurm-Session <code>3001</code> (<code>srun --jobid 3001 --overlap</code>,
 <code>SLURM_MEM_PER_NODE=17425</code>) mit 2–3 Workern genutzt; jeder Tool-Lauf lief über den OOM-Guard.
