@@ -1,0 +1,171 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 1.829,
+    "peak_rss_mb": 321.2,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T2_gehaeuse_build123d_glm_r1/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T2_gehaeuse_build123d_glm_r1/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 155084,
+    "load_ok": true,
+    "triangles": 3100,
+    "vertices": 1552,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": 2,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 22458.827025150367,
+    "bbox_mm": [
+      66.0,
+      46.0,
+      26.0
+    ],
+    "bbox_err_mm": 0.0,
+    "bbox_ok": true,
+    "volume_ref_mm3": 24005.0,
+    "volume_err_rel": 0.06441045510725402,
+    "volume_ok": true,
+    "probes_total": 33,
+    "probes_correct": 24,
+    "probe_acc": 0.7272727272727273,
+    "failed_probes": [
+      {
+        "p": [
+          0,
+          0,
+          1.25
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Boden"
+      },
+      {
+        "p": [
+          28,
+          18,
+          2.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom/Boden"
+      },
+      {
+        "p": [
+          -9,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Lüftungsschlitz 1"
+      },
+      {
+        "p": [
+          -3,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Lüftungsschlitz 2"
+      },
+      {
+        "p": [
+          3,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Lüftungsschlitz 3"
+      },
+      {
+        "p": [
+          9,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Lüftungsschlitz 4"
+      },
+      {
+        "p": [
+          0,
+          21.75,
+          5.5
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Kabelausschnitt Mitte"
+      },
+      {
+        "p": [
+          -5.5,
+          21.75,
+          3.0
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Kabelausschnitt links unten"
+      },
+      {
+        "p": [
+          5.5,
+          21.75,
+          8.0
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Kabelausschnitt rechts oben"
+      }
+    ],
+    "probe_ok": false,
+    "overhang_frac": 0.15213387876069365,
+    "overhang_area_mm2": 2660.6607109053693,
+    "thickness": {
+      "min": 1.9800000000000002,
+      "p5": 2.379199602265733,
+      "median": 2.4800000000000004,
+      "mean": 6.905713128978434,
+      "n": 250
+    },
+    "min_thickness_mm": 2.379199602265733,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": false,
+    "functional_ok": false,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "spec_probes"
+}

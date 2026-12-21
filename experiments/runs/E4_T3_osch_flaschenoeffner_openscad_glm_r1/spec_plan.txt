@@ -1,0 +1,46 @@
+# Engineering-Checkliste: T3_osch_flaschenoeffner (OpenSCAD)
+
+## 1. Koordinaten & Einheiten
+- Einheiten: mm, Z nach oben, Ursprung (0,0,0) = Mitte der Platte in XY, Unterkante z=0.
+- Körper: x ∈ [-35,35], y ∈ [-16,16], z ∈ [0,6].
+
+## 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---|---|
+| L | 70 | Plattenlänge X |
+| W | 32 | Plattenbreite Y |
+| H | 6 | Plattendicke Z |
+| r_corner | 5 | Eckradius XY |
+| notch_x0 | 19 | Aussparung Start X |
+| notch_y | 16 | Aussparung Breite (y ∈ [-8,8]) |
+| hole_d | 6 | Ringlochdurchmesser |
+| hole_cx | -25 | Ringlochzentrum X |
+| hole_cy | 0 | Ringlochzentrum Y |
+
+## 3. Feature-Liste (Reihenfolge)
+1. **Basisplatte**: 70×32×6, vier vertikale Kanten mit Radius 5 gerundet (Viertelkreis, tangential zu Außenkanten). Umsetzung z. B. 2D-Profil (Quadrat mit `offset(r=-5)` + `offset(r=+5)`) → `linear_extrude(6)`.
+2. **Aussparung (Subtraktion)**: Quader x ∈ [19,35], y ∈ [-8,8], z ∈ [0,6] — volle Dicke, offen zur +X-Seite (bis über x=35 hinaus schneiden, z. B. bis 36, um Koplanarität zu vermeiden).
+3. **Ringloch (Subtraktion)**: Zylinder Ø6, Achse parallel Z, Zentrum (-25, 0), durchgehend z ∈ [0,6] (überstehen lassen, z. B. z ∈ [-1,7]).
+
+Reihenfolge: Basis ∪ nichts, dann beide Subtraktionen. Ergebnis: **ein** zusammenhängender Körper.
+
+## 4. Akzeptanzkriterien
+- Bounding-Box exakt 70 × 32 × 6 mm.
+- Aussparung: Durchbruch über volle Dicke, Öffnung an +X; Restwand zwischen Aussparung und Ringloch: x=19 zu Lochkante x=-22 → 41 mm; zwischen Aussparung und +X-Ecken ausreichend Material prüfen (Eckbogen endet bei x=30, y=±11; Aussparung y=±8 → Wand ≥ 3 mm).
+- Ringloch: Ø6, Position (-25,0), Durchgang.
+- Eckradius 5 an allen vier vertikalen Ecken.
+- Einzelner, geschlossener (wasserdichter) Körper; `F5`-Vorschau fehlerfrei, kein „manifold“-Warnhinweis.
+- Druckbar ohne Stützen: alle Flächen vertikal/horizontal, keine Überhänge >45°.
+
+## 5. Tool-Hinweise (OpenSCAD, allgemein)
+- 2D→3D-Weg für gerundete Ecken nutzen; `hull()` oder `minkowski()` als Alternative.
+- Subtraktionskörper überlappen lassen (nie exakt bündig), um offene Kanten zu vermeiden.
+- `$fn` moderat (z. B. 64) für runde Kanten/Loch.
+- Ausgabe: STL-Export; Doku-Dateien (README.md, LICENSE, BOM.csv) separat im Projektordner.
+
+## 6. Typische Fehlerquellen
+- Aussparung exakt bei x=35 enden lassen → koplanare Fläche, kein sauberer Durchbruch. → Überlappen.
+- Loch exakt auf z=0/6 enden lassen → Sliver-Flächen. → Überlappen.
+- Eckradius als Kugel/Fase statt vertikaler Viertelkreis.
+- Ringloch zu nah an Kante (hier: Lochkante bei x=-28, y=±3; Rand ≥ 3 mm — ok, nicht ändern).
+- Mehrere Körper durch nicht überlappende Primitive; vergessene Doku-Dateien im Paket.

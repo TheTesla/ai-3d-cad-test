@@ -1,0 +1,122 @@
+===FILE: part.py===
+from build123d import *
+
+# --- Parameter (mm) ---
+LENGTH = 70.0              # X
+WIDTH = 32.0               # Y
+THICKNESS = 6.0            # Z
+CORNER_RADIUS = 5.0        # vertikale Außenecken in XY
+
+SLOT_X_MIN = 19.0          # Beginn der Aussparung in +X
+SLOT_X_MAX = 35.0          # Öffnung zur +X-Seite
+SLOT_Y_WIDTH = 16.0        # y in [-8, 8]
+
+RING_HOLE_DIA = 6.0        # Durchgangsloch entlang Z
+RING_HOLE_RADIUS = RING_HOLE_DIA / 2.0
+RING_HOLE_X = -25.0
+RING_HOLE_Y = 0.0
+
+# Zuschnitt-Reserve für saubere Durchgänge/Öffnung
+CUT_EXTRA = 2.0
+SLOT_OVERHANG_X = 4.0
+
+# --- Körper ---
+with BuildPart() as body:
+    # Grundplatte: x [-35,35], y [-16,16], z [0,6]
+    Box(
+        LENGTH,
+        WIDTH,
+        THICKNESS,
+        align=(Align.CENTER, Align.CENTER, Align.MIN),
+    )
+
+    # Vier vertikale Außenecken mit Radius 5 runden
+    fillet(edges().filter_by(Axis.Z), radius=CORNER_RADIUS)
+
+    # Rechteckige Aussparung durch volle Dicke, offen zur +X-Seite
+    # x in [19,35], y in [-8,8]; um SLOT_OVERHANG_X nach außen verlängert,
+    # damit die Öffnung sauber ausgeschnitten wird.
+    slot_cut_width = (SLOT_X_MAX - SLOT_X_MIN) + SLOT_OVERHANG_X
+    slot_center_x = SLOT_X_MIN + slot_cut_width / 2.0
+
+    with Locations((slot_center_x, 0.0, -1.0)):
+        Box(
+            slot_cut_width,
+            SLOT_Y_WIDTH,
+            THICKNESS + 2.0,
+            align=(Align.CENTER, Align.CENTER, Align.MIN),
+            mode=Mode.SUBTRACT,
+        )
+
+    # Schlüsselringloch: Durchmesser 6, Zentrum (-25, 0), entlang Z
+    with Locations((RING_HOLE_X, RING_HOLE_Y, -1.0)):
+        Cylinder(
+            RING_HOLE_RADIUS,
+            THICKNESS + 2.0,
+            align=(Align.CENTER, Align.CENTER, Align.MIN),
+            mode=Mode.SUBTRACT,
+        )
+
+# --- Export ---
+export_stl(body.part, "out.stl")
+===END FILE===
+===FILE: README.md===
+# Open-Source-Flaschenöffner-Schlüsselanhänger (T3_osch_flaschenoeffner)
+
+## Zweck
+Parametrischer, druckbarer Flaschenöffner-Schlüsselanhänger als Open-Source-Hardware.
+Der Körper besteht aus einer 70 × 32 × 6 mm Platte mit gerundeten Außenecken (R5),
+einer offenen Flaschenöffner-Aussparung zur +X-Seite und einem Schlüsselringloch
+(Durchmesser 6 mm) bei x = −25 mm.
+
+## Druckparameter (FDM, 0.4 mm Düse)
+- Material: PETG (alternativ PLA)
+- Düse: 0.4 mm
+- Schichthöhe: 0.20 mm
+- Füllung: 30 %
+- Wände: 3 Perimeter
+- Stützstrukturen: nicht erforderlich
+- Orientierung: flach auf der XY-Ebene, Z = 0 unten; Außenkontur in der Druckebene
+- Empfohlene Betthaftung: optional Brim, je nach Drucker
+
+## Build-Anleitung (CAD → STL)
+Tool: build123d 0.15.0 (headless Python)
+
+Kommando im Projektverzeichnis:
+```bash
+.venv/bin/python part.py
+```
+
+Ergebnis: `out.stl` im aktuellen Arbeitsverzeichnis.
+Das Modell ist ein zusammenhängender, wasserdichter Körper mit den Maßen
+70 × 32 × 6 mm.
+
+## Lizenz
+CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0).
+Siehe Datei `LICENSE` und https://ohwr.org/cern_ohl_s_v2.txt
+
+## Autor
+CAD Engineer / Open-Source-Hardware-Projekt „T3_osch_flaschenoeffner“
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Copyright (c) 2024 CAD Engineer / Open-Source-Hardware-Projekt
+"T3_osch_flaschenoeffner"
+
+This hardware design is licensed under the CERN Open Hardware Licence
+Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0).
+
+Short notice:
+You may redistribute and/or modify this design under the terms of the
+CERN-OHL-S-2.0. The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Unless required by applicable law or agreed to in writing, this design is
+provided "AS IS", without warranties or conditions of any kind.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+Flaschenoeffner-Koerper,1,PETG,"FDM 3D-gedruckt; 0.4 mm Duese, 0.20 mm Schichthoehe, 30 % Fuellung"
+Schluesselring,1,Metall,"Optional; nicht gedruckt, Durchmesser ca. 25 mm"
+===END FILE===

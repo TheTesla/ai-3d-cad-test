@@ -1,0 +1,26 @@
+experiment=E8 jobs=24 workers=2 resume=True
+[1/24] E8_t02_openscad_glm_r1 final=ok spec=True func=True attempts=1 tokens=1571
+[2/24] E8_t02_openscad_glm_r2 final=ok spec=True func=True attempts=1 tokens=1581
+[3/24] E8_t02_openscad_glm_r3 final=ok spec=True func=True attempts=1 tokens=1610
+[4/24] E8_t02_openscad_deepseek_r2 final=ok spec=True func=True attempts=1 tokens=2837
+[5/24] E8_t02_openscad_deepseek_r1 final=ok spec=True func=True attempts=1 tokens=3520
+[6/24] E8_t02_cadquery_glm_r1 final=spec_probes spec=False func=False attempts=1 tokens=1742
+[7/24] E8_t02_openscad_deepseek_r3 final=ok spec=True func=True attempts=1 tokens=3884
+[8/24] E8_t02_cadquery_glm_r2 final=spec_bbox spec=False func=False attempts=1 tokens=1788
+[9/24] E8_t02_cadquery_glm_r3 final=spec_probes spec=False func=False attempts=1 tokens=1855
+[10/24] E8_t02_cadquery_deepseek_r1 final=ok spec=True func=True attempts=1 tokens=3755
+[11/24] E8_t02_cadquery_deepseek_r2 final=ok spec=True func=True attempts=1 tokens=4091
+[12/24] E8_t08_openscad_glm_r1 final=ok spec=True func=True attempts=1 tokens=1725
+[13/24] E8_t02_cadquery_deepseek_r3 final=ok spec=True func=True attempts=1 tokens=5686
+[14/24] E8_t08_openscad_glm_r2 final=ok spec=True func=True attempts=1 tokens=1847
+[15/24] E8_t08_openscad_glm_r3 final=ok spec=True func=True attempts=1 tokens=1793
+[16/24] E8_t08_openscad_deepseek_r1 final=ok spec=True func=True attempts=1 tokens=2584
+[17/24] E8_t08_openscad_deepseek_r2 final=ok spec=True func=True attempts=1 tokens=3440
+[18/24] E8_t08_openscad_deepseek_r3 final=ok spec=True func=True attempts=1 tokens=3356
+[19/24] E8_t08_cadquery_glm_r1 final=spec_probes spec=False func=False attempts=1 tokens=1860
+[20/24] E8_t08_cadquery_glm_r2 final=spec_probes spec=False func=False attempts=1 tokens=1877
+[21/24] E8_t08_cadquery_glm_r3 final=spec_probes spec=False func=False attempts=1 tokens=1764
+[22/24] E8_t08_cadquery_deepseek_r2 final=ok spec=True func=True attempts=1 tokens=5713
+[23/24] E8_t08_cadquery_deepseek_r1 final=ok spec=True func=True attempts=1 tokens=6495
+[24/24] E8_t08_cadquery_deepseek_r3 final=ok spec=True func=True attempts=1 tokens=4913
+EXIT=0

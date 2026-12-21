@@ -1,0 +1,201 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 1.833,
+    "peak_rss_mb": 172.1,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "[   0.0000] running rust implementation xyzcadrs 0.4.1 (replacing xyzcad version 0.7.3)\n[   0.0000] Compiling\n[   1.0860] Searching initial point on surface\n[   1.3366] Walking over entire surface\n[   1.3405] Converting corners into points\n[   1.3419] Converting corners into cubes\n[   1.3424] Converting coordinates into relations\n[   1.3438] Searching all marching cubes edges, cut by surface\n[   1.3438] Approximating exact coordinates of the cuts\n[   1.3460] Material 1\n[   1.3488]   Calculating closed surface: 3322 polygons, 0 repaired\n[   1.3505] wrote out.stl\n                               cubes                        3322\n                           materials                           1\n                         cube points                        6441\n                          cube edges                       16232\n                      surface points                        3320\n                      filtered cubes                        3322\n                            polygons                        3322\n                   repaired polygons                           0\n                   triangles written                        6636\n[   1.3505] Done.\n",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 331884,
+    "load_ok": true,
+    "triangles": 6636,
+    "vertices": 3320,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": 2,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 229.16558348298898,
+    "bbox_mm": [
+      6.946901321411133,
+      7.070908546447754,
+      18.0
+    ],
+    "bbox_err_mm": 59.05309867858887,
+    "bbox_ok": false,
+    "volume_ref_mm3": 24005.0,
+    "volume_err_rel": 0.990453422891773,
+    "volume_ok": false,
+    "probes_total": 33,
+    "probes_correct": 17,
+    "probe_acc": 0.5151515151515151,
+    "failed_probes": [
+      {
+        "p": [
+          0,
+          0,
+          1.25
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Boden"
+      },
+      {
+        "p": [
+          32,
+          0,
+          10
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Seitenwand rechts"
+      },
+      {
+        "p": [
+          -32,
+          0,
+          10
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Seitenwand links"
+      },
+      {
+        "p": [
+          0,
+          22,
+          10
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Rückwand"
+      },
+      {
+        "p": [
+          0,
+          -22,
+          20
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Vorderwand über Schlitzen"
+      },
+      {
+        "p": [
+          28,
+          18,
+          8
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          2.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom/Boden"
+      },
+      {
+        "p": [
+          28,
+          18,
+          9.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom knapp unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          10.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "unter Sackloch"
+      },
+      {
+        "p": [
+          30.8,
+          18,
+          15
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Domwand zwischen Loch und Außen"
+      },
+      {
+        "p": [
+          24.2,
+          18,
+          15
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Domwand innen Richtung Mitte"
+      },
+      {
+        "p": [
+          0,
+          -21.75,
+          13
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Steg zwischen Schlitzen"
+      }
+    ],
+    "probe_ok": false,
+    "overhang_frac": 0.0,
+    "overhang_area_mm2": 0.0,
+    "thickness": {
+      "min": 0.16907614155827294,
+      "p5": 0.5664074601095226,
+      "median": 1.2731716677638687,
+      "mean": 1.7017915902442462,
+      "n": 250
+    },
+    "min_thickness_mm": 0.5664074601095226,
+    "fits_volume": true,
+    "printable": false,
+    "spec_ok": false,
+    "functional_ok": false,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "spec_bbox"
+}

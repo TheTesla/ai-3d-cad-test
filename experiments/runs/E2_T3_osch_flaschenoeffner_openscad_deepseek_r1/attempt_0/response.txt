@@ -1,0 +1,124 @@
+===FILE: part.scad===
+// Open-Source Flaschenöffner-Schlüsselanhänger
+// Einheiten: mm, Z nach oben
+// Ausführen: openscad -o out.stl part.scad
+
+$fn = 64;
+
+// --- Parameter ---
+plate_x     = 70;    // Plattenlänge X
+plate_y     = 32;    // Plattenbreite Y
+plate_z     = 6;     // Plattendicke Z
+corner_r    = 5;     // Eckenradius (vertikale Außenecken)
+
+cutout_x_min = 19;   // Beginn der Aussparung (offen zur +X-Seite)
+cutout_y_half = 8;   // halbe Höhe der Aussparung in Y
+
+hole_d      = 6;     // Durchmesser Schlüsselringloch
+hole_x      = -25;   // Lochzentrum X
+hole_y      = 0;     // Lochzentrum Y
+
+// --- 2D-Grundfläche: abgerundetes Rechteck 70 x 32, Eckenradius 5 ---
+module plate_2d() {
+    hull() {
+        translate([-plate_x/2 + corner_r, -plate_y/2 + corner_r]) circle(r = corner_r);
+        translate([ plate_x/2 - corner_r, -plate_y/2 + corner_r]) circle(r = corner_r);
+        translate([-plate_x/2 + corner_r,  plate_y/2 - corner_r]) circle(r = corner_r);
+        translate([ plate_x/2 - corner_r,  plate_y/2 - corner_r]) circle(r = corner_r);
+    }
+}
+
+// --- Körper mit Ausschnitt und Durchgangsloch ---
+difference() {
+    // Platte, z in [0, plate_z]
+    linear_extrude(height = plate_z)
+        plate_2d();
+
+    // Flaschenöffner-Ausschnitt: x in [19, 35], y in [-8, 8], durch volle Dicke,
+    // offen zur +X-Seite (Rechteck über die Plattenkante hinaus verlängert)
+    translate([cutout_x_min, -cutout_y_half, -1])
+        cube([plate_x/2 - cutout_x_min + 5, 2*cutout_y_half, plate_z + 2]);
+
+    // Schlüsselringloch: Durchmesser 6, Zentrum (-25, 0), durch volle Dicke
+    translate([hole_x, hole_y, -1])
+        cylinder(h = plate_z + 2, d = hole_d);
+}
+===END FILE===
+===FILE: README.md===
+# Open-Source Flaschenöffner-Schlüsselanhänger
+
+**Projekt:** T3_osch_flaschenoeffner
+**Lizenz:** CERN-OHL-S-2.0 (CERN Open Hardware Licence Version 2 – Strongly Reciprocal)
+**Autor:** T3 Open Source Hardware Contributors
+
+## Zweck
+
+Der Flaschenöffner-Schlüsselanhänger ist ein parametrisches Open-Source-Hardware-Bauteil
+für den FDM-3D-Druck. Die flache Platte (70 mm x 32 mm x 6 mm) besitzt an der +X-Seite
+einen offenen rechteckigen Ausschnitt (x = 19..35 mm, y = -8..8 mm) als
+Flaschenöffner-Kante sowie ein Durchgangsloch (Ø 6 mm) bei (x = -25 mm, y = 0) zur
+Aufnahme eines Schlüsselrings. Alle vier vertikalen Außenecken sind mit Radius 5 mm
+gerundet.
+
+## Druckparameter (FDM, 0,4 mm Düse)
+
+| Parameter        | Wert                          |
+|------------------|-------------------------------|
+| Material         | PETG (alternativ PLA)         |
+| Düsendurchmesser | 0,4 mm                        |
+| Schichthöhe      | 0,2 mm                        |
+| Wandlinien       | 3 (≈ 1,2 mm Wandstärke)       |
+| Füllung          | 25 % (Gyroid oder Grid)       |
+| Stützstrukturen  | nicht erforderlich            |
+| Orientierung     | flachliegend, große Fläche auf dem Druckbett (Z = Plattendicke 6 mm) |
+| Betttemperatur   | 80 °C (PETG) / 60 °C (PLA)    |
+
+Die Aussparung ist über die volle Dicke offen und benötigt keine Stützen.
+Für hohe Belastung kann die Füllung auf 40–50 % erhöht werden.
+
+## Build-Anleitung
+
+Voraussetzung: OpenSCAD 2021.01 (headless/CLI).
+
+```bash
+openscad -o out.stl part.scad
+```
+
+Das Kommando erzeugt `out.stl` im aktuellen Arbeitsverzeichnis. Die Datei ist
+wasserdicht und direkt slicbar.
+
+## Lizenz
+
+Dieses Design steht unter der **CERN Open Hardware Licence Version 2 – Strongly Reciprocal**
+(SPDX: `CERN-OHL-S-2.0`). Der vollständige Lizenztext ist unter
+<https://ohwr.org/cernohl> verfügbar; siehe auch die Datei `LICENSE`.
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Open-Source Flaschenöffner-Schlüsselanhänger (T3_osch_flaschenoeffner)
+Copyright (C) 2024 T3 Open Source Hardware Contributors
+
+This hardware design is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+Sie dürfen dieses Design unter den Bedingungen der CERN-OHL-S-2.0 nutzen, ändern,
+weitergeben und kommerziell verwerten. Bei Weitergabe von Änderungen oder
+Kombinationen gelten die stark reziproken Bestimmungen: abgeleitete Werke und
+Kombinationen sind unter derselben Lizenz (CERN-OHL-S-2.0) zu veröffentlichen.
+
+Dieses Programm/Design wird OHNE JEDE GEWÄHRLEISTUNG bereitgestellt, insbesondere
+ohne Gewährleistung der Marktgängigkeit oder Eignung für einen bestimmten Zweck.
+
+Der vollständige Lizenztext ist verfügbar unter:
+https://ohwr.org/cernohl
+(Files: cern_ohl_s_v2.txt / cern_ohl_s_v2.pdf)
+
+Hinweis: Der vollständige Text ist optional; diese Datei nennt die SPDX-Kennung und
+verweist auf die offizielle Quelle.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+flaschenoeffner_body,1,PETG,"Gedrucktes Hauptteil 70x32x6 mm; 0,4 mm Düse, 0,2 mm Schichthöhe, 25 % Füllung, flachliegend drucken"
+keyring,1,Edelstahl,"Optional; Schlüsselring Ø 4-6 mm Draht, ca. 15-20 mm Durchmesser, für Loch Ø 6 mm"
+===END FILE===

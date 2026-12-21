@@ -1,0 +1,22 @@
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Copyright (c) 2024 CAD Engineer (R2)
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+
+You may redistribute and modify this documentation and, at your option,
+this source and make products using it under the terms of the
+CERN Open Hardware Licence Version 2 — Strongly Reciprocal
+(CERN-OHL-S-2.0), available at
+https://ohwr.org/cern_ohl_s_v2.txt .
+
+This documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+
+Source location: https://example.org/tridock (repository of this design)
+
+As per CERN-OHL-S v2 section 4, if You produce products based on this
+source, You must, at your own expense, provide the location of this source
+to recipients of the products and make the source available according to
+the terms of CERN-OHL-S v2.

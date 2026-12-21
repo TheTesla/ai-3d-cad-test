@@ -1,0 +1,53 @@
+# Conclusion
+
+**[EIGENE ERKENNTNIS]** Ein starkes Reasoning-Modell (DeepSeek-V4.1-Flash) erzeugte in unserer
+Studie mit 20/21 bestandenen Zellen zuverlässig maßhaltige, wasserdichte und nach unseren
+FDM-Metriken druckbare CAD-Modelle aus präzisen Spezifikationen – über sieben sehr
+unterschiedliche headless Tools (OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft, xyzcadrs,
+xyzcadrs+fuzzyometry). Das schnellere Modell GLM-5.3-Flash erreichte 10/21; seine Fehler waren
+fast ausschließlich semantisch-geometrisch (Rotation, Zentrierung, Top-Face-Booleans, unendliche
+Zylinder, API-Halluzinationen) und wurden von deterministischen Probes gefunden, nicht von
+Compilern. Die Effektgröße hängt von der Auswertungsregel ab (strenger Erstlauf 14/21 vs. 10/21;
+mit Token-Rescue und korrigiertem Cheatsheet 20/21 vs. 10/21); die Richtung bleibt stabil.
+
+**[EIGENE ERKENNTNIS]** Die Tool-Wahl ist zweitrangig gegenüber Modellfähigkeit und
+Dokumentationsqualität. Mit verifizierten Cheatsheets sind CSG-, B-Rep- und implizite Tools
+nutzbar; ohne Cheatsheet fielen SolidCraft, xyzcadrs und fuzzyometry auf 0/6. Ein eigener
+Semantikfehler im fuzzyometry-Cheatsheet (`max` statt `min` für Union) wirkte wie ein Modellfehler
+und belegt, dass Dokumentation semantisch per Referenz-Probes getestet werden muss. Alle Tools
+liefern im Mikrobenchmark wasserdichte, deterministische Meshes; implizite Verfahren haben
+auflösungsbedingt ~1,4 % Volumenfehler, Legacy-xyzcad ist ~22× langsamer als xyzcadrs und
+erreichte 724 MB Peak-RSS.
+
+**[EIGENE ERKENNTNIS]** Prozessseitig hilft ein deterministischer Reparatur-Loop mit Compiler- und
+Probe-Feedback (30/42→35/42, p=0,0625, also Richtungshinweis ohne Signifikanz auf α=0,05; 5
+Build-Regressionen, 7 erfolglose Zellen). Eine Rollen-Pipeline aus Spec Engineer, CAD Engineer,
+Reviewer und OSH Auditor brachte im selben Zellset keinen Qualitätsgewinn gegenüber Single-Shot
+(10/12) und schnitt schlechter ab als der deutlich billigere Reparatur-Loop (E2 11/12), bei
+Median 14 391 vs. 3 835 Tokens. LLM-Reviews erkannten code-sichtbare Defekte, produzierten ohne
+Metriken aber False Positives auf sauberen Referenzen; Selbstbewertungen waren ohne Evidenz
+überschätzt. Metriken halfen DeepSeek (4/6→6/6), nicht GLM (5/6→4/6 trotz steigender Konfidenz).
+Blinde LLM-Judges urteilten bei GLM-Entwürfen modellabhängig divergierend und sind kein Ersatz
+für deterministische Metriken.
+
+**[EIGENE ERKENNTNIS]** OSHW-Pakete waren mit expliziter Checkliste vollständig (T3: 14/14 mit
+8/8; E9: 4/4 mit 8/8), aber der Doku-Score ist geometrie-blind: In E9 waren nur 2/4 Pakete
+tatsächlich druckbar. OSHW-Qualität braucht daher ein kombiniertes Kriterium aus Geometrie-/
+Druckbarkeitsprüfung, Doku-Compliance, Lizenz und menschlicher Endprüfung (Slicer, physischer
+Druck, Rechtsprüfung).
+
+**[EIGENE ERKENNTNIS]** Der von uns entwickelte OOM-Prozess (Prozessgruppen-Watchdog, RSS-Cap
+3200 MB, `oom_score_adj=800`, Thread-Caps, Batch-Limits, Checkpoints/Resume) verhinderte
+Speicherkollaterale; maximal beobachtet wurden 468 MB RSS, der Guard-Fehlertest tötete einen
+Hog bei 209 MB gegen 150 MB Cap. Reasoning-Modelle brauchen explizite Token-Budgets: 5/21
+DeepSeek-Zellen wurden bei 8192 Tokens im Reasoning abgeschnitten und bestanden nach Erhöhung
+auf 32768 alle; im offenen Brief reichten 32768 nicht, 65536 bestand (50 684 Completion-Tokens,
+47 716 Reasoning).
+
+**[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
+präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
+versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer
+Build-/Mesh-/Probe-Validator → maximal 3 gezielte Reparaturen → OSHW-Checkliste → Slicer- und
+physischer Drucktest sowie menschliche Endprüfung. Rollen sind nützlich für Struktur und
+Compliance, nicht als Ersatz für Verifikation. Größte offene Fragen: physische Druckvalidierung,
+Organik-/Baugruppen-Aufgaben, größere Stichproben und formale Spezifikations-/Metrologieverfahren.

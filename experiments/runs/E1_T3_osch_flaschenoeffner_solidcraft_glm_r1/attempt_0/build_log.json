@@ -1,0 +1,51 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.204,
+    "peak_rss_mb": 6.3,
+    "exit_code": 1,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_solidcraft_glm_r1/attempt_0/part.py\", line 33, in <module>\n    d.cmd.solid.fillet(\n  File \"/home/shelmert/ai-cad-lab/.venv/lib/python3.12/site-packages/solidcraft/_generated/commands.py\", line 15918, in fillet\n    return self._send(\"solid.fillet\", {\"body\": body, \"body_name\": body_name, \"body_names\": body_names, \"corner\": corner, \"distance\": distance, \"distance2\": distance2, \"edge_radii\": edge_radii, \"edges\": edges, \"faces\": faces, \"fit\": fit, \"flip\": flip, \"knots\": knots, \"mid\": mid, \"name\": name, \"overflow\": overflow, \"participants\": participants, \"radii\": radii, \"radius\": radius, \"radius2\": radius2, \"setbacks\": setbacks, \"smooth\": smooth, \"start\": start, \"tangent_chain\": tangent_chain, \"turn\": turn, \"type\": type}, {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shelmert/ai-cad-lab/.venv/lib/python3.12/site-packages/solidcraft/_session.py\", line 66, in _command\n    return self.tool_call(\"execute\", {\"command\": command, \"params\": merged}, {})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shelmert/ai-cad-lab/.venv/lib/python3.12/site-packages/solidcraft/_session.py\", line 60, in tool_call\n    result, notes, images = self._t.call_tool(name, merged)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shelmert/ai-cad-lab/.venv/lib/python3.12/site-packages/solidcraft/_mcp.py\", line 179, in call_tool\n    raise SolidCraftError(f\"{name}: {msg}\")\nsolidcraft._mcp.SolidCraftError: execute: invalid parameters for `solid.fillet`: [35, 16, 0] is where 3 edges meet: give a point along one edge, such as its midpoint\n",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_solidcraft_glm_r1/attempt_0",
+    "out_stl_exists": false
+  },
+  "val": {
+    "stl_exists": false,
+    "load_ok": false,
+    "watertight": false,
+    "spec_ok": false,
+    "printable": false,
+    "functional_ok": false,
+    "probes_total": 17,
+    "probes_correct": 0,
+    "probe_acc": 0.0,
+    "probe_ok": false,
+    "failed_probes": [],
+    "components": null,
+    "osh_det": {
+      "score": 8,
+      "max": 8,
+      "items": {
+        "license": true,
+        "purpose": true,
+        "print_params": true,
+        "bom": true,
+        "source": true,
+        "build_instructions": true,
+        "attribution": true,
+        "oshw_freedoms": true
+      }
+    }
+  },
+  "error_class": "syntax"
+}

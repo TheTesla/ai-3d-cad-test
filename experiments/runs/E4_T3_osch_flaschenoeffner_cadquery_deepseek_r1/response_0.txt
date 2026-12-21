@@ -1,0 +1,168 @@
+===FILE: part.py===
+"""Parametrischer Flaschenöffner-Schlüsselanhänger (CadQuery 2.8.0, headless)."""
+
+import cadquery as cq
+
+# --- Parameter (alle Maße in mm) ---
+L = 70.0            # Plattenlänge in X
+W = 32.0            # Plattenbreite in Y
+T = 6.0             # Plattendicke in Z
+R = 5.0             # Eckradius der vier vertikalen Außenkanten
+
+X_OPEN_MIN = 19.0   # Beginn der Flaschenöffner-Aussparung in X
+X_OPEN_MAX = 35.0   # Ende der Aussparung, offen zur +X-Seite
+Y_OPEN_HALF = 8.0   # halbe Breite der Aussparung in Y
+
+D_RING = 6.0        # Durchmesser des Schlüsselringlochs
+X_RING = -25.0      # X-Zentrum des Schlüsselringlochs
+Y_RING = 0.0        # Y-Zentrum des Schlüsselringlochs
+
+CUT_MARGIN = 1.0    # Überstand für saubere Durchgangsschnitte
+
+
+def build_part():
+    # Grundplatte: zentriert in XY, Unterseite bei z=0
+    body = cq.Workplane("XY").box(L, W, T, centered=(True, True, False))
+
+    # Nur die vier vertikalen Außenecken mit Radius R verrunden
+    body = body.edges("|Z").fillet(R)
+
+    # Rechteckige Durchgangsaussparung, offen zur +X-Seite
+    slot_len = (X_OPEN_MAX - X_OPEN_MIN) + CUT_MARGIN
+    slot = cq.Solid.makeBox(
+        slot_len,
+        2.0 * Y_OPEN_HALF,
+        T + 2.0 * CUT_MARGIN,
+        pnt=cq.Vector(X_OPEN_MIN, -Y_OPEN_HALF, -CUT_MARGIN),
+    )
+    body = body.cut(slot)
+
+    # Durchgangsloch für den Schlüsselring entlang Z
+    ring_hole = cq.Solid.makeCylinder(
+        D_RING / 2.0,
+        T + 2.0 * CUT_MARGIN,
+        pnt=cq.Vector(X_RING, Y_RING, -CUT_MARGIN),
+        dir=cq.Vector(0.0, 0.0, 1.0),
+    )
+    body = body.cut(ring_hole)
+
+    return body
+
+
+def validate(body):
+    shape = body.val()
+    assert shape.isValid(), "Erzeugter Körper ist nicht gültig."
+
+    bb = shape.BoundingBox()
+    tol = 1e-3
+    assert abs(bb.xlen - L) < tol, f"X-Länge falsch: {bb.xlen}"
+    assert abs(bb.ylen - W) < tol, f"Y-Länge falsch: {bb.ylen}"
+    assert abs(bb.zlen - T) < tol, f"Z-Länge falsch: {bb.zlen}"
+
+    assert abs(bb.xmin + L / 2.0) < tol, f"xmin falsch: {bb.xmin}"
+    assert abs(bb.xmax - L / 2.0) < tol, f"xmax falsch: {bb.xmax}"
+    assert abs(bb.ymin + W / 2.0) < tol, f"ymin falsch: {bb.ymin}"
+    assert abs(bb.ymax - W / 2.0) < tol, f"ymax falsch: {bb.ymax}"
+    assert abs(bb.zmin) < tol, f"zmin falsch: {bb.zmin}"
+    assert abs(bb.zmax - T) < tol, f"zmax falsch: {bb.zmax}"
+
+    solids = body.solids().vals()
+    assert len(solids) == 1, f"Erwartet genau 1 Solid, erhalten {len(solids)}"
+
+
+def main():
+    body = build_part()
+    validate(body)
+    cq.exporters.export(body, "out.stl")
+    print("Exportiert: out.stl")
+
+
+if __name__ == "__main__":
+    main()
+===END FILE===
+===FILE: README.md===
+# Flaschenöffner-Schlüsselanhänger (Open Source Hardware)
+
+## Zweck
+
+Parametrisches Open-Source-Hardware-Design eines druckbaren Flaschenöffner-Schlüsselanhängers.
+Der Körper ist eine 70 mm × 32 mm × 6 mm große Platte mit gerundeten vertikalen Außenecken
+(Radius 5 mm), einer offenen rechteckigen Flaschenöffner-Aussparung an der +X-Seite und einem
+durchgängigen Schlüsselringloch (Ø 6 mm) bei x = −25 mm, y = 0 mm.
+
+## Technische Daten
+
+- Außenmaße (Bounding-Box): 70 mm × 32 mm × 6 mm
+- Eckradius der vier vertikalen Außenkanten: 5 mm
+- Flaschenöffner-Aussparung: x = 19 … 35 mm, y = −8 … +8 mm, durchgängig über die volle Z-Dicke, offen zur +X-Seite
+- Schlüsselringloch: Ø 6 mm, Zentrum (−25 mm, 0 mm), Durchgang entlang Z
+- Einheiten: Millimeter, Z nach oben, Unterseite bei z = 0
+- Ergebnis: ein zusammenhängender, geschlossener Volumenkörper
+
+## Druckparameter (FDM, 0,4-mm-Düse)
+
+- Material: PETG (alternativ PLA)
+- Düsendurchmesser: 0,4 mm
+- Schichthöhe: 0,2 mm
+- Füllung (Infill): 30 %
+- Wandlinien/Perimeter: 3
+- Orientierung: flach auf der Unterseite z = 0 liegend, Z nach oben
+- Stützen: nicht erforderlich (keine Überhänge > 45°)
+- Betttemperatur: ca. 80 °C (PETG) bzw. 60 °C (PLA)
+- Drucktemperatur: ca. 230–240 °C (PETG) bzw. 200–210 °C (PLA)
+
+## Build-Anleitung
+
+Tool: CadQuery 2.8.0 (headless Python).
+
+Abhängigkeit installieren (falls nötig):
+
+```bash
+pip install cadquery==2.8.0
+```
+
+Modell erzeugen und als `out.stl` im aktuellen Verzeichnis exportieren:
+
+```bash
+.venv/bin/python part.py
+```
+
+Alternativ mit einer Python-Umgebung, in der CadQuery installiert ist:
+
+```bash
+python part.py
+```
+
+Das Skript prüft vor dem Export Gültigkeit, Bounding-Box (70 × 32 × 6 mm) und dass genau ein
+zusammenhängender Volumenkörper vorliegt. Ausgabe: `out.stl`.
+
+## Lizenz
+
+CERN Open Hardware Licence Version 2 – Strongly Reciprocal (`CERN-OHL-S-2.0`).
+Siehe Datei `LICENSE`.
+
+## Autor
+
+T3_osch_flaschenoeffner – Open-Source-Hardware-Projekt
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Copyright (c) 2025 T3_osch_flaschenoeffner contributors
+
+This hardware design is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+You may redistribute and/or modify this design under the terms of the CERN-OHL-S-2.0.
+The full licence text is available at:
+
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Unless required by applicable law or agreed to in writing, the design is provided
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+body,1,PETG,"Gedruckter Flaschenöffner-Schlüsselanhänger; STL: out.stl; FDM 0,4-mm-Düse, Schichthöhe 0,2 mm"
+keyring,1,Edelstahl,"Optionaler Schlüsselring; nicht Bestandteil der STL-Datei"
+===END FILE===

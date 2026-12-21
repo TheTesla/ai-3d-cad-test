@@ -1,0 +1,14 @@
+E4 jobs 12
+[1/12] E4_T1_rohrhalter_openscad_glm_r1 final=ok spec=True func=True tokens=6125
+[2/12] E4_T1_rohrhalter_openscad_deepseek_r1 final=ok spec=True func=True tokens=32092
+[3/12] E4_T1_rohrhalter_cadquery_glm_r1 final=runtime spec=False func=False tokens=14682
+[4/12] E4_T1_rohrhalter_cadquery_deepseek_r1 final=ok spec=True func=True tokens=13883
+[5/12] E4_T2_gehaeuse_openscad_glm_r1 final=spec_volume spec=False func=False tokens=18990
+[6/12] E4_T2_gehaeuse_openscad_deepseek_r1 final=ok spec=True func=True tokens=14100
+[7/12] E4_T2_gehaeuse_cadquery_glm_r1 final=ok spec=True func=True tokens=7712
+[8/12] E4_T2_gehaeuse_cadquery_deepseek_r1 final=ok spec=True func=True tokens=23057
+[9/12] E4_T3_osch_flaschenoeffner_openscad_glm_r1 final=ok spec=True func=True tokens=17273
+[10/12] E4_T3_osch_flaschenoeffner_openscad_deepseek_r1 final=ok spec=True func=True tokens=11208
+[11/12] E4_T3_osch_flaschenoeffner_cadquery_glm_r1 final=ok spec=True func=True tokens=10344
+[12/12] E4_T3_osch_flaschenoeffner_cadquery_deepseek_r1 final=ok spec=True func=True tokens=20294
+EXIT=0

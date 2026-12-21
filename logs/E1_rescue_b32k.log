@@ -1,0 +1,7 @@
+experiment=E1 jobs=5 workers=2 resume=False
+[1/5] E1_T2_gehaeuse_xyzcadrs_deepseek_r1_b32k final=ok spec=True func=True attempts=1 tokens=6525
+[2/5] E1_T2_gehaeuse_cadquery_deepseek_r1_b32k final=ok spec=True func=True attempts=1 tokens=8578
+[3/5] E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k final=ok spec=True func=True attempts=1 tokens=5613
+[4/5] E1_T3_osch_flaschenoeffner_xyzcadrs_fuzzyometry_deepseek_r1_b32k final=ok spec=True func=True attempts=1 tokens=11847
+[5/5] E1_T2_gehaeuse_xyzcadrs_fuzzyometry_deepseek_r1_b32k final=ok spec=True func=True attempts=1 tokens=19289
+EXIT=0

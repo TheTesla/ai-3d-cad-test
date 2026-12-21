@@ -1,0 +1,1104 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KI-gestützte 3D-Konstruktion — Publikation</title><style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:980px;margin:2rem auto;padding:0 1.2rem;line-height:1.55;color:#1a1a1a;background:#fff}
+h1,h2,h3{font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.25}
+h1{border-bottom:3px solid #333;padding-bottom:.4rem}
+h2{margin-top:2.2rem;border-bottom:1px solid #ccc;padding-bottom:.2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em}
+th,td{border:1px solid #bbb;padding:.35rem .5rem;vertical-align:top}
+th{background:#f2f2f2}
+code,pre{font-family:Menlo,Consolas,monospace;background:#f6f6f6}
+pre{padding:.8rem;overflow-x:auto;border:1px solid #ddd}
+blockquote{border-left:4px solid #999;margin-left:0;padding-left:1rem;color:#444}
+</style></head><body><h1 id="ki-gestutzte-3d-konstruktion-fur-3d-druck-und-open-source-hardware">KI-gestützte 3D-Konstruktion für 3D-Druck und Open Source Hardware</h1>
+<h3 id="eine-experimentelle-vergleichsstudie-mit-zwei-sprachmodellen-sieben-cad-tools-und-deterministischer-verifikation">Eine experimentelle Vergleichsstudie mit zwei Sprachmodellen, sieben CAD-Tools und deterministischer Verifikation</h3>
+<p><strong>Autor:</strong> AI-CAD Research Lab (Versuchsleiter: Hermes-Agent; Probanden: GLM-5.3-Flash, DeepSeek-V4.1-Flash)
+<strong>Datum:</strong> 21. Dezember 2026
+<strong>Lizenz des Berichts:</strong> CC BY 4.0 (empfohlen); Code-Artefakte der Probanden sindExperimentdaten.</p>
+<p><strong>Provenienz-Legende.</strong> Jede Aussage ist einer Quelle zugeordnet:
+<code>[EIGENE ERKENNTNIS]</code> = Messung, Beobachtung oder Entscheidung aus diesem Projekt (Belege in
+<code>experiments/results/</code>, <code>docs/RESULTS.md</code>, <code>docs/FINDINGS.md</code>);
+<code>[RECHERCHE]</code> = Aussage aus geprüfter externer Literatur/Quelle (Schlüssel in
+<code>docs/BIBLIOGRAPHY.md</code>, verifiziert per arXiv-API, OpenAlex und HTTP);
+<code>[ANNAHME]</code> = nicht direkt getestete Arbeitsannahme.</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Wir untersuchen, wie zwei lokale Sprachmodelle (GLM-5.3-Flash,
+DeepSeek-V4.1-Flash) mit sieben headless CAD-Tool-Varianten (OpenSCAD, CadQuery, build123d,
+FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzyometry) drei Konstruktionsaufgaben aus Mechanik,
+Elektronikgehäuse und Open Source Hardware lösen. Alle Ergebnisse werden deterministisch geprüft:
+Build-Exitcode, Wasserfestigkeit, Einzelkörper, Bounding-Box, Volumen, 22–33 Solid/Void-Probes,
+Overhang-Anteil, Wanddicke und ein 8-Punkte-OSHW-Dokumentationsscore. In der Baseline (42 Zellen,
+Single-Shot, verifizierte Cheatsheets, T=0,2) erreicht DeepSeek <strong>20/21</strong> spezifikationskonforme
+und druckbare Bauteile, GLM <strong>10/21</strong> (Sensitivitätsanalyse: unter strenger Erstlauf-Auswertung,
+die 8192-Token-Truncations und den Cheatsheet-v1-Fehler als Fehlschlag zählt, 14/21 vs. 10/21;
+mit korrigiertem Cheatsheet ohne Token-Rescue 17/21 vs. 10/21). OpenSCAD, CadQuery und FreeCAD
+führen bei 5/6, build123d,
+SolidCraft und xyzcadrs bei 4/6, xyzcadrs+fuzzyometry bei 3/6. Ein deterministischer
+Reparatur-Loop (max. 3 Runden) hebt 30/42 auf 35/42 (McNemar p=0,0625), hilft aber nicht bei allen
+Fehlern und kann bei GLM Build-Regressionen auslösen. Ohne Cheatsheet fallen drei unbekanntere
+Tools auf 0/6 (API-/Runtime-/Parse-Fehler); ein eigener, per Probes entdeckter Semantikfehler im
+fuzzyometry-Cheatsheet zeigt, dass Dokumentationsfehler wie Modellfehler wirken. Eine
+Rollen-Pipeline (Spec Engineer → CAD Engineer → Reviewer → OSH Auditor) verbessert die
+Erfolgsquote nicht (10/12 wie Single-Shot), kostet aber 4–6× mehr Tokens. 5/21
+DeepSeek-Erstläufe wurden durch ein zu kleines Reasoning-Token-Budget abgeschnitten; mit 32768
+Tokens bestanden alle 5. Der Tool-Mikrobenchmark zeigt 0,2–1,6 s Build-Zeit (Legacy-xyzcad 18 s),
+wasserdichte und deterministische Meshes; implizite Verfahren haben ~1,4 % Volumenfehler bei
+0,5 mm Auflösung. Ein eigener OOM-Watchdog (Prozessgruppe, RSS-Cap, <code>oom_score_adj</code>) verhindert
+Speicherkollaterale; maximaler beobachteter RSS war 468 MB. Unsere Empfehlung ist ein
+verifikationsgetriebener Prozess: präzise Spezifikation mit Probes, semantisch getestete
+Cheatsheets, ausreichendes Token-Budget, 1–3 deterministische Reparaturrunden, unabhängiger
+Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein.</p>
+<hr />
+<h2 id="1-einleitung">1. Einleitung</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Generative KI verspricht, Konstruktion für 3D-Druck und Open Source
+Hardware zu demokratisieren: Ein Prompt soll zu parametrischem CAD-Code werden, der ohne GUI
+ausführbar ist und ein druckbares STL liefert. In der Praxis ist die Kette fragil: Modellwahl,
+Tool-API, Koordinatensystem, Booleans, Mesh-Qualität, Druckbarkeit und OSHW-Dokumentation sind
+unterschiedliche Fehlerquellen. Diese Arbeit untersucht nicht „ob KI CAD kann“, sondern <strong>unter
+welchen Bedingungen</strong> ein KI-gestützter Konstruktionsprozess reproduzierbar brauchbare, druckbare
+und offene Hardware-Designs erzeugt.</p>
+<p><strong>[RECHERCHE]</strong> Die Forschung zu LLM und CAD hat sich schnell von tokenisierten CAD-Sequenzen zu
+ausführbarem CAD-Code entwickelt: Text-to-CadQuery erzeugt CadQuery-Python [xie2025texttocadquery],
+CAD-Recode rekonstruiert CAD-Code aus Punktwolken [rukhovich2024cadrecode], CAD-Coder stellt ein
+offenes Vision-Language-Modell bereit [doris2025cadcoder], und Text2CAD/Text2CAD-Bench
+systematisieren text-zu-parametrisches CAD [khan2024text2cad; wang2026text2cadbench]. Die Survey
+von Zhang et al. beschreibt das Feld als schnell wachsend, aber noch ohne umfassende Übersicht
+[zhang2025llmcadsurvey].</p>
+<p><strong>[RECHERCHE]</strong> Mehrere Arbeiten betonen, dass <strong>Verifikation und Feedback</strong> kritisch sind:
+CADCodeVerify führt iterative Verifikation für CAD-Code ein [alrashedy2024cadcodeverify];
+CAD-Assistant nutzt einen VLLM als Planer mit FreeCAD-Python-Werkzeugen und passt Aktionen an die
+Geometrie an [mallis2024cadassistant]; IterCAD formuliert CAD-Generierung als Programmreparatur
+[wu2026itercad]; ReliCAD fordert die Nutzung deterministischer CAD-Kernel-Fähigkeiten gegen die
+Probabilistik der Generierung [zheng2026relicad]. Self-Refine und Self-Debugging zeigen analoge
+Effekte für allgemeinen Code [madaan2023selfrefine; chen2023selfdebug].</p>
+<p><strong>[RECHERCHE]</strong> Für Open Source Hardware (OSHW) ist Geometrie allein nicht genug: Die
+OSHW-Definition verlangt frei studierbare, änderbare, herstellbare und verbreitbare Designs samt
+Dokumentation und Quellen [oshwa_definition]; Standardisierungsarbeiten adressieren Lizenzierung,
+Dokumentationsformate und Auffindbarkeit [bonvoisin2020standardisation]; die CERN Open Hardware
+Licence v2 ist eine etablierte Lizenzfamilie [cern_ohl_v2]. Für Druckbarkeit existieren
+Charakterisierungen, die geometrische und fertigungsbezogene Kriterien verbinden
+[fudos2020printability]. Programmierbares CAD hat trotz Abstraktionsstärke eigene
+Nutzbarkeitshürden, wie Interviews mit OpenSCAD-Nutzern zeigen [gonzalez2024openscad;
+gonzalez2024parametric; gonzalez2024bidirectional].</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Aus dieser Gemengelage ergeben sich für uns drei Leitfragen:
+(F1) Wie stark unterscheiden sich die zwei Modelle und die sieben Tools bei identischen,
+maßhaltigen Aufgaben? (F2) Welche Prozesselemente – Cheatsheets, deterministisches Feedback,
+Rollen, OSHW-Checklisten – verbessern messbar das Ergebnis, und zu welchem Preis? (F3) Wie
+zuverlässig sind Modell-Selbstbewertungen und Review-Rollen, und welche Infrastruktur (z. B.
+OOM-Schutz, Token-Budget) macht solche Experimente reproduzierbar?</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Beiträge dieser Arbeit: (a) ein offener, deterministischer Benchmark aus
+3 Aufgaben mit 72 Probes und analytischen Referenzwerten; (b) eine matched-pairs-Matrix aus 2
+Modellen × 7 Tool-Varianten × 3 Aufgaben (42 Zellen) plus 5 Token-Budget-Rescues und 3
+Cheatsheet-v2-Reruns; (c) kontrollierte Tests von Reparatur-Loop, Cheatsheet-Ablation,
+Rollen-Pipeline, Reviewer-Audit, Selbstbewertungs-Kalibrierung, Tool-Mikrobenchmark,
+Reproduzierbarkeit und offenem Brief; (d) ein dokumentierter OOM-Prozess mit getestetem Guard;
+(e) ein vollständig API-verifiziertes Literaturverzeichnis und strikte Trennung eigener versus
+recherchierter Aussagen.</p>
+<hr />
+<h2 id="2-strategie-und-kritische-prufung-der-vorgehensweise">2. Strategie und kritische Prüfung der Vorgehensweise</h2>
+<h3 id="21-ausgangsvorschlag-und-kritik">2.1 Ausgangsvorschlag und Kritik</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der Ausgangsvorschlag (zwei Modelle, Rollen, Markdown-Dateien, Tool-
+Vergleich, Literatur, Reflexion, <code>AGENTS.md</code> nur einmal schreiben) ist tragfähig, hat aber zehn
+methodische Schwachstellen, die in <code>docs/CRITIQUE.md</code> dokumentiert sind: (K1) Einmal-Prompt statt
+Konstruktionsprozess; (K2) Modell-Selbstauskunft als „Erfolg“; (K3) unfaire Tool-Vergleiche ohne
+API-Referenz; (K4) Konfundierung Aufgabe × Tool × Modell; (K5) OSHW ist mehr als ein STL;
+(K6) Rollen ohne Artefaktgrenzen sind Theater; (K7) metrikarme Bewertung; (K8)
+Literatur-Halluzination; (K9) Einzellauf-Fragilität; (K10) Vermischung von Recherche und
+eigenen Befunden.</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Darauf antworteten zwölf Gegenvorschläge (C1–C12), die jeweils als
+prüfbare Änderung getestet wurden (Tabelle 1). Alle in dieser Arbeit berichteten Ergebnisse sind
+die Resultate dieser Tests; verworfene Vorschläge bleiben als negative Ergebnisse sichtbar.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Gegenvorschlag</th>
+<th>Test</th>
+<th>Ergebnis (eigene Daten)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Ausführung im Loop statt One-Shot</td>
+<td>E2</td>
+<td>30/42→35/42, p=0,0625; 7 Zellen erfolglos</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Deterministischer Validator (Probes/Metriken)</td>
+<td>alle E</td>
+<td>deckt 11/12 E1-Fehler auf, die kein Build-Fehler sind</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Cheatsheets + Ablation</td>
+<td>E1/E3</td>
+<td>ohne Doku 0/6; mit Doku deutlich besser; eigener Doku-Fehler per Probes gefunden</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Faire Matrix statt Prosa</td>
+<td>E1</td>
+<td>42 Zellen, identische Specs/Budgets/Parser</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>OSHW-Paket-Score</td>
+<td>T3/E1</td>
+<td>14/14 Läufe 8/8 bei expliziter Checkliste</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Rollen-Pipeline mit Artefakten</td>
+<td>E4</td>
+<td>kein Qualitätsgewinn (10/12), 4–6× Tokens</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Selbstbewertungs-Kalibrierung</td>
+<td>E6</td>
+<td>Überschätzung ohne Evidenz; Metriken verbessern Kalibrierung</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Tool-Mikrobenchmark unabhängig vom Modell</td>
+<td>E7</td>
+<td>0,2–18 s Build, alle wasserdicht, implizit ~1,4 % Volumenfehler</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Repeats/Temperatur</td>
+<td>E8</td>
+<td>Binärerfolg stabil in Teilmenge, Probe-Genauigkeit variiert</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Provenienz- und Konventionsregeln</td>
+<td>Doku</td>
+<td><code>[EIGENE ERKENNTNIS]</code>/<code>[RECHERCHE]</code>/<code>[ANNAHME]</code>, Run-IDs, Sentinel-Format</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Goal-Reflexion</td>
+<td><code>scripts/goal</code></td>
+<td>12+ Checkpoints; Entscheidungen dokumentiert</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Offener Brief</td>
+<td>E9</td>
+<td>siehe Ergebnisse; Kreativität vs. Compliance</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabelle 1: Gegenvorschläge und Testergebnisse. [EIGENE ERKENNTNIS]</em></p>
+<h3 id="22-arbeitszyklus-und-dokumentationsstruktur">2.2 Arbeitszyklus und Dokumentationsstruktur</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der Versuchsleiter folgte einem 7-Schritt-Zyklus: Kritik → Gegenvorschlag
+→ Test → Entscheidung → Datensammlung → Goal-Reflexion → Publikation (<code>docs/STRATEGY.md</code>). Der
+Projektzustand liegt in KI-typischen Markdown-Dateien: <code>README.md</code>, eingefrorene <code>AGENTS.md</code>
+(nur Verweise, kein weiterer Schreibzugriff), <code>docs/STRATEGY.md</code>, <code>docs/CRITIQUE.md</code>,
+<code>docs/EXPERIMENT_PLAN.md</code>, <code>docs/ROLES.md</code>, <code>docs/METRICS.md</code>, <code>docs/HYPOTHESES.md</code>,
+<code>docs/TOOLS.md</code>, <code>docs/OOM_PROCESS.md</code>, <code>docs/LITERATURE_REVIEW.md</code>, <code>docs/BIBLIOGRAPHY.md</code>,
+<code>docs/RESULTS.md</code>, <code>docs/FINDINGS.md</code>, <code>docs/CRITIC_REVIEW.md</code> und <code>logs/GOAL_LOG.md</code>.
+<strong>[EIGENE ERKENNTNIS]</strong> Hermes’ <code>/goal</code> ist nur in der interaktiven TUI verfügbar; deshalb wurde
+die Funktion durch <code>scripts/goal "Phase" "Reflexion"</code> ersetzt, das nummerierte, zeitgestempelte
+Checkpoints schreibt. Die Reflexionen enthielten echte Strategieänderungen (z. B. Token-Budget-
+Erhöhung, Cheatsheet-Korrektur, OOM-Guard, Reduktion des E6-Stichprobenumfangs).</p>
+<h3 id="23-rollen">2.3 Rollen</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Neun Rollen sind in <code>docs/ROLES.md</code> und <code>agents/roles/*.md</code> definiert:
+Versuchsleiter (R0, kein LLM), Spec Engineer (R1), CAD Engineer/Proband (R2), deterministischer
+Build-Verifier (R3, Code), Printability Reviewer (R4), OSH Auditor (R5), Adversarial Critic (R6),
+Literature Verifier (R7, API-Skript), blinder Judge (R8), Repair Engineer (R9). R1/R2/R4/R5/R8/R9
+wurden in E4/E5/E6/E9 tatsächlich mit getrennten Ein-/Ausgaben aufgerufen; R3 ist der Validator;
+R6 begutachtete Protokoll und Ergebnisse (<code>docs/CRITIC_REVIEW.md</code>); R7 erzeugte das verifizierte
+Literaturverzeichnis.</p>
+<hr />
+<h2 id="3-methoden">3. Methoden</h2>
+<h3 id="31-modelle-und-api">3.1 Modelle und API</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Beide Modelle wurden über die lokale OpenAI-kompatible Schnittstelle
+<code>http://127.0.0.1:4000/v1</code> angesprochen: <code>glm-5.3-flash</code> und <code>deepseek-v4.1-flash-1214</code>.
+Default: Temperatur 0,2, <code>max_tokens</code> nach dem in F4 beschriebenen Artefakt 32768, Timeout 300 s,
+bis zu 3 Transport-Retries. Der API-Endpunkt war auch aus der Slurm-Session erreichbar. Alle
+Prompts, Antworten, Dateien, Logs und Metriken sind pro Run in <code>experiments/runs/&lt;run_id&gt;/</code>
+gespeichert; aggregierte Datensätze in <code>experiments/results/runs.jsonl</code>.
+<strong>[ANNAHME]</strong> Die beiden Modelle sind Stellvertreter für „kleines schnelles Modell“ (GLM) und
+„Reasoning-Modell“ (DeepSeek); eine Verallgemeinerung auf andere Modellfamilien ist nicht belegt.</p>
+<h3 id="32-aufgaben-t1t3">3.2 Aufgaben (T1–T3)</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die drei Aufgaben stammen aus unterschiedlichen Bereichen und sind so
+gewählt, dass Maße, Positionen und Durchgänge deterministisch per Probes prüfbar sind
+(<code>experiments/tasks.json</code>):
+- <strong>T1_rohrhalter (Mechanik):</strong> Grundplatte 40×30×4 mm, Klemmring Außenradius 15/Innenradius 10,
+  Länge 16 entlang Y, Achse bei z=18 (1 mm Überlappung mit der Platte), zwei M4-Durchgangslöcher
+  d=4,5 bei x=±15; 22 Probes, Soll-Bbox 40×30×33, Soll-Volumen 10 840 mm³.
+- <strong>T2_gehaeuse (Elektronik):</strong> Außen 66×46×26 mm, Wand/Boden 2,5 mm, nach oben offen, vier
+  Schraubdome (d=8, Höhe 18 ab Boden, Sackloch d=3,2×10 mm), vier Lüftungsschlitze 2×10 mm in der
+  Vorderwand, Kabelausschnitt 12×6 mm in der Rückwand; 33 Probes, Soll-Volumen 24 005 mm³.
+- <strong>T3_osch_flaschenoeffner (OSHW):</strong> Platte 70×32×6 mm mit Eckenradius 5, Öffnungsausschnitt
+  16×16 mm offen zur +X-Seite, Schlüsselringloch d=6; zusätzlich vollständiges OSHW-Paket
+  (<code>README.md</code>, <code>LICENSE</code> mit SPDX CERN-OHL-S-2.0, <code>BOM.csv</code>); 17 Probes, Soll-Volumen 11 606 mm³.
+<strong>[EIGENE ERKENNTNIS]</strong> Jede Aufgabe spezifiziert Koordinaten, Einheiten, Einzelkörper,
+Wasserfestigkeit und Bauraum. Die Soll-Volumina wurden aus eigenen Referenzimplementierungen
+bestätigt (Abweichung der Referenzen &lt; 0,3 %). Die Probes liegen mindestens 0,5 mm von
+Soll-Grenzen entfernt, um Meshing-Toleranzen nicht als Fehler zu werten.</p>
+<h3 id="33-tools-und-cheatsheets">3.3 Tools und Cheatsheets</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Im Vollmatrix (E1/E2) liefen sieben Tool-Varianten: OpenSCAD 2021.01,
+CadQuery 2.8.0, build123d 0.15.0, FreeCAD 1.1.3 (<code>freecadcmd</code>), SolidCraft 0.68.0 (headless
+Python-Client), xyzcadrs 0.4.1 und xyzcadrs+fuzzyometry 0.0.11. xyzcad 0.7.3 (Legacy) lief nur im
+Mikrobenchmark (E7). Jedes Tool erhielt ein <strong>verifiziertes Cheatsheet</strong> (<code>tools/cheatsheets/</code>)
+mit funktionierendem Minimalbeispiel, Aufrufkonvention, API-Eigenheiten und Speicherhinweisen.
+<strong>[EIGENE ERKENNTNIS]</strong> Die Cheatsheets wurden nicht nur syntaktisch getestet (Smoke), sondern
+durch Referenzimplementierungen mit denselben Probes validiert. Trotzdem enthielt das
+fuzzyometry-Cheatsheet zunächst einen Semantikfehler (<code>max</code> statt <code>min</code> für Union), der per
+Probes entdeckt und in v2 korrigiert wurde (F6).</p>
+<h3 id="34-deterministische-metriken">3.4 Deterministische Metriken</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Jeder Lauf wird in <code>experiments/validate.py</code> geprüft:
+<code>build_ok</code> (Exit 0 + STL), <code>load_ok</code>, <code>watertight</code> (trimesh <code>is_watertight</code> +
+<code>is_winding_consistent</code>), <code>components</code> (Soll 1), <code>bbox</code> (Toleranz ±1,5 mm je Achse),
+<code>volume</code> (Toleranz ±10 %), <code>probes</code> (Punkt-in-Mesh, <code>mesh.contains</code>), <code>overhang_frac</code>
+(Flächenanteil abwärtsgerichteter Flächen &lt; −45°, Boden ausgenommen, Grenze 30 %),
+<code>min_thickness_mm</code> (Ray-Cast-p5 der lokalen Wanddicke, Grenze 1,0 mm), <code>fits_volume</code>
+(≤220×220×250 mm). Daraus: <code>spec_ok</code> (wasserfest, 1 Körper, Bbox, Volumen, alle Probes),
+<code>printable</code> (spec + Overhang + Wanddicke + Bauraum) und <code>functional_ok = spec_ok ∧ printable</code>.
+<strong>[ANNAHME]</strong> Diese Metriken sind eine pragmatische Näherung an Druckbarkeit; sie ersetzen weder
+Slicer- noch physischen Drucktest. Ein physischer Test wurde aus Ressourcengründen nicht
+durchgeführt.</p>
+<h3 id="35-oshw-score-und-rollen">3.5 OSHW-Score und Rollen</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der deterministische OSHW-Score (0–8) prüft Dateiexistenz und Inhalte:
+Lizenz mit SPDX/OSHW-Kennung, README-Zweck, Druckparameter (Material, Schichthöhe, Düse,
+Füllung), BOM mit Header <code>part,qty</code>, CAD-Quelle, Build-Anleitung, Attribution, OSHW-Freiheiten.
+In E1/E4 zusätzlich LLM-OSH-Auditor (R5) und Printability Reviewer (R4) mit JSON-Ausgabe.
+<strong>[EIGENE ERKENNTNIS]</strong> Rollen-Pipeline E4: Spec Engineer erzeugt Checkliste; CAD Engineer baut
+mit Checkliste + Cheatsheet; Build/Validator prüft; Reviewer sieht Spec, Code und Rohmetriken
+(ohne fertige <code>spec_ok</code>-Booleans) und liefert <code>pass|fail|unknown</code>; bei <code>fail</code> oder
+deterministischem Fehlschlag eine Reparaturrunde; bei T3 OSH-Auditor. E5 injizierte 8 Defekte
+in Referenzmodelle (falsche Bbox, fehlende Bohrungen, dünner Ring, Zusatzkörper, dünne Wand,
+fehlende Dome) plus 2 saubere Referenzen und verglich Reviewer mit/ohne Metriken. E6 ließ beide
+Modelle 6 anonymisierte E1-Artefakte (3 Erfolge, 3 Fehlschläge) mit/ohne Rohmetriken bewerten.</p>
+<h3 id="36-tool-mikrobenchmark">3.6 Tool-Mikrobenchmark</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> E7 implementierte ich selbst (nicht die Modelle): Quader L×10×5 mit
+Durchgangsloch d=3 bei (L/2,5), je 3 Läufe mit L=20 und 1 Lauf mit L=30, in allen 7 Tools plus
+Legacy-xyzcad. Gemessen: Build-Zeit, Wasserfestigkeit, Dreiecke, Volumenfehler gegen
+<code>L·10·5 − π·1,5²·5</code>, Determinismus (Volumen/Dreiecke über 3 Läufe), Parameteränderung, LOC.</p>
+<h3 id="37-oom-prozess">3.7 OOM-Prozess</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der Login-Shell zeigte kein endliches cgroup-<code>memory.max</code> („max“); die
+Slurm-Session 3001 hatte <code>SLURM_MEM_PER_NODE=17425</code> MB und 5 Kerne; <code>free</code> meldete Host-RAM
+(850 GB), was für Budgets unbrauchbar ist. Deshalb wurde <code>experiments/oom_guard.py</code> entwickelt
+und in jeden Tool-Lauf integriert: eigener Prozessgruppen-Start (<code>start_new_session</code>), RSS-Summe
+über alle Prozesse der Gruppe, Per-Job-Cap 3200 MB, <code>oom_score_adj=800</code>, Timeout-Kill der Gruppe,
+Temp-Datei-Logs statt Pipes, Thread-Caps (<code>OMP/OPENBLAS/MKL=1</code>, <code>NUMBA=2</code>, <code>MALLOC_ARENA_MAX=2</code>),
+Preflight-Speicherprüfung, Batch-Parallelität 2–3 Worker. Der Fail-Test (Hog alloziert 50-MB-
+Blöcke, Cap 150 MB) tötete den Prozess bei 209 MB Peak (Exit −9, <code>oom_guard_killed=true</code>).</p>
+<hr />
+<h2 id="4-ergebnisse">4. Ergebnisse</h2>
+<p><em>(Alle Tabellen in diesem Abschnitt sind <code>[EIGENE ERKENNTNIS]</code>; vollständige Tabellen in
+<code>docs/RESULTS.md</code>, Rohdaten in <code>experiments/results/</code>.)</em></p>
+<h3 id="41-e1-baseline-modell-dominiert-tool">4.1 E1 Baseline: Modell dominiert Tool</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>n</th>
+<th>build_ok</th>
+<th>spec_ok</th>
+<th>printable</th>
+<th>functional_ok</th>
+<th>Median Tokens</th>
+<th>Median Build s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenSCAD</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>2 928</td>
+<td>0,92</td>
+</tr>
+<tr>
+<td>CadQuery</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>3 722</td>
+<td>2,14</td>
+</tr>
+<tr>
+<td>build123d</td>
+<td>6</td>
+<td>6</td>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>3 956</td>
+<td>1,83</td>
+</tr>
+<tr>
+<td>FreeCAD</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>3 451</td>
+<td>0,30</td>
+</tr>
+<tr>
+<td>SolidCraft</td>
+<td>6</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>3 712</td>
+<td>0,41</td>
+</tr>
+<tr>
+<td>xyzcadrs</td>
+<td>6</td>
+<td>6</td>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>4 150</td>
+<td>1,02</td>
+</tr>
+<tr>
+<td>xyzcadrs+fuzzy</td>
+<td>6</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4 435</td>
+<td>1,62</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Modell</th>
+<th>n</th>
+<th>build_ok</th>
+<th>spec_ok</th>
+<th>functional_ok</th>
+<th>Median Tokens</th>
+<th>Median Latenz s</th>
+<th>Median Build s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM</td>
+<td>21</td>
+<td>19</td>
+<td>10</td>
+<td>10</td>
+<td>2 498</td>
+<td>3,6</td>
+<td>1,63</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>21</td>
+<td>21</td>
+<td>20</td>
+<td>20</td>
+<td>5 698</td>
+<td>22,2</td>
+<td>1,22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der Modellunterschied ist deutlich größer als der Tool-Effekt: DeepSeek
+besteht 20/21 Zellen, GLM 10/21. OpenSCAD, CadQuery und FreeCAD sind bei 5/6, build123d,
+SolidCraft und xyzcadrs bei 4/6, xyzcadrs+fuzzyometry bei 3/6 (alle drei DeepSeek; GLM 0/3 nach
+v2). Fehlerklassen: ok 30, spec_probes 8, spec_bbox 1, spec_volume 1, api 1, syntax 1. <strong>40/42
+Läufe bauen ein STL</strong>, aber nur 30/42 sind spezifikationskonform; die Fehler sind überwiegend
+semantisch-geometrisch, nicht syntaktisch.</p>
+<p><strong>[EIGENE ERKENNTNIS] Sensitivitätsanalyse der Baseline-Auswertung.</strong> Weil 5 DeepSeek-Zellen ein
+Token-Budget-Rescue (<code>_b32k</code>) und 6 Fuzzyometry-Zellen ein Cheatsheet-v2-Rerun erhielten, berichten
+wir drei Auswertungsregeln:</p>
+<table>
+<thead>
+<tr>
+<th>Auswertung</th>
+<th>GLM spec_ok</th>
+<th>DeepSeek spec_ok</th>
+<th>Kommentar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strenger Erstlauf (v1, 8192 Tokens; Truncation = Fehlschlag)</td>
+<td>10/21</td>
+<td>14/21</td>
+<td>5 DeepSeek-Parse-Fehler + 2 Geometriefehler</td>
+</tr>
+<tr>
+<td>Korrigiertes Cheatsheet (v2), ohne Token-Rescue</td>
+<td>10/21</td>
+<td>17/21</td>
+<td>+3 DeepSeek-Fuzzy-Zellen</td>
+</tr>
+<tr>
+<td>v2 + Token-Rescue (Primäranalyse)</td>
+<td>10/21</td>
+<td>20/21</td>
+<td>+3 weitere DeepSeek-Zellen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die Richtung (DeepSeek &gt; GLM) ist unter allen drei Regeln stabil, aber
+die Effektgröße hängt von der Auswertungsregel ab (4 bis 10 Zellen Differenz). GLM erhielt den
+v2-Rerun ebenfalls und blieb bei 0/3 Fuzzyometry; die Lücke ist also nicht nur ein
+Dokumentationsartefakt, aber die Primärzahl 20/21 darf nicht ohne diese Tabelle gelesen werden.</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Aufgabenbezogen: GLM 2/7 (T1), 4/7 (T2), 4/7 (T3); DeepSeek 6/7 (T1),
+7/7 (T2), 7/7 (T3). T1 (Mechanik mit Ring und zwei Bohrungen) ist für GLM am schwersten; die
+Fehleranalysen in F3 zeigen typische Ursachen: Rotationsvorzeichen in FreeCAD, nicht wirksames
+<code>translate</code> in build123d, Top-Face-Boolean in CadQuery, unendliche Zylinderbohrung in impliziten
+Feldern, API-Halluzination in SolidCraft, Sketch-Zentrierung in build123d.</p>
+<h3 id="42-token-budget-artefakt">4.2 Token-Budget-Artefakt</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Im Erstlauf mit <code>max_tokens=8192</code> verbrauchten 5/21 DeepSeek-Zellen
+sämtliche 8192 Completion-Tokens im Reasoning (<code>reasoning_tokens=8192</code>), sodass der Content leer
+oder abgeschnitten war. Mit <code>max_tokens=32768</code> wiederholt, bestanden alle fünf Zellen <code>spec_ok</code>
+und <code>functional_ok</code>. Die Truncation-Rate von 5/21 (24 %) ist selbst ein Befund: Bei
+Reasoning-Modellen misst ein zu kleines Token-Budget primär Budget-Artefakte, nicht
+Geometriefähigkeit. Alle Folgeexperimente nutzten 32768 Tokens.</p>
+<h3 id="43-e2-deterministischer-reparatur-loop">4.3 E2 Deterministischer Reparatur-Loop</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> 42 Zellen, bis zu 3 Reparaturrunden mit Compiler-/Metrikfeedback:
+initial 30/42 (71 %), final <strong>35/42 (83 %)</strong>; 5 Zellen verbessert, 0 in <code>functional_ok</code>
+verschlechtert, exakter McNemar <strong>p=0,0625</strong> – auf α=0,05 also <strong>kein signifikanter Nachweis</strong>,
+sondern ein Richtungshinweis. GLM 10→14/21, DeepSeek 20→21/21. Verteilung: 30 Zellen ohne
+Reparatur, 4 mit einer, 1 mit zwei, 7 mit drei (erfolglos). Bei 5 GLM-Zellen erzeugte die
+Reparatur einen <code>syntax</code>-Fehler, obwohl der vorherige Code baute (Build-Regression, die die
+Binärmetrik <code>functional_ok</code> nicht sichtbar macht, weil die Zellen vorher schon <code>false</code> waren);
+7 Zellen blieben trotz drei Runden nicht spezifikationskonform, einzelne mit &gt;20k Tokens. Der Loop
+ist also ein kostengünstiger Richtungsgewinn mit dokumentierten Regressionen und nichtsignifikantem
+Gesamteffekt bei dieser Stichprobengröße.</p>
+<h3 id="44-e3-cheatsheet-ablation">4.4 E3 Cheatsheet-Ablation</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Ohne Cheatsheet (T1, SolidCraft/xyzcadrs/fuzzyometry × 2 Modelle):
+<strong>0/6</strong> <code>build_ok</code>/<code>spec_ok</code>; Fehlerklassen api (3), runtime (2), parse (1). Mit Cheatsheet
+bestanden in E1 dieselben Tools teils (SolidCraft GLM+DeepSeek, Fuzzyometry DeepSeek v2,
+xyzcadrs teils). Zusätzlich zeigt der eigene Cheatsheet-Fehler (F6): Dokumentation wirkt kausal –
+eine falsche Boolesche Regel im Snippet erzeugte bei DeepSeek 0/3, nach Korrektur 3/3.
+<strong>[EIGENE ERKENNTNIS]</strong> Einschränkung: Der Vergleich ist kein randomisierter A/B-Test innerhalb
+derselben Zellen (die „mit“-Werte stammen aus E1/E1v2), n=6, und das Wilson-95 %-KI für 0/6 reicht
+von 0 % bis 46 %; die Ablation ist ein starker Hinweis, kein präziser Effektschätzer. Ein
+kontrollierter A/B-Test mit Repeats ist als Folgeexperiment vorgesehen.</p>
+<h3 id="45-e4-rollen-pipeline">4.5 E4 Rollen-Pipeline</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> 12 Zellen (OpenSCAD/CadQuery × 3 Aufgaben × 2 Modelle): GLM 4/6,
+DeepSeek 6/6 → <strong>10/12</strong>. Im selben Zellset erreicht E1 (Single-Shot) 10/12, E2 (deterministischer
+Reparatur-Loop, max. 3 Runden) <strong>11/12</strong> – bei Median 2 928 (E1), 3 835 (E2) und <strong>14 391</strong>
+(E4) Tokens. Es gibt zwei Richtungswechsel gegenüber E1: GLM OpenSCAD T1 <code>fail→pass</code> und GLM
+OpenSCAD T2 <code>pass→fail</code> (netto 0). Reviewer-Verdikte waren teils <code>unknown</code> oder falsch; der
+OSH-Auditor vergab für alle T3-Läufe 8/8 (Deckeneffekt, konsistent mit dem deterministischen
+Doku-Score 8/8 in E1). Die Pipeline strukturiert den Prozess, liefert in dieser Stichprobe aber
+gegenüber dem deutlich billigeren deterministischen Reparatur-Loop keinen Qualitätsgewinn; der
+Vergleich E4 vs. E1 misst zudem Pipeline+Reparatur gegen Single-Shot (der faire Vergleichsarm
+mit Reparatur ist E2).</p>
+<h3 id="46-e5-reviewer-audit-injizierte-defekte">4.6 E5 Reviewer-Audit (injizierte Defekte)</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> 8 Defektvarianten (T1: falsche Bbox, fehlende Bohrungen, dünner Ring,
+Zusatzkörper; T2: dünne Wand, fehlende Dome; deterministisch alle <code>functional_ok=false</code>) plus
+2 saubere Referenzen (<code>functional_ok=true</code>) wurden vom Validator vermessen und von GLM/DeepSeek
+als Reviewer einmal nur mit Code, einmal mit Code + Rohmetriken bewertet. Ergebnis:</p>
+<table>
+<thead>
+<tr>
+<th>Modell</th>
+<th>Bedingung</th>
+<th>n</th>
+<th>TP (Defekt erkannt)</th>
+<th>FN</th>
+<th>TN (sauber pass)</th>
+<th>FP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM</td>
+<td>code_only</td>
+<td>8</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>GLM</td>
+<td>metrics</td>
+<td>8</td>
+<td>6</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>code_only</td>
+<td>8</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>metrics</td>
+<td>8</td>
+<td>6</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Alle sechs Defekte waren im Code erkennbar und wurden von beiden Modellen
+erkannt (Sensitivität 6/6). Ohne Metriken klassifizierte jedes Modell eine <strong>saubere</strong> Referenz
+falsch als <code>fail</code> (GLM: T2; DeepSeek: T1; Spezifität 1/2); mit Rohmetriken klassifizierten beide
+alle 8 Fälle korrekt (Spezifität 2/2). Die Metriken sind also der entscheidende Evidenzkanal
+gegen Übervorsicht/Fehlklassifikation; ein LLM-Review ohne Messdaten ersetzt den Validator nicht.
+Die Stichprobe enthält allerdings nur code-sichtbare Defekte; für subtile Meshing-Fehler wäre die
+Sensitivität vermutlich niedriger. Wegen n=8 (davon nur 2 saubere Referenzen) sind die
+Spezifitätszahlen explorativ; die Wilson-KI für 2/2 reicht von ~16 % bis 100 %. Die Aussage
+„Metriken beseitigen die beobachteten False Positives“ ist daher ein Hinweis, kein belegter
+Populationseffekt.</p>
+<h3 id="47-e6-selbstbewertungs-kalibrierung">4.7 E6 Selbstbewertungs-Kalibrierung</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Beide Modelle bewerteten 6 anonymisierte E1-Artefakte (3 Erfolge, 3
+Fehlschläge) mit und ohne Rohmetriken; Ground Truth war der Validator:</p>
+<table>
+<thead>
+<tr>
+<th>Evaluator</th>
+<th>Bedingung</th>
+<th>n</th>
+<th>functional_ok korrekt</th>
+<th>FP auf Fehlschlägen</th>
+<th>FN auf Erfolgen</th>
+<th>mittl. Konfidenz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM</td>
+<td>code_only</td>
+<td>6</td>
+<td>5/6</td>
+<td>1/3</td>
+<td>0/3</td>
+<td>75,0</td>
+</tr>
+<tr>
+<td>GLM</td>
+<td>metrics</td>
+<td>6</td>
+<td>4/6</td>
+<td>2/3</td>
+<td>0/3</td>
+<td>89,0</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>code_only</td>
+<td>6</td>
+<td>4/6</td>
+<td>1/3</td>
+<td>1/3</td>
+<td>80,7</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>metrics</td>
+<td>6</td>
+<td>6/6</td>
+<td>0/3</td>
+<td>0/3</td>
+<td>93,0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die Evidenz hilft modellabhängig: DeepSeek verbessert sich von 4/6 auf
+6/6, als es Rohmetriken erhält (es erkennt dann z. B., dass die globalen Bohrungen des
+xyzcadrs-Artefakts die Ringwand schneiden). GLM verschlechtert sich dagegen von 5/6 auf 4/6,
+obwohl seine Konfidenz von 75 auf 89 steigt: In einem Fall ignoriert es die fehlgeschlagenen
+Probes und bewertet ein Fuzzyometry-Artefakt mit Vertrauen 82 als funktional. Ohne Evidenz
+überschätzt GLM ein fehlgeschlagenes xyzcadrs-Artefakt mit Konfidenz 72/88 als funktional.
+Das bestätigt H6 nur qualifiziert: Metriken verbessern Kalibrierung bei einem starken
+Reasoning-Modell, aber nicht automatisch bei jedem Modell; steigende Konfidenz ist kein Beweis
+für gestiegene Korrektheit.</p>
+<h3 id="48-e7-tool-mikrobenchmark">4.8 E7 Tool-Mikrobenchmark</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>LOC</th>
+<th>Median s</th>
+<th>Wasserfest (3/3)</th>
+<th>Dreiecke</th>
+<th>Volumenfehler %</th>
+<th>L=30 ok</th>
+<th>Peak RSS MB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenSCAD</td>
+<td>6</td>
+<td>0,20</td>
+<td>ja</td>
+<td>~140</td>
+<td>0,010</td>
+<td>ja</td>
+<td>6</td>
+</tr>
+<tr>
+<td>CadQuery</td>
+<td>5</td>
+<td>1,63</td>
+<td>ja</td>
+<td>~176</td>
+<td>&lt;0,001</td>
+<td>ja</td>
+<td>456</td>
+</tr>
+<tr>
+<td>build123d</td>
+<td>7</td>
+<td>1,63</td>
+<td>ja</td>
+<td>~176</td>
+<td>&lt;0,001</td>
+<td>ja</td>
+<td>304</td>
+</tr>
+<tr>
+<td>FreeCAD</td>
+<td>5</td>
+<td>0,20</td>
+<td>ja</td>
+<td>~180</td>
+<td>&lt;0,001</td>
+<td>ja</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SolidCraft</td>
+<td>7</td>
+<td>0,20</td>
+<td>ja</td>
+<td>~180</td>
+<td>0,007</td>
+<td>ja</td>
+<td>6</td>
+</tr>
+<tr>
+<td>xyzcadrs</td>
+<td>12</td>
+<td>0,81</td>
+<td>ja</td>
+<td>~1 500</td>
+<td>1,41</td>
+<td>ja</td>
+<td>156</td>
+</tr>
+<tr>
+<td>xyzcadrs+fuzzy</td>
+<td>15</td>
+<td>1,42</td>
+<td>ja</td>
+<td>~1 500</td>
+<td>1,36</td>
+<td>ja</td>
+<td>171</td>
+</tr>
+<tr>
+<td>xyzcad (Legacy)</td>
+<td>9</td>
+<td>18,10</td>
+<td>ja</td>
+<td>~1 500</td>
+<td>1,41</td>
+<td>ja</td>
+<td>724 (erster Lauf; danach ~393)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Alle Tools liefern wasserdichte, deterministische Meshes und
+funktionierende Parameteränderung; B-Rep-Tools sind volumetrisch exakt, implizite Tools haben
+auflösungsbedingt ~1,4 % Volumenfehler. Build-Zeit ist mit 0,2–1,6 s (Legacy 18 s) vernachlässigbar
+gegenüber Modelllatenz (3,6–22 s). Der Unterschied zwischen Tools liegt eher in API-Eigenheiten
+und Modellvertrautheit als in Rohperformance. <strong>Einschränkungen:</strong> Die LOC-Spalte zählt keine
+Boilerplate/Imports und ist nicht als Komplexitätsmaß vergleichbar; die Referenzgeometrie
+(Quader mit Loch) ist trivial und testet keine Fillet-/Boolean-Ketten, Sketches oder Baugruppen.
+xyzcad (Legacy) zeigt mit 724 MB Peak im ersten Lauf ein OOM-Risiko bei komplexerer Geometrie –
+ein weiterer Grund, xyzcadrs zu bevorzugen. Ein zweiter Mikrobenchmark mit der T2-Referenz
+ist als Folgeexperiment vorgesehen.</p>
+<h3 id="49-e8-reproduzierbarkeittemperatur">4.9 E8 Reproduzierbarkeit/Temperatur</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> 3 Repeats × 2 Temperaturen × 2 Tools × 2 Modelle (T1): Die
+Binärerfolge sind in dieser Teilmenge stabil (GLM OpenSCAD 3/3 bei 0,2 und 0,8; GLM CadQuery 0/3
+bei beiden; DeepSeek 3/3 überall), aber die Probe-Genauigkeit variiert (GLM CadQuery 0,64–0,95 bei
+T=0,2; 0,95 bei T=0,8). Temperatur 0,8 zeigte keinen systematischen Vorteil. Ein Einzellauf kann
+bei knapp verfehlten Probes kippen; für belastbare Rankings sind Repeats nötig.</p>
+<h3 id="410-e9-offener-brief-explorativ">4.10 E9 Offener Brief (explorativ)</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Ohne feste Maße, aber mit OSHW-Paketpflicht, wurden 4 offene Entwürfe
+(2 Modelle × OpenSCAD/CadQuery) erzeugt und von beiden Modellen blind per Rubrik je zweimal
+bewertet (16 Gutachten). Ergebnis: 2/4 Entwürfe sind druckbar und funktional (beide von
+DeepSeek; OpenSCAD 150×90×85 mm, CadQuery 150×80×80 mm, Wanddicke p5 2,98 mm, Overhang 0 %,
+Wasserfest, 1 Körper). GLM scheitert: OpenSCAD-Entwurf hat 2 getrennte Körper, Bbox 90×40×32 mm
+und Wanddicke p5 0,96 mm (<code>printable=false</code>); CadQuery-Entwurf baut nicht (<code>build_ok=false</code>).
+<strong>Trotzdem erreichen alle vier Pakete den deterministischen OSHW-Score 8/8</strong> – Dokumentation ist
+mit expliziter Dateiliste also auch im offenen Brief erreichbar, während die Geometrie stärker
+variiert. <strong>[EIGENE ERKENNTNIS]</strong> Zwei methodische Befunde: (a) Der DeepSeek-OpenSCAD-Lauf
+verbrauchte bei <code>max_tokens=32768</code> erneut 32 768 Tokens komplett im Reasoning (leerer Content,
+<code>parse</code>-Fehler); mit <code>max_tokens=65536</code> bestand er (50 684 Completion-Tokens, davon 47 716
+Reasoning) – das Token-Budget muss bei offenen Aufgaben noch größer sein als bei engen Specs.
+(b) Die LLM-Gutachter waren nicht unabhängig vom Stil/Modell: GLM-Gutachter bewerteten die
+GLM-Entwürfe mit Funktion 4/5, DeepSeek-Gutachter dieselben Entwürfe mit 1–2,5/5; bei den
+DeepSeek-Entwürfen urteilten beide hoch (4–5). Blinde LLM-Judges sind daher nur eingeschränkt
+ein belastbares Qualitätsmaß und ersetzen deterministische Metriken nicht.</p>
+<hr />
+<h2 id="5-diskussion">5. Diskussion</h2>
+<h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>
+<table>
+<thead>
+<tr>
+<th>Hypothese</th>
+<th>Verdikt</th>
+<th>Evidenz (eigene Daten)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 B-Rep/CSG häufiger spec_ok als implizit</td>
+<td><strong>teilweise gestützt</strong></td>
+<td>B-Rep-Tools 23/30 vs. implizit 7/12; Modell konfundiert: DeepSeek implizit 5/6, GLM implizit 2/6. Bei starkem Modell verschwindet der Tool-Nachteil; bei GLM ist implizit deutlich schwächer.</td>
+</tr>
+<tr>
+<td>H2 Reparatur-Loop verbessert Erfolg</td>
+<td><strong>teilweise gestützt</strong></td>
+<td>30/42→35/42 (83 %), 5 verbessert, 0 verschlechtert, p=0,0625 (borderline); 7 Zellen erfolglos; 5 Syntax-Regressionen.</td>
+</tr>
+<tr>
+<td>H3 Cheatsheets schließen Lücke bei unbekannten Tools</td>
+<td><strong>gestützt</strong></td>
+<td>E3 ohne Doku 0/6; mit Doku mehrere Erfolge; eigener Cheatsheet-Fehler senkte DeepSeek-Fuzzy von 3/3 auf 0/3, Korrektur hob es zurück.</td>
+</tr>
+<tr>
+<td>H4 messbare Modellunterschiede</td>
+<td><strong>gestützt</strong></td>
+<td>20/21 vs. 10/21 spec_ok; 2,3× Tokens, 6× Latenz; unterschiedliche Fehlertypen.</td>
+</tr>
+<tr>
+<td>H5 Rollen-Pipeline besser, teurer; Reviewer begrenzt</td>
+<td><strong>teilweise:</strong> Qualitätsgewinn <strong>widerlegt</strong>, Kosten bestätigt, Reviewer mit Metriken besser</td>
+<td>E4 10/12 = E1-Teilmenge 10/12; 4–6× Tokens; E5: 6/6 Defekte erkannt, ohne Metriken je 1 FP, mit Metriken 8/8 korrekt.</td>
+</tr>
+<tr>
+<td>H6 Selbstbewertung überschätzt; Evidenz hilft</td>
+<td><strong>qualifiziert gestützt</strong></td>
+<td>E6: GLM bewertet fehlgeschlagenes Artefakt mit Konfidenz 72/88 als funktional; DeepSeek 4/6→6/6 mit Metriken, GLM 5/6→4/6 trotz Konfidenz 75→89.</td>
+</tr>
+<tr>
+<td>H7 implizit wasserdicht, aber maßhaltig schwächer; fuzzy hilft bei Blends</td>
+<td><strong>teilweise gestützt</strong></td>
+<td>E7: implizit wasserdicht/deterministisch, ~1,4 % Volumenfehler; E1: xyzcadrs T1-Probe fail (Bohrung), Fuzzy GLM 0/3; Fuzzy-Vorteile (glatte Blends) in unseren maßhaltigen Aufgaben nicht messbar.</td>
+</tr>
+<tr>
+<td>H8 Tool-Overhead unterscheidet sich</td>
+<td><strong>gestützt, aber anders als erwartet</strong></td>
+<td>FreeCAD 0,2 s (nicht langsam), CadQuery/build123d 1,6 s Import, Legacy-xyzcad 18 s; SolidCraft schnell, aber große API-Fläche und Halluzinationsrisiko.</td>
+</tr>
+<tr>
+<td>H9 Einzellauf fragil; Temperatur wirkt</td>
+<td><strong>teilweise gestützt</strong></td>
+<td>E8: Binärerfolge stabil in Teilmenge, Probe-Genauigkeit variiert (0,64–0,95); Temperatur 0,2 vs. 0,8 ohne klaren Effekt.</td>
+</tr>
+<tr>
+<td>H10 OSHW ohne Checkliste unvollständig</td>
+<td><strong>qualifiziert</strong></td>
+<td>T3 mit expliziter Checkliste 14/14 mit 8/8; E9 offener Brief: alle 4 Pakete 8/8, aber nur 2/4 geometrisch druckbar.</td>
+</tr>
+<tr>
+<td>H11 Organik begünstigt implizit</td>
+<td><strong>nicht getestet</strong></td>
+<td>E10 wurde aus Zeitgründen nicht durchgeführt; offene Frage.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tabelle 2: Hypothesen und Verdikte. [EIGENE ERKENNTNIS]</em></p>
+<h3 id="52-was-gut-funktionierte">5.2 Was gut funktionierte</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> (1) <strong>Deterministische Probes</strong> waren der wichtigste Qualitätssprung:
+Sie deckten Fehler auf, die Build und Bounding-Box nicht sehen (Ringwand durch zu lange Bohrung,
+falsche Lochpositionen, fehlende Dome) und entlarvten unseren eigenen Cheatsheet-Fehler.
+(2) <strong>Cheatsheets</strong> ermöglichten unbekannten Tools (SolidCraft, xyzcadrs, fuzzyometry)
+überhaupt erst reproduzierbare Läufe. (3) <strong>DeepSeek</strong> löste 20/21 Aufgaben präzise und
+profitierte von Reasoning; (4) <strong>B-Rep-Tools</strong> (OpenSCAD, CadQuery, FreeCAD, build123d) lieferten
+mit beiden Modellen die robustesten Geometrien; (5) der <strong>Reparatur-Loop</strong> rettete 5 Zellen und
+erzeugte keine dauerhaften Verschlechterungen; (6) die <strong>OSHW-Checkliste</strong> führte zu 100 %
+vollständigen Paketen; (7) der <strong>OOM-Guard</strong> und die Protokollierung machten den Batch stabil
+(max. 468 MB RSS beobachtet, keine OOM-Kills).</p>
+<h3 id="53-was-schlecht-funktionierte-und-warum">5.3 Was schlecht funktionierte und warum</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> (1) <strong>GLM</strong> scheiterte überwiegend an räumlich-dimensionaler Semantik
+(Rotation, Zentrierung, Top-Face-Booleans, unendliche Zylinder), nicht an Syntax; die Aufgaben
+mit präzisen 3D-Koordinaten (T1) waren am schwersten. (2) <strong>Rollen-Pipeline</strong> erhöhte Tokens um
+das 4–6-Fache ohne messbaren Qualitätsgewinn; der Spec-Engineer-Plan und der LLM-Reviewer
+ersetzten keine deterministische Prüfung, und der Reviewer produzierte ohne Metriken sowohl
+False Positives als auch <code>unknown</code>. (3) <strong>Selbstbewertungen</strong> waren ohne Evidenz überschätzt.
+(4) <strong>Tool-API-Halluzinationen</strong> traten besonders bei SolidCraft und ohne Cheatsheet auf;
+(5) <strong>implizite Felder</strong> sind schnell wasserdicht, aber auflösungsabhängig (~1,4 % Volumenfehler)
+und ihre Booleschen Regeln (SDF-Vorzeichen, <code>min/max</code>, <code>r&gt;0</code>) sind fehleranfällig – auch für
+menschliche Autoren von Cheatsheets. (6) <strong>Token-Budgets</strong> können Reasoning-Modelle systematisch
+verzerren, wenn sie nicht explizit kontrolliert werden.</p>
+<h3 id="54-warum-mechanistische-einordnung">5.4 Warum: Mechanistische Einordnung</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die Ergebnisse passen zu drei Mechanismen: (a) <strong>Reasoning-Kapazität</strong>
+für mehrstufige räumliche Constraints (DeepSeek investiert 2–19k Reasoning-Tokens, was sich in
+höherer Präzision niederschlägt); (b) <strong>API-Vertrautheit</strong>: Ohne Cheatsheet raten Modelle
+Methodennamen und Signaturen, was zu <code>AttributeError</code>/<code>NameError</code> führt; mit Cheatsheet sinkt
+diese Fehlerklasse, aber semantische Fehler bleiben; (c) <strong>Verifikationslücke</strong>: LLMs können
+Geometrie nicht zuverlässig „sehen“; deterministische Probes schließen diese Lücke, während
+Sprach-Reviews ohne Messdaten unkalibriert bleiben. <strong>[RECHERCHE]</strong> Das deckt sich mit Befunden,
+dass CAD-Code-Verifikation und Tool-Augmentation zentral sind [alrashedy2024cadcodeverify;
+mallis2024cadassistant; wu2026itercad] und dass LLM-Konfidenz oft miscalibriert ist
+[yang2024verbalized; chhikara2025confidencegap].</p>
+<h3 id="55-oshw-implikationen">5.5 OSHW-Implikationen</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die OSHW-Definition verlangt mehr als Geometrie
+[oshwa_definition; bonvoisin2020standardisation]. In unseren T3-Läufen erfüllten alle Modelle die
+explizite 8-Punkte-Checkliste, sobald sie im Prompt stand; ohne explizite Nennung (offener Brief)
+blieb die Dokumentation zwar meist gut, aber die Geometrie/Druckbarkeit variierte stärker. Für
+die Praxis heißt das: <strong>Lizenz, BOM, Bauanleitung und Quellen müssen als Akzeptanzkriterien
+spezifiziert und geprüft werden</strong>, nicht als optionale Höflichkeit. Ein physischer Drucktest und
+eine rechtliche Lizenzprüfung bleiben menschliche Aufgaben.</p>
+<h3 id="56-kritik-des-eigenen-vorgehens-red-team">5.6 Kritik des eigenen Vorgehens (Red Team)</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die von R6 eingeholte Kritik (<code>docs/CRITIC_REVIEW.md</code>) und unsere eigene
+Analyse nennen dieselben Hauptrisiken: kleine Stichprobe, Selektions-/Reporting-Bias durch
+erfolgreiche Läufe, Konfundierung von Modell und Tool, handgewählte Probes, fehlender
+Slicer-/Drucktest, LLM-als-Richter, Cheatsheet-Fehler und Token-Budget-Rescue. Wir haben darauf
+reagiert: alle Fehlschläge bleiben im Datensatz, v1/v2- und b0/b32k-Läufe sind getrennt
+dokumentiert, die Primäranalyse ist explizit definiert, und die Grenzen werden hier benannt.
+<strong>[EIGENE ERKENNTNIS]</strong> Eine ehrliche Schwäche bleibt: Die Aufgaben sind synthetisch und
+maßhaltig; echte OSHW-Projekte enthalten Toleranzen, Normteile, Montage, Materialwahl und
+Belastungstests, die wir nicht abbilden.</p>
+<h3 id="57-antworten-auf-die-red-team-kritik-r6">5.7 Antworten auf die Red-Team-Kritik (R6)</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die beiden Critic-Gutachten (<code>docs/CRITIC_REVIEW.md</code>) wurden eingeholt,
+nachdem die Ergebnisse vorlagen; ihre Hauptpunkte und unsere Konsequenzen:</p>
+<table>
+<thead>
+<tr>
+<th>Kritikpunkt</th>
+<th>Reaktion in dieser Arbeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1 Rescue-/Cheatsheet-Konfundierung:</strong> 20/21 vs. 10/21 sei „gemischt“; GLM-v2-Reruns fehlten angeblich.</td>
+<td>GLM-v2-Reruns <strong>wurden durchgeführt</strong> (GLM Fuzzy v2: 0/3; T1 0.955 Probe-Acc., T2 0.879, T3 Volumenfehler). Zusätzlich berichten wir die Drei-Regel-Sensitivitätstabelle (Erstlauf 14/21 vs. 10/21; v2 ohne Rescue 17/21 vs. 10/21; primär 20/21 vs. 10/21). F1 wird als „Richtung stabil, Effektgröße auswertungsabhängig“ formuliert.</td>
+</tr>
+<tr>
+<td><strong>P2 E2 nicht signifikant (p=0,0625); Syntax-Regressionen kaschiert.</strong></td>
+<td>Text angepasst: „kein signifikanter Nachweis auf α=0,05, Richtungshinweis“; 5 Build-Regressionen baubar→syntax explizit genannt; 7 erfolglose Zellen mit bis zu &gt;20k Tokens dokumentiert.</td>
+</tr>
+<tr>
+<td><strong>P3 E5/E6/E9 zu klein, E9-Judge-Bias mit Qualitätsdifferenz konfundiert.</strong></td>
+<td>Alle drei als explorativ markiert; Wilson-KI-Hinweis bei E5 ergänzt; E6-Aussage auf „Hinweis, modellabhängig“ abgeschwächt; E9-Judge-Divergenz als Beobachtung bezeichnet, die mit objektiv schlechterer GLM-Qualität konfundiert ist (dafür sprechen die deterministischen Metriken).</td>
+</tr>
+<tr>
+<td><strong>P4 E3 kein kontrollierter A/B-Test, n=6; Wilson-KI bis 46 %.</strong></td>
+<td>Explizit in 4.4 ergänzt; Aussage als „starker Hinweis“ statt „entscheidend“; kontrollierter A/B-Test als Folgeexperiment.</td>
+</tr>
+<tr>
+<td><strong>P5 E4-Vergleich unfair (Pipeline+Reparatur vs. Single-Shot); Richtungswechsel fehlen.</strong></td>
+<td>Vergleich mit E2-Teilmenge ergänzt: E2 11/12 bei Median 3 835 Tokens vs. E4 10/12 bei 14 391 Tokens; die zwei Richtungswechsel (GLM OpenSCAD T1 fail→pass, T2 pass→fail) sind genannt; Reviewer-Beitrag nicht isoliert (Folgeexperiment: Pipeline ohne Reviewer).</td>
+</tr>
+<tr>
+<td><strong>P6 OSH-Score ist geometrie-blind; nicht bauendes Paket erhält 8/8.</strong></td>
+<td>OSH-Score als <strong>Doku-Compliance-Score</strong> relabelt; E9 zeigt 4×8/8 bei nur 2/4 druckbaren Teilen; Empfehlung: kombiniertes Kriterium <code>spec_ok ∧ docs=8</code> bzw. Geometrie-Gate.</td>
+</tr>
+<tr>
+<td><strong>P7 Probes handgewählt, Grenzfälle; Probe-Acc als Kontinuum berichten.</strong></td>
+<td>Ergänzt: 9/12 nicht-spec-konforme E1-Zellen haben probe_acc ≥0,88 (meist 21/22), d. h. lokalisierte Einzelprobe-Fehler; Beispiele (Bohrung schneidet Ring, verschobener Slot, fehlender Boden) sind im Code verifiziert, aber systematischeres Sampling/STEP-Metrologie bleibt offen.</td>
+</tr>
+<tr>
+<td><strong>P8 E7 trivial, LOC nicht vergleichbar; Legacy-RSS.</strong></td>
+<td>LOC-Einschränkung und trivial-Geometrie explizit; exakte Peak-RSS (Legacy 724 MB im Erstlauf) ergänzt; T2-Referenz-Mikrobenchmark als Folgeexperiment.</td>
+</tr>
+<tr>
+<td><strong>P9 E8 n=3, Temperatur überinterpretiert.</strong></td>
+<td>Temperaturaussage auf „kein nachweisbarer Effekt bei n=3“ abgeschwächt; Probe-Varianz als belastbarer Teilbefund.</td>
+</tr>
+<tr>
+<td><strong>P10/P11/P12 Integrität, Slicer, reale OSH-Projekte.</strong></td>
+<td>Sensitivitätstabelle und OSH-Relabel sind umgesetzt; Slicer-Validierung (PrusaSlicer/Cura headless), reale OSH-Aufgaben und systematische Probes sind als N1/N2/N8 in Abschnitt 7 aufgenommen.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Die Kritik hat die Darstellung geschärft: Wir behaupten nicht mehr, dass
+Rollen oder Reparatur-Loop „wirken“, sondern berichten Effektgrößen mit Unsicherheit und die
+Bedingungen, unter denen sie gelten. Die belastbarsten Teile bleiben die qualitativen
+Fehlermechanismen (F3), der Token-Budget-Befund (F4), die Cheatsheet-Validierungslektion (F6),
+der Tool-Floor-Test (F9) und der OOM-Prozess (F12).</p>
+<hr />
+<h2 id="6-empfehlungen-fur-einen-optimalen-ki-cad-prozess">6. Empfehlungen für einen optimalen KI-CAD-Prozess</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Aus den Daten folgern wir diesen Prozess (jede Empfehlung mit Evidenz):</p>
+<ol>
+<li><strong>Spezifikation maschinenprüfbar machen.</strong> Koordinaten, Maße, Toleranzen, Durchgänge,
+   Einzelkörper und Akzeptanz-Probes explizit angeben; mehrdeutige Formulierungen vermeiden
+   („Bohrung durch die Platte“ nicht „durch das Bauteil“). Evidenz: 10/12 E1-Fehlschläge waren
+   Geometrie-/Probe-Fehler bei erfolgreichem Build.</li>
+<li><strong>Cheatsheets versionieren und semantisch testen.</strong> Jedes Snippet mit Referenzgeometrie und
+   Probes prüfen, nicht nur ausführen. Evidenz: E3 0/6 ohne Doku; eigener <code>min/max</code>-Fehler.</li>
+<li><strong>Modell nach Aufgabe wählen.</strong> Für maßhaltige Mehrfachfeatures ein Reasoning-Modell
+   einsetzen (DeepSeek 20/21), für einfache Aufgaben ein schnelles Modell (GLM, 3,6 s Median);
+   Token-Budget groß genug (≥32768 bei Reasoning), Latenz/Kosten einkalkulieren.</li>
+<li><strong>Tool nach Modell und Aufgabe wählen.</strong> B-Rep/CSG (OpenSCAD, CadQuery, FreeCAD, build123d)
+   für präzise Maße und kleine Modelle; SolidCraft für schnelle native Parametrik mit MCP/Agent,
+   aber API-Fläche beachten; xyzcadrs(+fuzzyometry) für implizite/glatte Formen mit erfahrenem
+   Modell und validiertem Cheatsheet. Tool-Overhead ist klein gegenüber Modell-Latenz.</li>
+<li><strong>Deterministischen Loop einbauen.</strong> 1–3 Reparaturrunden mit Compilerlog + konkreten
+   Probe-Koordinaten und Metriken; bei wiederholtem Scheitern Strategie wechseln (anderes Tool
+   oder Spezifikation präzisieren); Syntax-Regressionen durch erneutes Bauen erkennen.</li>
+<li><strong>Rollen sparsam und artefaktbasiert einsetzen.</strong> Spec Engineer/Reviewer/OSH Auditor liefern
+   Struktur und Checklisten, aber keinen Ersatz für den Validator; Reviewer immer mit Rohmetriken
+   füttern; Rollen-Pipeline nur, wenn Dokumentation/Compliance im Vordergrund steht (Kosten 4–6×).</li>
+<li><strong>OSHW-Paket als Akzeptanzkriterium.</strong> LICENSE (SPDX, z. B. CERN-OHL-S-2.0), README mit Zweck/
+   Druckparametern/Build-Anleitung/Autor, BOM.csv, Quellen; deterministisch prüfen; offene Pakete
+   nicht als „fertig“ deklarieren.</li>
+<li><strong>Infrastruktur absichern.</strong> OOM-Guard (Prozessgruppe, RSS-Cap, <code>oom_score_adj</code>), Checkpoints/
+   Resume, feste Versionen, Sentinel-Parser, Provenienz-Tags, verifizierte Referenzen; Batches in
+   Slurm-Session mit bekanntem Speicherlimit.</li>
+<li><strong>Menschliche Endprüfung.</strong> Slicer-Prüfung und physischer Drucktest für Geometrie/Stabilität;
+   Lizenz- und Sicherheitsprüfung für OSHW; bei sicherheitskritischen Bauteilen zusätzlich
+   Ingenieurprüfung.</li>
+</ol>
+<hr />
+<h2 id="7-limitationen-und-weitere-experimente">7. Limitationen und weitere Experimente</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Limitationen: (L1) n=42 Zellen, 3 Aufgaben, 2 Modelle, ein Temperatur-
+Default; (L2) keine physischen Drucke/Slicer; Probes sind Stichprobenpunkte, keine vollständige
+Metrologie; (L3) Aufgaben synthetisch und maßhaltig, keine Baugruppen/Gewinde/Snap-Fits/Organik;
+(L4) Cheatsheet-Fehler und Token-Budget-Rescue dokumentiert, aber v2/b32k verändern die
+Stichprobe; (L5) LLM-Reviews/Judges selbst unsicher; (L6) nur Code-Generierung, keine
+Tool-Call-Agenten oder Trainingsanpassung; (L7) Generalisierung auf andere Modelle/Tools nicht
+belegt; (L8) OSHW-Score grob, keine Rechtsprüfung; (L9) Messung von Overhang/Wanddicke nur
+indikativ.</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Weitere Experimente (Nachhaken):
+(N1) Slicer- und Druckvalidierung (PrusaSlicer/Cura headless, Filament/Zeit/Fehler) für 
+erfolgreiche und grenzwertige Teile; Vergleich mit Overhang-/Wanddicke-Metriken.
+(N2) Größere, vortestgepowerte Studie mit mehr Repeats, Temperaturen/Seeds, mehr Aufgaben
+(Organik/E10, Baugruppen, Gewinde, Snap-Fits) und mehr Modellen.
+(N3) Tool-Call-Agenten (z. B. CAD-Assistant-Stil mit FreeCAD-Python/MCP) vs. reine
+Code-Generierung; Vision-Feedback aus gerenderten Ansichten.
+(N4) Reviewer mit Bild-/Slice-Evidenz; Kalibrierung von Konfidenz und aktives Nachfragen bei
+Mehrdeutigkeit.
+(N5) Fine-Tuning/Prompt-Optimierung für GLM auf T1-Fehlermuster (Koordinatensystem-Checklisten,
+Selbsttests); Kosten-Nutzen-Analyse.
+(N6) Speicher-/Performance-Profiling hochauflösender impliziter Felder und Stress-Test des
+OOM-Guards; nachhaltige Energie-/Kostenbetrachtung.
+(N7) Usability-/OSHW-Community-Studie: Nachbaubarkeit, Lizenzverständlichkeit, Wartbarkeit.
+(N8) Formale Spezifikationssprache mit automatisch generierten Probes (z. B. STEP/Feature-Checks)
+statt handgewählter Punkte.</p>
+<hr />
+<h2 id="8-conclusion">8. Conclusion</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> KI kann heute mit einem starken Reasoning-Modell (DeepSeek-V4.1-Flash)
+zuverlässig druckbare, maßhaltige 3D-Bauteile aus präzisen Spezifikationen erzeugen: 20/21
+Aufgaben bestanden die deterministische Prüfung, über sechs sehr unterschiedliche CAD-Tools
+hinweg. Das schwächere Modell (GLM-5.3-Flash) erreichte 10/21; seine Fehler waren fast immer
+semantisch-geometrisch und wurden von Probes, nicht von Compilern gefunden. Die Tool-Wahl ist
+zweitrangig gegenüber Modellfähigkeit und Dokumentationsqualität: Mit verifizierten Cheatsheets
+sind B-Rep-, CSG- und implizite Tools alle nutzbar; ohne Cheatsheet fielen unbekanntere Tools
+auf 0/6. Ein deterministischer Reparatur-Loop hilft moderat (30→35/42), eine Rollen-Pipeline
+kostet viel und brachte in unserer Stichprobe keinen Qualitätsgewinn; LLM-Reviews und
+Selbstbewertungen sind ohne Messdaten unkalibriert. OSHW-Pakete sind mit expliziter Checkliste
+vollständig, aber ohne physischen Druck- und Rechtscheck bleibt die Verantwortung beim Menschen.</p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Der „optimale“ Prozess ist daher kein einzelner Prompt und kein
+Rollen-Theater, sondern eine <strong>verifikationsgetriebene Schleife</strong>: präzise Spezifikation →
+semantisch getestetes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget →
+deterministischer Build/Probe-Validator → maximal 3 gezielte Reparaturen → OSHW-Checkliste →
+Slicer-/Drucktest. Diese Arbeit liefert dafür offene Aufgaben, Referenzimplementierungen,
+Metriken, Rohdaten und einen erprobten OOM-Prozess; die größten offenen Fragen sind physische
+Druckvalidierung, Organik-/Baugruppen-Aufgaben und die Skalierung auf mehr Modelle und Aufgaben.</p>
+<hr />
+<h2 id="9-literatur-und-quellenverzeichnis-verifiziert">9. Literatur- und Quellenverzeichnis (verifiziert)</h2>
+<p>Die vollständige, maschinenlesbare Fassung mit Prüfstatus (arXiv-API, OpenAlex, HTTP) liegt in
+<code>literature/references.json</code>; die BibTeX-Fassung in <code>literature/BIBLIOGRAPHY.bib</code>. Alle unten
+genannten arXiv-IDs, DOIs und URLs wurden am 21.12.2026 abgerufen/geprüft.</p>
+<h3 id="91-peer-reviewte-arbeiten-und-preprints-recherche">9.1 Peer-reviewte Arbeiten und Preprints [RECHERCHE]</h3>
+<ul>
+<li><strong>[zhang2025llmcadsurvey]</strong> Licheng Zhang, Bach Le, Naveed Akhtar, Siew-Kei Lam, et al. (2025). <em>Large Language Models for Computer-Aided Design: A Survey.</em> ACM Computing Surveys. arXiv:2505.08137. DOI: 10.1145/3787499.</li>
+<li><strong>[alrashedy2024cadcodeverify]</strong> Kamel Alrashedy, Pradyumna Tambwekar, Zulfiqar Zaidi, Megan Langwasser, et al. (2024). <em>Generating CAD Code with Vision-Language Models for 3D Designs.</em> ICLR. arXiv:2410.05340.</li>
+<li><strong>[xie2025texttocadquery]</strong> Haoyang Xie, Feng Ju (2025). <em>Text-to-CadQuery: Automating CAD Model Generation from Text with Scalable Large Language Models.</em> IEEE T-ASE. arXiv:2505.06507. DOI: 10.1109/TASE.2026.3756050.</li>
+<li><strong>[doris2025cadcoder]</strong> Anna C. Doris, Md Ferdous Alam, Amin Heyrani Nobari, Faez Ahmed (2025). <em>CAD-Coder: An Open-Source Vision-Language Model for Computer-Aided Design Code Generation.</em> ASME IDETC/CIE. arXiv:2505.14646. DOI: 10.1115/DETC2025-169758.</li>
+<li><strong>[rukhovich2024cadrecode]</strong> Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, et al. (2024). <em>CAD-Recode: Reverse Engineering CAD Code from Point Clouds.</em> ICCV 2025. arXiv:2412.14042. DOI: 10.1109/ICCV51701.2025.00914.</li>
+<li><strong>[khan2024text2cad]</strong> Mohammad Sadil Khan, Sankalp Sinha, Talha Uddin Sheikh, Didier Stricker, et al. (2024). <em>Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts.</em> arXiv:2409.17106.</li>
+<li><strong>[mallis2024cadassistant]</strong> Dimitrios Mallis, Ahmet Serdar Karadeniz, Sebastian Cavada, Danila Rukhovich, et al. (2024). <em>CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers.</em> ICCV 2025. arXiv:2412.13810. DOI: 10.1109/ICCV51701.2025.00684.</li>
+<li><strong>[yuan2025cadeditor]</strong> Yu Yuan, Shizhao Sun, Qi Liu, Jiang Bian (2025). <em>CAD-Editor: A Locate-then-Infill Framework with Automated Training Data Synthesis for Text-Based CAD Editing.</em> ICML 2025. arXiv:2502.03997.</li>
+<li><strong>[wu2026itercad]</strong> Yuchuan Wu, Ke Niu, Haiyang Yu, Zhuofan Chen, et al. (2026). <em>IterCAD: Iterative Program Repair for CAD Code Generation from Orthographic Views.</em> ACM MM. arXiv:2608.24020. DOI: 10.1145/3767308.3836503.</li>
+<li><strong>[preintner2025evocad]</strong> Tobias Preintner, Weixuan Yuan, Adrian König, Thomas Bäck, et al. (2025). <em>EvoCAD: Evolutionary CAD Code Generation with Vision Language Models.</em> IEEE ICTAI. arXiv:2510.11631. DOI: 10.1109/ICTAI66417.2025.00075.</li>
+<li><strong>[zheng2026relicad]</strong> Peng Zheng, Xintong Dong, Chuanyang Li, Jiaxin Jing, et al. (2026). <em>ReliCAD: From Uncertain LLM Generation to Reliable Parametric CAD Modeling.</em> arXiv:2609.22325.</li>
+<li><strong>[du2024blenderllm]</strong> Yuhao Du, et al. (2024). <em>BlenderLLM: Training Large Language Models for Computer-Aided Design with Self-improvement.</em> arXiv:2412.14203.</li>
+<li><strong>[wang2026text2cadbench]</strong> Liang Wang, Heng Meng, Zekai Xiang, Jin Liu, et al. (2026). <em>Text2CAD-Bench: A Benchmark for LLM-based Text-to-Parametric CAD Generation.</em> arXiv:2605.18430.</li>
+<li><strong>[wu2021deepcad]</strong> Rundi Wu, Chang Xiao, Changxi Zheng (2021). <em>DeepCAD: A Deep Generative Network for Computer-Aided Design Models.</em> ICCV 2021. arXiv:2105.09492. DOI: 10.1109/ICCV48922.2021.00670.</li>
+<li><strong>[madaan2023selfrefine]</strong> Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, et al. (2023). <em>Self-Refine: Iterative Refinement with Self-Feedback.</em> NeurIPS. arXiv:2303.17651.</li>
+<li><strong>[chen2023selfdebug]</strong> Xinyun Chen, Maxwell Lin, Nathanael Schärli, Denny Zhou (2023). <em>Teaching Large Language Models to Self-Debug.</em> ICLR. arXiv:2304.05128.</li>
+<li><strong>[hong2023metagpt]</strong> Sirui Hong, Mingchen Zhuge, Jiaqi Chen, Xiawu Zheng, et al. (2023). <em>MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework.</em> ICLR. arXiv:2308.00352.</li>
+<li><strong>[qian2023chatdev]</strong> Chen Qian, Wei Liu, Hongzhang Liu, Nuo Chen, et al. (2023). <em>ChatDev: Communicative Agents for Software Development.</em> ACL 2024. arXiv:2307.07924. DOI: 10.18653/v1/2024.acl-long.810.</li>
+<li><strong>[gonzalez2024openscad]</strong> J. Felipe Gonzalez, Thomas Pietrzak, Audrey Girouard, Géry Casiez (2024). <em>Understanding the Challenges of OpenSCAD Users for 3D Printing.</em> CHI 2024. arXiv:2408.01796. DOI: 10.1145/3613904.3642566.</li>
+<li><strong>[gonzalez2024parametric]</strong> J. Felipe Gonzalez, Thomas Pietrzak, Audrey Girouard, Géry Casiez (2024). <em>Facilitating the Parametric Definition of Geometric Properties in Programming-Based CAD.</em> UIST 2024. arXiv:2408.01815. DOI: 10.1145/3654777.3676417.</li>
+<li><strong>[gonzalez2024bidirectional]</strong> J. Felipe Gonzalez, Danny Kieken, Thomas Pietrzak, Audrey Girouard (2024). <em>Introducing Bidirectional Programming in Constructive Solid Geometry-Based CAD.</em> SUI 2024. arXiv:2408.01801. DOI: 10.1145/3607822.3614521.</li>
+<li><strong>[fudos2020printability]</strong> Ioannis Fudos, Margarita Ntousia, Vasiliki Stamati, Paschalis Charalampous, et al. (2020). <em>A Characterization of 3D Printability.</em> Computer-Aided Design and Applications. arXiv:2010.12930. DOI: 10.14733/cadaps.2021.1279-1295.</li>
+<li><strong>[bonvoisin2020standardisation]</strong> Jérémy Bonvoisin, Jenny Molloy, Martin Haeuer, Tobias Wenzel (2020). <em>Standardisation of practices in Open Source Hardware.</em> Journal of Open Hardware 4(1):2. arXiv:2004.07143. DOI: 10.5334/joh.22.</li>
+<li><strong>[yang2024verbalized]</strong> Daniel Yang, Yao-Hung Hubert Tsai, Makoto Yamada (2024). <em>On Verbalized Confidence Scores for LLMs.</em> arXiv:2412.14737.</li>
+<li><strong>[chhikara2025confidencegap]</strong> Prateek Chhikara (2025). <em>Mind the Confidence Gap: Overconfidence, Calibration, and Distractor Effects in Large Language Models.</em> TMLR. arXiv:2502.11028.</li>
+</ul>
+<h3 id="92-software-und-dokumentation-recherche">9.2 Software und Dokumentation [RECHERCHE]</h3>
+<ul>
+<li><strong>[openscad2021]</strong> OpenSCAD 2021.01 — The Programmers Solid 3D CAD Modeller. https://openscad.org/, https://github.com/openscad/openscad</li>
+<li><strong>[cadquery2026]</strong> CadQuery 2.8.0 — A Python parametric CAD scripting framework based on OCCT. https://github.com/CadQuery/cadquery, https://cadquery.readthedocs.io/</li>
+<li><strong>[build123d2026]</strong> build123d 0.15.0 — A Python CAD programming library. https://github.com/build123d/build123d, DOI: 10.5281/zenodo.14872323</li>
+<li><strong>[freecad2026]</strong> FreeCAD 1.1.3 — open-source parametric 3D modeler. https://github.com/FreeCAD/FreeCAD, https://www.freecad.org/</li>
+<li><strong>[solidcraft2026]</strong> SolidCraft 0.68.0 — open-source parametric 3D CAD (Rust, headless CLI + Python client). https://github.com/tangency-labs/solidcraft, https://docs.solidcraft.io/</li>
+<li><strong>[solidcraftpythonapi2026]</strong> SolidCraft Python API design notes and benchmark (docs/python-api.md). https://github.com/tangency-labs/solidcraft/blob/main/docs/python-api.md</li>
+<li><strong>[xyzcad2024]</strong> xyzCad 0.7.3 — implicit surface functional CAD. https://github.com/TheTesla/xyzcad, https://pypi.org/project/xyzcad/</li>
+<li><strong>[xyzcadrs2026]</strong> xyzcadrs 0.4.1 — functional/implicit CAD in Rust with Python bindings. https://pypi.org/project/xyzcadrs/</li>
+<li><strong>[fuzzyometry2026]</strong> Fuzzyometry 0.0.11 — SDF library for xyzcad. https://github.com/TheTesla/Fuzzyometry, https://pypi.org/project/fuzzyometry/</li>
+<li><strong>[trimesh2026]</strong> trimesh 5.2.5 — Python library for loading and using triangular meshes. https://trimesh.org/, https://github.com/mikedh/trimesh</li>
+</ul>
+<h3 id="93-standards-und-primardefinitionen-recherche">9.3 Standards und Primärdefinitionen [RECHERCHE]</h3>
+<ul>
+<li><strong>[oshwa_definition]</strong> Open Source Hardware Association: Open Source Hardware Definition. https://oshwa.org/definition/</li>
+<li><strong>[cern_ohl_v2]</strong> CERN Open Hardware Licence Version 2 (CERN-OHL-S/W/P). https://ohwr.org/cernohl/</li>
+</ul>
+<hr />
+<h2 id="10-anhang-reproduzierbarkeit-und-projektartefakte">10. Anhang: Reproduzierbarkeit und Projektartefakte</h2>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Alle Rohdaten, Prompts, Antworten, generierten Dateien, Build-Logs und
+Metriken liegen unter <code>/home/shelmert/ai-cad-lab</code>:
+- <code>experiments/results/runs.jsonl</code> (append-only; alle E1/E2/E3/E4/E8-Läufe),
+  <code>microbench.json</code>, <code>e5_reviewer_audit.json</code>, <code>e6_self_assessment.json</code>, <code>e9_open_brief.json</code>;
+- <code>docs/RESULTS.md</code> (automatisch generierte Tabellen), <code>docs/FINDINGS.md</code>, <code>docs/CRITIC_REVIEW.md</code>;
+- <code>experiments/tasks.json</code>, <code>experiments/tools.json</code>, <code>experiments/harness.py</code>,
+  <code>experiments/validate.py</code>, <code>experiments/oom_guard.py</code>, <code>experiments/run_experiment.py</code>,
+  <code>experiments/run_roles.py</code>, <code>experiments/audit_llm.py</code>, <code>experiments/open_brief.py</code>,
+  <code>experiments/microbench.py</code>, <code>experiments/verify_refs.py</code>;
+- <code>experiments/reference/</code> (Referenzimplementierungen), <code>experiments/runs/</code> (pro Run),
+  <code>experiments/defects/</code> (E5), <code>experiments/microbench/</code> (E7);
+- <code>agents/roles/*.md</code>, <code>tools/cheatsheets/*.md</code>, <code>literature/references.json</code>,
+  <code>literature/BIBLIOGRAPHY.bib</code>, <code>logs/GOAL_LOG.md</code>.
+Wiederholung (Beispiele):</p>
+<pre><code class="language-bash">cd ~/ai-cad-lab
+.venv/bin/python experiments/run_experiment.py --exp E1 --resume --workers 2
+.venv/bin/python experiments/run_experiment.py --exp E2 --resume --workers 2 --max-repairs 3
+.venv/bin/python experiments/run_roles.py --resume --workers 2
+.venv/bin/python experiments/audit_llm.py --exp E5
+.venv/bin/python experiments/audit_llm.py --exp E6 --n 6
+.venv/bin/python experiments/microbench.py
+.venv/bin/python experiments/analyze.py
+.venv/bin/python experiments/verify_refs.py
+</code></pre>
+<p>Für Batch-Läufe wurde die Slurm-Session <code>3001</code> (<code>srun --jobid 3001 --overlap</code>,
+<code>SLURM_MEM_PER_NODE=17425</code>) mit 2–3 Workern genutzt; jeder Tool-Lauf lief über den OOM-Guard.
+<strong>[EIGENE ERKENNTNIS]</strong> Die zwölf Goal-Checkpoints in <code>logs/GOAL_LOG.md</code> dokumentieren die
+Strategieänderungen (Token-Budget, Cheatsheet-v2, OOM-Guard, E6-Reduktion, Publikationsphase).</p></body></html>

@@ -1,0 +1,90 @@
+{
+  "models": {
+    "glm": "glm-5.3-flash",
+    "deepseek": "deepseek-v4.1-flash-1214"
+  },
+  "api": {
+    "base_url": "http://127.0.0.1:4000/v1",
+    "api_key": "dummy",
+    "default_temperature": 0.2,
+    "default_max_tokens": 32768,
+    "timeout_s": 300
+  },
+  "tools": {
+    "openscad": {
+      "label": "OpenSCAD 2021.01",
+      "ext": "scad",
+      "cheatsheet": "tools/cheatsheets/openscad.md",
+      "run": [
+        "tools/squashfs-root/AppRun",
+        "-o",
+        "out.stl",
+        "part.scad"
+      ],
+      "timeout_s": 180
+    },
+    "cadquery": {
+      "label": "CadQuery 2.8.0",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/cadquery.md",
+      "run": [
+        ".venv/bin/python",
+        "part.py"
+      ],
+      "timeout_s": 180
+    },
+    "build123d": {
+      "label": "build123d 0.15.0",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/build123d.md",
+      "run": [
+        ".venv/bin/python",
+        "part.py"
+      ],
+      "timeout_s": 180
+    },
+    "freecad": {
+      "label": "FreeCAD 1.1.3 headless",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/freecad.md",
+      "run": [
+        "tools/conda-cad/bin/freecadcmd",
+        "part.py"
+      ],
+      "env": {
+        "QT_QPA_PLATFORM": "offscreen"
+      },
+      "timeout_s": 300
+    },
+    "solidcraft": {
+      "label": "SolidCraft 0.68.0 headless",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/solidcraft.md",
+      "run": [
+        ".venv/bin/python",
+        "part.py"
+      ],
+      "timeout_s": 300
+    },
+    "xyzcadrs": {
+      "label": "xyzcadrs 0.4.1",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/xyzcadrs.md",
+      "run": [
+        ".venv/bin/python",
+        "part.py"
+      ],
+      "timeout_s": 300
+    },
+    "xyzcadrs_fuzzyometry": {
+      "label": "xyzcadrs 0.4.1 + fuzzyometry 0.0.11",
+      "ext": "py",
+      "cheatsheet": "tools/cheatsheets/xyzcadrs_fuzzyometry.md",
+      "run": [
+        ".venv/bin/python",
+        "part.py"
+      ],
+      "timeout_s": 300
+    }
+  }
+}

@@ -1,0 +1,8 @@
+experiment=E3 jobs=6 workers=2 resume=True
+[1/6] E3_nodocs_T1_rohrhalter_solidcraft_glm_r1 final=api spec=False func=False attempts=1 tokens=1890
+[2/6] E3_nodocs_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1 final=runtime spec=False func=False attempts=1 tokens=2113
+[3/6] E3_nodocs_T1_rohrhalter_xyzcadrs_fuzzyometry_deepseek_r1 final=runtime spec=False func=False attempts=1 tokens=20656
+[4/6] E3_nodocs_T1_rohrhalter_xyzcadrs_glm_r1 final=api spec=False func=False attempts=1 tokens=1485
+[5/6] E3_nodocs_T1_rohrhalter_xyzcadrs_deepseek_r1 final=api spec=False func=False attempts=1 tokens=7263
+[6/6] E3_nodocs_T1_rohrhalter_solidcraft_deepseek_r1 final=parse spec=False func=False attempts=1 tokens=33720
+EXIT=0

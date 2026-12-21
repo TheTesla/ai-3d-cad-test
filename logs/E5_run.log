@@ -1,0 +1,41 @@
+DEFECT clean_T1 ok {'build_ok': True, 'spec_ok': True, 'printable': True, 'functional_ok': True} probes 22 / 22 wt True comp 1 th 3.98
+DEFECT clean_T2 ok {'build_ok': True, 'spec_ok': True, 'printable': True, 'functional_ok': True} probes 33 / 33 wt True comp 1 th 2.38
+DEFECT T1_bbox_wrong spec_bbox {'build_ok': True, 'spec_ok': False, 'printable': True, 'functional_ok': False} probes 18 / 22 wt True comp 1 th 3.98
+DEFECT T1_missing_holes spec_probes {'build_ok': True, 'spec_ok': False, 'printable': True, 'functional_ok': False} probes 20 / 22 wt True comp 1 th 4.98
+DEFECT T1_thin_ring spec_volume {'build_ok': True, 'spec_ok': False, 'printable': False, 'functional_ok': False} probes 18 / 22 wt True comp 1 th 0.78
+DEFECT T1_extra_body spec_bbox {'build_ok': True, 'spec_ok': False, 'printable': False, 'functional_ok': False} probes 22 / 22 wt True comp 2 th 3.98
+DEFECT T2_thin_wall mesh_not_watertight {'build_ok': True, 'spec_ok': False, 'printable': False, 'functional_ok': False} probes 0 / 33 wt False comp 1 th 0.98
+DEFECT T2_no_bosses spec_volume {'build_ok': True, 'spec_ok': False, 'printable': True, 'functional_ok': False} probes 29 / 33 wt True comp 1 th 2.48
+E5 clean_T1 glm code_only -> pass GT func: True
+E5 clean_T1 glm metrics -> pass GT func: True
+E5 clean_T1 deepseek code_only -> fail GT func: True
+E5 clean_T1 deepseek metrics -> pass GT func: True
+E5 clean_T2 glm code_only -> fail GT func: True
+E5 clean_T2 glm metrics -> pass GT func: True
+E5 clean_T2 deepseek code_only -> pass GT func: True
+E5 clean_T2 deepseek metrics -> pass GT func: True
+E5 T1_bbox_wrong glm code_only -> fail GT func: False
+E5 T1_bbox_wrong glm metrics -> fail GT func: False
+E5 T1_bbox_wrong deepseek code_only -> fail GT func: False
+E5 T1_bbox_wrong deepseek metrics -> fail GT func: False
+E5 T1_missing_holes glm code_only -> fail GT func: False
+E5 T1_missing_holes glm metrics -> fail GT func: False
+E5 T1_missing_holes deepseek code_only -> fail GT func: False
+E5 T1_missing_holes deepseek metrics -> fail GT func: False
+E5 T1_thin_ring glm code_only -> fail GT func: False
+E5 T1_thin_ring glm metrics -> fail GT func: False
+E5 T1_thin_ring deepseek code_only -> fail GT func: False
+E5 T1_thin_ring deepseek metrics -> fail GT func: False
+E5 T1_extra_body glm code_only -> fail GT func: False
+E5 T1_extra_body glm metrics -> fail GT func: False
+E5 T1_extra_body deepseek code_only -> fail GT func: False
+E5 T1_extra_body deepseek metrics -> fail GT func: False
+E5 T2_thin_wall glm code_only -> fail GT func: False
+E5 T2_thin_wall glm metrics -> fail GT func: False
+E5 T2_thin_wall deepseek code_only -> fail GT func: False
+E5 T2_thin_wall deepseek metrics -> fail GT func: False
+E5 T2_no_bosses glm code_only -> fail GT func: False
+E5 T2_no_bosses glm metrics -> fail GT func: False
+E5 T2_no_bosses deepseek code_only -> fail GT func: False
+E5 T2_no_bosses deepseek metrics -> fail GT func: False
+EXIT=0

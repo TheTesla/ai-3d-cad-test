@@ -1,0 +1,113 @@
+===FILE: part.py===
+from build123d import *
+
+# Parameters (mm)
+LENGTH = 70.0        # X extent
+WIDTH = 32.0         # Y extent
+THICKNESS = 6.0      # Z extent
+CORNER_R = 5.0       # corner fillet radius
+OPENER_X0 = 19.0     # opener cutout start (open to +X)
+OPENER_Y = 8.0       # opener cutout half-width in Y
+HOLE_D = 6.0         # keyring hole diameter
+HOLE_X = -25.0
+HOLE_Y = 0.0
+
+# Body: plate centered in X/Y, base on z=0
+with BuildPart() as p:
+    Box(LENGTH, WIDTH, THICKNESS,
+        align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+    # Round the four vertical corner edges (radius 5)
+    corner_edges = [
+        e for e in p.part.edges()
+        if abs(e.center().Z - THICKNESS / 2) < 1e-6
+        and abs(abs(e.center().X) - LENGTH / 2) < 1e-6
+        and abs(abs(e.center().Y) - WIDTH / 2) < 1e-6
+    ]
+    fillet(corner_edges, CORNER_R)
+
+    # Bottle opener cutout: through full thickness, open to +X
+    # Rectangle spans x in [19, 35], y in [-8, 8]
+    with BuildSketch(Plane.XY) as sk:
+        with Locations(((OPENER_X0 + LENGTH / 2) / 2, 0)):
+            Rectangle(LENGTH - OPENER_X0, 2 * OPENER_Y)
+    extrude(amount=THICKNESS, mode=Mode.SUBTRACT)
+
+    # Keyring through hole along Z
+    with Locations((HOLE_X, HOLE_Y, THICKNESS)):
+        Cylinder(HOLE_D / 2, THICKNESS,
+                 align=(Align.CENTER, Align.CENTER, Align.MAX),
+                 mode=Mode.SUBTRACT)
+
+export_stl(p.part, "out.stl")
+===END FILE===
+
+===FILE: README.md===
+# Open-Source Bottle Opener Keychain (T3_osch_flaschenoeffner)
+
+## Purpose
+A compact FDM-printable bottle opener that doubles as a keychain. The rectangular
+cutout on the +X side acts as the opener lip, and a 6 mm through hole on the -X side
+accepts a standard keyring.
+
+## Dimensions
+- Body plate: 70 mm (X) x 32 mm (Y) x 6 mm (Z), base at z=0
+- Vertical corner fillets: radius 5 mm
+- Opener cutout: x in [19, 35], y in [-8, 8], through the full thickness, open to +X
+- Keyring hole: diameter 6 mm, centered at (x=-25, y=0), through along Z
+
+## Print Parameters (FDM, 0.4 mm nozzle)
+- Material: PETG (PLA also works)
+- Nozzle diameter: 0.4 mm
+- Layer height: 0.2 mm
+- Infill: 40 % gyroid
+- Perimeters (walls): 3
+- Top/bottom solid layers: 4
+- Orientation: flat on the print bed, z=0 face down (no supports needed)
+- Brim: optional; adhesion is usually sufficient without
+
+## Build Instructions
+Requirements: Python 3.10+ with build123d 0.15.0 installed in the project venv.
+
+1. Generate the STL:
+   ```
+   .venv/bin/python part.py
+   ```
+   This writes `out.stl` into the current working directory.
+2. Slice `out.stl` with your slicer of choice (e.g. PrusaSlicer, Cura) using the
+   print parameters above and print it.
+
+## License
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+SPDX-License-Identifier: CERN-OHL-S-2.0
+See the LICENSE file for details.
+
+## Author
+CAD Engineering Team (R2 Proband), Open Source Hardware Experiment
+===END FILE===
+
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This hardware design is licensed under the CERN Open Hardware Licence
+Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0).
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Copyright (c) 2024 CAD Engineering Team (R2 Proband)
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+You may redistribute and modify this documentation and, at your option, make,
+use and sell products from it under the terms of the CERN-OHL-S v2 licence.
+A copy of the licence is included in the repository or can be obtained from the
+URL above. This documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED
+WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+===END FILE===
+
+===FILE: BOM.csv===
+part,qty,material,notes
+opener_keychain_body,1,PETG,3D printed FDM 0.4 mm nozzle 0.2 mm layer height; print flat on bed no supports
+keyring,1,steel,optional 25 mm split ring for keys
+===END FILE===

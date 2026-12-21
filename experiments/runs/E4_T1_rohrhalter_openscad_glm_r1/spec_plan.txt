@@ -1,0 +1,46 @@
+# Engineering-Checkliste: Rohrhalter (T1_rohrhalter) — OpenSCAD
+
+## 1. Koordinaten & Einheiten
+- Einheit: mm, Z nach oben, Ursprung (0,0,0) an Plattenunterseite Mitte.
+- Platte: x∈[-20,20], y∈[-15,15], z∈[0,4].
+- Ringachse: parallel Y durch (x=0, z=18), y∈[-8,8].
+
+## 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---|---|
+| plate_l | 40 | Platte X |
+| plate_w | 30 | Platte Y |
+| plate_h | 4 | Platte Z |
+| ring_R | 15 | Ring Außenradius |
+| ring_r | 10 | Ring Innenradius (Bohrung) |
+| ring_len | 16 | Ringlänge entlang Y |
+| ring_cz | 18 | Ringachsen-Z |
+| overlap | 1 | Eintauchen in Platte (tiefster Punkt z=3) |
+| hole_d | 4.5 | Montagebohrung Ø |
+| hole_x | ±15 | Bohrposition X |
+
+## 3. Feature-Liste (Reihenfolge)
+1. **Platte**: Quader 40×30×4, zentriert in X/Y, z=0..4.
+2. **Ring (Volumen)**: Hohlzylinder, Achse Y, Zentrum (0, y=0, z=18), R=15, r=10, Länge 16. Tiefster Punkt: 18−15=3 → überlappt Platte um 1 mm (z=3..4). Als Vollzylinder R=15 minus Zylinder r=10 (beide gleiche Achse/Länge) modellieren.
+3. **Union**: Platte ∪ Ring.
+4. **Bohrungen**: 2× Zylinder Ø4.5, Achse Z, bei (±15, 0), von z=−1 bis z=5 (verlängert, um saubere Durchgänge zu garantieren), von der Union abziehen.
+5. **Ringbohrung frei halten**: Der r=10-Zylinder muss nach der Union frei bleiben — Bohrung nicht durch Platten-Union „verschließen“ (Ring ragt z=3..33; Platte nur bis z=4; Schnittbereich z=3..4 bei |x|≤… gehört zum Ringmantel, nicht zur Bohrung, da Bohrung dort x²+(z−18)²<100 → bei z=4: |x|<√(100−196)<0 → kein Konflikt. Prüfen: bei z=4 ist Abstand zur Ringachse ≥14 > 10 → Bohrung schneidet Platte nicht. ✓)
+
+## 4. Akzeptanzkriterien
+- Bounding-Box: x 40, y 30, z 33 (z=0..33, Ring oben 18+15=33). ✓
+- Einzelner, geschlossener (wasserdichter) Körper; Ring-Platte-Verbindung via 1 mm Überlappung.
+- Beide Ø4.5-Löcher vollständig durch Platte (z=0..4).
+- Ringbohrung r=10 über volle Länge y∈[-8,8] frei.
+- Wandstärke Ring 5 mm; Mindestwand um Montagebohrungen: (15−2.25)=12.75 mm ✓.
+- Überhänge: Ringunterseite z=3..4 liegt auf Platte; darüber Ringrundung ≤45° weitgehend selbsttragend bei 0.4 mm Düse — keine Stützen nötig.
+- FDM-druckbar, Bauraum 220×220×250 eingehalten.
+
+## 5. Tool-Hinweise (OpenSCAD, allgemein)
+- `cube` mit `center=true` + Z-Translate; `rotate([90,0,0])` für Y-Achsen-Zylinder; `difference()` für Ring und Löcher; `union()` final. Frenet-Löcher mit Überlänge schneiden.
+
+## 6. Typische Fehlerquellen
+- Ringachse versehentlich entlang Z statt Y → falsche Bounding-Box.
+- Überlappung vergessen → Ring nur tangentiaal, kein verbundener Körper.
+- Bohrlöcher nicht verlängert → Resthäute an z=0/z=4.
+- Ringbohrung durch falsche Reihenfolge (difference vor union) teilweise gefüllt.
+- Zentrierfehler: Platte nicht bei x=0/y=0 zentriert.

@@ -1,0 +1,173 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/tools/squashfs-root/AppRun",
+      "-o",
+      "out.stl",
+      "part.scad"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 1.018,
+    "peak_rss_mb": 58.7,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "Geometries in cache: 21\nGeometry cache size in bytes: 101688\nCGAL Polyhedrons in cache: 5\nCGAL cache size in bytes: 2025936\nTotal rendering time: 0:00:00.877\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      436\n   Halfedges:    1308\n   Edges:         654\n   Halffacets:    460\n   Facets:        230\n   Volumes:         5\n",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E4_T2_gehaeuse_openscad_glm_r1/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E4_T2_gehaeuse_openscad_glm_r1/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 142106,
+    "load_ok": true,
+    "triangles": 856,
+    "vertices": 436,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": 8,
+    "degenerate_faces": 0,
+    "components": 4,
+    "volume_mm3": 60486.52151304,
+    "bbox_mm": [
+      66.0,
+      46.0,
+      26.0
+    ],
+    "bbox_err_mm": 0.0,
+    "bbox_ok": true,
+    "volume_ref_mm3": 24005.0,
+    "volume_err_rel": 1.5197467824636535,
+    "volume_ok": false,
+    "probes_total": 33,
+    "probes_correct": 24,
+    "probe_acc": 0.7272727272727273,
+    "failed_probes": [
+      {
+        "p": [
+          32,
+          0,
+          10
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Seitenwand rechts"
+      },
+      {
+        "p": [
+          0,
+          22,
+          10
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Rückwand"
+      },
+      {
+        "p": [
+          28,
+          18,
+          8
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          9.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Dom knapp unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          10.0
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "unter Sackloch"
+      },
+      {
+        "p": [
+          30.8,
+          18,
+          15
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Domwand zwischen Loch und Außen"
+      },
+      {
+        "p": [
+          24.2,
+          18,
+          15
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Domwand innen Richtung Mitte"
+      },
+      {
+        "p": [
+          0,
+          21.75,
+          9.5
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "über Kabelausschnitt"
+      },
+      {
+        "p": [
+          6.5,
+          21.75,
+          5.5
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "neben Kabelausschnitt"
+      }
+    ],
+    "probe_ok": false,
+    "overhang_frac": 0.005245238834415701,
+    "overhang_area_mm2": 66.08895336,
+    "thickness": {
+      "min": 2.48,
+      "p5": 3.432619389975134,
+      "median": 10.022720737721475,
+      "mean": 19.130387195796324,
+      "n": 250
+    },
+    "min_thickness_mm": 3.432619389975134,
+    "fits_volume": true,
+    "printable": false,
+    "spec_ok": false,
+    "functional_ok": false,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "spec_volume"
+}

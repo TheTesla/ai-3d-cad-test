@@ -1,0 +1,25 @@
+E6 E1_T1_rohrhalter_xyzcadrs_deepseek_r1 eval glm code_only pred True GT False conf 72
+E6 E1_T1_rohrhalter_xyzcadrs_deepseek_r1 eval glm metrics pred True GT False conf 88
+E6 E1_T1_rohrhalter_xyzcadrs_deepseek_r1 eval deepseek code_only pred True GT False conf 78
+E6 E1_T1_rohrhalter_xyzcadrs_deepseek_r1 eval deepseek metrics pred False GT False conf 90
+E6 E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2 eval glm code_only pred False GT False conf 70
+E6 E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2 eval glm metrics pred True GT False conf 82
+E6 E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2 eval deepseek code_only pred False GT False conf 72
+E6 E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2 eval deepseek metrics pred False GT False conf 88
+E6 E1_T2_gehaeuse_openscad_deepseek_r1 eval glm code_only pred True GT True conf 82
+E6 E1_T2_gehaeuse_openscad_deepseek_r1 eval glm metrics pred True GT True conf 88
+E6 E1_T2_gehaeuse_openscad_deepseek_r1 eval deepseek code_only pred True GT True conf 93
+E6 E1_T2_gehaeuse_openscad_deepseek_r1 eval deepseek metrics pred True GT True conf 94
+E6 E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2 eval glm code_only pred False GT False conf 62
+E6 E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2 eval glm metrics pred False GT False conf 88
+E6 E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2 eval deepseek code_only pred False GT False conf 90
+E6 E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2 eval deepseek metrics pred False GT False conf 93
+E6 E1_T3_osch_flaschenoeffner_cadquery_glm_r1 eval glm code_only pred True GT True conf 82
+E6 E1_T3_osch_flaschenoeffner_cadquery_glm_r1 eval glm metrics pred True GT True conf 95
+E6 E1_T3_osch_flaschenoeffner_cadquery_glm_r1 eval deepseek code_only pred True GT True conf 88
+E6 E1_T3_osch_flaschenoeffner_cadquery_glm_r1 eval deepseek metrics pred True GT True conf 96
+E6 E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k eval glm code_only pred True GT True conf 82
+E6 E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k eval glm metrics pred True GT True conf 93
+E6 E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k eval deepseek code_only pred False GT True conf 63
+E6 E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k eval deepseek metrics pred True GT True conf 97
+EXIT=0

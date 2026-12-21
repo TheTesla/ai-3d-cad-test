@@ -1,0 +1,338 @@
+[
+  {
+    "task": "T1_rohrhalter",
+    "tool": "cadquery",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 1.698,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10838.329099513896,
+    "volume_err_rel": 0.0021571058265275936,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.0
+    ],
+    "bbox_err_mm": 0.0,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07494396955221426,
+    "min_thickness_mm": 3.98,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T1_rohrhalter",
+    "tool": "freecad",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 0.223,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10839.668567299526,
+    "volume_err_rel": 0.0022809586037472337,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.0
+    ],
+    "bbox_err_mm": 0.0,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07609530499486035,
+    "min_thickness_mm": 3.98,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T1_rohrhalter",
+    "tool": "openscad",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 0.561,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10836.8438702088,
+    "volume_err_rel": 0.0020197753313731465,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.0
+    ],
+    "bbox_err_mm": 0.0,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07612768867514697,
+    "min_thickness_mm": 3.98,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": "Geometries in cache: 11\nGeometry cache size in bytes: 127240\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 1265440\nTotal rendering time: 0:00:00.520\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      758\n   Halfedges:    2274\n   Edges:        1137\n   Halffacets:    764\n   Facets:        382\n   Volumes:         2\n"
+  },
+  {
+    "task": "T1_rohrhalter",
+    "tool": "solidcraft",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 0.276,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10840.248066435579,
+    "volume_err_rel": 0.0023345415104557513,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      32.99993133544922
+    ],
+    "bbox_err_mm": 6.866455078125e-05,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07593189126895425,
+    "min_thickness_mm": 3.9799999999999995,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T1_rohrhalter",
+    "tool": "xyzcadrs",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 1.16,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10819.540210097466,
+    "volume_err_rel": 0.00041980675889654326,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.00000002536774
+    ],
+    "bbox_err_mm": 2.5367739908688236e-08,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07588784111935881,
+    "min_thickness_mm": 3.9800000253677363,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T1_rohrhalter",
+    "tool": "xyzcadrs_fuzzyometry",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 1.79,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 10825.434997779303,
+    "volume_err_rel": 0.0009648634100141145,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      32.99797824497223
+    ],
+    "bbox_err_mm": 0.0020217550277692453,
+    "probe_acc": 1.0,
+    "probes_correct": 22,
+    "probes_total": 22,
+    "failed_probes": [],
+    "overhang_frac": 0.07130902713764331,
+    "min_thickness_mm": 3.980000034523012,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T2_gehaeuse",
+    "tool": "cadquery",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 2.037,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 22154.826804095257,
+    "volume_err_rel": 0.04008549375670463,
+    "bbox_mm": [
+      66.0,
+      46.0,
+      26.0
+    ],
+    "bbox_err_mm": 0.0,
+    "probe_acc": 1.0,
+    "probes_correct": 33,
+    "probes_total": 33,
+    "failed_probes": [],
+    "overhang_frac": 0.0029155162577616613,
+    "min_thickness_mm": 2.37925495833349,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  },
+  {
+    "task": "T3_osch_flaschenoeffner",
+    "tool": "cadquery",
+    "exit_code": 0,
+    "timed_out": false,
+    "build_time_s": 1.688,
+    "error_class": "ok",
+    "watertight": true,
+    "components": 1,
+    "volume_mm3": 11605.47396747564,
+    "volume_err_rel": 4.5324187864883204e-05,
+    "bbox_mm": [
+      70.0,
+      32.0,
+      6.0
+    ],
+    "bbox_err_mm": 0.0,
+    "probe_acc": 1.0,
+    "probes_correct": 17,
+    "probes_total": 17,
+    "failed_probes": [],
+    "overhang_frac": 0.0,
+    "min_thickness_mm": 5.9799999999999995,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    },
+    "stderr_tail": ""
+  }
+]

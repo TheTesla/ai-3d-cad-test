@@ -1,0 +1,80 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.407,
+    "peak_rss_mb": 150.2,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T1_rohrhalter_solidcraft_glm_r1/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T1_rohrhalter_solidcraft_glm_r1/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 702184,
+    "load_ok": true,
+    "triangles": 14042,
+    "vertices": 7017,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": -4,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 10840.258583953117,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      32.99993133544922
+    ],
+    "bbox_err_mm": 6.866455078125e-05,
+    "bbox_ok": true,
+    "volume_ref_mm3": 10840.0,
+    "volume_err_rel": 2.3854608221089757e-05,
+    "volume_ok": true,
+    "probes_total": 22,
+    "probes_correct": 22,
+    "probe_acc": 1.0,
+    "failed_probes": [],
+    "probe_ok": true,
+    "overhang_frac": 0.07598464967518348,
+    "overhang_area_mm2": 451.70280257084744,
+    "thickness": {
+      "min": 3.2714298472728736,
+      "p5": 3.98,
+      "median": 4.981142278485628,
+      "mean": 8.454478458078055,
+      "n": 250
+    },
+    "min_thickness_mm": 3.98,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "ok"
+}

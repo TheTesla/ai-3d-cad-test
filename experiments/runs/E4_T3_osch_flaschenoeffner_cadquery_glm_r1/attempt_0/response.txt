@@ -1,0 +1,121 @@
+===FILE: part.py===
+import cadquery as cq
+
+# Parameters (mm)
+L = 70.0          # total length in X
+W = 32.0          # width in Y
+H = 6.0           # thickness in Z
+R_CORNER = 5.0    # corner radius in XY plane
+OPEN_X0 = 19.0    # opener cutout start x
+OPEN_Y = 16.0     # opener cutout width (y in [-8, 8])
+HOLE_D = 6.0      # keyring hole diameter
+HOLE_X = -25.0    # keyring hole center x
+HOLE_Y = 0.0      # keyring hole center y
+
+# 1) Base plate: x in [-35,35], y in [-16,16], z in [0,6]
+base = cq.Workplane("XY").box(L, W, H, centered=(True, True, False))
+
+# 2) Fillet all four vertical edges with radius 5
+base = base.edges("|Z").fillet(R_CORNER)
+
+# 3) Opener cutout: through full thickness, open to +X side
+#    x in [19, 35] (extend beyond edge to 40 for clean cut), y in [-8, 8]
+cutout = (
+    cq.Workplane("XY")
+    .box(40.0 - OPEN_X0, OPEN_Y, H, centered=(True, True, False))
+    .translate(((40.0 + OPEN_X0) / 2.0, 0.0, 0.0))
+)
+result = base.cut(cutout)
+
+# 4) Keyring hole: through hole along Z, diameter 6, center (-25, 0)
+result = (
+    result.faces(">Z")
+    .workplane()
+    .pushPoints([(HOLE_X, HOLE_Y)])
+    .hole(HOLE_D)
+)
+
+# Validate: single solid, valid shape
+solid = result.val()
+assert solid.isValid(), "Resulting shape is not valid"
+assert len(result.solids().vals()) == 1, "Expected exactly one solid"
+
+# Export
+cq.exporters.export(result, "out.stl")
+cq.exporters.export(result, "out.step")
+===END FILE===
+
+===FILE: README.md===
+# Open-Source Bottle Opener Keychain (T3_osch_flaschenoeffner)
+
+## Purpose
+A compact, 3D-printable bottle opener designed as a keychain accessory.
+The lever-style cutout on the +X side grips standard crown caps, while the
+6 mm through-hole on the -X end accepts a keyring. Fully parametric and
+released as Open Source Hardware.
+
+## Dimensions
+- Overall: 70 mm (X) x 32 mm (Y) x 6 mm (Z)
+- Corner radius: 5 mm (all four vertical edges)
+- Opener cutout: x in [19, 35], y in [-8, 8], through full thickness, open to +X
+- Keyring hole: diameter 6 mm, center at (-25, 0), through hole along Z
+
+## FDM Print Parameters (0.4 mm nozzle)
+- **Material:** PETG (PLA also works; PETG recommended for durability)
+- **Nozzle diameter:** 0.4 mm
+- **Layer height:** 0.2 mm
+- **Wall/Perimeters:** 3 (1.2 mm)
+- **Infill:** 40 %, gyroid or grid
+- **Top/Bottom layers:** 4 each
+- **Orientation:** Flat on the print bed, Z axis up (the large 70 x 32 mm face
+  on the bed). No supports required - all surfaces are vertical or horizontal,
+  no overhangs steeper than 45 degrees.
+- **Brim:** optional, recommended for better bed adhesion
+- **Estimated print time:** ~15-20 minutes
+
+## Build Instructions
+The part is generated with CadQuery 2.8.0 (headless Python script).
+
+1. Ensure a Python environment with CadQuery 2.8.0 installed
+   (project venv: `.venv/`).
+2. From the repository root, run:
+
+   ```
+   .venv/bin/python part.py
+   ```
+
+3. The script produces `out.stl` (and `out.step`) in the current directory.
+4. Slice `out.stl` with your slicer of choice (e.g. PrusaSlicer, Cura)
+   using the print parameters above, then print on any FDM printer.
+
+## License
+This hardware design is licensed under the
+**CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0)**.
+See the `LICENSE` file for the SPDX identifier and details.
+
+## Author
+CAD Engineering Team - Open Source Hardware Project (T3_osch_flaschenoeffner)
+===END FILE===
+
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This Open Source Hardware design (T3_osch_flaschenoeffner) is licensed under
+the CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+(CERN-OHL-S-2.0).
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Copyright (c) 2024 CAD Engineering Team
+
+You may redistribute and modify this design under the terms of the
+CERN-OHL-S-2.0 licence. This licence does not grant any patent or trademark
+rights. The design is provided "as is" without warranty of any kind.
+===END FILE===
+
+===FILE: BOM.csv===
+part,qty,material,notes
+T3_osch_flaschenoeffner_body,1,PETG,3D printed FDM; 0.4 mm nozzle; 0.2 mm layer height; 40% infill; printed flat on bed without supports
+keyring,1,steel,Optional; standard split ring; fits 6 mm through-hole
+===END FILE===

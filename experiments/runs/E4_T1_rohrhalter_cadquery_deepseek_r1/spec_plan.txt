@@ -1,0 +1,49 @@
+**Engineering-Checkliste – T1_rohrhalter (CadQuery)**
+
+**1) Koordinaten & Einheiten**
+- Einheit: mm; Z nach oben.
+- Ursprung: Plattenmitte in XY, Plattenunterseite z=0.
+- Platte: x∈[-20,20], y∈[-15,15], z∈[0,4].
+- Ringachse: parallel Y durch (x=0, z=18), y-zentriert bei 0.
+
+**2) Parametertabelle**
+| Name | Wert | Bedeutung |
+|---|---:|---|
+| Platte X/Y/Z | 40/30/4 | Grundplatte |
+| Ring außen | R15 | Außenzylinder |
+| Ring innen | R10 | Bohrung, Wandstärke 5 |
+| Ringlänge | 16 | y∈[-8,8] |
+| Ringachse | x=0, z=18 | parallel Y |
+| Ringtiefstpunkt | z=3 | 1 mm in Platte |
+| Montagebohrungen | Ø4.5 | durch Platte, bei (±15,0) |
+| Bauraum | 220×220×250 | FDM 0.4 mm |
+
+**3) Feature-Liste**
+1. Quader 40×30×4, z∈[0,4], zentriert in XY.
+2. Außenzylinder R15, Achse Y, Mittelpunkt (0,18), y∈[-8,8].
+3. Union Platte + Außenzylinder; Überlappung z=3…4 sicherstellt Einzelkörper.
+4. Innenzylinder R10 gleiche Achse, Länge >16 (z. B. y∈[-9,9]) subtrahieren; Ringbohrung bleibt frei.
+5. Zwei Durchgangsbohrungen Ø4.5 entlang Z bei (15,0) und (-15,0), Schnittlänge >4 (z. B. z∈[-1,5]).
+6. Ergebnis prüfen: ein Solid, keine Restkörper.
+
+**4) Akzeptanzkriterien**
+- Bounding-Box exakt 40×30×33 mm: min (-20,-15,0), max (20,15,33).
+- Ring: R15/R10, Länge 16, y∈[-8,8], Achse bei x=0,z=18; Wandstärke 5.
+- Ringbohrung Ø20 durchgängig entlang Y; keine Verdeckung durch Platte.
+- Montagebohrungen Ø4.5 durchgängig z=0…4; keine Kollision mit Ring.
+- Genau ein zusammenhängender, geschlossener, wasserdichter Körper; keine offenen Schalen/Zusatzkörper.
+- Druckbarkeit: Wandstärken 4/5 mm; 0.4-mm-Düse. Ringunterseite ist geometrisch ein Overhang; „möglichst ohne Stützen“ ist Wunsch, keine Maßänderung.
+
+**5) Tool-Hinweise**
+- CadQury-Booleans in Reihenfolge: Platte ∪ Außenring, dann Ringbohrung und Montagelöcher schneiden.
+- Schnittkörper bewusst länger als Zielgeometrie führen, um saubere Durchgänge zu erhalten.
+- Abschließend Solid-Anzahl, Bounding-Box und Wasserdichtheit prüfen.
+
+**6) Typische Fehlerquellen**
+- Platte um z=0 zentriert statt z∈[0,4].
+- Ringachse bei z=15 oder 20 statt z=18.
+- Ringlänge entlang Z statt Y.
+- Bohrung nicht durchgängig oder zu kurz geschnitten.
+- Union vergessen/Reihenfolge falsch → getrennte Körper oder gefüllte Bohrung.
+- Montagebohrungen falsch gespiegelt oder nicht bei y=0.
+- Offene oder nicht vereinigte Körper; Bounding-Box 40×30×33 nicht getroffen.

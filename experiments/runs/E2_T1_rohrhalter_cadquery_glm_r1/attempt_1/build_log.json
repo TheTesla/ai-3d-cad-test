@@ -1,0 +1,91 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 1.833,
+    "peak_rss_mb": 460.8,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_cadquery_glm_r1/attempt_1",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_cadquery_glm_r1/attempt_1/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 130884,
+    "load_ok": true,
+    "triangles": 2616,
+    "vertices": 1304,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": -4,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 10752.650795983036,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      32.99531555175781
+    ],
+    "bbox_err_mm": 0.0046844482421875,
+    "bbox_ok": true,
+    "volume_ref_mm3": 10840.0,
+    "volume_err_rel": 0.008058044651011438,
+    "volume_ok": true,
+    "probes_total": 22,
+    "probes_correct": 21,
+    "probe_acc": 0.9545454545454546,
+    "failed_probes": [
+      {
+        "p": [
+          14.5,
+          0,
+          18
+        ],
+        "want": "solid",
+        "got": "void",
+        "note": "Außenradius innen"
+      }
+    ],
+    "probe_ok": false,
+    "overhang_frac": 0.07738398253582816,
+    "overhang_area_mm2": 463.05045661020296,
+    "thickness": {
+      "min": 3.6895970964217586,
+      "p5": 3.98,
+      "median": 4.980942346782742,
+      "mean": 8.458425857451038,
+      "n": 250
+    },
+    "min_thickness_mm": 3.98,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": false,
+    "functional_ok": false,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "spec_probes"
+}

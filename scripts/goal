@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# goal — non-interactive goal checkpoint logger for this research project.
+# (Stand-in for Hermes' /goal slash command, which is only available in the interactive TUI.)
+# Usage: scripts/goal "SHORT PHASE" "REFLECTION / DECISION"
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LOG="$ROOT/logs/GOAL_LOG.md"
+mkdir -p "$ROOT/logs"
+STEP="${1:?phase label required}"
+REFLECT="${2:?reflection required}"
+if [ ! -f "$LOG" ]; then
+  printf '# Goal Log\n\nLong-running goal: Erforschung KI-generierter 3D-Konstruktionen fuer 3D-Druck und Open Source Hardware.\n\n' > "$LOG"
+fi
+N=$(grep -c '^## Goal' "$LOG" || true)
+N=$((N+1))
+{
+  printf '## Goal Checkpoint %02d — %s\n' "$N" "$(date -Iseconds)"
+  printf '**Phase:** %s\n\n' "$STEP"
+  printf '%s\n\n' "$REFLECT"
+} >> "$LOG"
+printf '[goal %02d] %s: logged\n' "$N" "$STEP"

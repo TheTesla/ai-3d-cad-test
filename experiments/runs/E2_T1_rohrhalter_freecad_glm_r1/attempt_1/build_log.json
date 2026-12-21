@@ -1,0 +1,80 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/tools/conda-cad/bin/freecadcmd",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.407,
+    "peak_rss_mb": 3.9,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "valid: True volume: 10840.278847499114\nbbox: X[-20.000, 20.000] Y[-15.000, 15.000] Z[0.000, 33.000]\nFreeCAD 1.1.3, Libs: 1.1.3R20260725 (Git shallow)\n(C) 2001-2026 FreeCAD contributors\nFreeCAD is free and open-source software licensed under the terms of LGPL2+ license.\n\n",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_freecad_glm_r1/attempt_1",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_freecad_glm_r1/attempt_1/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 907780,
+    "load_ok": true,
+    "triangles": 3588,
+    "vertices": 1790,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": -4,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 10839.682272654316,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      32.99871
+    ],
+    "bbox_err_mm": 0.0012899999999973488,
+    "bbox_ok": true,
+    "volume_ref_mm3": 10840.0,
+    "volume_err_rel": 2.9310640745759587e-05,
+    "volume_ok": true,
+    "probes_total": 22,
+    "probes_correct": 22,
+    "probe_acc": 1.0,
+    "failed_probes": [],
+    "probe_ok": true,
+    "overhang_frac": 0.07520195081722017,
+    "overhang_area_mm2": 447.0728252628435,
+    "thickness": {
+      "min": 2.8089294345609908,
+      "p5": 3.98,
+      "median": 4.979657922032011,
+      "mean": 8.194590864207559,
+      "n": 250
+    },
+    "min_thickness_mm": 3.98,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "ok"
+}

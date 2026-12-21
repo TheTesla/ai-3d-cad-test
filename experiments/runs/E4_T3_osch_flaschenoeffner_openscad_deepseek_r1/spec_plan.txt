@@ -1,0 +1,46 @@
+## Engineering-Checkliste — T3_osch_flaschenoeffner (OpenSCAD)
+
+**1. Koordinaten & Einheiten**
+- Einheit: mm, Z nach oben, kein `scale`.
+- Körper zentriert in XY um Ursprung: x∈[-35,35], y∈[-16,16], z∈[0,6].
+- Kein Offsetversatz; alle Features in diesem Koordinatensystem definieren.
+
+**2. Parametertabelle**
+| Name | Wert | Bedeutung |
+|---|---|---|
+| L | 70 | Plattenlänge X |
+| W | 32 | Plattenbreite Y |
+| T | 6 | Plattendicke Z |
+| R | 5 | Außenecken-Radius (4x, XY-Ebene) |
+| cut_x0/cut_x1 | 19 / 35 | Öffner-Aussparung X |
+| cut_y | ±8 | Öffner-Aussparung Y (Breite 16) |
+| hole_d | 6 | Ringloch-Durchmesser |
+| hole_cx | -25 | Ringloch-Zentrum X, y=0 |
+
+**3. Feature-Liste (Reihenfolge)**
+1. **Grundkörper**: Rechteck 70×32, extrudiert z 0→6.
+2. **Eckenrundung R5** an allen vier vertikalen Außenecken (2D-`offset(r=-5)` bzw. `hull` der Kreisbögen **vor** der Extrusion — nicht als 3D-Fillet).
+3. **Aussparung**: Quader x∈[19,35], y∈[-8,8], z durchgehend (z.B. z∈[-1,7]); als `difference`, öffnet nach +X.
+4. **Ringloch**: Zylinder d=6, Zentrum (-25,0), Achse Z, durchgehend (z.B. z∈[-1,7]); `difference`.
+5. Optional `$fn`≥64 für saubere Rundungen.
+
+**4. Akzeptanzkriterien**
+- Bounding-Box exakt 70×32×6 mm.
+- Eckenradius 5 an allen 4 Außenecken (XY).
+- Aussparung 16×16 mm, ab x=19 bis Außenkante offen, volle Z-Tiefe.
+- Ringloch d=6, Zentrum (-25,0), durchgängig.
+- **Ein** zusammenhängender, geschlossener, wasserdichter Körper (manifold, keine Fremdkörper).
+- Druckbar FDM 0.4 mm, keine Stützen >45° nötig (flache Platte, Durchgänge senkrecht).
+
+**5. Tool-Hinweise (OpenSCAD)**
+- CSG-Reihenfolge: 2D-Kontur (Eckenrundung) → `linear_extrude(height=6)` → Differenzen.
+- Durchgänge mit Übermaß in Z (z.B. ±1) schneiden, um Coplanar-Artefakte zu vermeiden.
+- Export als STL/Kompilierung; Demo-CGAL prüfen.
+
+**6. Typische Fehlerquellen**
+- Eckenrundung als 3D-Fillet statt 2D-`offset` → falsche Geometrie.
+- Zentrierfehler: Platte nicht um Ursprung → Bounding-Box falsch.
+- Aussparung nicht bis Außenkante x=35 → nicht offen.
+- Loch nicht durchgängig / Coplanar-Faces → nicht manifold.
+- Vergessenes `difference` → Zusatzkörper, Acceptor verletzt.
+- Doku-Paket unvollständig: README (Zweck, FDM-Parameter, Build-Kommando, Lizenz/Autor), LICENSE (SPDX `CERN-OHL-S-2.0`), BOM.csv (`part,qty,material,notes`).

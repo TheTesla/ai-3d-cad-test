@@ -1,0 +1,101 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 2.034,
+    "peak_rss_mb": 308.9,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_build123d_glm_r1/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_build123d_glm_r1/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 52484,
+    "load_ok": true,
+    "triangles": 1048,
+    "vertices": 524,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": 0,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 12517.473967475642,
+    "bbox_mm": [
+      70.0,
+      32.0,
+      6.0
+    ],
+    "bbox_err_mm": 0.0,
+    "bbox_ok": true,
+    "volume_ref_mm3": 11606.0,
+    "volume_err_rel": 0.07853472061654679,
+    "volume_ok": true,
+    "probes_total": 17,
+    "probes_correct": 15,
+    "probe_acc": 0.8823529411764706,
+    "failed_probes": [
+      {
+        "p": [
+          25,
+          0,
+          3
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Öffnungsausschnitt Mitte"
+      },
+      {
+        "p": [
+          19.5,
+          0,
+          3
+        ],
+        "want": "void",
+        "got": "solid",
+        "note": "Ausschnitt links"
+      }
+    ],
+    "probe_ok": false,
+    "overhang_frac": 0.0,
+    "overhang_area_mm2": 0.0,
+    "thickness": {
+      "min": 5.9799999999999995,
+      "p5": 5.9799999999999995,
+      "median": 5.98,
+      "mean": 18.544005025866372,
+      "n": 250
+    },
+    "min_thickness_mm": 5.9799999999999995,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": false,
+    "functional_ok": false,
+    "osh_det": {
+      "score": 8,
+      "max": 8,
+      "items": {
+        "license": true,
+        "purpose": true,
+        "print_params": true,
+        "bom": true,
+        "source": true,
+        "build_instructions": true,
+        "attribution": true,
+        "oshw_freedoms": true
+      }
+    }
+  },
+  "error_class": "spec_probes"
+}

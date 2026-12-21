@@ -1,0 +1,50 @@
+# Engineering-Checkliste: Gehäuseunterteil T2_gehaeuse (OpenSCAD)
+
+## 1. Koordinaten & Einheiten
+- Einheit: mm, $fn ≥ 64 für Zylinder. Z-Achse nach oben, Ursprung (0,0,0) = Bodenunterseite, Gehäusemittelpunkt in X/Y.
+- Außenquader: x∈[-33,33], y∈[-23,23], z∈[0,26].
+- Innenraum (Hohlraum nach +Z offen): x∈[-30.5,30.5], y∈[-20.5,20.5], z∈[2.5,26].
+
+## 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---|---|
+| L,W,H | 66, 46, 26 | Außenmaße X,Y,Z |
+| wall, floor | 2.5, 2.5 | Wand-/Bodenstärke |
+| dome_d, dome_h | 8, 18 | Dom-Ø, Domhöhe |
+| dome_z0 | 2.5 | Dom-Unterkante |
+| pilot_d, pilot_depth | 3.2, 10 | Sackloch-Ø/Tiefe |
+| slot_w, slot_h | 2, 10 | Schlitz B×H |
+| slot_z | [8,18] | Schlitz-Z-Bereich |
+| slot_x | [-9,-3,3,9] | Schlitz-Zentren |
+| cable_w, cable_h | 12, 6 | Kabelausschnitt B×H |
+| cable_z | [2.5,8.5] | Ausschnitt-Z-Bereich |
+
+## 3. Feature-Liste (Reihenfolge)
+1. **Außenquader**: `cube` zentriert bei (0,0,13), 66×46×26.
+2. **Hohlraum subtrahieren**: Quader 61×41×23.5, x∈[-30.5,30.5], y∈[-20.5,20.5], z∈[2.5,26] (bis über Oberkante hinaus, z.B. bis 27, für saubere Boolesche Operation).
+3. **4 Dome addieren**: Zylinder Ø8, Höhe 18, z∈[2.5,20.5], Zentren (±28,±18). Prüfen: Domrand bei x=28±4 → [24,32], liegt in Wand x∈[30.5,33] und ragt in Innenraum → Verbindung mit Boden (z=2.5) und Seitenwand gegeben.
+4. **4 Sacklöcher subtrahieren**: Zylinder Ø3.2, Höhe 10, z∈[10.5,20.5], an Dom-Zentren, unten geschlossen.
+5. **4 Lüftungsschlitze subtrahieren**: Quader 2×(Wandstärke+Reserve, z.B. y∈[-23.5,-20])×10, z∈[8,18], x-Zentren -9,-3,3,9. Durchgängig durch Vorderwand.
+6. **Kabelausschnitt subtrahieren**: Quader 12×(Reserve, y∈[20,23.5])×6, x∈[-6,6], z∈[2.5,8.5]. Durchgängig durch Rückwand.
+
+## 4. Akzeptanzkriterien
+- Bounding-Box exakt 66×46×26 mm.
+- Einzelner `union`-Körper, wasserdicht (2-manifold), keine inneren Hohlräume.
+- Wand/Boden überall 2.5 mm; Innenraum maßhaltig.
+- Dome: Ø8, Oberkante z=20.5, fest mit Boden+Wand verbunden (kein Floating).
+- Sackloch: Ø3.2, Tiefe 10, Boden bei z=10.5 geschlossen.
+- Schlitze/Ausschnitt: vollständig durch die jeweilige Wand (Lichtdurchgang prüfbar).
+- Keine Überhänge >45° ohne Stützen: Sacklochdeckel ok (flach, klein), Dome vertikal ok. Druckbar auf 220×220×250, 0.4 mm Düse (Schlitzbreite 2 mm > 0.4 ✓).
+
+## 5. Tool-Hinweise (OpenSCAD, allgemein)
+- Reihenfolge: `union()` von Außenquader + Dome, dann `difference()` mit Hohlraum, Sacklöchern, Schlitzen, Ausschnitt — ODER Hohlraum zuerst, Dome danach (Dome ragen dann in den Hohlraum, union danach). Konsistent halten.
+- Schneide-Quader für Schlitze/Ausschnitt über die Außenfläche hinaus verlängern, um Kopfflächen-Artefakte zu vermeiden.
+- Am Ende `!`-Debug bzw. F5/F6-Prüfung; Export als STL.
+
+## 6. Typische Fehlerquellen
+- Hohlraum nicht bis über Oberkante (z=26) geführt → Deckel-Fläche statt offener Box.
+- Dome-Zentren (±28,±18) vs. Innenraumkante (30.5/20.5): Dom muss die Wand schneiden — falsche Zentren = schwebende Dome.
+- Sackloch-Tiefe von falscher Referenz (muss von z=20.5 nach unten, Boden z=10.5).
+- Schlitz-x-Zentren vertauscht (Abstand 6 mm, nicht 8).
+- Kabelausschnitt ab Bodenoberkante z=2.5, nicht ab z=0.
+- Schneide-Quader exakt bündig mit Außenwand → Zero-Thickness-Flächen, nicht wasserdicht.

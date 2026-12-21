@@ -1,0 +1,139 @@
+# Eigene Erkenntnisse (Evidenzbasis)
+
+Alle Punkte sind **[EIGENE ERKENNTNIS]** aus den Rohdaten (`experiments/results/`). Zahlen beziehen
+sich auf die Primäranalyse (E1 mit v2-Rescues, E2 mit v2-Präferenz). Einschränkungen siehe unten.
+
+## F1 Modellfähigkeit dominiert Tool-Wahl (E1; auswertungsabhängige Effektgröße)
+- E1: 42 Zellen (2 Modelle × 7 Tools × 3 Aufgaben). `spec_ok` / `functional_ok` in der
+  Primäranalyse (v2-Cheatsheet + Token-Rescue): **GLM 10/21 (48 %)**, **DeepSeek 20/21 (95 %)**.
+  Sensitivitätsanalyse: strenger Erstlauf (8192 Tokens, v1-Doku, Truncation=Fehlschlag) **GLM 10/21
+  vs. DeepSeek 14/21**; korrigierte Doku ohne Token-Rescue 10/21 vs. 17/21; primär 10/21 vs. 20/21.
+  Die Richtung ist stabil, die Effektgröße je nach Auswertungsregel 4–10 Zellen.
+- DeepSeek scheitert primär nur in `T1_rohrhalter/xyzcadrs` an einer Probe (Bohrung schneidet
+  Ringwand); GLM scheitert in 11/21 Zellen, v. a. T1 (2/7), Fuzzyometry (0/3 auch nach v2),
+  build123d T2/T3, SolidCraft T2 (API-Halluzination), CadQuery T1 und FreeCAD T1.
+- Nach Aufgaben (primär): GLM T1 2/7, T2 4/7, T3 4/7; DeepSeek T1 6/7, T2 7/7, T3 7/7.
+- Kosten: Median Tokens GLM 2 498 vs. DeepSeek 5 698; Median Modell-Latenz 3,6 s vs. 22,2 s;
+  Build-Zeit-Median 1,6 s vs. 1,2 s. Der Modellunterschied ist größer als alle Tool-Unterschiede,
+  aber die Konfundierung durch Rescue/v2 muss mitgelesen werden (siehe F4/F6).
+
+## F2 Tool-Erfolg bei Single-Shot (E1, primär)
+- OpenSCAD 5/6, CadQuery 5/6, FreeCAD 5/6, build123d 4/6, SolidCraft 4/6, xyzcadrs 4/6,
+  xyzcadrs+fuzzyometry 3/6 (alle 3 DeepSeek; GLM 0/3).
+- Fehlerklassen E1 (42, primär): ok 30, spec_probes 8, spec_bbox 1, spec_volume 1, api 1,
+  syntax 1. **Build-Erfolg 40/42**, aber nur 30/42 spezifikationskonform: Die meisten Fehler sind
+  semantische Geometriefehler, keine Kompilierfehler. Einschränkung: 9/12 nicht-spec-konforme
+  Zellen haben probe_acc ≥0,88 (meist 21/22), d. h. die Binärmetrik kippt an lokalisierten
+  Einzelprobe-Fehlern; einige sind im Code als echte Fehler verifiziert (Bohrung schneidet Ring,
+  verschobener Slot, fehlender Boden), ein Teil der Grenzfälle könnte aber Probe-sensitiv sein.
+
+## F3 Typische Fehlermechanismen (qualitative Analyse der Artefakte)
+- **Koordinaten-/Rotationsfehler:** FreeCAD GLM dreht Zylinder um +90° um X (Achse zeigt −Y), Ring
+  liegt bei y=−24…8 statt −8…8 (Bbox y=39 statt 30). build123d GLM: `Box(...).translate(...)` in
+  `Mode.SUBTRACT` verschiebt die Kavität nicht → Boden fehlt; Lüftungsschlitze werden zu weit außen
+  platziert (nur Außenhälfte der Wand geschnitten).
+- **Top-Face-Boolean-Falle:** CadQuery GLM wählt `.faces(">Z")` nach dem Union und schneidet
+  Montagebohrungen durch die obere Ringfläche → Ringwand bei x=15 zerstört (Probe 14.5/0/18 void).
+- **Implizite Felder:** xyzcadrs DeepSeek/GLM definieren eine unendliche Zylinderbohrung (ohne
+  z-Begrenzung) und schneiden damit den Ring; Fuzzyometry GLM nutzt `max` für Union (siehe F10).
+- **API-Halluzination:** SolidCraft GLM ruft `d.combine(...)` statt `d.cmd.solid.combine(...)`.
+- **Sketch-Zentrierung:** build123d GLM setzt den Öffner-Ausschnitt bei x=54 statt 27 → nur teilweise
+  geschnitten (2 Probes solid).
+Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner Syntaxcheck nicht findet.
+
+## F4 Reasoning-Token-Budget ist eine Konfundierung (E1-Pretest, E9)
+- 5/21 DeepSeek-Zellen verbrauchten im Erstlauf **8 192/8 192 Completion-Tokens vollständig im
+  Reasoning** (`reasoning_tokens=8192`), Content leer oder nach 51 Zeichen abgeschnitten → als
+  `parse` gewertet. Mit `max_tokens=32768` wiederholt: **5/5 spec_ok + functional_ok**.
+- In E9 (offener Brief, OpenSCAD, DeepSeek) reichten auch 32768 Tokens nicht: 32 768/32 768 im
+  Reasoning, Content leer. Mit `max_tokens=65536` bestand der Lauf (50 684 Completion-Tokens,
+  47 716 Reasoning). Offene Aufgaben brauchen deutlich größere Budgets als enge Spezifikationen.
+- Konsequenz: max_tokens muss Reasoning-Modelle abdecken; Truncation-Rate ist Teil der Ergebnisse.
+  GLM (non-reasoning) war von diesem Artefakt nicht betroffen.
+
+## F5 Deterministischer Reparatur-Loop: Richtungshinweis, nicht signifikant (E2)
+- 42 Zellen: initial 30/42 (71 %) → nach bis zu 3 Reparaturrunden **35/42 (83 %)**;
+  5 verbessert, 0 in `functional_ok` verschlechtert; exakter McNemar **p = 0,0625** (auf α=0,05
+  nicht signifikant, n klein).
+- GLM 10→14/21, DeepSeek 20→21/21. Verteilung: 30 Zellen ohne Reparatur, 4 mit 1, 1 mit 2,
+  7 mit 3 Reparaturen (alle erfolglos; bis >20k Tokens pro Zelle).
+- Reparaturen können Regressionen erzeugen: Bei 5 GLM-Zellen führte die Reparatur zu `syntax`
+  (vorher baute der Code) – eine Build-Regression, die die Binärmetrik `functional_ok` nicht
+  anzeigt, weil die Zellen vorher schon `false` waren.
+- Feedback war rein deterministisch (Compiler-Log + Metriken/Probes), kein LLM-Reviewer.
+- Im E4-Teilset (12 Zellen) erreicht E2 **11/12** bei Median 3 835 Tokens vs. E4 10/12 bei 14 391.
+
+## F6 Cheatsheet-Grounding ist entscheidend – und fehleranfällig (E3 + v2-Audit)
+- E3 (ohne Cheatsheet, T1, SolidCraft/xyzcadrs/fuzzyometry × 2 Modelle): **0/6 build/spec_ok**,
+  Fehlerklassen api (3), runtime (2), parse (1). Mit Cheatsheet waren dieselben Kombinationen
+  teils erfolgreich (SolidCraft GLM+DS, Fuzzy DS v2, xyzcadrs teils).
+- **Eigener Doku-Fehler:** Das fuzzyometry-Cheatsheet behauptete anfangs `max(a,b)` als Union.
+  Bei SDF-Konvention (negativ=innen) ist Union `min`; `max` ist Intersection. 6 Fuzzy-E1-Zellen
+  litten darunter; nach Korrektur (v2) verbesserte sich DeepSeek von 0/3 auf **3/3**, GLM blieb
+  0/3 (Probes/Volumen). Lehre: Cheatsheets müssen semantisch mit Referenz-Probes getestet werden.
+
+## F7 Rollen-Pipeline: kein Qualitätsgewinn, deutliche Mehrkosten (E4)
+- 12 Zellen (2 Tools OpenSCAD/CadQuery × 3 Aufgaben × 2 Modelle): GLM 4/6, DeepSeek 6/6
+  → zusammen **10/12**. Vergleich im selben Zellset: E1 10/12, **E2 11/12**, E4 10/12; Median
+  Tokens 2 928 / 3 835 / **14 391**. Gegenüber E1 zwei Richtungswechsel (GLM OpenSCAD T1
+  fail→pass, T2 pass→fail; netto 0).
+- 1–2 CAD-Versuche; Reviewer lieferte teils `unknown`/falsche Fails; OSH-Auditor vergab 8/8
+  (Deckeneffekt, wie deterministischer Doku-Score in E1). Der faire Vergleichsarm ist E2
+  (Pipeline+Reparatur vs. deterministischer Reparatur-Loop), den E4 nicht übertrifft.
+- Rollen strukturieren Artefakte, verbessern in dieser Stichprobe aber weder spec_ok noch
+  functional_ok; der Reviewer-Beitrag ist nicht isoliert (Folgeexperiment: Pipeline ohne Reviewer).
+
+## F8 OSHW-Paket: explizite Checkliste → vollständig (E1 T3; E9)
+- T3 in E1: **alle 14 Einzelläufe** erreichten deterministisch 8/8 Punkte (Lizenz, README,
+  Druckparameter, BOM, Quelle, Build-Anleitung, Attribution, OSHW-Freiheiten) – unabhängig davon,
+  ob die Geometrie bestand. Die Dokumentationspflicht war im Prompt explizit aufgezählt.
+- E9 (offener Brief, ohne feste Maße/Liste): **alle 4 Pakete** erreichen 8/8, aber nur **2/4**
+  sind geometrisch druckbar/funktional (beide DeepSeek). GLM: OpenSCAD 2 Körper, Wanddicke p5
+  0,96 mm; CadQuery Build-Fehler. Dokumentation ist also mit expliziter Dateiliste auch offen
+  erreichbar, Geometrie bleibt der Engpass.
+
+## F9 Tool-Mikrobenchmark (E7, von mir implementierte Referenzgeometrie)
+- Build-Zeit-Median: OpenSCAD 0,20 s; FreeCAD 0,20 s; SolidCraft 0,20 s; xyzcadrs 0,81 s;
+  xyzcadrs+fuzzy 1,42 s; CadQuery 1,63 s; build123d 1,63 s; xyzcad (Legacy) 18,1 s.
+- Alle 7 geprüften Tools (inkl. Legacy) liefern wasserdichte, deterministische Meshes und
+  funktionierende Parameteränderung L=20→30; Volumenfehler: B-Rep ~0 %, implizit ~1,4 %
+  (Auflösung 0,5 mm, Marching Cubes). LOC 5–15 (ohne Boilerplate-Vergleichbarkeit).
+- Tool-Overhead (0,2–1,6 s) ist klein gegenüber Modell-Latenz (3,6–22 s) und Reasoning.
+
+## F10 Reproduzierbarkeit (E8)
+- 3 Repeats × 2 Temperaturen (0,2/0,8) × 2 Tools × 2 Modelle, T1: Erfolgsquote stabil
+  (GLM OpenSCAD 3/3 bei beiden Temperaturen; GLM CadQuery 0/3 bei beiden; DeepSeek 3/3 überall),
+  **aber** Probe-Genauigkeit variiert (GLM CadQuery 0,64–0,95 bei T=0,2; 0,95 bei T=0,8).
+- Ein Einzellauf kann also bei knapp verfehlten Probes kippen; Temperatur hatte in dieser
+  kleinen Stichprobe keinen erkennbaren Effekt auf die Binärerfolge.
+
+## F11 Reviewer- und Selbstbewertungs-Kalibrierung (E5/E6/E9-Judges)
+- E5 (8 injizierte Defekte + 2 saubere Referenzen): Beide Modelle erkennen alle 6 Defekte
+  (Sensitivität 6/6); ohne Metriken klassifiziert jedes Modell eine saubere Referenz falsch als
+  `fail` (Spezifität 1/2); mit Rohmetriken sind beide 8/8 korrekt (Spezifität 2/2). Defekte waren
+  code-sichtbar; für subtile Meshing-Defekte ist die Sensitivität nicht getestet.
+- E6 (6 Artefakte: 3 Erfolge, 3 Fehlschläge): GLM code_only 5/6 korrekt (FP 1/3) → mit Metriken
+  4/6 (FP 2/3), mittlere Konfidenz 75→89; DeepSeek code_only 4/6 (FP 1/3, FN 1/3) → mit Metriken
+  6/6 korrekt (FP 0, FN 0), Konfidenz 80,7→93. Evidenz hilft also DeepSeek, nicht GLM; steigende
+  Konfidenz ist kein Korrektheitsbeweis.
+- E9-Judges: GLM-Gutachter bewertet GLM-Entwürfe mit Funktion 4/5 vs. DeepSeek-Gutachter 1–2,5/5;
+  bei DeepSeek-Entwürfen beide hoch (4–5) → modellabhängige Bewertungsverzerrung trotz
+  anonymisierter Artefakte.
+
+## F12 OOM-Prozess (eigener Beitrag)
+- Login-Shell hat in diesem Setup kein endliches cgroup-`memory.max` („max“), Slurm-Session 3001
+  hat `SLURM_MEM_PER_NODE=17425` MB, 5 Kerne. `free` zeigt Host-RAM (850 GB) – unbrauchbar.
+- Eigener Guard (`experiments/oom_guard.py`): Prozessgruppe, RSS-Summe aller Kinder, Cap 3 200 MB,
+  `oom_score_adj=800`, Timeout, Temp-Datei-Logs; Fehlertest: 150-MB-Cap killt Hog bei 209 MB Peak
+  (Exit −9, `oom_guard_killed=true`).
+- In allen bisherigen Läufen: maximaler Peak-RSS **468 MB** (also weit unter Cap); kein OOM-Kill,
+  keine OOM-Kills durch Kernel. Der Guard schützt dennoch vor pathologischen Generierungen
+  (z. B. zu feine implizite Auflösung) und hält Batches reproduzierbar.
+
+## Limitationen (eigene Einordnung)
+- Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
+  Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine
+  vollständige Metrologie; LLM-Reviews/Judges sind selbst unsicher; Cheatsheet-Fehler und
+  Token-Budget-Rescue sind dokumentiert, aber die v2-Reruns ändern die Stichprobe; Tasks sind
+  synthetisch und nicht aus realen OSH-Projekten abgeleitet; Generalisierung auf andere Modelle/
+  Tools/Aufgaben nicht belegt.

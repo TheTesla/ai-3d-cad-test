@@ -1,0 +1,38 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.203,
+    "peak_rss_mb": 5.5,
+    "exit_code": 1,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "  File \"/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1/attempt_2/part.py\", line 32\n    if x < -21.0 at or x > 21.0 or y < -16.0 or y > 16.0 or z < -1.0 or z > 34.0:\n                 ^^\nSyntaxError: invalid syntax\n",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1/attempt_2",
+    "out_stl_exists": false
+  },
+  "val": {
+    "stl_exists": false,
+    "load_ok": false,
+    "watertight": false,
+    "spec_ok": false,
+    "printable": false,
+    "functional_ok": false,
+    "probes_total": 22,
+    "probes_correct": 0,
+    "probe_acc": 0.0,
+    "probe_ok": false,
+    "failed_probes": [],
+    "components": null,
+    "osh_det": null
+  },
+  "error_class": "syntax"
+}

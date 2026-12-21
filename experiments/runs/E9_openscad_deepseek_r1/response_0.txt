@@ -1,0 +1,234 @@
+===FILE: part.scad===
+// =============================================================
+//  DeskMate - Desk Phone Stand with Pen Tray and Cable Channel
+//  OpenSCAD 2021.01 | units: mm | print Z-up, no supports
+//  Licence: CERN-OHL-S-2.0
+// =============================================================
+
+/* ---------- resolution ---------- */
+$fn = 64;
+
+/* ---------- overall envelope (X, Y, Z) ---------- */
+W        = 150;    // total width
+D        =  90;    // total depth
+H        =  85;    // total height
+base_h   =   9;    // base plate thickness
+corner_r =  12;    // outer vertical corner radius
+
+/* ---------- front tray + phone lip ---------- */
+tray_depth =  38;  // Y size of the front block (0 .. tray_depth)
+tray_h     =  11;  // wall height above the base
+tray_wall  =   3;  // tray wall thickness
+lip_t      =  12;  // phone lip / tray back wall thickness
+tray_r     =   9;  // pocket corner radius (= corner_r - tray_wall)
+pocket_d   = tray_depth - tray_wall - lip_t;   // 23 mm pocket depth
+
+/* ---------- phone cradle ---------- */
+stand_front_y = 50;   // Y where the inclined ramp meets the base top
+stand_tilt    = 20;   // lean angle from vertical [deg]
+shell_t       =  3.5; // wall thickness of the hollow stand
+
+/* ---------- charging cable channel ---------- */
+cable_w     = 22;     // width (X) of the notch
+cable_y0    = 25;     // channel start (towards the tray)
+cable_y1    = 42;     // channel end   (under the phone)
+cable_depth =  3;     // groove depth into the base top
+
+/* ---------- derived values ---------- */
+function ramp_y(z) = stand_front_y + (z - base_h) * tan(stand_tilt);
+
+inner_off    = shell_t / cos(stand_tilt);      // horizontal offset of inner ramp wall
+cavity_z0    = base_h + shell_t;               // cavity floor
+cavity_y0    = ramp_y(cavity_z0) + inner_off;
+cavity_z_top = H + 2;                          // cut through the top
+cavity_y_top = ramp_y(cavity_z_top) + inner_off;
+cavity_yb    = D - shell_t + 1;                // trimmed by the inset footprint
+
+/* ---------- helpers ---------- */
+module rounded_rect_2d(w, d, r) {
+    hull() {
+        for (x = [r, w - r], y = [r, d - r])
+            translate([x, y]) circle(r = r);
+    }
+}
+
+module prism_yz(pts) {
+    // polygon given in (Y,Z) coordinates, extruded along +X
+    translate([-1, 0, 0])
+    rotate([0, 0, 90]) rotate([90, 0, 0])
+    linear_extrude(height = W + 2)
+    polygon(points = pts);
+}
+
+/* ---------- outer body ---------- */
+module outer_body() {
+    // base plate (slightly oversized, trimmed by the footprint)
+    translate([-1, -1, 0]) cube([W + 2, D + 2, base_h]);
+    // front block: tray walls + phone lip
+    translate([-1, -1, base_h - 1]) cube([W + 2, tray_depth + 1, tray_h + 1]);
+    // phone support wedge
+    prism_yz([
+        [ramp_y(base_h - 1), base_h - 1],
+        [ramp_y(base_h),     base_h],
+        [ramp_y(H),          H],
+        [D + 1,              H],
+        [D + 1,              base_h - 1]
+    ]);
+}
+
+/* ---------- hollow interior of the phone stand (open at the top) ---------- */
+module stand_cavity() {
+    intersection() {
+        prism_yz([
+            [cavity_y0,    cavity_z0],
+            [cavity_y_top, cavity_z_top],
+            [cavity_yb,    cavity_z_top],
+            [cavity_yb,    cavity_z0]
+        ]);
+        translate([shell_t, shell_t, 0])
+            linear_extrude(height = H + 10)
+            rounded_rect_2d(W - 2*shell_t, D - 2*shell_t, corner_r - shell_t);
+    }
+}
+
+/* ---------- final part ---------- */
+difference() {
+    // outer shape trimmed to one constant rounded footprint
+    intersection() {
+        outer_body();
+        linear_extrude(height = H + 2) rounded_rect_2d(W, D, corner_r);
+    }
+
+    // tray pocket (floor = base top, 3 mm walls)
+    translate([tray_wall, tray_wall, base_h])
+        linear_extrude(height = tray_h + 2)
+        rounded_rect_2d(W - 2*tray_wall, pocket_d, tray_r);
+
+    // charging cable channel through lip and base
+    translate([W/2 - cable_w/2, cable_y0, base_h - cable_depth])
+        cube([cable_w, cable_y1 - cable_y0, tray_h + cable_depth + 4]);
+
+    // hollow stand shell
+    stand_cavity();
+}
+===END FILE===
+===FILE: README.md===
+# DeskMate – Schreibtisch-Handyhalter mit Stiftablage und Kabelkanal
+
+**Version:** 1.0
+**Autor:** CAD Engineer (R2) – Open-Source-Hardware-Experiment
+**Lizenz:** CERN-OHL-S-2.0 (siehe `LICENSE`)
+**Tool:** OpenSCAD 2021.01, parametrisch, headless
+
+## 1. Zweck
+
+DeskMate ist ein einteiliger, stützenfrei druckbarer Schreibtisch-Organizer. Er hält ein
+Smartphone (oder kleines Tablet) schräg im Blickwinkel, bietet davor eine flache Ablage für
+Stifte, Kopfhörer, Schlüssel oder Kabel und führt das Ladekabel geordnet vom Handy weg.
+Das Bauteil besteht aus einem einzigen geschlossenen Körper, ist vollparametrisch und passt
+in jeden 220 × 220 × 250 mm Bauraum.
+
+## 2. Funktion und Aufbau
+
+| Bereich | Geometrie | Funktion |
+|---|---|---|
+| Basisplatte | 150 × 90 × 9 mm, Eckenradius 12 mm | Standfläche, verwindungssteif |
+| Vorderblock | Y = 0 … 38 mm, Höhe 11 mm über Basis | vordere Wand + seitliche Wände der Ablage |
+| Ablagemulde | 144 × 23 × 11 mm, 3 mm Wandstärke, Eckenradius 9 mm | Stifte, Kabel, Kleinteile |
+| Handy-Lippe | 12 mm dick, 11 mm hoch (Rückwand der Mulde) | verhindert Herausrutschen des Handys |
+| Schräge (Ramp) | 20° aus der Senkrechten, Fuß bei Y = 50 mm, oben Y ≈ 77,7 mm | Lehne; Handy liegt mit ca. 20° Neigung an |
+| Hohlraum der Lehne | 3,5 mm Wandstärke, oben offen | Materialersparnis, kein Support nötig |
+| Kabelkanal | 22 mm breit, 3 mm tief in der Basis, durchbricht die Lippe | Ladekabel vom Handy nach vorn |
+
+**Handy-Passung:** Der Spalt zwischen Lippe (Y = 38 mm) und Ramp-Fuß (Y = 50 mm) ist 12 mm
+breit. Handys mit Hülle bis ca. 12 mm Dicke stehen direkt am Boden; dickere Geräte lehnen
+an der Lippe und der Schräge. Die Lippe dient als Anschlag, der Kabelkanal liegt mittig
+unter der Handy-Unterkante.
+
+**Stützenfreiheit:** Alle Flächen sind entweder lotrecht oder neigen sich nach innen
+(Ramp 20° aus der Senkrechten, Hohlraum-Innenwand ebenfalls 20°). Es gibt keine Überhänge
+über 45°, keine Brücken und keine losen Teile. Der Hohlraum der Lehne ist nach oben offen,
+sodass kein Deckel gedruckt werden muss.
+
+## 3. Druckparameter (FDM, 0,4 mm Düse)
+
+| Parameter | Empfehlung |
+|---|---|
+| Material | PLA oder PETG (1,75 mm) |
+| Schichthöhe | 0,20 mm (erste Schicht 0,25 mm) |
+| Wandlinien | 3 (≈ 1,2 mm) |
+| Infill | 15 – 20 %, Gyroid |
+| Stützen | **kein** |
+| Brim / Raft | optional 3 mm Brim, kein Raft |
+| Drucktemperatur | PLA 205 °C / Bett 60 °C; PETG 240 °C / Bett 80 °C |
+| Orientierung | wie konstruiert, Z nach oben, Basis auf Z = 0 |
+| Bauraum | 150 × 90 × 85 mm |
+| Geschätzte Masse | ca. 100 – 130 g |
+| Geschätzte Druckzeit | ca. 8 – 12 h |
+
+Die Kühlung sollte ab Schicht 3 auf 100 % laufen (PLA), damit die 20°-Schräge und die
+3,5-mm-Hohlraumwand sauber werden.
+
+## 4. Build-Anleitung
+
+Voraussetzung: OpenSCAD 2021.01 (CLI). Alle Maße in `part.scad` stehen als benannte
+Parameter am Dateianfang.
+
+```bash
+# im Projektverzeichnis:
+openscad -o out.stl part.scad
+
+# bzw. mit dem extrahierten AppImage des Harness:
+tools/squashfs-root/AppRun -o out.stl part.scad
+```
+
+Ergebnis: `out.stl` im aktuellen Arbeitsverzeichnis (1 zusammenhängender, wasserdichter
+Körper). Danach im Slicer laden, Parameter aus Abschnitt 3 setzen, slicen und drucken.
+
+### Parametrisierung (Auswahl)
+
+| Variable | Bedeutung | Standard |
+|---|---|---|
+| `W`, `D`, `H` | Außenmaße X / Y / Z | 150 / 90 / 85 mm |
+| `base_h` | Basisdicke | 9 mm |
+| `corner_r` | Eckenradius außen | 12 mm |
+| `tray_depth`, `tray_h`, `tray_wall`, `lip_t` | Mulde und Lippe | 38 / 11 / 3 / 12 mm |
+| `stand_front_y` | Y-Position des Ramp-Fußes | 50 mm |
+| `stand_tilt` | Neigung der Lehne aus der Senkrechten | 20° |
+| `shell_t` | Wandstärke der Hohllehne | 3,5 mm |
+| `cable_w`, `cable_depth` | Breite / Tiefe des Kabelkanals | 22 / 3 mm |
+
+## 5. Lizenz
+
+Dieses Design ist Open Source Hardware, lizenziert unter **CERN-OHL-S-2.0**
+(SPDX-License-Identifier: `CERN-OHL-S-2.0`). Siehe `LICENSE`.
+===END FILE===
+===FILE: LICENSE===
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Copyright (C) 2025 DeskMate Open Hardware Project
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+
+Source Location: the repository containing part.scad, README.md, BOM.csv and
+this LICENSE file.
+
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this
+source, You must where practicable maintain the Source Location visible on the
+external case of the DeskMate or other products you make using this source.
+
+The complete, authoritative licence text is published at:
+https://ohwr.org/cern_ohl_s_v2.txt
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+DeskMate_phone_stand,1,PLA or PETG,3D printed single part; 0.4 mm nozzle; 3 perimeters; 15-20% infill; no supports; approx. 100-130 g
+===END FILE===

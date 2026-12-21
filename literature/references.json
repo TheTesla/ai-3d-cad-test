@@ -1,0 +1,1094 @@
+{
+  "generated": "2026-12-21T11:35:51",
+  "literature": [
+    {
+      "key": "zhang2025llmcadsurvey",
+      "type": "preprint/conference",
+      "title": "Large Language Models for Computer-Aided Design: A Survey",
+      "authors": [
+        "Licheng Zhang",
+        "Bach Le",
+        "Naveed Akhtar",
+        "Siew-Kei Lam",
+        "Tuan Ngo"
+      ],
+      "year": 2025,
+      "published": "2025-05-13",
+      "venue": "ACM Computing Surveys",
+      "journal_ref": null,
+      "arxiv_id": "2505.08137",
+      "doi": "10.1145/3787499",
+      "url": "https://arxiv.org/abs/2505.08137",
+      "abstract": "Large Language Models (LLMs) have seen rapid advancements in recent years, with models like ChatGPT and DeepSeek, showcasing their remarkable capabilities across diverse domains. While substantial research has been conducted on LLMs in various fields, a comprehensive review focusing on their integration with Computer-Aided Design (CAD) remains notably absent. CAD is the industry standard for 3D modeling and plays a vital role in the design and development of products across different industries. As the complexity of modern designs increases, the potential for LLMs to enhance and streamline CAD workflows presents an exciting frontier. This article presents the first systematic survey exploring the intersection of LLMs and CAD. We begin by outlining the industrial significance of CAD, highlighting the need for AI-driven innovation. Next, we provide a detailed overview of the foundation of LLMs. We also examine both closed-source LLMs as well as publicly available models. The core of this review focuses on the various applications of LLMs in CAD, providing a taxonomy of six key areas where these models are making considerable impact. Finally, we propose several promising future directions for further advancements, which offer vast opportunities for innovation and are poised to shape the future of CAD technology. Github: https://github.com/lichengzhanguom/LLMs-CAD-Survey-Taxonomy",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.1145/3787499",
+          "venue": "ACM Computing Surveys",
+          "year": 2026,
+          "openalex_id": "https://openalex.org/W7118786724",
+          "cited_by_count": 86
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2505.08137"
+        }
+      }
+    },
+    {
+      "key": "alrashedy2024cadcodeverify",
+      "type": "preprint/conference",
+      "title": "Generating CAD Code with Vision-Language Models for 3D Designs",
+      "authors": [
+        "Kamel Alrashedy",
+        "Pradyumna Tambwekar",
+        "Zulfiqar Zaidi",
+        "Megan Langwasser",
+        "Wei Xu",
+        "Matthew Gombolay"
+      ],
+      "year": 2024,
+      "published": "2024-10-07",
+      "venue": "International Conference on Learning Representations",
+      "journal_ref": null,
+      "arxiv_id": "2410.05340",
+      "doi": "10.48550/arxiv.2410.05340",
+      "url": "https://arxiv.org/abs/2410.05340",
+      "abstract": "Generative AI has transformed the fields of Design and Manufacturing by providing efficient and automated methods for generating and modifying 3D objects. One approach involves using Large Language Models (LLMs) to generate Computer- Aided Design (CAD) scripting code, which can then be executed to render a 3D object; however, the resulting 3D object may not meet the specified requirements. Testing the correctness of CAD generated code is challenging due to the complexity and structure of 3D objects (e.g., shapes, surfaces, and dimensions) that are not feasible in code. In this paper, we introduce CADCodeVerify, a novel approach to iteratively verify and improve 3D objects generated from CAD code. Our approach works by producing ameliorative feedback by prompting a Vision-Language Model (VLM) to generate and answer a set of validation questions to verify the generated object and prompt the VLM to correct deviations. To evaluate CADCodeVerify, we introduce, CADPrompt, the first benchmark for CAD code generation, consisting of 200 natural language prompts paired with expert-annotated scripting code for 3D objects to benchmark progress. Our findings show that CADCodeVerify improves VLM performance by providing visual feedback, enhancing the structure of the 3D objects, and increasing the success rate of the compiled program. When applied to GPT-4, CADCodeVerify achieved a 7.30% reduction in Point Cloud distance and a 5.0% improvement in success rate compared to prior work",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.48550/arxiv.2410.05340",
+          "venue": "International Conference on Learning Representations",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4403346131",
+          "cited_by_count": 166
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2410.05340"
+        }
+      }
+    },
+    {
+      "key": "xie2025texttocadquery",
+      "type": "preprint/conference",
+      "title": "Text-to-CadQuery: Automating CAD Model Generation from Text with Scalable Large Language Models",
+      "authors": [
+        "Haoyang Xie",
+        "Feng Ju"
+      ],
+      "year": 2025,
+      "published": "2025-05-10",
+      "venue": "IEEE Transactions on Automation Science and Engineering",
+      "journal_ref": null,
+      "arxiv_id": "2505.06507",
+      "doi": "10.1109/tase.2026.3756050",
+      "url": "https://arxiv.org/abs/2505.06507",
+      "abstract": "Computer-aided design (CAD) is fundamental to modern engineering and manufacturing, but creating CAD models still requires expert knowledge and specialized software. Recent advances in large language models (LLMs) open up the possibility of generative CAD, where natural language is directly translated into parametric 3D models. However, most existing methods generate task-specific command sequences, a custom token format that pretrained models have not seen and that needs dataset-specific conversion code to produce a 3D model, and prior methods built on them train task-specific models from scratch. To tackle this issue, we propose generating CadQuery, a Python-based CAD scripting language, directly from text. We augment the Text2CAD dataset with 170,000 CadQuery annotations, obtained by deterministic translation and verified geometrically against the source CAD models. We fine-tune four sizes of one model family, Qwen2.5 (0.5B to 7B), under identical settings and observe consistent improvements with size. On held-out models, our best model outperforms the Text2CAD baseline by a wide margin: it raises F1 from 0.34 to 0.69 and volumetric IoU from 0.38 to 0.74 and raises the share of outputs judged by a vision-language model to match the reference from 28.0% to 65.4%. Compared with a command-sequence baseline on the same backbone, CadQuery reaches the same shape accuracy, is slightly more accurate in absolute dimensions, transfers better on a small external benchmark, and yields readable, editable programs that export directly to STEP without dataset-specific conversion code. Project page: https://github.com/Text-to-CadQuery/Text-to-CadQuery.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.1109/tase.2026.3756050",
+          "venue": "IEEE Transactions on Automation Science and Engineering",
+          "year": 2026,
+          "openalex_id": "https://openalex.org/W4417512495",
+          "cited_by_count": 84
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2505.06507"
+        }
+      }
+    },
+    {
+      "key": "doris2025cadcoder",
+      "type": "preprint/conference",
+      "title": "CAD-Coder: An Open-Source Vision-Language Model for Computer-Aided Design Code Generation",
+      "authors": [
+        "Anna C. Doris",
+        "Md Ferdous Alam",
+        "Amin Heyrani Nobari",
+        "Faez Ahmed"
+      ],
+      "year": 2025,
+      "published": "2025-05-20",
+      "venue": "ASME International Design Engineering Technical Conferences and Computers and Information in Engineering Conference (IDETC/CIE)",
+      "journal_ref": null,
+      "arxiv_id": "2505.14646",
+      "doi": "10.1115/detc2025-169758",
+      "url": "https://arxiv.org/abs/2505.14646",
+      "abstract": "Efficient creation of accurate and editable 3D CAD models is critical in engineering design, significantly impacting cost and time-to-market in product innovation. Current manual workflows remain highly time-consuming and demand extensive user expertise. While recent developments in AI-driven CAD generation show promise, existing models are limited by incomplete representations of CAD operations, inability to generalize to real-world images, and low output accuracy. This paper introduces CAD-Coder, an open-source Vision-Language Model (VLM) explicitly fine-tuned to generate editable CAD code (CadQuery Python) directly from visual input. Leveraging a novel dataset that we created--GenCAD-Code, consisting of over 163k CAD-model image and code pairs--CAD-Coder outperforms state-of-the-art VLM baselines such as GPT-4.5 and Qwen2.5-VL-72B, achieving a 100% valid syntax rate and the highest accuracy in 3D solid similarity. Notably, our VLM demonstrates some signs of generalizability, successfully generating CAD code from real-world images and executing CAD operations unseen during fine-tuning. The performance and adaptability of CAD-Coder highlights the potential of VLMs fine-tuned on code to streamline CAD workflows for engineers and designers. CAD-Coder is publicly available at: https://github.com/anniedoris/CAD-Coder.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.1115/detc2025-169758",
+          "venue": "ASME International Design Engineering Technical Conferences and Computers and Information in Engineering Conference (IDETC/CIE)",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4415598828",
+          "cited_by_count": 78
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2505.14646"
+        }
+      }
+    },
+    {
+      "key": "rukhovich2024cadrecode",
+      "type": "preprint/conference",
+      "title": "CAD-Recode: Reverse Engineering CAD Code from Point Clouds",
+      "authors": [
+        "Danila Rukhovich",
+        "Elona Dupont",
+        "Dimitrios Mallis",
+        "Kseniya Cherenkova",
+        "Anis Kacem",
+        "Djamila Aouada"
+      ],
+      "year": 2024,
+      "published": "2024-12-18",
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "journal_ref": null,
+      "arxiv_id": "2412.14042",
+      "doi": "10.1109/iccv51701.2025.00914",
+      "url": "https://arxiv.org/abs/2412.14042",
+      "abstract": "Computer-Aided Design (CAD) models are typically constructed by sequentially drawing parametric sketches and applying CAD operations to obtain a 3D model. The problem of 3D CAD reverse engineering consists of reconstructing the sketch and CAD operation sequences from 3D representations such as point clouds. In this paper, we address this challenge through novel contributions across three levels: CAD sequence representation, network design, and training dataset. In particular, we represent CAD sketch-extrude sequences as Python code. The proposed CAD-Recode translates a point cloud into Python code that, when executed, reconstructs the CAD model. Taking advantage of the exposure of pre-trained Large Language Models (LLMs) to Python code, we leverage a relatively small LLM as a decoder for CAD-Recode and combine it with a lightweight point cloud projector. CAD-Recode is trained on a procedurally generated dataset of one million CAD sequences. CAD-Recode significantly outperforms existing methods across the DeepCAD, Fusion360 and real-world CC3D datasets. Furthermore, we show that our CAD Python code output is interpretable by off-the-shelf LLMs, enabling CAD editing and CAD-specific question answering from point clouds.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.1109/iccv51701.2025.00914",
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4405627025",
+          "cited_by_count": 178
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2412.14042"
+        }
+      }
+    },
+    {
+      "key": "khan2024text2cad",
+      "type": "preprint/conference",
+      "title": "Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts",
+      "authors": [
+        "Mohammad Sadil Khan",
+        "Sankalp Sinha",
+        "Talha Uddin Sheikh",
+        "Didier Stricker",
+        "Sk Aziz Ali",
+        "Muhammad Zeshan Afzal"
+      ],
+      "year": 2024,
+      "published": "2024-09-25",
+      "venue": "arXiv",
+      "journal_ref": null,
+      "arxiv_id": "2409.17106",
+      "doi": "10.48550/arxiv.2409.17106",
+      "url": "https://arxiv.org/abs/2409.17106",
+      "abstract": "Prototyping complex computer-aided design (CAD) models in modern softwares can be very time-consuming. This is due to the lack of intelligent systems that can quickly generate simpler intermediate parts. We propose Text2CAD, the first AI framework for generating text-to-parametric CAD models using designer-friendly instructions for all skill levels. Furthermore, we introduce a data annotation pipeline for generating text prompts based on natural language instructions for the DeepCAD dataset using Mistral and LLaVA-NeXT. The dataset contains $\\sim170$K models and $\\sim660$K text annotations, from abstract CAD descriptions (e.g., generate two concentric cylinders) to detailed specifications (e.g., draw two circles with center $(x,y)$ and radius $r_{1}$, $r_{2}$, and extrude along the normal by $d$...). Within the Text2CAD framework, we propose an end-to-end transformer-based auto-regressive network to generate parametric CAD models from input texts. We evaluate the performance of our model through a mixture of metrics, including visual quality, parametric precision, and geometrical accuracy. Our proposed framework shows great potential in AI-aided design applications. Our source code and annotations will be publicly available.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.48550/arxiv.2409.17106",
+          "venue": "arXiv",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4403785050",
+          "cited_by_count": 68
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2409.17106"
+        }
+      }
+    },
+    {
+      "key": "mallis2024cadassistant",
+      "type": "preprint/conference",
+      "title": "CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers",
+      "authors": [
+        "Dimitrios Mallis",
+        "Ahmet Serdar Karadeniz",
+        "Sebastian Cavada",
+        "Danila Rukhovich",
+        "Niki Foteinopoulou",
+        "Kseniya Cherenkova",
+        "Anis Kacem",
+        "Djamila Aouada"
+      ],
+      "year": 2024,
+      "published": "2024-12-18",
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "journal_ref": null,
+      "arxiv_id": "2412.13810",
+      "doi": "10.1109/iccv51701.2025.00684",
+      "url": "https://arxiv.org/abs/2412.13810",
+      "abstract": "We propose CAD-Assistant, a general-purpose CAD agent for AI-assisted design. Our approach is based on a powerful Vision and Large Language Model (VLLM) as a planner and a tool-augmentation paradigm using CAD-specific tools. CAD-Assistant addresses multimodal user queries by generating actions that are iteratively executed on a Python interpreter equipped with the FreeCAD software, accessed via its Python API. Our framework is able to assess the impact of generated CAD commands on geometry and adapts subsequent actions based on the evolving state of the CAD design. We consider a wide range of CAD-specific tools including a sketch image parameterizer, rendering modules, a 2D cross-section generator, and other specialized routines. CAD-Assistant is evaluated on multiple CAD benchmarks, where it outperforms VLLM baselines and supervised task-specific methods. Beyond existing benchmarks, we qualitatively demonstrate the potential of tool-augmented VLLMs as general-purpose CAD solvers across diverse workflows.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "3",
+        "openalex": {
+          "doi": "10.1109/iccv51701.2025.00684",
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4405626652",
+          "cited_by_count": 121
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2412.13810"
+        }
+      }
+    },
+    {
+      "key": "yuan2025cadeditor",
+      "type": "preprint/conference",
+      "title": "CAD-Editor: A Locate-then-Infill Framework with Automated Training Data Synthesis for Text-Based CAD Editing",
+      "authors": [
+        "Yu Yuan",
+        "Shizhao Sun",
+        "Qi Liu",
+        "Jiang Bian"
+      ],
+      "year": 2025,
+      "published": "2025-02-06",
+      "venue": "International Conference on Machine Learning",
+      "journal_ref": null,
+      "arxiv_id": "2502.03997",
+      "doi": "10.48550/arxiv.2502.03997",
+      "url": "https://arxiv.org/abs/2502.03997",
+      "abstract": "Computer Aided Design (CAD) is indispensable across various industries. \\emph{Text-based CAD editing}, which automates the modification of CAD models based on textual instructions, holds great potential but remains underexplored. Existing methods primarily focus on design variation generation or text-based CAD generation, either lacking support for text-based control or neglecting existing CAD models as constraints. We introduce \\emph{CAD-Editor}, the first framework for text-based CAD editing. To address the challenge of demanding triplet data with accurate correspondence for training, we propose an automated data synthesis pipeline. This pipeline utilizes design variation models to generate pairs of original and edited CAD models and employs Large Vision-Language Models (LVLMs) to summarize their differences into editing instructions. To tackle the composite nature of text-based CAD editing, we propose a locate-then-infill framework that decomposes the task into two focused sub-tasks: locating regions requiring modification and infilling these regions with appropriate edits. Large Language Models (LLMs) serve as the backbone for both sub-tasks, leveraging their capabilities in natural language understanding and CAD knowledge. Experiments show that CAD-Editor achieves superior performance both quantitatively and qualitatively. The code is available at \\url {https://github.com/microsoft/CAD-Editor}.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.48550/arxiv.2502.03997",
+          "venue": "International Conference on Machine Learning",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4407245156",
+          "cited_by_count": 38
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2502.03997"
+        }
+      }
+    },
+    {
+      "key": "wu2026itercad",
+      "type": "preprint/conference",
+      "title": "IterCAD: Iterative Program Repair for CAD Code Generation from Orthographic Views",
+      "authors": [
+        "Yuchuan Wu",
+        "Ke Niu",
+        "Haiyang Yu",
+        "Zhuofan Chen",
+        "Xiangyang Xue",
+        "Bin Li"
+      ],
+      "year": 2026,
+      "published": "2026-08-25",
+      "venue": "ACM International Conference on Multimedia (ACM MM)",
+      "journal_ref": null,
+      "arxiv_id": "2608.24020",
+      "doi": "10.1145/3767308.3836503",
+      "url": "https://arxiv.org/abs/2608.24020",
+      "abstract": "Generating executable parametric CAD code from dimension-annotated orthographic drawings is a challenging task requiring geometric understanding, procedural reasoning, and precise numerical prediction. Existing vision-language approaches typically formulate this problem as one-shot generation, preventing the model from inspecting intermediate CAD results and correcting early mistakes, often leading to non-executable code or geometrically inconsistent outputs. In this paper, we propose IterCAD, an iterative framework that reformulates orthographic-view-to-CAD generation as a progressive program repair process. Instead of predicting the final CAD code in a single pass, IterCAD repeatedly analyzes the current CAD result, reasons about its discrepancy with the target views, and explicitly decides whether to REVISE the code or STOP the refinement process. To make iterative repair learnable, we further construct IterCAD-RS, a structured revise-or-stop supervision set containing both repairable intermediate CAD states and already-correct states, and develop a three-stage training strategy for initial generation, revision learning, and multi-turn RL optimization. By closing the loop between visual understanding, geometric verification, and code refinement, IterCAD progressively corrects structural and parametric errors. Experiments on CADExpert show that IterCAD consistently improves code executability and geometric fidelity over strong one-shot baselines.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.1145/3767308.3836503",
+          "venue": "ACM International Conference on Multimedia (ACM MM)",
+          "year": 2026,
+          "openalex_id": "https://openalex.org/W7204258063",
+          "cited_by_count": 1
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2608.24020"
+        }
+      }
+    },
+    {
+      "key": "preintner2025evocad",
+      "type": "preprint/conference",
+      "title": "EvoCAD: Evolutionary CAD Code Generation with Vision Language Models",
+      "authors": [
+        "Tobias Preintner",
+        "Weixuan Yuan",
+        "Adrian König",
+        "Thomas Bäck",
+        "Elena Raponi",
+        "Niki van Stein"
+      ],
+      "year": 2025,
+      "published": "2025-10-13",
+      "venue": "IEEE International Conference on Tools with Artificial Intelligence (ICTAI)",
+      "journal_ref": null,
+      "arxiv_id": "2510.11631",
+      "doi": "10.1109/ictai66417.2025.00075",
+      "url": "https://arxiv.org/abs/2510.11631",
+      "abstract": "Combining large language models with evolutionary computation algorithms represents a promising research direction leveraging the remarkable generative and in-context learning capabilities of LLMs with the strengths of evolutionary algorithms. In this work, we present EvoCAD, a method for generating computer-aided design (CAD) objects through their symbolic representations using vision language models and evolutionary optimization. Our method samples multiple CAD objects, which are then optimized using an evolutionary approach with vision language and reasoning language models. We assess our method using GPT-4V and GPT-4o, evaluating it on the CADPrompt benchmark dataset and comparing it to prior methods. Additionally, we introduce two new metrics based on topological properties defined by the Euler characteristic, which capture a form of semantic similarity between 3D objects. Our results demonstrate that EvoCAD outperforms previous approaches on multiple metrics, particularly in generating topologically correct objects, which can be efficiently evaluated using our two novel metrics that complement existing spatial metrics.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.1109/ictai66417.2025.00075",
+          "venue": "IEEE International Conference on Tools with Artificial Intelligence (ICTAI)",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4417338915",
+          "cited_by_count": 9
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2510.11631"
+        }
+      }
+    },
+    {
+      "key": "madaan2023selfrefine",
+      "type": "preprint/conference",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "authors": [
+        "Aman Madaan",
+        "Niket Tandon",
+        "Prakhar Gupta",
+        "Skyler Hallinan",
+        "Luyu Gao",
+        "Sarah Wiegreffe",
+        "Uri Alon",
+        "Nouha Dziri",
+        "Shrimai Prabhumoye",
+        "Yiming Yang",
+        "Shashank Gupta",
+        "Bodhisattwa Prasad Majumder",
+        "Katherine Hermann",
+        "Sean Welleck",
+        "Amir Yazdanbakhsh",
+        "Peter Clark"
+      ],
+      "year": 2023,
+      "published": "2023-03-30",
+      "venue": "neural information processing systems",
+      "journal_ref": null,
+      "arxiv_id": "2303.17651",
+      "doi": "10.52202/075280-2019",
+      "url": "https://arxiv.org/abs/2303.17651",
+      "abstract": "Like humans, large language models (LLMs) do not always generate the best output on their first try. Motivated by how humans refine their written text, we introduce Self-Refine, an approach for improving initial outputs from LLMs through iterative feedback and refinement. The main idea is to generate an initial output using an LLMs; then, the same LLMs provides feedback for its output and uses it to refine itself, iteratively. Self-Refine does not require any supervised training data, additional training, or reinforcement learning, and instead uses a single LLM as the generator, refiner, and feedback provider. We evaluate Self-Refine across 7 diverse tasks, ranging from dialog response generation to mathematical reasoning, using state-of-the-art (GPT-3.5, ChatGPT, and GPT-4) LLMs. Across all evaluated tasks, outputs generated with Self-Refine are preferred by humans and automatic metrics over those generated with the same LLM using conventional one-step generation, improving by ~20% absolute on average in task performance. Our work demonstrates that even state-of-the-art LLMs like GPT-4 can be further improved at test time using our simple, standalone approach.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.52202/075280-2019",
+          "venue": "neural information processing systems",
+          "year": 2023,
+          "openalex_id": "https://openalex.org/W7133236450",
+          "cited_by_count": 8106
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2303.17651"
+        }
+      }
+    },
+    {
+      "key": "chen2023selfdebug",
+      "type": "preprint/conference",
+      "title": "Teaching Large Language Models to Self-Debug",
+      "authors": [
+        "Xinyun Chen",
+        "Maxwell Lin",
+        "Nathanael Schärli",
+        "Denny Zhou"
+      ],
+      "year": 2023,
+      "published": "2023-04-11",
+      "venue": "International Conference on Learning Representations",
+      "journal_ref": null,
+      "arxiv_id": "2304.05128",
+      "doi": "10.48550/arxiv.2304.05128",
+      "url": "https://arxiv.org/abs/2304.05128",
+      "abstract": "Large language models (LLMs) have achieved impressive performance on code generation. However, for complex programming tasks, generating the correct solution in one go becomes challenging, thus some prior works have designed program repair approaches to improve code generation performance. In this work, we propose Self-Debugging, which teaches a large language model to debug its predicted program via few-shot demonstrations. In particular, we demonstrate that Self-Debugging can teach the large language model to perform rubber duck debugging; i.e., without any human feedback on the code correctness or error messages, the model is able to identify its mistakes by investigating the execution results and explaining the generated code in natural language. Self-Debugging achieves the state-of-the-art performance on several code generation benchmarks, including the Spider dataset for text-to-SQL generation, TransCoder for C++-to-Python translation, and MBPP for text-to-Python generation. On the Spider benchmark where there are no unit tests to verify the correctness of predictions, Self-Debugging with code explanation consistently improves the baseline by 2-3%, and improves the prediction accuracy on problems of the hardest level by 9%. On TransCoder and MBPP where unit tests are available, Self-Debugging improves the baseline accuracy by up to 12%. Meanwhile, by leveraging feedback messages and reusing failed predictions, Self-Debugging notably improves sample efficiency, and can match or outperform baseline models that generate more than 10x candidate programs.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.48550/arxiv.2304.05128",
+          "venue": "International Conference on Learning Representations",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4365205411",
+          "cited_by_count": 1655
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2304.05128"
+        }
+      }
+    },
+    {
+      "key": "hong2023metagpt",
+      "type": "preprint/conference",
+      "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "authors": [
+        "Sirui Hong",
+        "Mingchen Zhuge",
+        "Jiaqi Chen",
+        "Xiawu Zheng",
+        "Yuheng Cheng",
+        "Ceyao Zhang",
+        "Jinlin Wang",
+        "Zili Wang",
+        "Steven Ka Shing Yau",
+        "Zijuan Lin",
+        "Liyang Zhou",
+        "Chenyu Ran",
+        "Lingfeng Xiao",
+        "Chenglin Wu",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 2023,
+      "published": "2023-08-01",
+      "venue": "International Conference on Learning Representations",
+      "journal_ref": null,
+      "arxiv_id": "2308.00352",
+      "doi": "10.48550/arxiv.2308.00352",
+      "url": "https://arxiv.org/abs/2308.00352",
+      "abstract": "Remarkable progress has been made on automated problem solving through societies of agents based on large language models (LLMs). Existing LLM-based multi-agent systems can already solve simple dialogue tasks. Solutions to more complex tasks, however, are complicated through logic inconsistencies due to cascading hallucinations caused by naively chaining LLMs. Here we introduce MetaGPT, an innovative meta-programming framework incorporating efficient human workflows into LLM-based multi-agent collaborations. MetaGPT encodes Standardized Operating Procedures (SOPs) into prompt sequences for more streamlined workflows, thus allowing agents with human-like domain expertise to verify intermediate results and reduce errors. MetaGPT utilizes an assembly line paradigm to assign diverse roles to various agents, efficiently breaking down complex tasks into subtasks involving many agents working together. On collaborative software engineering benchmarks, MetaGPT generates more coherent solutions than previous chat-based multi-agent systems. Our project can be found at https://github.com/geekan/MetaGPT",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "7",
+        "openalex": {
+          "doi": "10.48550/arxiv.2308.00352",
+          "venue": "International Conference on Learning Representations",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4385963839",
+          "cited_by_count": 5098
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2308.00352"
+        }
+      }
+    },
+    {
+      "key": "qian2023chatdev",
+      "type": "preprint/conference",
+      "title": "ChatDev: Communicative Agents for Software Development",
+      "authors": [
+        "Chen Qian",
+        "Wei Liu",
+        "Hongzhang Liu",
+        "Nuo Chen",
+        "Yufan Dang",
+        "Jiahao Li",
+        "Cheng Yang",
+        "Weize Chen",
+        "Yusheng Su",
+        "Xin Cong",
+        "Juyuan Xu",
+        "Dahai Li",
+        "Zhiyuan Liu",
+        "Maosong Sun"
+      ],
+      "year": 2023,
+      "published": "2023-07-16",
+      "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "journal_ref": null,
+      "arxiv_id": "2307.07924",
+      "doi": "10.18653/v1/2024.acl-long.810",
+      "url": "https://arxiv.org/abs/2307.07924",
+      "abstract": "Software development is a complex task that necessitates cooperation among multiple members with diverse skills. Numerous studies used deep learning to improve specific phases in a waterfall model, such as design, coding, and testing. However, the deep learning model in each phase requires unique designs, leading to technical inconsistencies across various phases, which results in a fragmented and ineffective development process. In this paper, we introduce ChatDev, a chat-powered software development framework in which specialized agents driven by large language models (LLMs) are guided in what to communicate (via chat chain) and how to communicate (via communicative dehallucination). These agents actively contribute to the design, coding, and testing phases through unified language-based communication, with solutions derived from their multi-turn dialogues. We found their utilization of natural language is advantageous for system design, and communicating in programming language proves helpful in debugging. This paradigm demonstrates how linguistic communication facilitates multi-agent collaboration, establishing language as a unifying bridge for autonomous task-solving among LLM agents. The code and data are available at https://github.com/OpenBMB/ChatDev.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "5",
+        "openalex": {
+          "doi": "10.18653/v1/2024.acl-long.810",
+          "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4402684050",
+          "cited_by_count": 3174
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2307.07924"
+        }
+      }
+    },
+    {
+      "key": "gonzalez2024openscad",
+      "type": "preprint/conference",
+      "title": "Understanding the Challenges of OpenSCAD Users for 3D Printing",
+      "authors": [
+        "J. Felipe Gonzalez",
+        "Thomas Pietrzak",
+        "Audrey Girouard",
+        "Géry Casiez"
+      ],
+      "year": 2024,
+      "published": "2024-08-03",
+      "venue": "CHI Conference on Human Factors in Computing Systems",
+      "journal_ref": null,
+      "arxiv_id": "2408.01796",
+      "doi": "10.1145/3613904.3642566",
+      "url": "https://arxiv.org/abs/2408.01796",
+      "abstract": "Direct manipulation has been established as the main interaction paradigm for Computer-Aided Design (CAD) for decades. It provides fast, incremental, and reversible actions that allow for an iterative process on a visual representation of the result. Despite its numerous advantages, some users prefer a programming-based approach where they describe the 3D model they design with a specific programming language, such as OpenSCAD. It allows users to create complex structured geometries and facilitates abstraction. Unfortunately, most current knowledge about CAD practices only focuses on direct manipulation programs. In this study, we interviewed 20 programming-based CAD users to understand their motivations and challenges. Our findings reveal that this programming-oriented population presents difficulties in the design process in tasks such as 3D spatial understanding, validation and code debugging, creation of organic shapes, and code-view navigation.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.1145/3613904.3642566",
+          "venue": "CHI Conference on Human Factors in Computing Systems",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4392119935",
+          "cited_by_count": 9
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2408.01796"
+        }
+      }
+    },
+    {
+      "key": "gonzalez2024parametric",
+      "type": "preprint/conference",
+      "title": "Facilitating the Parametric Definition of Geometric Properties in Programming-Based CAD",
+      "authors": [
+        "J. Felipe Gonzalez",
+        "Thomas Pietrzak",
+        "Audrey Girouard",
+        "Géry Casiez"
+      ],
+      "year": 2024,
+      "published": "2024-08-03",
+      "venue": "ACM Symposium on User Interface Software and Technology (UIST)",
+      "journal_ref": null,
+      "arxiv_id": "2408.01815",
+      "doi": "10.1145/3654777.3676417",
+      "url": "https://arxiv.org/abs/2408.01815",
+      "abstract": "Parametric Computer-aided design (CAD) enables the creation of reusable models by integrating variables into geometric properties, facilitating customization without a complete redesign. However, creating parametric designs in programming-based CAD presents significant challenges. Users define models in a code editor using a programming language, with the application generating a visual representation in a viewport. This process involves complex programming and arithmetic expressions to describe geometric properties, linking various object properties to create parametric designs. Unfortunately, these applications lack assistance, making the process unnecessarily demanding. We propose a solution that allows users to retrieve parametric expressions from the visual representation for reuse in the code, streamlining the design process. We demonstrated this concept through a proof-of-concept implemented in the programming-based CAD application, OpenSCAD, and conducted an experiment with 11 users. Our findings suggest that this solution could significantly reduce design errors, improve interactivity and engagement in the design process, and lower the entry barrier for newcomers by reducing the mathematical skills typically required in programming-based CAD applications",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.1145/3654777.3676417",
+          "venue": "ACM Symposium on User Interface Software and Technology (UIST)",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4401307839",
+          "cited_by_count": 8
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2408.01815"
+        }
+      }
+    },
+    {
+      "key": "gonzalez2024bidirectional",
+      "type": "preprint/conference",
+      "title": "Introducing Bidirectional Programming in Constructive Solid Geometry-Based CAD",
+      "authors": [
+        "J. Felipe Gonzalez",
+        "Danny Kieken",
+        "Thomas Pietrzak",
+        "Audrey Girouard",
+        "Géry Casiez"
+      ],
+      "year": 2024,
+      "published": "2024-08-03",
+      "venue": "ACM Symposium on Spatial User Interaction (SUI)",
+      "journal_ref": null,
+      "arxiv_id": "2408.01801",
+      "doi": "10.1145/3607822.3614521",
+      "url": "https://arxiv.org/abs/2408.01801",
+      "abstract": "3D Computer-Aided Design (CAD) users need to overcome several obstacles to benefit from the flexibility of programmatic interface tools. Besides the barriers of any programming language, users face challenges inherent to 3D spatial interaction. Scripting simple operations, such as moving an element in 3D space, can be significantly more challenging than performing the same task using direct manipulation. We introduce the concept of bidirectional programming for Constructive Solid Geometry (CSG) CAD tools, informed by interviews we performed with programmatic interface users. We describe how users can navigate and edit the 3D model using direct manipulation in the view or code editing while the system ensures consistency between both spaces. We also detail a proof-of-concept implementation using a modified version of OpenSCAD.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.1145/3607822.3614521",
+          "venue": "ACM Symposium on Spatial User Interaction (SUI)",
+          "year": 2023,
+          "openalex_id": "https://openalex.org/W4387612067",
+          "cited_by_count": 14
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2408.01801"
+        }
+      }
+    },
+    {
+      "key": "fudos2020printability",
+      "type": "preprint/conference",
+      "title": "A Characterization of 3D Printability",
+      "authors": [
+        "Ioannis Fudos",
+        "Margarita Ntousia",
+        "Vasiliki Stamati",
+        "Paschalis Charalampous",
+        "Theodora Kontodina",
+        "Ioannis Kostavelis",
+        "Dimitrios Tzovaras",
+        "Leonardo Bilalis"
+      ],
+      "year": 2020,
+      "published": "2020-10-24",
+      "venue": "Computer-Aided Design and Applications",
+      "journal_ref": null,
+      "arxiv_id": "2010.12930",
+      "doi": "10.14733/cadaps.2021.1279-1295",
+      "url": "https://arxiv.org/abs/2010.12930",
+      "abstract": "Additive manufacturing technologies are positioned to provide an unprecedented innovative transformation in how products are designed and manufactured. Due to differences in the technical specifications of AM technologies, the final fabricated parts can vary significantly from the original CAD models, therefore raising issues regarding accuracy, surface finish, robustness, mechanical properties, functional and geometrical constraints. Various researchers have studied the correlation between AM technologies and design rules. In this work we propose a novel approach to assessing the capability of a 3D model to be printed successfully (a.k.a printability) on a specific AM machine. This is utilized by taking into consideration the model mesh complexity and certain part characteristics. A printability score is derived for a model in reference to a specific 3D printing technology, expressing the probability of obtaining a robust and accurate end result for 3D printing on a specific AM machine. The printability score can be used either to determine which 3D technology is more suitable for manufacturing a specific model or as a guide to redesign the model to ensure printability. We verify this framework by conducting 3D printing experiments for benchmark models which are printed on three AM machines employing different technologies: Fused Deposition Modeling (FDM), Binder Jetting (3DP), and Material Jetting (Polyjet).",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.14733/cadaps.2021.1279-1295",
+          "venue": "Computer-Aided Design and Applications",
+          "year": 2021,
+          "openalex_id": "https://openalex.org/W3031542311",
+          "cited_by_count": 10
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2010.12930"
+        }
+      }
+    },
+    {
+      "key": "bonvoisin2020standardisation",
+      "type": "preprint/conference",
+      "title": "Standardisation of practices in Open Source Hardware",
+      "authors": [
+        "Jérémy Bonvoisin",
+        "Jenny Molloy",
+        "Martin Haeuer",
+        "Tobias Wenzel"
+      ],
+      "year": 2020,
+      "published": "2020-04-15",
+      "venue": "Journal of Open Hardware",
+      "journal_ref": "Journal of Open Hardware, 4(1), p.2 (2020)",
+      "arxiv_id": "2004.07143",
+      "doi": "10.5334/joh.22",
+      "url": "https://arxiv.org/abs/2004.07143",
+      "abstract": "Standardisation is an important component in the maturation of any field of technology. It contributes to the formation of a recognisable identity and enables interactions with a wider community. This article reviews past and current standardisation initiatives in the field of Open Source Hardware (OSH). While early initiatives focused on aspects such as licencing, intellectual property and documentation formats, recent efforts extend to ways for users to exercise their rights under open licences and to keep OSH projects discoverable and accessible online. We specifically introduce two standards that are currently being released and call for early users and contributors, the DIN SPEC 3105 and the Open Know How Manifest Specification. Finally, we reflect on challenges around standardisation in the community and relevant areas for future development such as an open tool chain, modularity and hardware specific interface standards.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.5334/joh.22",
+          "venue": "Journal of Open Hardware",
+          "year": 2020,
+          "openalex_id": "https://openalex.org/W3016737744",
+          "cited_by_count": 56
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2004.07143"
+        }
+      }
+    },
+    {
+      "key": "yang2024verbalized",
+      "type": "preprint/conference",
+      "title": "On Verbalized Confidence Scores for LLMs",
+      "authors": [
+        "Daniel Yang",
+        "Yao-Hung Hubert Tsai",
+        "Makoto Yamada"
+      ],
+      "year": 2024,
+      "published": "2024-12-19",
+      "venue": "arXiv",
+      "journal_ref": null,
+      "arxiv_id": "2412.14737",
+      "doi": "10.48550/arxiv.2412.14737",
+      "url": "https://arxiv.org/abs/2412.14737",
+      "abstract": "The rise of large language models (LLMs) and their tight integration into our daily life make it essential to dedicate efforts towards their trustworthiness. Uncertainty quantification for LLMs can establish more human trust into their responses, but also allows LLM agents to make more informed decisions based on each other's uncertainty. To estimate the uncertainty in a response, internal token logits, task-specific proxy models, or sampling of multiple responses are commonly used. This work focuses on asking the LLM itself to verbalize its uncertainty with a confidence score as part of its output tokens, which is a promising way for prompt- and model-agnostic uncertainty quantification with low overhead. Using an extensive benchmark, we assess the reliability of verbalized confidence scores with respect to different datasets, models, and prompt methods. Our results reveal that the reliability of these scores strongly depends on how the model is asked, but also that it is possible to extract well-calibrated confidence scores with certain prompt methods. We argue that verbalized confidence scores can become a simple but effective and versatile uncertainty quantification method in the future. Our code is available at https://github.com/danielyxyang/llm-verbalized-uq.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.48550/arxiv.2412.14737",
+          "venue": "arXiv",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4405630972",
+          "cited_by_count": 138
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2412.14737"
+        }
+      }
+    },
+    {
+      "key": "chhikara2025confidencegap",
+      "type": "preprint/conference",
+      "title": "Mind the Confidence Gap: Overconfidence, Calibration, and Distractor Effects in Large Language Models",
+      "authors": [
+        "Prateek Chhikara"
+      ],
+      "year": 2025,
+      "published": "2025-02-16",
+      "venue": "Transactions on machine learning research",
+      "journal_ref": null,
+      "arxiv_id": "2502.11028",
+      "doi": "10.48550/arxiv.2502.11028",
+      "url": "https://arxiv.org/abs/2502.11028",
+      "abstract": "Large Language Models (LLMs) show remarkable proficiency in natural language tasks, yet their frequent overconfidence-misalignment between predicted confidence and true correctness-poses significant risks in critical decision-making applications. We present a comprehensive analysis on calibration in LLMs across nine LLMs and three factual Question-Answering (QA) datasets, systematically comparing standard free-generation settings against structured distractor-augmented prompts. Our evaluation reveals that explicitly incorporating distractors can substantially mitigate miscalibration, achieving relative accuracy improvements up to 460% and ECE reductions up to 90%. Despite general trends, we uncover nuanced findings: large RLHF-tuned models display inherent calibration strengths but can paradoxically suffer increased miscalibration on easier queries, whereas smaller models benefit disproportionately from distractor prompts but remain significantly miscalibrated. Through detailed analyses across question types, we identify persistent calibration failures, particularly in person-based queries. We conclude with concrete recommendations-targeted fine-tuning, structured prompting, and strategic model choice-to ensure reliable, trustworthy LLM deployments.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "3",
+        "openalex": {
+          "doi": "10.48550/arxiv.2502.11028",
+          "venue": "Transactions on machine learning research",
+          "year": 2025,
+          "openalex_id": "https://openalex.org/W4407690020",
+          "cited_by_count": 79
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2502.11028"
+        }
+      }
+    },
+    {
+      "key": "wu2021deepcad",
+      "type": "preprint/conference",
+      "title": "DeepCAD: A Deep Generative Network for Computer-Aided Design Models",
+      "authors": [
+        "Rundi Wu",
+        "Chang Xiao",
+        "Changxi Zheng"
+      ],
+      "year": 2021,
+      "published": "2021-05-20",
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "journal_ref": null,
+      "arxiv_id": "2105.09492",
+      "doi": "10.1109/iccv48922.2021.00670",
+      "url": "https://arxiv.org/abs/2105.09492",
+      "abstract": "Deep generative models of 3D shapes have received a great deal of research interest. Yet, almost all of them generate discrete shape representations, such as voxels, point clouds, and polygon meshes. We present the first 3D generative model for a drastically different shape representation --- describing a shape as a sequence of computer-aided design (CAD) operations. Unlike meshes and point clouds, CAD models encode the user creation process of 3D shapes, widely used in numerous industrial and engineering design tasks. However, the sequential and irregular structure of CAD operations poses significant challenges for existing 3D generative models. Drawing an analogy between CAD operations and natural language, we propose a CAD generative network based on the Transformer. We demonstrate the performance of our model for both shape autoencoding and random shape generation. To train our network, we create a new CAD dataset consisting of 178,238 models and their CAD construction sequences. We have made this dataset publicly available to promote future research on this topic.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "2",
+        "openalex": {
+          "doi": "10.1109/iccv48922.2021.00670",
+          "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+          "year": 2021,
+          "openalex_id": "https://openalex.org/W3162843412",
+          "cited_by_count": 592
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2105.09492"
+        }
+      }
+    },
+    {
+      "key": "zheng2026relicad",
+      "type": "preprint/conference",
+      "title": "ReliCAD: From Uncertain LLM Generation to Reliable Parametric CAD Modeling",
+      "authors": [
+        "Peng Zheng",
+        "Xintong Dong",
+        "Chuanyang Li",
+        "Jiaxin Jing",
+        "Chuqi Han",
+        "Hailong Shen",
+        "Yanzhi Song",
+        "Zhouwang Yang"
+      ],
+      "year": 2026,
+      "published": "2026-09-16",
+      "venue": "arXiv",
+      "journal_ref": null,
+      "arxiv_id": "2609.22325",
+      "doi": "10.48550/arxiv.2609.22325",
+      "url": "https://arxiv.org/abs/2609.22325",
+      "abstract": "Large language models have shown considerable potential for natural-language-driven parametric CAD modeling. However, a fundamental contradiction exists between their probabilistic generation and the deterministic requirements of CAD modeling, resulting in limitations in reliability, design-intent preservation, and geometric validity. Existing methods typically rely on large-scale annotated datasets, lack explicit modeling of design intent, and underutilize the deterministic capabilities of CAD kernels. To address these limitations, we propose ReliCAD, a unified framework that transforms uncertain LLM generation into reliable parametric CAD modeling. Through explicit design-intent modeling, ReliCAD converts user requirements into structured design specifications and explicitly models geometric relations, topological dependencies, and feature construction order. It then generates constraint-aware parametric instructions and invokes the CAD kernel through an Agent-ready API to perform geometric construction and constraint solving. ReliCAD further records runtime evidence and employs a verification-feedback mechanism to assess consistency between the generated model and the design specifications, enabling error localization and iterative repair. Experiments on the public HistCAD generation dataset and our multi-granularity CAD editing dataset demonstrate that ReliCAD significantly outperforms baseline methods, achieving 99.8\\% validity rate and 0.8753 IoU. ReliCAD provides a verifiable, repairable, and generalizable approach to natural-language-interactive CAD modeling.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.48550/arxiv.2609.22325",
+          "venue": "arXiv",
+          "year": 2026,
+          "openalex_id": "https://openalex.org/W7214047826",
+          "cited_by_count": 2
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2609.22325"
+        }
+      }
+    },
+    {
+      "key": "du2024blenderllm",
+      "type": "preprint/conference",
+      "title": "BlenderLLM: Training Large Language Models for Computer-Aided Design with Self-improvement",
+      "authors": [
+        "Yuhao Du",
+        "Shunian Chen",
+        "Wenbo Zan",
+        "Peizhao Li",
+        "Mingxuan Wang",
+        "Dingjie Song",
+        "Bo Li",
+        "Yan Hu",
+        "Benyou Wang"
+      ],
+      "year": 2024,
+      "published": "2024-12-16",
+      "venue": "arXiv",
+      "journal_ref": null,
+      "arxiv_id": "2412.14203",
+      "doi": "10.48550/arxiv.2412.14203",
+      "url": "https://arxiv.org/abs/2412.14203",
+      "abstract": "The application of Large Language Models (LLMs) in Computer-Aided Design (CAD) remains an underexplored area, despite their remarkable advancements in other domains. In this paper, we present BlenderLLM, a novel framework for training LLMs specifically for CAD tasks leveraging a self-improvement methodology. To support this, we developed a bespoke training dataset, BlendNet, and introduced a comprehensive evaluation suite, CADBench. Our results reveal that existing models demonstrate significant limitations in generating accurate CAD scripts. However, through minimal instruction-based fine-tuning and iterative self-improvement, BlenderLLM significantly surpasses these models in both functionality and accuracy of CAD script generation. This research establishes a strong foundation for the application of LLMs in CAD while demonstrating the transformative potential of self-improving models in advancing CAD automation. We encourage further exploration and adoption of these methodologies to drive innovation in the field. The dataset, model, benchmark, and source code are publicly available at https://github.com/FreedomIntelligence/BlenderLLM",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.48550/arxiv.2412.14203",
+          "venue": "arXiv",
+          "year": 2024,
+          "openalex_id": "https://openalex.org/W4405627047",
+          "cited_by_count": 82
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2412.14203"
+        }
+      }
+    },
+    {
+      "key": "wang2026text2cadbench",
+      "type": "preprint/conference",
+      "title": "Text2CAD-Bench: A Benchmark for LLM-based Text-to-Parametric CAD Generation",
+      "authors": [
+        "Liang Wang",
+        "Heng Meng",
+        "Zekai Xiang",
+        "Jin Liu",
+        "Pingyi Zhou",
+        "Litao Chen",
+        "Yongqiang Tang"
+      ],
+      "year": 2026,
+      "published": "2026-05-18",
+      "venue": "arXiv",
+      "journal_ref": null,
+      "arxiv_id": "2605.18430",
+      "doi": "10.48550/arxiv.2605.18430",
+      "url": "https://arxiv.org/abs/2605.18430",
+      "abstract": "Text-to-CAD generation aims to create parametric CAD models from natural language, enabling rapid prototyping and intuitive design workflows. However, existing benchmarks focus on basic primitives and simple sketch-extrude sequences, lacking advanced features essential for real-world applications and covering only traditional mechanical parts. We introduce Text2CAD-Bench, the first benchmark systematically evaluating text-to-CAD across geometric complexity and application diversity. Our benchmark comprises 600 human-curated examples spanning four levels: L1-L2 cover fundamental geometry with standard features, L3 introduces complex topology and freeform surfaces, and L4 extends to real-world domains beyond mechanical parts. Each example pairs dual-style prompts -- geometric descriptions mimicking non-expert users, and procedural sequences aligned with expert-level conventions. Evaluating mainstream general LLMs and domain-specific models, we find that current models perform reasonably on basic geometry but degrade substantially on complex topology and advanced features. We release our benchmark to drive progress in text-to-CAD research.",
+      "verification": {
+        "arxiv_api": true,
+        "arxiv_version": "1",
+        "openalex": {
+          "doi": "10.48550/arxiv.2605.18430",
+          "venue": "arXiv",
+          "year": 2026,
+          "openalex_id": "https://openalex.org/W7161710589",
+          "cited_by_count": 29
+        },
+        "http": {
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2605.18430"
+        }
+      }
+    }
+  ],
+  "software": [
+    {
+      "key": "openscad2021",
+      "type": "software/documentation",
+      "title": "OpenSCAD 2021.01 (The Programmers Solid 3D CAD Modeller)",
+      "version": "2021.01",
+      "url": "https://openscad.org/",
+      "doc_url": "https://github.com/openscad/openscad",
+      "license": "GPL-2.0",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://openscad.org/"
+        }
+      }
+    },
+    {
+      "key": "cadquery2026",
+      "type": "software/documentation",
+      "title": "CadQuery 2.8.0 — A Python parametric CAD scripting framework based on OCCT",
+      "version": "2.8.0",
+      "url": "https://github.com/CadQuery/cadquery",
+      "doc_url": "https://cadquery.readthedocs.io/",
+      "license": "Apache-2.0",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/CadQuery/cadquery"
+        }
+      }
+    },
+    {
+      "key": "build123d2026",
+      "type": "software/documentation",
+      "title": "build123d 0.15.0 — A Python CAD programming library",
+      "version": "0.15.0",
+      "url": "https://github.com/build123d/build123d",
+      "doc_url": "https://build123d.readthedocs.io/",
+      "license": "Apache-2.0",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/build123d/build123d"
+        }
+      },
+      "doi": "10.5281/zenodo.14872323"
+    },
+    {
+      "key": "freecad2026",
+      "type": "software/documentation",
+      "title": "FreeCAD 1.1.3 — open-source parametric 3D modeler",
+      "version": "1.1.3",
+      "url": "https://github.com/FreeCAD/FreeCAD",
+      "doc_url": "https://www.freecad.org/",
+      "license": "LGPL-2.1+",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/FreeCAD/FreeCAD"
+        }
+      }
+    },
+    {
+      "key": "solidcraft2026",
+      "type": "software/documentation",
+      "title": "SolidCraft 0.68.0 — open-source parametric 3D CAD in Rust (headless CLI + Python client)",
+      "version": "0.68.0",
+      "url": "https://github.com/tangency-labs/solidcraft",
+      "doc_url": "https://docs.solidcraft.io/",
+      "license": "MIT OR Apache-2.0",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/tangency-labs/solidcraft"
+        }
+      }
+    },
+    {
+      "key": "solidcraftpythonapi2026",
+      "type": "software/documentation",
+      "title": "SolidCraft Python API design notes and benchmark",
+      "version": "0.68.0",
+      "url": "https://github.com/tangency-labs/solidcraft/blob/main/docs/python-api.md",
+      "doc_url": "https://docs.solidcraft.io/",
+      "license": "MIT OR Apache-2.0",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/tangency-labs/solidcraft/blob/main/docs/python-api.md"
+        }
+      }
+    },
+    {
+      "key": "xyzcad2024",
+      "type": "software/documentation",
+      "title": "xyzCad 0.7.3 — implicit surface functional CAD",
+      "version": "0.7.3",
+      "url": "https://github.com/TheTesla/xyzcad",
+      "doc_url": "https://pypi.org/project/xyzcad/",
+      "license": "see repository",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/TheTesla/xyzcad"
+        }
+      }
+    },
+    {
+      "key": "xyzcadrs2026",
+      "type": "software/documentation",
+      "title": "xyzcadrs 0.4.1 — functional/implicit CAD in Rust with Python bindings",
+      "version": "0.4.1",
+      "url": "https://pypi.org/project/xyzcadrs/",
+      "doc_url": "https://pypi.org/project/xyzcadrs/",
+      "license": "see package metadata",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://pypi.org/project/xyzcadrs/"
+        }
+      }
+    },
+    {
+      "key": "fuzzyometry2026",
+      "type": "software/documentation",
+      "title": "Fuzzyometry 0.0.11 — SDF library for xyzcad implicit geometry",
+      "version": "0.0.11",
+      "url": "https://github.com/TheTesla/Fuzzyometry",
+      "doc_url": "https://pypi.org/project/fuzzyometry/",
+      "license": "see repository",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://github.com/TheTesla/Fuzzyometry"
+        }
+      }
+    },
+    {
+      "key": "trimesh2026",
+      "type": "software/documentation",
+      "title": "trimesh 5.2.5 — Python library for loading and using triangular meshes",
+      "version": "5.2.5",
+      "url": "https://trimesh.org/",
+      "doc_url": "https://github.com/mikedh/trimesh",
+      "license": "MIT",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://trimesh.org/"
+        }
+      }
+    }
+  ],
+  "standards": [
+    {
+      "key": "oshwa_definition",
+      "type": "standard/definition",
+      "title": "Open Source Hardware Definition (OSHW)",
+      "url": "https://oshwa.org/definition/",
+      "publisher": "Open Source Hardware Association (OSHWA)",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://oshwa.org/definition/"
+        }
+      }
+    },
+    {
+      "key": "cern_ohl_v2",
+      "type": "standard/definition",
+      "title": "CERN Open Hardware Licence Version 2 (CERN-OHL-S/W/P)",
+      "url": "https://ohwr.org/cernohl",
+      "publisher": "CERN / Open Hardware Repository",
+      "verification": {
+        "http": {
+          "status": 200,
+          "final_url": "https://ohwr.org/cernohl/"
+        }
+      }
+    }
+  ]
+}

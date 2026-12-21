@@ -1,0 +1,152 @@
+===FILE: part.py===
+import FreeCAD as App
+import Part
+
+# ---------------------------------------------------------------------------
+# Parameters (mm)
+# ---------------------------------------------------------------------------
+PLATE_X = 70.0
+PLATE_Y = 32.0
+PLATE_Z = 6.0
+CORNER_R = 5.0
+
+SLOT_X_MIN = 19.0
+SLOT_X_MAX = 35.0
+SLOT_Y_MIN = -8.0
+SLOT_Y_MAX = 8.0
+
+HOLE_D = 6.0
+HOLE_R = HOLE_D / 2.0
+HOLE_CENTER_X = -25.0
+HOLE_CENTER_Y = 0.0
+
+# Derived dimensions
+HALF_X = PLATE_X / 2.0          # 35.0
+HALF_Y = PLATE_Y / 2.0          # 16.0
+INNER_X = HALF_X - CORNER_R     # 30.0
+INNER_Y = HALF_Y - CORNER_R     # 11.0
+
+# ---------------------------------------------------------------------------
+# Rounded rectangular plate: 70 x 32 x 6, corner radius 5 in XY
+# ---------------------------------------------------------------------------
+# Central horizontal band: x in [-35,35], y in [-11,11]
+band_x = Part.makeBox(
+    PLATE_X,
+    2.0 * INNER_Y,
+    PLATE_Z,
+    App.Vector(-HALF_X, -INNER_Y, 0.0)
+)
+
+# Central vertical band: x in [-30,30], y in [-16,16]
+band_y = Part.makeBox(
+    2.0 * INNER_X,
+    PLATE_Y,
+    PLATE_Z,
+    App.Vector(-INNER_X, -HALF_Y, 0.0)
+)
+
+body = band_x.fuse(band_y)
+
+# Four corner cylinders, radius 5, forming the quarter-circle corner fillets
+for cx in (-INNER_X, INNER_X):
+    for cy in (-INNER_Y, INNER_Y):
+        corner_cyl = Part.makeCylinder(
+            CORNER_R,
+            PLATE_Z,
+            App.Vector(cx, cy, 0.0),
+            App.Vector(0.0, 0.0, 1.0)
+        )
+        body = body.fuse(corner_cyl)
+
+# Clean coplanar seams
+body = body.removeSplitter()
+
+# ---------------------------------------------------------------------------
+# Bottle-opener cutout: through full Z, open to +X
+# x in [19, 35], y in [-8, 8]
+# ---------------------------------------------------------------------------
+slot = Part.makeBox(
+    SLOT_X_MAX - SLOT_X_MIN,
+    SLOT_Y_MAX - SLOT_Y_MIN,
+    PLATE_Z + 2.0,
+    App.Vector(SLOT_X_MIN, SLOT_Y_MIN, -1.0)
+)
+
+# ---------------------------------------------------------------------------
+# Key-ring hole: through full Z, diameter 6, centre (-25, 0)
+# ---------------------------------------------------------------------------
+key_hole = Part.makeCylinder(
+    HOLE_R,
+    PLATE_Z + 2.0,
+    App.Vector(HOLE_CENTER_X, HOLE_CENTER_Y, -1.0),
+    App.Vector(0.0, 0.0, 1.0)
+)
+
+# ---------------------------------------------------------------------------
+# Combine and export
+# ---------------------------------------------------------------------------
+shape = body.cut(slot).cut(key_hole)
+shape = shape.removeSplitter()
+
+print("valid:", shape.isValid())
+print("volume:", shape.Volume)
+print("bbox:", shape.BoundBox)
+
+shape.exportStl("out.stl")
+===END FILE===
+===FILE: README.md===
+# Open-Source Flaschenöffner-Schlüsselanhänger
+
+## Zweck
+Druckbarer Flaschenöffner-Schlüsselanhänger als Open-Source-Hardware-Teil.
+Der Körper ist eine 70 x 32 x 6 mm Platte mit gerundeten Ecken (Radius 5 mm),
+einem offenen Flaschenöffner-Ausschnitt an der +X-Seite und einem
+Schlüsselringloch mit 6 mm Durchmesser.
+
+## Druckparameter (FDM, 0,4 mm Düse)
+- Material: PETG (alternativ PLA)
+- Schichthöhe: 0,2 mm
+- Düse: 0,4 mm
+- Füllung: 25 %
+- Wandlinien: 3
+- Orientierung: flach auf dem Druckbett, Z nach oben
+- Stützstrukturen: nicht erforderlich
+
+## Build-Anleitung
+Tool: FreeCAD 1.1.3 headless (`freecadcmd`)
+
+Kommando im Projektverzeichnis:
+
+```bash
+freecadcmd part.py
+```
+
+Ergebnis: `out.stl` im aktuellen Arbeitsverzeichnis.
+
+## Lizenz
+CERN-OHL-S-2.0 (CERN Open Hardware Licence Version 2 - Strongly Reciprocal).
+Siehe Datei `LICENSE`.
+
+## Autor
+Open Source Hardware Projekt / CAD Engineer
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Copyright (c) 2025 Open Source Hardware Projekt / CAD Engineer
+
+This project is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Unless required by applicable law or agreed to in writing, the hardware
+design and documentation are provided on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+keychain_bottle_opener,1,PETG,3D printed main body
+key_ring,1,Stainless steel,Optional 25 mm split ring
+===END FILE===

@@ -1,0 +1,80 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 1.832,
+    "peak_rss_mb": 455.7,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E8_t08_cadquery_deepseek_r2/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E8_t08_cadquery_deepseek_r2/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 99484,
+    "load_ok": true,
+    "triangles": 1988,
+    "vertices": 990,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": -4,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 10838.329099513896,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.0
+    ],
+    "bbox_err_mm": 0.0,
+    "bbox_ok": true,
+    "volume_ref_mm3": 10840.0,
+    "volume_err_rel": 0.00015414211126421346,
+    "volume_ok": true,
+    "probes_total": 22,
+    "probes_correct": 22,
+    "probe_acc": 1.0,
+    "failed_probes": [],
+    "probe_ok": true,
+    "overhang_frac": 0.07494396955221426,
+    "overhang_area_mm2": 445.5143378630152,
+    "thickness": {
+      "min": 3.9022409029786904,
+      "p5": 3.98,
+      "median": 4.979135057719029,
+      "mean": 8.210688189115134,
+      "n": 250
+    },
+    "min_thickness_mm": 3.98,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "ok"
+}

@@ -1,0 +1,101 @@
+===FILE: part.py===
+import cadquery as cq
+
+# Parametrische Maße (mm)
+L = 70.0                 # Plattenlänge in X
+W = 32.0                 # Plattenbreite in Y
+T = 6.0                  # Plattendicke in Z
+CORNER_R = 5.0           # Eckenradius der vertikalen Außenecken
+
+SLOT_X_MIN = 19.0        # Beginn der rechteckigen Aussparung in X
+SLOT_HALF_Y = 8.0        # Halbe Breite der Aussparung in Y
+SLOT_OVER = 2.0          # Überstand des Schneidkörpers über die +X-Kante
+
+RING_X = -25.0           # X-Position des Schlüsselringlochs
+RING_Y = 0.0             # Y-Position des Schlüsselringlochs
+RING_D = 6.0             # Durchmesser des Schlüsselringlochs
+
+CUT_Z_OVER = 1.0         # Überstand der Schneidkörper in Z
+
+# Grundkörper: 70 x 32 x 6 mm, z in [0, 6]
+body = cq.Workplane("XY").box(L, W, T, centered=(True, True, False))
+
+# Vier vertikale Außenecken mit Radius 5 runden
+body = body.edges("|Z").fillet(CORNER_R)
+
+# Rechteckige Aussparung durch volle Dicke, offen zur +X-Seite
+slot_x_max = L / 2.0 + SLOT_OVER
+slot_len = slot_x_max - SLOT_X_MIN
+slot_cx = (SLOT_X_MIN + slot_x_max) / 2.0
+slot_cutter = (
+    cq.Workplane("XY")
+    .workplane(offset=-CUT_Z_OVER)
+    .center(slot_cx, 0.0)
+    .rect(slot_len, 2.0 * SLOT_HALF_Y)
+    .extrude(T + 2.0 * CUT_Z_OVER)
+)
+body = body.cut(slot_cutter)
+
+# Schlüsselringloch, Durchgang entlang Z
+ring_cutter = (
+    cq.Workplane("XY")
+    .workplane(offset=-CUT_Z_OVER)
+    .center(RING_X, RING_Y)
+    .circle(RING_D / 2.0)
+    .extrude(T + 2.0 * CUT_Z_OVER)
+)
+body = body.cut(ring_cutter)
+
+# STL exportieren
+cq.exporters.export(body, "out.stl")
+===END FILE===
+===FILE: README.md===
+# Flaschenöffner-Schlüsselanhänger (T3_osch_flaschenoeffner)
+
+## Zweck
+Druckbarer Open-Source-Flaschenöffner als Schlüsselanhänger. Der Körper besteht aus einer
+Platte mit 70 x 32 x 6 mm, einem offenen rechteckigen Öffner-Ausschnitt zur +X-Seite und
+einem Schlüsselringloch mit 6 mm Durchmesser.
+
+## Druckparameter für FDM (0,4 mm Düse)
+- Material: PETG oder PLA
+- Schichthöhe: 0,2 mm
+- Düse: 0,4 mm
+- Füllung: 30 %
+- Wände: 3 Perimeter
+- Orientierung: flach auf der XY-Ebene, Z nach oben
+- Stützstrukturen: nicht erforderlich
+
+## Build-Anleitung
+Tool: CadQuery 2.8.0 (headless Python)
+
+Kommando:
+```bash
+.venv/bin/python part.py
+```
+
+Ergebnis: `out.stl` im aktuellen Verzeichnis.
+
+## Lizenz
+CERN-OHL-S-2.0 (CERN Open Hardware Licence Version 2 – Strongly Reciprocal).
+
+## Autor
+T3 Open Source Hardware Team
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This project is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+A copy of the full license text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Unless otherwise stated, all hardware design files in this package are
+provided under CERN-OHL-S-2.0.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+flaschenoeffner_body,1,PETG,3D-gedruckt; Platte 70x32x6 mm mit Ausschnitt und Ringloch
+keyring,1,Stahl,optional; nicht Bestandteil der STL-Datei
+===END FILE===

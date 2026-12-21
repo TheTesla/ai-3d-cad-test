@@ -1,0 +1,103 @@
+===FILE: part.scad===
+// T3_osch_flaschenoeffner - Open-Source bottle opener keychain
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Units: mm, Z up. Plate: x in [-35,35], y in [-16,16], z in [0,6].
+
+$fn = 64;
+
+// ---------- Parameters ----------
+L        = 70;   // plate length X
+W        = 32;   // plate width Y
+H        = 6;    // plate thickness Z
+r_corner = 5;    // vertical corner radius (XY)
+notch_x0 = 19;   // opener notch start X
+notch_y  = 16;   // opener notch width (y in [-8,8])
+hole_d   = 6;    // keyring hole diameter
+hole_cx  = -25;  // keyring hole center X
+hole_cy  = 0;    // keyring hole center Y
+
+// ---------- Base plate: rounded rectangle extruded in Z ----------
+// 2D profile: square with rounded corners via offset shrink + grow
+base_profile = offset(r = r_corner) offset(r = -r_corner)
+               square([L, W], center = true);
+
+difference() {
+    translate([0, 0, 0])
+        linear_extrude(height = H)
+            base_profile;
+
+    // ---------- Opener notch: through cut, open to +X ----------
+    // extend past x=35 to avoid coplanar face
+    translate([notch_x0, -notch_y/2, -1])
+        cube([L - notch_x0 + 2, notch_y, H + 2]);
+
+    // ---------- Keyring hole: through hole along Z ----------
+    translate([hole_cx, hole_cy, -1])
+        cylinder(h = H + 2, d = hole_d, center = false);
+}
+===END FILE===
+
+===FILE: README.md===
+# T3_osch_flaschenoeffner — Bottle Opener Keychain
+
+## Purpose
+A flat, 3D-printable bottle opener keychain. The rectangular notch on the +X side
+grips a crown cap, the through-hole on the -X side accepts a standard keyring.
+Designed as Open Source Hardware (CERN-OHL-S-2.0).
+
+## Geometry
+- Body plate: 70 x 32 x 6 mm (x in [-35,35], y in [-16,16], z in [0,6])
+- Vertical corner radius: 5 mm (all four corners)
+- Opener notch: x in [19,35], y in [-8,8], through full thickness, open to +X
+- Keyring hole: diameter 6 mm, center at (-25, 0), through hole along Z
+
+## Print Parameters (FDM, 0.4 mm nozzle)
+- Material: PLA or PETG
+- Nozzle: 0.4 mm
+- Layer height: 0.2 mm
+- Infill: 40 % (gyroid or grid)
+- Perimeters/walls: 3
+- Top/bottom solid layers: 4
+- Orientation: flat on the build plate, z = 0 face down (no supports needed;
+  all walls vertical, no overhangs > 45 degrees)
+- No supports, no brim required; optional 5 mm brim for small-bed adhesion
+
+## Build Instructions
+Tool: OpenSCAD 2021.01 (headless)
+
+Command:
+```
+openscad -o out.stl part.scad
+```
+This produces `out.stl` in the current working directory. Slice the STL with your
+slicer of choice (e.g. PrusaSlicer, Cura) using the parameters above.
+
+## License
+SPDX-License-Identifier: CERN-OHL-S-2.0
+This project is licensed under the CERN Open Hardware Licence Version 2 - Strongly
+Reciprocal (CERN-OHL-S-2.0). See the LICENSE file for details; the full licence text
+is available at https://ohwr.org/cern_ohl_s_v2.txt.
+
+## Author
+CAD Engineer (Proband R2), controlled CAD experiment.
+===END FILE===
+
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This hardware design is licensed under the
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0).
+
+Copyright (c) 2024 CAD Engineer (Proband R2)
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+SPDX short reference: CERN-OHL-S-2.0
+===END FILE===
+
+===FILE: BOM.csv===
+part,qty,material,notes
+T3_osch_flaschenoeffner_body,1,PLA (or PETG),3D printed; 0.4 mm nozzle; 0.2 mm layer; 40% infill; flat orientation; no supports
+keyring,1,steel,Standard split ring; fits 6 mm through-hole
+===END FILE===

@@ -1,0 +1,8 @@
+experiment=E2 jobs=6 workers=2 resume=True
+[1/6] E2_T1_rohrhalter_xyzcadrs_fuzzyometry_deepseek_r1_v2 final=ok spec=True func=True attempts=1 tokens=4584
+[2/6] E2_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2 final=syntax spec=False func=False attempts=4 tokens=10783
+[3/6] E2_T2_gehaeuse_xyzcadrs_fuzzyometry_deepseek_r1_v2 final=ok spec=True func=True attempts=1 tokens=15128
+[4/6] E2_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2 final=syntax spec=False func=False attempts=4 tokens=17357
+[5/6] E2_T3_osch_flaschenoeffner_xyzcadrs_fuzzyometry_deepseek_r1_v2 final=ok spec=True func=True attempts=1 tokens=15835
+[6/6] E2_T3_osch_flaschenoeffner_xyzcadrs_fuzzyometry_glm_r1_v2 final=syntax spec=False func=False attempts=4 tokens=21685
+EXIT=0

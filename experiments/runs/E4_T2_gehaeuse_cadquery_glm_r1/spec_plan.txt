@@ -1,0 +1,49 @@
+# Engineering-Checkliste: Elektronik-Gehäuseunterteil (T2_gehaeuse)
+
+**Tool:** cadquery | **Einheiten:** mm | **Achsen:** X=66, Y=46, Z=26 (Z nach oben)
+
+## 1. Koordinatensystem
+- Ursprung (0,0,0) = Mitte der Bodenunterseite. X ∈ [-33,33], Y ∈ [-23,23], Z ∈ [0,26].
+- Öffnung nach +Z (oben). Vorderwand: Y ∈ [-23,-20.5]. Rückwand: Y ∈ [20.5,23].
+
+## 2. Parametertabelle
+
+| Name | Wert | Bedeutung |
+|---|---|---|
+| L, W, H | 66, 46, 26 | Außenmaße X/Y/Z |
+| t | 2.5 | Wand- und Bodenstärke |
+| dome_d | 8 | Dom-Außendurchmesser |
+| dome_h | 18 | Dom-Höhe (z 2.5→20.5) |
+| pilot_d, pilot_depth | 3.2, 10 | Sackloch Ø/Tiefe |
+| slot_w, slot_h | 2, 10 | Lüftungsschlitz |
+| cable_w, cable_h | 12, 6 | Kabelausschnitt |
+
+## 3. Feature-Liste (Reihenfolge)
+
+1. **Basisbox:** Box 66×46×26, zentriert bei (0,0,13) → z ∈ [0,26].
+2. **Innenausschnitt (Pocket):** Box 61×41×23.5, x ∈ [-30.5,30.5], y ∈ [-20.5,20.5], z ∈ [2.5,26], von oben abziehen. Ergebnis: U-Profil mit Boden 2.5.
+3. **4 Dome (Union):** Zylinder Ø8, Höhe 18, Basis z=2.5, Zentren (±28, ±18). Überlappen mit Boden (Basis bei z=2.5 = Bodenoberkante) und Wänden (Abstand Domrand zu Innenwand: 30.5−28−4 = −1.5 → Dom greift 1.5 mm in die Wand ein → sichere Verbindung).
+4. **4 Sacklöcher (Cut):** Zylinder Ø3.2, Tiefe 10, von z=20.5 nach unten → z ∈ [10.5,20.5], an Domzentren. Unten geschlossen.
+5. **4 Lüftungsschlitze (Cut):** Boxen 2 (X) × 3 (Y, y ∈ [-23.5,-20] zur Sicherheit durchgehend) × 10 (Z, z ∈ [8,18]), Zentren x = −9, −3, 3, 9.
+6. **Kabelausschnitt (Cut):** Box 12 (x ∈ [-6,6]) × 3 (y ∈ [20,23.5], durchgehend) × 6 (z ∈ [2.5,8.5]).
+
+## 4. Akzeptanzkriterien
+- Bounding-Box exakt 66 × 46 × 26 mm.
+- Genau **1 Solid**, wasserdicht (`.val().isValid()`).
+- Wand/Boden überall 2.5 mm; Innenraum z ∈ [2.5,26].
+- Dome: Ø8, Oberkante z=20.5; Sackloch Ø3.2, Boden bei z=10.5 (Restwand 8 mm).
+- Schlitze/Ausschnitt durchgängig (Lichtdurchgang durch Wand).
+- Alle Überhänge ≤45° (vertikale Wände, Dome vertikal → druckbar ohne Stützen).
+
+## 5. Tool-Hinweise (cadquery, allgemein)
+- Workplane("XY") für Basis; Pocket/Cut mit Boxen, die Wanddicke überschneiden (z. B. y ±0.5 überstehen), um Restflächen zu vermeiden.
+- Union der Dome vor den Cuts; Reihenfolge: Box → Pocket → Union Domes → Cut Löcher/Schlitze.
+- Ergebnis prüfen: `result.val().isValid()`, `result.val().Volume() > 0`.
+
+## 6. Typische Fehlerquellen
+- Schlitze/Ausschnitt nicht durchgehend (Cut-Box endet exakt an Wandfläche → Kante statt Durchbruch): immer ±0.5 überlappen.
+- Dome schweben: Basis muss bei z=2.5 (Bodenoberkante) beginnen und in Wand ragen.
+- Sackloch als Durchgangsloch (Tiefe exakt 10, nicht >18).
+- Zentrierfehler: Schlitze bei x=±9/±3, nicht ±10/±4.
+- Mehrere Körper durch nicht verbundene Domes → Union prüfen.
+- Falsche Öffnungsrichtung (Pocket von unten statt oben).

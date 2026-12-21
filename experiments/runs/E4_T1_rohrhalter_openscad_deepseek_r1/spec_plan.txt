@@ -1,0 +1,46 @@
+## Engineering-Checkliste – Rohrhalter (OpenSCAD)
+
+**1. Koordinaten & Einheiten**
+- Einheit: mm; Z nach oben; Ursprung: Plattenmitte auf Unterseite.
+- Platte: x∈[-20,20], y∈[-15,15], z∈[0,4].
+- Ringachse: parallel Y durch (x=0, z=18); Ring y∈[-8,8].
+- Bauraum: 220×220×250 mm.
+
+**2. Parametertabelle**
+
+| Name | Wert | Bedeutung |
+|---|---:|---|
+| Platte X/Y/Z | 40/30/4 | Grundplatte |
+| Ring-Außenradius | 15 | Außenkontur |
+| Ring-Innenradius | 10 | freie Bohrung |
+| Ringlänge Y | 16 | y∈[-8,8] |
+| Ringachse z | 18 | Achshöhe |
+| Ring tiefster Punkt | z=3 | 1 mm in Platte |
+| Montagebohrungen | 2× Ø4.5 | bei x=±15, y=0, entlang Z |
+
+**3. Feature-Liste**
+1. Quader Platte 40×30×4, zentriert in X/Y, z=0…4.
+2. Ring-Außenzylinder: r=15, Länge 16, Achse Y durch (0,18), y=-8…8; mit Platte vereinigen.
+3. Ring-Innenzylinder r=10 gleiche Achse/Länge abziehen; Bohrung bleibt frei.
+4. Zwei Durchgangsbohrungen Ø4.5 (r=2.25) entlang Z bei (15,0) und (-15,0), durch Platte z=0…4.
+5. Ergebnis als ein Körper; keine Hilfskörper, keine zusätzlichen Rundungen.
+
+**4. Akzeptanzkriterien**
+- Bounding-Box exakt 40×30×33 mm: X[-20,20], Y[-15,15], Z[0,33].
+- Ring: Außen-r=15, Innen-r=10, Wandstärke 5 mm, Länge 16 mm, Achse (x=0,z=18).
+- Platte exakt 40×30×4; Ring durchdringt Platte 1 mm, kein Spalt.
+- Beide Bohrungen Ø4.5 durchgängig; Ringbohrung r=10 vollständig frei.
+- Ein zusammenhängender, geschlossener, wasserdichter Körper; keine losen oder überzähligen Körper.
+- Druckbarkeit FDM 0.4 mm prüfen; Überhänge >45° möglichst vermeiden bzw. Stützenbedarf dokumentieren, ohne Geometrie zu ändern.
+
+**5. Tool-Hinweise**
+- Boolesche Vereinigung/Differenz in korrekter Reihenfolge; Zylinderachsen sauber ausrichten.
+- Bohrungen länger als Plattendicke schneiden, ohne Ring zu verletzen.
+- Einheiten und Zentrierung explizit setzen; keine Skalierung.
+
+**6. Typische Fehlerquellen**
+- Ring nicht zentriert bei y=0 oder Achse nicht parallel Y.
+- Ring zu hoch/zu tief: z_min≠3, Spalt zur Platte.
+- Innenzylinder nicht abgezogen oder Bohrung durch Platte blockiert.
+- Montagebohrungen nicht durchgängig oder bei falschem x.
+- Offene/überlappende Volumen, mehr als ein Körper, falsche Bounding-Box.

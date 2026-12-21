@@ -1,0 +1,64 @@
+"""Final integrity check for the publication: citation keys, arXiv metadata, artifacts."""
+import json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+pub = open(os.path.join(ROOT, "publication", "PUBLICATION.md")).read()
+refs = json.load(open(os.path.join(ROOT, "literature", "references.json")))
+known = {r["key"] for r in refs["literature"] + refs["software"] + refs["standards"]}
+cited = set(re.findall(r"\[([a-z][a-z0-9_]+)\]", pub))
+missing = sorted(cited - known)
+unused = sorted(known - cited)
+
+lines = ["# Publikations-Integritätscheck\n",
+         f"Zitierte Schlüssel: {len(cited)}; bekannte Quellen: {len(known)}.",
+         f"Fehlende Schlüssel: {missing if missing else 'keine'}.",
+         f"Nicht zitierte Quellen: {unused if unused else 'keine'}."]
+print("\n".join(lines))
+
+# Re-verify all arXiv IDs in references.json via arXiv API
+ids = [r["arxiv_id"] for r in refs["literature"]]
+url = "https://export.arxiv.org/api/query?id_list=" + ",".join(ids) + "&max_results=100"
+req = urllib.request.Request(url, headers={"User-Agent": "ai-cad-research/1.0"})
+with urllib.request.urlopen(req, timeout=60) as resp:
+    root = ET.fromstring(resp.read())
+ns = {"a": "http://www.w3.org/2005/Atom"}
+found = {}
+for e in root.findall("a:entry", ns):
+    aid = e.find("a:id", ns).text.split("/abs/")[-1].split("v")[0]
+    found[aid] = " ".join(e.find("a:title", ns).text.split())
+bad = []
+for r in refs["literature"]:
+    t = found.get(r["arxiv_id"])
+    if not t:
+        bad.append((r["key"], "missing"))
+    elif re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() != re.sub(r"[^a-z0-9]+", " ", r["title"].lower()).strip():
+        bad.append((r["key"], f"title mismatch: {t}"))
+lines.append(f"arXiv-Recheck: {len(refs['literature'])} IDs, Probleme: {bad if bad else 'keine'}.")
+print("arXiv recheck problems:", bad)
+
+# Artifact checks
+checks = {
+    "runs.jsonl": "experiments/results/runs.jsonl",
+    "microbench.json": "experiments/results/microbench.json",
+    "e5_reviewer_audit.json": "experiments/results/e5_reviewer_audit.json",
+    "e6_self_assessment.json": "experiments/results/e6_self_assessment.json",
+    "e9_open_brief.json": "experiments/results/e9_open_brief.json",
+    "references.json": "literature/references.json",
+    "GOAL_LOG.md": "logs/GOAL_LOG.md",
+    "CRITIC_REVIEW.md": "docs/CRITIC_REVIEW.md",
+}
+ok = []
+for name, rel in checks.items():
+    p = os.path.join(ROOT, rel)
+    status = os.path.exists(p) and os.path.getsize(p) > 0
+    ok.append((name, status, os.path.getsize(p) if os.path.exists(p) else 0))
+    if not status:
+        print("MISSING ARTIFACT", rel)
+lines.append("Artefakte: " + ", ".join(f"{n}={'OK' if s else 'FEHLT'} ({b} B)" for n, s, b in ok))
+rows = [json.loads(l) for l in open(os.path.join(ROOT, "experiments", "results", "runs.jsonl"))]
+import collections
+exp = collections.Counter(r.get("experiment", "?") for r in rows)
+lines.append(f"Runs in runs.jsonl: {len(rows)}; nach Experiment: {dict(exp)}")
+lines.append(f"Goal-Checkpoints: {len(re.findall(r'^## Goal', open(os.path.join(ROOT, 'logs', 'GOAL_LOG.md')).read(), re.M))}")
+open(os.path.join(ROOT, "docs", "PUBLICATION_CHECK.md"), "w").write("\n".join(lines) + "\n")
+print("\n".join(lines[-4:]))

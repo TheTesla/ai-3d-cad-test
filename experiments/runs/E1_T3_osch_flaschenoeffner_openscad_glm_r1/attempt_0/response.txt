@@ -1,0 +1,137 @@
+===FILE: part.scad===
+// Open-Source-Flaschenöffner-Schlüsselanhänger
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Author: CAD Engineer (R2)
+// Units: mm, Z up. Body: x in [-35,35], y in [-16,16], z in [0,6].
+
+$fn = 64;
+
+// ---------- Parameters ----------
+body_len_x   = 70;   // X extent
+body_wid_y   = 32;   // Y extent
+body_h_z     = 6;    // Z extent (thickness)
+corner_r     = 5;    // corner fillet radius in XY plane
+
+opener_x0    = 19;   // opener cutout: x in [19,35]
+opener_x1    = 35;
+opener_y0    = -8;   // opener cutout: y in [-8,8]
+opener_y1    = 8;
+
+ring_d       = 6;    // keyring hole diameter
+ring_cx      = -25;  // keyring hole center x
+ring_cy      = 0;    // keyring hole center y
+
+// ---------- Derived ----------
+eps = 0.5; // safety margin for boolean cuts
+
+// Rounded-rectangle plate: x in [-35,35], y in [-16,16], z in [0,6]
+// Built via hull of four corner cylinders (quarter-circle rounded corners).
+module rounded_plate() {
+    hull() {
+        for (sx = [-1, 1], sy = [-1, 1]) {
+            translate([sx * (body_len_x/2 - corner_r),
+                       sy * (body_wid_y/2 - corner_r), 0])
+                cylinder(h = body_h_z, r = corner_r);
+        }
+    }
+}
+
+// Opener cutout: rectangular slot through full thickness, open to +X side.
+// x in [19,35], y in [-8,8]. Extended beyond x=35 to guarantee a clean open cut.
+module opener_cutout() {
+    translate([opener_x0, opener_y0, -eps])
+        cube([opener_x1 - opener_x0 + eps, opener_y1 - opener_y0, body_h_z + 2*eps]);
+}
+
+// Keyring through-hole along Z, d=6, center (-25, 0).
+module ring_hole() {
+    translate([ring_cx, ring_cy, -eps])
+        cylinder(h = body_h_z + 2*eps, d = ring_d);
+}
+
+// ---------- Model ----------
+difference() {
+    rounded_plate();
+    opener_cutout();
+    ring_hole();
+}
+===END FILE===
+
+===FILE: README.md===
+# Open-Source-Flaschenöffner-Schlüsselanhänger
+
+**SPDX-License-Identifier: CERN-OHL-S-2.0**
+
+## Zweck
+Ein kompakter Flaschenöffner als Schlüsselanhänger, vollständig parametrisch in
+OpenSCAD modelliert und für FDM-3D-Druck optimiert. Der Hebel-Ausschnitt an der
++X-Seite dient zum Öffnen von Kronkorken-Flaschen, das Durchgangsloch (Ø 6 mm)
+an der -X-Seite nimmt einen Standard-Schlüsselring auf.
+
+## Abmessungen
+- Körper: 70 mm (X) × 32 mm (Y) × 6 mm (Z), Eckenradius 5 mm
+- Öffner-Ausschnitt: x ∈ [19, 35], y ∈ [-8, 8], durch die volle Dicke, offen zur +X-Seite
+- Schlüsselringloch: Ø 6 mm, Zentrum (x = -25, y = 0), Durchgang entlang Z
+
+## Druckparameter (FDM, 0.4 mm Düse)
+| Parameter | Wert |
+|---|---|
+| Material | PETG (alternativ PLA) |
+| Düse | 0.4 mm |
+| Schichthöhe | 0.2 mm |
+| Füllung (Infill) | 40 %, Gyroid oder Grid |
+| Orientierung | flach liegend, Z=0 auf der Druckplatte (keine Stützen nötig) |
+| Perimeter/Wände | 3 |
+| Top/Bottom Layers | 4 |
+| Druckspeed | 40–60 mm/s |
+
+Hinweis: Das Teil liegt flach auf der Platte; alle Kanten sind druckbar,
+Überhänge und Stützen sind nicht erforderlich.
+
+## Build-Anleitung
+Voraussetzung: OpenSCAD 2021.01 (oder kompatibel), headless-fähig.
+
+```bash
+openscad -o out.stl part.scad
+```
+
+Die Datei `out.stl` wird im aktuellen Arbeitsverzeichnis erzeugt und kann
+direkt in den Slicer (z. B. PrusaSlicer, Cura) importiert werden.
+
+## Lizenz
+Dieses Projekt ist unter der **CERN Open Hardware Licence Version 2 - Strongly
+Reciprocal (CERN-OHL-S-2.0)** lizenziert. Die vollständige Lizenztext-Version ist
+verfügbar unter: https://ohwr.org/cern_ohl_s_v2.txt
+Siehe auch die Datei `LICENSE` in diesem Repository.
+
+## Autor
+CAD Engineer (R2) — Open-Source-Hardware-Proband, kontrolliertes Experiment T3_osch_flaschenoeffner.
+===END FILE===
+
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This project ("Open-Source-Flaschenöffner-Schlüsselanhänger", task
+T3_osch_flaschenoeffner) is licensed under the
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+(CERN-OHL-S-2.0).
+
+Short notice / Hinweis:
+Alle Quell- und Designdateien dieses Projekts stehen unter der
+CERN-OHL-S-2.0. Änderungen und Weitergabe müssen unter derselben Lizenz
+erfolgen (strongly reciprocal). Der vollständige, verbindliche Lizenztext
+ist verfügbar unter:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Copyright (c) 2024 CAD Engineer (R2)
+
+SPDX-FileComment: The full authoritative text of CERN-OHL-S-2.0 is
+available at https://ohwr.org/cern_ohl_s_v2.txt and is hereby incorporated
+by reference; a local copy is optional per project policy.
+===END FILE===
+
+===FILE: BOM.csv===
+part,qty,material,notes
+flaschenoeffner_anhaenger,1,PETG (oder PLA),Gedrucktes Teil; 70x32x6 mm; FDM 0.4 mm Duese; 0.2 mm Schichthoehe; 40% Infill; flach drucken
+schluesselring,1,Stahl (vernickelt),Optional; Standard-Schlüsselring ca. 25 mm Durchmesser; passt durch Ø 6 mm Loch
+===END FILE===

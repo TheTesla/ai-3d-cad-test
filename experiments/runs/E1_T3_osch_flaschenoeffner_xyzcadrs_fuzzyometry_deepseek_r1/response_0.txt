@@ -1,0 +1,3 @@
+===FILE: part.py===
+from numba import njit
+from xyz

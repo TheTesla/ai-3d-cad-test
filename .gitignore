@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Jupyter / tooling caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local CAD tool installations (large binaries, see docs/TOOLS.md for setup)
+tools/conda-cad/
+tools/squashfs-root/
+tools/*.AppImage
+*.AppImage
+
+# Generated geometry / build outputs
+*.stl
+*.3mf
+*.gcode
+*.obj
+*.glb
+*.gltf
+*.fcstd
+*.FCStd
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,49 @@
+## Engineering-Checkliste — Open-Source-Flaschenöffner-Schlüsselanhänger
+
+### 1. Koordinaten & Einheiten
+- Einheit: mm; Z nach oben.
+- Ursprung: Plattenmitte in XY, Unterseite bei z=0.
+- Körper: x ∈ [-35, 35], y ∈ [-16, 16], z ∈ [0, 6].
+
+### 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---:|---|
+| L | 70 | Plattenlänge X |
+| W | 32 | Plattenbreite Y |
+| T | 6 | Plattendicke Z |
+| R | 5 | Eckradius, vier vertikale Außenecken |
+| X_open_min | 19 | Aussparungsbeginn X |
+| X_open_max | 35 | Aussparung offen zur +X-Seite |
+| Y_open | ±8 | Aussparungsbreite |
+| D_ring | 6 | Schlüsselringloch-Durchmesser |
+| X_ring | -25 | Ringlochzentrum X |
+| Y_ring | 0 | Ringlochzentrum Y |
+
+### 3. Feature-Liste
+1. **Grundplatte:** Quader 70 × 32 × 6, zentriert in XY, z=0…6.
+2. **Eckenrundung:** Nur die vier vertikalen Außenkanten mit R5 verrunden; Viertelkreis-Passung an die jeweiligen Außenkanten, keine Rundung der Deck-/Bodenkanten.
+3. **Flaschenöffner-Ausschnitt:** Rechteckige Durchgangsaussparung x=19…35, y=-8…8, über gesamte Z-Dicke; offen an der +X-Außenfläche, keine Restwand.
+4. **Schlüsselringloch:** Zylindrisches Durchgangsloch, Achse parallel Z, Ø6, Zentrum (-25, 0), über gesamte Z-Dicke.
+
+### 4. Akzeptanzkriterien
+- Bounding-Box exakt 70 × 32 × 6 mm.
+- Aussparung: x=19…35, y=-8…8, vollständig offen zur +X-Seite und durchgängig.
+- Ringloch: Ø6, Zentrum (-25, 0), durchgängig.
+- Vier vertikale Außenecken R5; übrige Kanten unverändert.
+- Genau **ein** zusammenhängender, geschlossener, wasserdichter Volumenkörper; keine zusätzlichen Körper, keine offenen Flächen.
+- Druckbar FDM 0,4-mm-Düse, flach auf z=0, ohne Stützen; keine Überhänge >45°.
+- OSHW-Paket vollständig: README.md, LICENSE, BOM.csv.
+
+### 5. Tool-Hinweise (cadquery)
+- Explizite Maße und Koordinaten verwenden; Durchgangs-Cuts über volle Z-Dicke ausführen.
+- Verrundung ausschließlich auf die vier vertikalen Außenkanten anwenden.
+- Vor Export Einzelkörper-, Geschlossenheits- und Bounding-Box-Prüfung durchführen.
+- README mit Zweck, FDM-Parametern (0,4-mm-Düse), tatsächlichem Build-/Exportkommando, Autor und Lizenz; LICENSE mit SPDX `CERN-OHL-S-2.0`; BOM-Spalten exakt `part,qty,material,notes`.
+
+### 6. Typische Fehlerquellen
+- Platte bei x=0…70 statt -35…35 zentriert.
+- Alle Kanten oder auch Deck-/Bodenkanten verrundet.
+- Aussparung nicht bis +X offen oder mit Restwand.
+- Ringloch falsch zentriert oder nicht durchgängig.
+- Mehrere Solids/offene Shell durch fehlerhafte Booleans.
+- Doku unvollständig, falsche BOM-Spalten oder fehlende SPDX-Kennung.

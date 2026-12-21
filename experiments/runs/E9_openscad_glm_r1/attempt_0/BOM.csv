@@ -1,0 +1,3 @@
+part,qty,material,notes
+TriDock body,1,PLA or PETG,printed part from part.scad (out.stl); no supports needed
+TPU anti-slip pad,4,TPU 95A,optional; Ø10 x 1.5 mm into bottom pockets (or felt gliders)

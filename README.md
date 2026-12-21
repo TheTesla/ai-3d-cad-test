@@ -1,0 +1,37 @@
+# AI-CAD Research Lab — README
+
+Experimentelle Untersuchung: Wie erstellen KI-Modelle optimal 3D-Konstruktionen für 3D-Druck und
+Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, DeepSeek-V4.1-Flash)
+über mehrere headless CAD-Tools und Aufgabenbereiche.
+
+## Struktur
+- `AGENTS.md` — eingefrorene Projektregeln (einmal geschrieben, nur Verweise)
+- `docs/` — Strategie, Kritik/Gegenvorschläge, Versuchsplan, Rollen, Metriken, Hypothesen, Ergebnisse, Literatur
+- `agents/roles/` — Rollen-Prompts (Spec Engineer, CAD Engineer, Reviewer, OSH Auditor, Critic, Judge)
+- `experiments/` — Harness, Tasks, Rohdaten (`results/`), generierter Code, STLs
+- `tools/` — Tool-Setup, Cheatsheets (verifizierte Minimalbeispiele), Wrapper
+- `literature/` — verifizierte Quellen (`references.json`, Notizen)
+- `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`)
+- `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
+- `artifacts/` — Smoke-Tests und Zwischenprodukte
+
+## Quick start
+```bash
+cd ~/ai-cad-lab
+source .venv/bin/activate
+python experiments/harness.py --smoke            # Tool-Smoke-Tests
+python experiments/run_experiment.py --exp E1    # Baseline-Matrix
+python experiments/analyze.py                    # Kennzahlen/Tabellen
+```
+Modelle: `http://127.0.0.1:4000/v1` (OpenAI-kompatibel, beliebiger Key), IDs `glm-5.3-flash`,
+`deepseek-v4.1-flash-1214`. Kein GPU nötig; CAD-Builds sind CPU-Jobs.
+
+## Status (abgeschlossen)
+- Strategie, Kritik/Gegenvorschläge, Rollen, Metriken, Hypothesen: `docs/STRATEGY.md`, `docs/CRITIQUE.md`, `docs/ROLES.md`, `docs/METRICS.md`, `docs/HYPOTHESES.md`
+- Tools/Setup + Cheatsheets: `docs/TOOLS.md`, `tools/cheatsheets/`
+- OOM-Prozess + Skill: `docs/OOM_PROCESS.md`, `experiments/oom_guard.py`, Skill `oom-safe-jobs`
+- Ergebnisse: `docs/RESULTS.md` (Tabellen), `docs/FINDINGS.md` (eigene Erkenntnisse), `docs/CRITIC_REVIEW.md` (Red Team), `docs/PUBLICATION_CHECK.md`
+- Literatur: `docs/LITERATURE_REVIEW.md`, `docs/BIBLIOGRAPHY.md`, `literature/references.json`, `literature/BIBLIOGRAPHY.bib`
+- Publikation: `publication/PUBLICATION.md` und `publication/PUBLICATION.html`
+- Conclusion: `docs/CONCLUSION.md`
+- Zielreflexionen: `logs/GOAL_LOG.md` (12 Checkpoints)

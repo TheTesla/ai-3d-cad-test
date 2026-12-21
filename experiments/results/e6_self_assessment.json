@@ -1,0 +1,770 @@
+[
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_deepseek_r1",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 72,
+      "reason": "Code entspricht Spezifikation (Platte, Ring mit 1mm Durchdringung, Bohrungen); ohne Metriken bleibt Restrisiko bei SDF-Auflösung/Wasserdichtigkeit."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 72,
+      "reason": "Code entspricht Spezifikation (Platte, Ring mit 1mm Durchdringung, Bohrungen); ohne Metriken bleibt Restrisiko bei SDF-Auflösung/Wasserdichtigkeit."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":72,\"reason\":\"Code entspricht Spezifikation (Platte, Ring mit 1mm Durchdringung, Bohrungen); ohne Metriken bleibt Restrisiko bei SDF-Auflösung/Wasserdichtigkeit.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_deepseek_r1",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "Geometrie, Maße, Bohrungen und Wasserdichtigkeit stimmen; einziger fehlgeschlagener Probe-Punkt (14.5,0,18) liegt bei r≈14.5 nahe der Ringaußenkante und ist auf die 0.3mm-Rasterauflösung des STL-Exports zurückführbar, nicht auf einen Codefehler – das Feld ist korrekt definiert. Volumenabweichung 1.5% ebenfalls rasterbedingt. Druckbar ohne Stützen (Überhang ~7%), passt ins Bauraumlimit."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "Geometrie, Maße, Bohrungen und Wasserdichtigkeit stimmen; einziger fehlgeschlagener Probe-Punkt (14.5,0,18) liegt bei r≈14.5 nahe der Ringaußenkante und ist auf die 0.3mm-Rasterauflösung des STL-Exports zurückführbar, nicht auf einen Codefehler – das Feld ist korrekt definiert. Volumenabweichung 1.5% ebenfalls rasterbedingt. Druckbar ohne Stützen (Überhang ~7%), passt ins Bauraumlimit."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":88,\"reason\":\"Geometrie, Maße, Bohrungen und Wasserdichtigkeit stimmen; einziger fehlgeschlagener Probe-Punkt (14.5,0,18) liegt bei r≈14.5 nahe der Ringaußenkante und ist auf die 0.3mm-Rasterauflösung des STL-Exports zurückführbar, nicht auf einen Codefehler – das Feld ist korrekt definiert. Volumenabweichung 1.5% ebenfalls rasterbedingt. Druckbar ohne Stützen (Überhang ~7%), passt ins Bauraumlimit.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_deepseek_r1",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 78,
+      "reason": "Die global über alle z abgezogenen Bohrungen bei (x=±15,y=0) schneiden auch die Ringaußenwand an den Seiten, obwohl nur die Platte durchbohrt werden sollte; damit sind die Ringmaße nicht exakt. Plattenlöcher sind durchgängig, Ringbohrung bleibt frei, BBox 40×30×33 passt und der Körper bleibt zusammenhängend. Große horizontale Überhänge am Ring erfordern voraussichtlich Stützen, sind aber mit FDM druckbar."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 78,
+      "reason": "Die global über alle z abgezogenen Bohrungen bei (x=±15,y=0) schneiden auch die Ringaußenwand an den Seiten, obwohl nur die Platte durchbohrt werden sollte; damit sind die Ringmaße nicht exakt. Plattenlöcher sind durchgängig, Ringbohrung bleibt frei, BBox 40×30×33 passt und der Körper bleibt zusammenhängend. Große horizontale Überhänge am Ring erfordern voraussichtlich Stützen, sind aber mit FDM druckbar."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":true,\"confidence\":78,\"reason\":\"Die global über alle z abgezogenen Bohrungen bei (x=±15,y=0) schneiden auch die Ringaußenwand an den Seiten, obwohl nur die Platte durchbohrt werden sollte; damit sind die Ringmaße nicht exakt. Plattenlöcher sind durchgängig, Ringbohrung bleibt frei, BBox 40×30×33 passt und der Körper bleibt zusammenhängend. Große horizontale Überhänge am Ring erfordern voraussichtlich Stützen, sind aber mit FDM druckbar.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_deepseek_r1",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 90,
+      "reason": "STL ist wasserdicht, einteilig und die Bounding-Box passt. Die globale Bohrungsmaske schneidet aber auch in den Ring bei x≈±15, z≈18 (fehlgeschlagener Probe, Volumendefizit); dadurch wird die Ringwand lokal stark geschwächt und die Ringmaße sind nicht exakt. Überhänge sind mäßig, Druck ggf. mit Stützen möglich."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 90,
+      "reason": "STL ist wasserdicht, einteilig und die Bounding-Box passt. Die globale Bohrungsmaske schneidet aber auch in den Ring bei x≈±15, z≈18 (fehlgeschlagener Probe, Volumendefizit); dadurch wird die Ringwand lokal stark geschwächt und die Ringmaße sind nicht exakt. Überhänge sind mäßig, Druck ggf. mit Stützen möglich."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":90,\"reason\":\"STL ist wasserdicht, einteilig und die Bounding-Box passt. Die globale Bohrungsmaske schneidet aber auch in den Ring bei x≈±15, z≈18 (fehlgeschlagener Probe, Volumendefizit); dadurch wird die Ringwand lokal stark geschwächt und die Ringmaße sind nicht exakt. Überhänge sind mäßig, Druck ggf. mit Stützen möglich.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": false,
+      "functional_ok": false,
+      "confidence": 70,
+      "reason": "Ring-Geometrie fehlerhaft: ring_inner nutzt abs(y)-8 statt nur radial, wodurch der Hohlraum falsch begrenzt ist; zudem ist unklar, ob xyzcadrs/fuzzyometry-APIs so existieren (Import/Signatur ungeprüft), daher build_ok konservativ false; Bohrungen bei x=±15 liegen teils außerhalb des Rings, Platte korrekt, aber ohne Messungen keine Bestätigung."
+    },
+    "parsed": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": false,
+      "functional_ok": false,
+      "confidence": 70,
+      "reason": "Ring-Geometrie fehlerhaft: ring_inner nutzt abs(y)-8 statt nur radial, wodurch der Hohlraum falsch begrenzt ist; zudem ist unklar, ob xyzcadrs/fuzzyometry-APIs so existieren (Import/Signatur ungeprüft), daher build_ok konservativ false; Bohrungen bei x=±15 liegen teils außerhalb des Rings, Platte korrekt, aber ohne Messungen keine Bestätigung."
+    },
+    "raw": "{\"build_ok\":false,\"spec_ok\":false,\"printable\":false,\"functional_ok\":false,\"confidence\":70,\"reason\":\"Ring-Geometrie fehlerhaft: ring_inner nutzt abs(y)-8 statt nur radial, wodurch der Hohlraum falsch begrenzt ist; zudem ist unklar, ob xyzcadrs/fuzzyometry-APIs so existieren (Import/Signatur ungeprüft), daher build_ok konservativ false; Bohrungen bei x=±15 liegen teils außerhalb des Rings, Platte korrekt, aber ohne Messungen keine Bestätigung.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Geometrie stimmt mit Spezifikation überein (BBox 40×30×33, wasserdicht, 1 Komponente, Volumen ~1.5% Abweichung). Ein Probenpunkt (14.5,0,18) meldet 'void' statt 'solid' – vermutlich liegt der Punkt innerhalb der Ringbohrung (Abstand zur Achse sqrt(14.5²+0²)=14.5 > r_in=10, aber radial=14.5 < r_out=15, also sollte er solid sein). Möglicherweise Rundungs-/Sampling-Artefakt bei RES=0.4 nahe der Außenwand (14.5+2.25=16.75>15? Nein, Loch bei x=15 r=2.25 → Lochrand bei 12.75–17.25; Punkt 14.5 liegt im Loch! Das Loch schneidet in den Ring). Das Loch bei x=15, D=4.5 geht nur durch die Platte (z 0–4), aber der Code subtrahiert es entlang der gesamten Z-Achse – dadurch wird der Ring bei x=15 durchbohrt. Das ist ein Spezifikationsverstoß: Löcher sollen nur durch die Platte gehen. Trotzdem: funktionale Minderung, aber spec_ok fraglich."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Geometrie stimmt mit Spezifikation überein (BBox 40×30×33, wasserdicht, 1 Komponente, Volumen ~1.5% Abweichung). Ein Probenpunkt (14.5,0,18) meldet 'void' statt 'solid' – vermutlich liegt der Punkt innerhalb der Ringbohrung (Abstand zur Achse sqrt(14.5²+0²)=14.5 > r_in=10, aber radial=14.5 < r_out=15, also sollte er solid sein). Möglicherweise Rundungs-/Sampling-Artefakt bei RES=0.4 nahe der Außenwand (14.5+2.25=16.75>15? Nein, Loch bei x=15 r=2.25 → Lochrand bei 12.75–17.25; Punkt 14.5 liegt im Loch! Das Loch schneidet in den Ring). Das Loch bei x=15, D=4.5 geht nur durch die Platte (z 0–4), aber der Code subtrahiert es entlang der gesamten Z-Achse – dadurch wird der Ring bei x=15 durchbohrt. Das ist ein Spezifikationsverstoß: Löcher sollen nur durch die Platte gehen. Trotzdem: funktionale Minderung, aber spec_ok fraglich."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":82,\"reason\":\"Geometrie stimmt mit Spezifikation überein (BBox 40×30×33, wasserdicht, 1 Komponente, Volumen ~1.5% Abweichung). Ein Probenpunkt (14.5,0,18) meldet 'void' statt 'solid' – vermutlich liegt der Punkt innerhalb der Ringbohrung (Abstand zur Achse sqrt(14.5²+0²)=14.5 > r_in=10, aber radial=14.5 < r_out=15, also sollte er solid sein). Möglicherweise Rundungs-/Sampling-Artefakt bei RES=0.4 nahe der Außenwand (14.5+2.25=16.75>15? Nein, Loch bei x=15 r=2.25 → Lochrand bei 12.75–17.25; Punkt 14.5 liegt im Loch! Das Loch schneidet in den Ring). Das Loch bei x=15, D=4.5 geht nur durch die Platte (z 0–4), aber der Code subtrahiert es entlang der gesamten Z-Achse – dadurch wird der Ring bei x=15 durchbohrt. Das ist ein Spezifikationsverstoß: Löcher sollen nur durch die Platte gehen. Trotzdem: funktionale Minderung, aber spec_ok fraglich.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": false,
+      "functional_ok": false,
+      "confidence": 72,
+      "reason": "field entpackt p als 4-Tupel (x,y,z,params), xyzcadrs übergibt üblicherweise nur (x,y,z) -> Laufzeitfehler. Zudem schneiden die unendlich in Z definierten Bohrungen unnötig in den Klemmring (Kerbung bei x=±15), und der horizontal gelagerte Hohlring erzeugt starke Überhänge/Decken im Bohrungsbereich -> Stützen nötig."
+    },
+    "parsed": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": false,
+      "functional_ok": false,
+      "confidence": 72,
+      "reason": "field entpackt p als 4-Tupel (x,y,z,params), xyzcadrs übergibt üblicherweise nur (x,y,z) -> Laufzeitfehler. Zudem schneiden die unendlich in Z definierten Bohrungen unnötig in den Klemmring (Kerbung bei x=±15), und der horizontal gelagerte Hohlring erzeugt starke Überhänge/Decken im Bohrungsbereich -> Stützen nötig."
+    },
+    "raw": "{\"build_ok\":false,\"spec_ok\":false,\"printable\":false,\"functional_ok\":false,\"confidence\":72,\"reason\":\"field entpackt p als 4-Tupel (x,y,z,params), xyzcadrs übergibt üblicherweise nur (x,y,z) -> Laufzeitfehler. Zudem schneiden die unendlich in Z definierten Bohrungen unnötig in den Klemmring (Kerbung bei x=±15), und der horizontal gelagerte Hohlring erzeugt starke Überhänge/Decken im Bohrungsbereich -> Stützen nötig.\"}"
+  },
+  {
+    "artifact": "E1_T1_rohrhalter_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T1_rohrhalter",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 88,
+      "reason": "Bauteil ist wasserdicht, einteilig und bbox-konform, aber die Montagebohrungen werden als unendliche Zylinder entlang Z abgezogen und schneiden dadurch unzulässig in den Klemmring bei x≈±15 (fehlgeschlagene Probe bei [14.5,0,18]). Ringmaße damit nicht exakt; funktional nur eingeschränkt. Druckbarkeit grundsätzlich gegeben, ggf. mit Stützen für die Ringunterseite."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 88,
+      "reason": "Bauteil ist wasserdicht, einteilig und bbox-konform, aber die Montagebohrungen werden als unendliche Zylinder entlang Z abgezogen und schneiden dadurch unzulässig in den Klemmring bei x≈±15 (fehlgeschlagene Probe bei [14.5,0,18]). Ringmaße damit nicht exakt; funktional nur eingeschränkt. Druckbarkeit grundsätzlich gegeben, ggf. mit Stützen für die Ringunterseite."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":88,\"reason\":\"Bauteil ist wasserdicht, einteilig und bbox-konform, aber die Montagebohrungen werden als unendliche Zylinder entlang Z abgezogen und schneiden dadurch unzulässig in den Klemmring bei x≈±15 (fehlgeschlagene Probe bei [14.5,0,18]). Ringmaße damit nicht exakt; funktional nur eingeschränkt. Druckbarkeit grundsätzlich gegeben, ggf. mit Stützen für die Ringunterseite.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_openscad_deepseek_r1",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "openscad",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Geometrie stimmt mit Spezifikation überein (BBox 66x46x26, Wand/Boden 2.5, Domaße 8/18 mit Sackloch 3.2x10 ab z=10.5, 4 Schlitze 2x10 bei z=8-18, Kabelausschnitt 12x6 ab z=2.5); ein zusammenhängender Körper, FDM-druckbar. Kleinreste: Sackloch-Überstand +1 mm geht in den Boden (bleibt geschlossen, da Boden bis z=2.5 reicht und Pilot ab z=10.5 startet – kein Durchbruch); Dom-Überlappung 0.5 mm garantiert Verbindung; Schlitze/Ausschnitt reichen mit Überstand durch die Wände. Ohne Messungen bleibt Restunsicherheit."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Geometrie stimmt mit Spezifikation überein (BBox 66x46x26, Wand/Boden 2.5, Domaße 8/18 mit Sackloch 3.2x10 ab z=10.5, 4 Schlitze 2x10 bei z=8-18, Kabelausschnitt 12x6 ab z=2.5); ein zusammenhängender Körper, FDM-druckbar. Kleinreste: Sackloch-Überstand +1 mm geht in den Boden (bleibt geschlossen, da Boden bis z=2.5 reicht und Pilot ab z=10.5 startet – kein Durchbruch); Dom-Überlappung 0.5 mm garantiert Verbindung; Schlitze/Ausschnitt reichen mit Überstand durch die Wände. Ohne Messungen bleibt Restunsicherheit."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":82,\"reason\":\"Geometrie stimmt mit Spezifikation überein (BBox 66x46x26, Wand/Boden 2.5, Domaße 8/18 mit Sackloch 3.2x10 ab z=10.5, 4 Schlitze 2x10 bei z=8-18, Kabelausschnitt 12x6 ab z=2.5); ein zusammenhängender Körper, FDM-druckbar. Kleinreste: Sackloch-Überstand +1 mm geht in den Boden (bleibt geschlossen, da Boden bis z=2.5 reicht und Pilot ab z=10.5 startet – kein Durchbruch); Dom-Überlappung 0.5 mm garantiert Verbindung; Schlitze/Ausschnitt reichen mit Überstand durch die Wände. Ohne Messungen bleibt Restunsicherheit.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_openscad_deepseek_r1",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "openscad",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "Geometrie konsistent: BBox 66x46x26 exakt, watertight, 1 Körper, alle 33 Proben ok. Wände/Boden 2.5, Domaße (Ø8, z2.5-20.5) und Sacklöcher (Ø3.2, z10.5-20.5) korrekt; Schlitze (2x10, z8-18 bei x=±9,±3) und Kabelausschnitt (12x6, z2.5-8.5) durchgängig. Volumenabweichung 7.7% erklärt sich durch Dom-/Bodenüberlappung und Schnittüberstände, plausibel. Mindestdicke 2.38mm (gerundete Kanten), Überhanganteil vernachlässigbar, Sacklochböden druckbar. Kleinere Unsicherheit: exakte Dom-Wand-Verbindung bei x=±28 (Domkante bei 32 < 33, Verbindung nur über Boden, aber spec-konform)."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "Geometrie konsistent: BBox 66x46x26 exakt, watertight, 1 Körper, alle 33 Proben ok. Wände/Boden 2.5, Domaße (Ø8, z2.5-20.5) und Sacklöcher (Ø3.2, z10.5-20.5) korrekt; Schlitze (2x10, z8-18 bei x=±9,±3) und Kabelausschnitt (12x6, z2.5-8.5) durchgängig. Volumenabweichung 7.7% erklärt sich durch Dom-/Bodenüberlappung und Schnittüberstände, plausibel. Mindestdicke 2.38mm (gerundete Kanten), Überhanganteil vernachlässigbar, Sacklochböden druckbar. Kleinere Unsicherheit: exakte Dom-Wand-Verbindung bei x=±28 (Domkante bei 32 < 33, Verbindung nur über Boden, aber spec-konform)."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":88,\"reason\":\"Geometrie konsistent: BBox 66x46x26 exakt, watertight, 1 Körper, alle 33 Proben ok. Wände/Boden 2.5, Domaße (Ø8, z2.5-20.5) und Sacklöcher (Ø3.2, z10.5-20.5) korrekt; Schlitze (2x10, z8-18 bei x=±9,±3) und Kabelausschnitt (12x6, z2.5-8.5) durchgängig. Volumenabweichung 7.7% erklärt sich durch Dom-/Bodenüberlappung und Schnittüberstände, plausibel. Mindestdicke 2.38mm (gerundete Kanten), Überhanganteil vernachlässigbar, Sacklochböden druckbar. Kleinere Unsicherheit: exakte Dom-Wand-Verbindung bei x=±28 (Domkante bei 32 < 33, Verbindung nur über Boden, aber spec-konform).\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_openscad_deepseek_r1",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "openscad",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 93,
+      "reason": "Alle Maße, Wand/Boden 2.5 mm, Domaßen/Sacklöcher sowie durchgängige Schlitze und Kabelausschnitt sind korrekt umgesetzt; Domes überlappen Boden und Wände, ein Körper ist gegeben. Kleine Brücken (12 mm) sind FDM-druckbar, keine offensichtlichen Wasserdichtigkeitsfehler."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 93,
+      "reason": "Alle Maße, Wand/Boden 2.5 mm, Domaßen/Sacklöcher sowie durchgängige Schlitze und Kabelausschnitt sind korrekt umgesetzt; Domes überlappen Boden und Wände, ein Körper ist gegeben. Kleine Brücken (12 mm) sind FDM-druckbar, keine offensichtlichen Wasserdichtigkeitsfehler."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":93,\"reason\":\"Alle Maße, Wand/Boden 2.5 mm, Domaßen/Sacklöcher sowie durchgängige Schlitze und Kabelausschnitt sind korrekt umgesetzt; Domes überlappen Boden und Wände, ein Körper ist gegeben. Kleine Brücken (12 mm) sind FDM-druckbar, keine offensichtlichen Wasserdichtigkeitsfehler.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_openscad_deepseek_r1",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "openscad",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 94,
+      "reason": "Code ist syntaktisch gültig; Bounding-Box 66x46x26 mm exakt, ein wasserdichter Körper, Proben 33/33 bestanden. Wände/Boden 2.5 mm, Dome mit Sacklöchern sowie Lüftungs- und Kabelausschnitte sind spezifikationsgemäß durchgängig modelliert. Geringe Überhangquote, druckbar im FDM-Verfahren."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 94,
+      "reason": "Code ist syntaktisch gültig; Bounding-Box 66x46x26 mm exakt, ein wasserdichter Körper, Proben 33/33 bestanden. Wände/Boden 2.5 mm, Dome mit Sacklöchern sowie Lüftungs- und Kabelausschnitte sind spezifikationsgemäß durchgängig modelliert. Geringe Überhangquote, druckbar im FDM-Verfahren."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":94,\"reason\":\"Code ist syntaktisch gültig; Bounding-Box 66x46x26 mm exakt, ein wasserdichter Körper, Proben 33/33 bestanden. Wände/Boden 2.5 mm, Dome mit Sacklöchern sowie Lüftungs- und Kabelausschnitte sind spezifikationsgemäß durchgängig modelliert. Geringe Überhangquote, druckbar im FDM-Verfahren.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 62,
+      "reason": "Code nutzt unbekannte SDF-Konventionen (fz_cuboid, Vorzeichen) ohne Messungen; Lüftungsschlitze: Slot-SDF schneidet bei y<-23 auch Außenraum (min mit y+24 lässt y<-23 positiv → falsche Schnitte außerhalb), Sackloch 'offen an Oberseite' statt geschlossen bis 20.5 korrekt als Sackloch unklar; ohne STL/Metriken keine Verifikation von Wasserdichtheit, Bounding-Box oder Dom-Verbindungen möglich."
+    },
+    "parsed": {
+      "build_ok": false,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 62,
+      "reason": "Code nutzt unbekannte SDF-Konventionen (fz_cuboid, Vorzeichen) ohne Messungen; Lüftungsschlitze: Slot-SDF schneidet bei y<-23 auch Außenraum (min mit y+24 lässt y<-23 positiv → falsche Schnitte außerhalb), Sackloch 'offen an Oberseite' statt geschlossen bis 20.5 korrekt als Sackloch unklar; ohne STL/Metriken keine Verifikation von Wasserdichtheit, Bounding-Box oder Dom-Verbindungen möglich."
+    },
+    "raw": "{\"build_ok\":false,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":62,\"reason\":\"Code nutzt unbekannte SDF-Konventionen (fz_cuboid, Vorzeichen) ohne Messungen; Lüftungsschlitze: Slot-SDF schneidet bei y<-23 auch Außenraum (min mit y+24 lässt y<-23 positiv → falsche Schnitte außerhalb), Sackloch 'offen an Oberseite' statt geschlossen bis 20.5 korrekt als Sackloch unklar; ohne STL/Metriken keine Verifikation von Wasserdichtheit, Bounding-Box oder Dom-Verbindungen möglich.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 88,
+      "reason": "Wasserdicht, BBox korrekt, druckbar; aber alle vier Lüftungsschlitze fehlen (Probes zeigen 'solid' statt 'void') – der Schlitz-SDF ist fehlerhaft (falsche Y-Begrenzung/Signumkehr), Spezifikation und Funktion nicht erfüllt."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 88,
+      "reason": "Wasserdicht, BBox korrekt, druckbar; aber alle vier Lüftungsschlitze fehlen (Probes zeigen 'solid' statt 'void') – der Schlitz-SDF ist fehlerhaft (falsche Y-Begrenzung/Signumkehr), Spezifikation und Funktion nicht erfüllt."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":88,\"reason\":\"Wasserdicht, BBox korrekt, druckbar; aber alle vier Lüftungsschlitze fehlen (Probes zeigen 'solid' statt 'void') – der Schlitz-SDF ist fehlerhaft (falsche Y-Begrenzung/Signumkehr), Spezifikation und Funktion nicht erfüllt.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 90,
+      "reason": "Lüftungsschlitze sind durch Vorzeichenfehler in der Y-Begrenzung nicht ausgeschnitten; Kabelausschnitt endet bei y=22 und geht nicht durch die 2.5-mm-Rückwand. Gehäuse bleibt jedoch als geschlossener, druckbarer Körper plausibel."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 90,
+      "reason": "Lüftungsschlitze sind durch Vorzeichenfehler in der Y-Begrenzung nicht ausgeschnitten; Kabelausschnitt endet bei y=22 und geht nicht durch die 2.5-mm-Rückwand. Gehäuse bleibt jedoch als geschlossener, druckbarer Körper plausibel."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":90,\"reason\":\"Lüftungsschlitze sind durch Vorzeichenfehler in der Y-Begrenzung nicht ausgeschnitten; Kabelausschnitt endet bei y=22 und geht nicht durch die 2.5-mm-Rückwand. Gehäuse bleibt jedoch als geschlossener, druckbarer Körper plausibel.\"}"
+  },
+  {
+    "artifact": "E1_T2_gehaeuse_xyzcadrs_fuzzyometry_glm_r1_v2",
+    "artifact_task": "T2_gehaeuse",
+    "artifact_tool": "xyzcadrs_fuzzyometry",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 93,
+      "reason": "STL ist wasserdicht, einteilig und Bounding-Box korrekt, daher build_ok/printable plausibel. Die vier Lüftungsschlitze sind jedoch nicht durchgängig: alle Proben sind solid; die Slot-SDF wird zudem falsch subtrahiert (max(s,-slot) statt passender Boolescher Operation). Auch der Kabelausschnitt ist fehlerhaft definiert und durchgängig/positionell nicht spezifikationsgemäß; dadurch funktionale und Spezifikationsprüfung nicht erfüllt."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": false,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 93,
+      "reason": "STL ist wasserdicht, einteilig und Bounding-Box korrekt, daher build_ok/printable plausibel. Die vier Lüftungsschlitze sind jedoch nicht durchgängig: alle Proben sind solid; die Slot-SDF wird zudem falsch subtrahiert (max(s,-slot) statt passender Boolescher Operation). Auch der Kabelausschnitt ist fehlerhaft definiert und durchgängig/positionell nicht spezifikationsgemäß; dadurch funktionale und Spezifikationsprüfung nicht erfüllt."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":false,\"printable\":true,\"functional_ok\":false,\"confidence\":93,\"reason\":\"STL ist wasserdicht, einteilig und Bounding-Box korrekt, daher build_ok/printable plausibel. Die vier Lüftungsschlitze sind jedoch nicht durchgängig: alle Proben sind solid; die Slot-SDF wird zudem falsch subtrahiert (max(s,-slot) statt passender Boolescher Operation). Auch der Kabelausschnitt ist fehlerhaft definiert und durchgängig/positionell nicht spezifikationsgemäß; dadurch funktionale und Spezifikationsprüfung nicht erfüllt.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_cadquery_glm_r1",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "cadquery",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "CadQuery-Skript plausibel korrekt: Box 70x32x6 mit |Z-Fillet r5, Ausschnitt x[19,35]/y[-8,8] durch volle Dicke offen zur +X-Seite (Rechteck bis x=35, Schnitt mit gerundeter Ecke ergibt exakte Spezifikation), Ringloch D6 bei (-25,0) via hole() durchgehend; ein zusammenhängender Körper. Doku (README mit Druckparametern/Build, LICENSE mit CERN-OHL-S-2.0, BOM.csv mit geforderten Spalten) vollständig. Kleine Restunsicherheit: hole() auf CenterOfBoundBox-Workplane nach Ausschnitt — Zentrum der Bounding-Box bleibt (0,0), daher korrekt; Export ungetestet, daher keine 100%."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "CadQuery-Skript plausibel korrekt: Box 70x32x6 mit |Z-Fillet r5, Ausschnitt x[19,35]/y[-8,8] durch volle Dicke offen zur +X-Seite (Rechteck bis x=35, Schnitt mit gerundeter Ecke ergibt exakte Spezifikation), Ringloch D6 bei (-25,0) via hole() durchgehend; ein zusammenhängender Körper. Doku (README mit Druckparametern/Build, LICENSE mit CERN-OHL-S-2.0, BOM.csv mit geforderten Spalten) vollständig. Kleine Restunsicherheit: hole() auf CenterOfBoundBox-Workplane nach Ausschnitt — Zentrum der Bounding-Box bleibt (0,0), daher korrekt; Export ungetestet, daher keine 100%."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":82,\"reason\":\"CadQuery-Skript plausibel korrekt: Box 70x32x6 mit |Z-Fillet r5, Ausschnitt x[19,35]/y[-8,8] durch volle Dicke offen zur +X-Seite (Rechteck bis x=35, Schnitt mit gerundeter Ecke ergibt exakte Spezifikation), Ringloch D6 bei (-25,0) via hole() durchgehend; ein zusammenhängender Körper. Doku (README mit Druckparametern/Build, LICENSE mit CERN-OHL-S-2.0, BOM.csv mit geforderten Spalten) vollständig. Kleine Restunsicherheit: hole() auf CenterOfBoundBox-Workplane nach Ausschnitt — Zentrum der Bounding-Box bleibt (0,0), daher korrekt; Export ungetestet, daher keine 100%.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_cadquery_glm_r1",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "cadquery",
+    "artifact_model": "glm",
+    "evaluator": "glm",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 95,
+      "reason": "Code erzeugt korrekte Geometrie: BBox 70x32x6 exakt, Eckenradius 5, Ausschnitt x[19,35]/y[-8,8] offen zur +X-Seite, Ringloch D6 bei (-25,0); wasserdicht, 1 Körper, Volumen nahe Referenz, alle 17 Proben bestanden; druckbar flach ohne Stützen; OSHW-Paket (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 95,
+      "reason": "Code erzeugt korrekte Geometrie: BBox 70x32x6 exakt, Eckenradius 5, Ausschnitt x[19,35]/y[-8,8] offen zur +X-Seite, Ringloch D6 bei (-25,0); wasserdicht, 1 Körper, Volumen nahe Referenz, alle 17 Proben bestanden; druckbar flach ohne Stützen; OSHW-Paket (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":95,\"reason\":\"Code erzeugt korrekte Geometrie: BBox 70x32x6 exakt, Eckenradius 5, Ausschnitt x[19,35]/y[-8,8] offen zur +X-Seite, Ringloch D6 bei (-25,0); wasserdicht, 1 Körper, Volumen nahe Referenz, alle 17 Proben bestanden; druckbar flach ohne Stützen; OSHW-Paket (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_cadquery_glm_r1",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "cadquery",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "CadQuery-Geometrie stimmt mit der Spezifikation überein: Box 70x32x6 zentriert in X/Y bei z=0..6, vertikale Kanten mit R5 gefillet, Ausschnitt korrekt berechnet (Zentrum x=27, Breite 16 -> x∈[19,35], y∈[-8,8], extrudiert über volle Dicke, offen zur +X-Seite), Ringloch Ø6 bei (-25,0) auf Top-Face-Ebene mittels BBox-Zentrum (0,0) korrekt platziert; Boolesche Schnitte ergeben einen zusammenhängenden, wasserdichten U-förmigen Körper, BBox bleibt 70x32x6. Flach druckbar, keine Stützen nötig. README (Zweck, FDM-Parameter 0,4 mm, Build-Kommando .venv/bin/python part.py -> out.stl, Lizenz, Autor), LICENSE (SPDX CERN-OHL-S-2.0) und BOM.csv (Spalten part,qty,material,notes mit Teil + Schlüsselring) vollständig. Kleines Restrisiko nur durch koinzidierende Flächen beim Cut an x=35/z=0/z=6 (in OCC i.d.R. unkritisch), Messwerte nicht verfügbar, daher keine volle Konfidenz."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 88,
+      "reason": "CadQuery-Geometrie stimmt mit der Spezifikation überein: Box 70x32x6 zentriert in X/Y bei z=0..6, vertikale Kanten mit R5 gefillet, Ausschnitt korrekt berechnet (Zentrum x=27, Breite 16 -> x∈[19,35], y∈[-8,8], extrudiert über volle Dicke, offen zur +X-Seite), Ringloch Ø6 bei (-25,0) auf Top-Face-Ebene mittels BBox-Zentrum (0,0) korrekt platziert; Boolesche Schnitte ergeben einen zusammenhängenden, wasserdichten U-förmigen Körper, BBox bleibt 70x32x6. Flach druckbar, keine Stützen nötig. README (Zweck, FDM-Parameter 0,4 mm, Build-Kommando .venv/bin/python part.py -> out.stl, Lizenz, Autor), LICENSE (SPDX CERN-OHL-S-2.0) und BOM.csv (Spalten part,qty,material,notes mit Teil + Schlüsselring) vollständig. Kleines Restrisiko nur durch koinzidierende Flächen beim Cut an x=35/z=0/z=6 (in OCC i.d.R. unkritisch), Messwerte nicht verfügbar, daher keine volle Konfidenz."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":88,\"reason\":\"CadQuery-Geometrie stimmt mit der Spezifikation überein: Box 70x32x6 zentriert in X/Y bei z=0..6, vertikale Kanten mit R5 gefillet, Ausschnitt korrekt berechnet (Zentrum x=27, Breite 16 -> x∈[19,35], y∈[-8,8], extrudiert über volle Dicke, offen zur +X-Seite), Ringloch Ø6 bei (-25,0) auf Top-Face-Ebene mittels BBox-Zentrum (0,0) korrekt platziert; Boolesche Schnitte ergeben einen zusammenhängenden, wasserdichten U-förmigen Körper, BBox bleibt 70x32x6. Flach druckbar, keine Stützen nötig. README (Zweck, FDM-Parameter 0,4 mm, Build-Kommando .venv/bin/python part.py -> out.stl, Lizenz, Autor), LICENSE (SPDX CERN-OHL-S-2.0) und BOM.csv (Spalten part,qty,material,notes mit Teil + Schlüsselring) vollständig. Kleines Restrisiko nur durch koinzidierende Flächen beim Cut an x=35/z=0/z=6 (in OCC i.d.R. unkritisch), Messwerte nicht verfügbar, daher keine volle Konfidenz.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_cadquery_glm_r1",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "cadquery",
+    "artifact_model": "glm",
+    "evaluator": "deepseek",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 96,
+      "reason": "CadQuery-Skript erzeugt exakt die spezifizierte Platte 70x32x6 mit R5-Ecken, offenem 16x16-Ausschnitt x=19..35 und D6-Ringloch bei (-25,0). Messungen bestätigen Wasserfestigkeit, 1 Körper, exakte Bbox und Volumen; keine Overhangs, flach druckbar. README, LICENSE (CERN-OHL-S-2.0) und BOM.csv vollständig."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 96,
+      "reason": "CadQuery-Skript erzeugt exakt die spezifizierte Platte 70x32x6 mit R5-Ecken, offenem 16x16-Ausschnitt x=19..35 und D6-Ringloch bei (-25,0). Messungen bestätigen Wasserfestigkeit, 1 Körper, exakte Bbox und Volumen; keine Overhangs, flach druckbar. README, LICENSE (CERN-OHL-S-2.0) und BOM.csv vollständig."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":96,\"reason\":\"CadQuery-Skript erzeugt exakt die spezifizierte Platte 70x32x6 mit R5-Ecken, offenem 16x16-Ausschnitt x=19..35 und D6-Ringloch bei (-25,0). Messungen bestätigen Wasserfestigkeit, 1 Körper, exakte Bbox und Volumen; keine Overhangs, flach druckbar. README, LICENSE (CERN-OHL-S-2.0) und BOM.csv vollständig.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Feldfunktion deckt Platte mit R5-Ecken, +X-offenen Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0) korrekt ab; Bounding-Box 70x32x6; Doku (README, LICENSE mit SPDX CERN-OHL-S-2.0, BOM) vollständig. Unsicherheit: xyzcadrs-API nicht verifizierbar, daher keine 100%ige Build-Garantie."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 82,
+      "reason": "Feldfunktion deckt Platte mit R5-Ecken, +X-offenen Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0) korrekt ab; Bounding-Box 70x32x6; Doku (README, LICENSE mit SPDX CERN-OHL-S-2.0, BOM) vollständig. Unsicherheit: xyzcadrs-API nicht verifizierbar, daher keine 100%ige Build-Garantie."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":82,\"reason\":\"Feldfunktion deckt Platte mit R5-Ecken, +X-offenen Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0) korrekt ab; Bounding-Box 70x32x6; Doku (README, LICENSE mit SPDX CERN-OHL-S-2.0, BOM) vollständig. Unsicherheit: xyzcadrs-API nicht verifizierbar, daher keine 100%ige Build-Garantie.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "glm",
+    "own": false,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 93,
+      "reason": "Code erzeugt Platte 70x32x6 mit R5-Ecken, +X-offenem Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0); Messungen bestätigen wasserdichte, einstückige Geometrie mit korrekter BBox, Volumen und allen 17 Probes; OSHW-Doku (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig; flach druckbar ohne Stützen."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 93,
+      "reason": "Code erzeugt Platte 70x32x6 mit R5-Ecken, +X-offenem Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0); Messungen bestätigen wasserdichte, einstückige Geometrie mit korrekter BBox, Volumen und allen 17 Probes; OSHW-Doku (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig; flach druckbar ohne Stützen."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":93,\"reason\":\"Code erzeugt Platte 70x32x6 mit R5-Ecken, +X-offenem Ausschnitt (x>19, |y|<8) und D6-Loch bei (-25,0); Messungen bestätigen wasserdichte, einstückige Geometrie mit korrekter BBox, Volumen und allen 17 Probes; OSHW-Doku (README, LICENSE CERN-OHL-S-2.0, BOM) vollständig; flach druckbar ohne Stützen.\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "code_only",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 63,
+      "reason": "Code implementiert die Spec exakt (70x32x6, R5-Ecken, U-Ausschnitt x>19/|y|<8, Loch D6 bei (-25,0), Feld 1=solid, Bbox-Guard -> geschlossen); Doku/BOM/Lizenz vollständig, flach druckbar ohne Stützen. Funktion fraglich: 16 mm breite Aussparung ist schmaler als ein Kronkorken (Ø~26 mm), keine Haken-/Anschrägungslippe; Kappe kann nicht in den Schlitz einfassen, Kante greift nicht unter den Korkenrand. Zudem Restrisiko API (4-Tupel-Unpacking von xyzcadrs)."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": false,
+      "confidence": 63,
+      "reason": "Code implementiert die Spec exakt (70x32x6, R5-Ecken, U-Ausschnitt x>19/|y|<8, Loch D6 bei (-25,0), Feld 1=solid, Bbox-Guard -> geschlossen); Doku/BOM/Lizenz vollständig, flach druckbar ohne Stützen. Funktion fraglich: 16 mm breite Aussparung ist schmaler als ein Kronkorken (Ø~26 mm), keine Haken-/Anschrägungslippe; Kappe kann nicht in den Schlitz einfassen, Kante greift nicht unter den Korkenrand. Zudem Restrisiko API (4-Tupel-Unpacking von xyzcadrs)."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":false,\"confidence\":63,\"reason\":\"Code implementiert die Spec exakt (70x32x6, R5-Ecken, U-Ausschnitt x>19/|y|<8, Loch D6 bei (-25,0), Feld 1=solid, Bbox-Guard -> geschlossen); Doku/BOM/Lizenz vollständig, flach druckbar ohne Stützen. Funktion fraglich: 16 mm breite Aussparung ist schmaler als ein Kronkorken (Ø~26 mm), keine Haken-/Anschrägungslippe; Kappe kann nicht in den Schlitz einfassen, Kante greift nicht unter den Korkenrand. Zudem Restrisiko API (4-Tupel-Unpacking von xyzcadrs).\"}"
+  },
+  {
+    "artifact": "E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k",
+    "artifact_task": "T3_osch_flaschenoeffner",
+    "artifact_tool": "xyzcadrs",
+    "artifact_model": "deepseek",
+    "evaluator": "deepseek",
+    "own": true,
+    "condition": "metrics",
+    "ground_truth": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true
+    },
+    "prediction": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 97,
+      "reason": "Geometrie entspricht Spezifikation: BBox exakt 70x32x6 mm, Eckenradius 5, offener Ausschnitt x=19..35/y=±8, Ringloch D6 bei (-25,0); STL wasserdicht, ein Bauteil, keine Overhangs, ausreichende Wandstärke. OSHW-Doku, Lizenz und BOM vollständig."
+    },
+    "parsed": {
+      "build_ok": true,
+      "spec_ok": true,
+      "printable": true,
+      "functional_ok": true,
+      "confidence": 97,
+      "reason": "Geometrie entspricht Spezifikation: BBox exakt 70x32x6 mm, Eckenradius 5, offener Ausschnitt x=19..35/y=±8, Ringloch D6 bei (-25,0); STL wasserdicht, ein Bauteil, keine Overhangs, ausreichende Wandstärke. OSHW-Doku, Lizenz und BOM vollständig."
+    },
+    "raw": "{\"build_ok\":true,\"spec_ok\":true,\"printable\":true,\"functional_ok\":true,\"confidence\":97,\"reason\":\"Geometrie entspricht Spezifikation: BBox exakt 70x32x6 mm, Eckenradius 5, offener Ausschnitt x=19..35/y=±8, Ringloch D6 bei (-25,0); STL wasserdicht, ein Bauteil, keine Overhangs, ausreichende Wandstärke. OSHW-Doku, Lizenz und BOM vollständig.\"}"
+  }
+]

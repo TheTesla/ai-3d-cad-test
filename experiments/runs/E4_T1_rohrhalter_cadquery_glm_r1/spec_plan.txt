@@ -1,0 +1,47 @@
+# Engineering-Checkliste: Rohrhalter (T1_rohrhalter) — Ziel-Tool: CadQuery
+
+## 1. Koordinaten & Einheiten
+- Einheit: **mm**, Ursprung (0,0,0) an Plattenunterseite-Mitte, **Z nach oben**.
+- X: [-20, 20], Y: [-15, 15], Z: [0, 33].
+
+## 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---|---|
+| plate_L | 40 | Plattenlänge (X) |
+| plate_W | 30 | Plattenbreite (Y) |
+| plate_T | 4 | Plattendicke (Z) |
+| ring_R_out | 15 | Ring-Außenradius |
+| ring_R_in | 10 | Ring-Innenradius (Bohrung) |
+| ring_L | 16 | Ringlänge entlang Y |
+| ring_cx, ring_cz | 0, 18 | Ringachsenposition (X, Z) |
+| ring_overlap | 1 | Eintauchen in Platte (tiefster Punkt z=3) |
+| hole_d | 4.5 | Montagebohrungsdurchmesser |
+| hole_x | ±15 | Bohrungsposition (X), y=0 |
+
+## 3. Feature-Liste (Reihenfolge)
+1. **Grundplatte**: Box 40×30×4, x∈[-20,20], y∈[-15,15], z∈[0,4].
+2. **Klemmring (Vollzylinder)**: Achse parallel Y durch (x=0, z=18), Radius 15, Länge 16, y∈[-8,8]. Zylinder erstreckt sich z∈[3,33] → überlappt Platte um 1 mm (z=3..4). **Union** mit Platte.
+3. **Ringbohrung**: Zylinder r=10, gleiche Achse, y∈[-8,8] (oder länger, z. B. y∈[-9,9], um saubere Schnittebenen zu garantieren). **Cut** → Hohlring, Bohrung frei.
+4. **Montagebohrungen**: 2× Zylinder d=4.5, Achse parallel Z, bei (±15, 0), z von unterhalb 0 bis oberhalb 4 (z. B. z∈[-1,5]). **Cut** durch gesamte Platte.
+
+## 4. Akzeptanzkriterien
+- Bounding-Box exakt **40 × 30 × 33 mm** (x: -20..20, y: -15..15, z: 0..33).
+- **Ein einzelner, geschlossener (wasserdichter) Körper**; `val().isValid()` wahr; Volumen > 0.
+- Ringwandstärke 5 mm (15−10); Ringbohrung r=10 vollständig frei (kein Material im Durchgang).
+- Beide Montagebohrungen durchgängig von z=0 bis z=4.
+- Ring-Platte-Verbindung: gemeinsame Volumenzone z=3..4 (Fusion, kein loser Kontakt).
+- Keine überhängenden Flächen >45° ohne Stützen: Ringaußenseite ok; Ringunterseite (z<18, x nahe ±15) überhängt — akzeptiert laut Spezifikation (Scharfkantig, kurze Brücke über Platte bis z=3; Brückenspanne prüfen: Ringunterkante bei x=±15, z≈3..18 — Platte trägt bis z=4, Rest brückt ~14 mm → hinnehmbar für FDM).
+- Bauraum 220×220×250 eingehalten.
+
+## 5. Tool-Hinweise (CadQuery, allgemein)
+- Primitive über `Workplane("XZ")` für Y-Achsen-Zylinder bzw. `Workplane("XY")` für Z-Achsen-Bohrungen; Booleans via `union()`/`cut()`.
+- Nach Fertigstellung: `result.val().isValid()` und Bounding-Box (`BoundingBox`) prüfen; Export als STL/STEP.
+- Zylinder für Schnitte etwas überstehen lassen (Verlängerung), um koplanare Flächen-Probleme zu vermeiden.
+
+## 6. Typische Fehlerquellen
+- Ringachse versehentlich entlang Z statt Y → falsche Orientierung.
+- Ring nicht um 1 mm eingetaucht (z=4 statt z=3) → nur Flächenkontakt, kein fester Verbund.
+- Bohrungen nicht durchgängig (Start exakt bei z=0 → numerische Kante; besser ±1 mm überlappen).
+- Bounding-Box-Violation durch Ringlänge falsch zentriert (y≠0).
+- Mehrere getrennte Körper nach `cut()` (Bohrung schneidet Ring-Platte-Verbindung — hier nicht der Fall, x=±15 liegt außerhalb Ring r=15? Prüfen: Bohrung x=15 liegt genau an Ringaußengrenze → Schnittkontrolle: Bohrung darf Ring nicht berühren; bei x=15, r_ring=15 tangiert — Verschiebung nicht erlaubt, aber Schnitt prüfen: Bohrung liegt in Platte z=0..4, Ring dort nur z=3..4 bei x≈±15 tangential → mögliches Tangieren; Cut-Reihenfolge Bohrung nach Union, Ergebnis auf Validität prüfen).
+- Offene/Koplanare Flächen durch exakt gleiche Ebenen (z=4 Platte/Ring-Union) → Validierung erzwingen.

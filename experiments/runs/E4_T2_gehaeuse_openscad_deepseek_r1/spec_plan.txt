@@ -1,0 +1,51 @@
+# Engineering-Checkliste T2_gehaeuse (OpenSCAD)
+
+## 1. Koordinaten & Einheiten
+- Einheit mm, Z nach oben, Z=0 = Druckbett-/Bodenaußenfläche.
+- Ursprung = Mitte der Grundfläche (x/y symmetrisch). Alle Körper zentriert um (0,0).
+- Offene Seite +Z.
+
+## 2. Parametertabelle
+| Name | Wert | Bedeutung |
+|---|---|---|
+| OD_X/OD_Y/OD_Z | 66 / 46 / 26 | Außenmaße |
+| WALL / FLOOR | 2,5 / 2,5 | Wand- und Bodenstärke |
+| IN_X / IN_Y | ±30,5 / ±20,5 | Innenraum-Querschnitt |
+| DOME_CX / DOME_CY | ±28 / ±18 | Dom-Zentren (4×) |
+| DOME_D | 8 | Dom-Außendurchmesser |
+| DOME_Z0 / DOME_Z1 | 2,5 / 20,5 | Dom-Höhe 18 |
+| HOLE_D / HOLE_DEPTH | 3,2 / 10 | Sackloch, z ∈ [10,5; 20,5] |
+| SLOT_W / SLOT_H | 2 / 10 | Schlitze, z ∈ [8;18] |
+| SLOT_X | −9, −3, 3, 9 | Schlitzmitten |
+| CUT_W / CUT_H | 12 / 6 | Kabelausschnitt x ∈ [−6;6], z ∈ [2,5;8,5] |
+
+## 3. Feature-Liste (Reihenfolge)
+1. Außenquader 66×46×26, z ∈ [0;26].
+2. Innenaussparung 61×41×23,5: x ∈ [−30,5;30,5], y ∈ [−20,5;20,5], z ∈ [2,5;26] (oben offen, `difference` mit Quader bis z=27 oder 26+ε, damit die Oberseite sicher offen ist).
+3. Vier Dome: Zylinder Ø8, z ∈ [2,5;20,5], Zentren (±28,±18); überlappen Wände (Y 18+4=22 > 20,5) → verbunden.
+4. Vier Sacklöcher Ø3,2: Zylinder von z=20,5 bis z=10,5 (Höhe 10), nach Punkt 3 abziehen; unten geschlossen, Restboden 8 mm.
+5. Vier Lüftungsschlitze: Quader x-Breite 2, y ∈ [−23;−20,5] (durch Wand, ggf. y auf [−23,5;−20] erweitern), z ∈ [8;18], Mitten x = −9,−3,3,9.
+6. Kabelausschnitt: Quader x ∈ [−6;6], y ∈ [20,5;23] (bzw. [20;23,5]), z ∈ [2,5;8,5].
+7. Optional: Außenkanten 0,4 mm brechen (nicht spezifiziert → nur wenn ohne Maßänderung).
+
+## 4. Akzeptanzkriterien
+- Bounding-Box exakt 66 × 46 × 26 mm.
+- Wand/Boden überall 2,5 mm; Innenraum 61 × 41 mm lichte Weite, Tiefe 23,5 mm.
+- Dome: Ø8, Oberkante z=20,5; Sackloch Ø3,2, Tiefe 10, Boden bei z=10,5; Lochwandung 2,4 mm.
+- Schlitze 2×10 mm, Ausschnitt 12×6 mm — durchgängig (kein Restmaterial in der Wand).
+- Ein einziges Solid, geschlossen/manifold (wasserdicht), keine losen Teile, keine Innenflächen-Reste.
+- Druckbar FDM 0,4: alle Wände ≥ 2,4 mm, Öffnungen ≥ 2 mm, keine Überhänge > 45°, keine Stützen nötig; Bauraum 220×220×250 eingehalten.
+
+## 5. Tool-Hinweise
+- OpenSCAD: boolesche Differenzen in der obigen Reihenfolge, um saubere CSG-Ergebnisse zu erhalten; Öffnungsquader leicht über die Wand hinaus verlängern, um Coplanar-Fehler zu vermeiden.
+- `$fn` ausreichend hoch (≥ 64) für Dome/Löcher; Vorschau→Rendern→STL-Export, `F6` prüfen.
+- Konsolenwarnungen („Object may not be a valid 2-manifold") ernst nehmen.
+
+## 6. Typische Fehlerquellen
+- Ursprung nicht zentriert → asymmetrische Domes/Schlitze.
+- Aussparungsquader endet exakt bei z=26 → Oberseite bleibt geschlossen (Deckel!). Bis z>26 führen.
+- Sackloch tiefer als 10 mm oder bis z=2,5 → Durchbruch statt Sackloch.
+- Dome nicht mit Wand verbunden (Zentrum zu weit innen) → loser Körper.
+- Schlitze/Ausschnitt nur als Tasche statt Durchbruch (Y-Ausdehnung zu kurz).
+- Innenraum vor Domes ausgeschnitten vs. danach → Dome teilweise weggeschnitten; Reihenfolge einhalten.
+- Zu dünne Domwand (< 2 mm) durch falschen Lochdurchmesser.

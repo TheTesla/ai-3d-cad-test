@@ -1,0 +1,3 @@
+part,qty,material,notes
+3D printed body (part.py / out.stl),1,PETG (or PLA),FDM printed; 0.4 mm nozzle; 0.2 mm layer height; 40% infill; flat orientation
+Keyring (split ring),1,Steel,Approx. 25 mm split ring; fits the 6 mm through-hole at (x=-25,y=0)

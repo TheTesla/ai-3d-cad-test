@@ -1,0 +1,22 @@
+E9 E9_openscad_glm_r1 build True print False osh 8 files ['part.scad', 'README.md', 'LICENSE', 'BOM.csv']
+E9 E9_openscad_deepseek_r1 build False print False osh 0 files []
+E9 E9_cadquery_glm_r1 build False print False osh 8 files ['part.py', 'README.md', 'LICENSE', 'BOM.csv']
+E9 E9_cadquery_deepseek_r1 build True print True osh 8 files ['part.py', 'README.md', 'LICENSE', 'BOM.csv']
+JUDGE E9_openscad_glm_r1 glm {'function': 4, 'printability': 4, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_openscad_glm_r1 glm {'function': 4, 'printability': 4, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_openscad_glm_r1 deepseek {'function': 1, 'printability': 3, 'spec_fidelity': 2, 'osh_package': 4, 'originality': 2}
+JUDGE E9_openscad_glm_r1 deepseek {'function': 1, 'printability': 1, 'spec_fidelity': 2, 'osh_package': 4, 'originality': 2}
+JUDGE E9_openscad_deepseek_r1 glm {'function': 1, 'printability': 1, 'spec_fidelity': 1, 'osh_package': 1, 'originality': 1}
+JUDGE E9_openscad_deepseek_r1 glm {'function': 1, 'printability': 1, 'spec_fidelity': 1, 'osh_package': 1, 'originality': 1}
+JUDGE E9_openscad_deepseek_r1 deepseek {'function': 1, 'printability': 1, 'spec_fidelity': 1, 'osh_package': 1, 'originality': 1}
+JUDGE E9_openscad_deepseek_r1 deepseek {'function': 1, 'printability': 1, 'spec_fidelity': 1, 'osh_package': 1, 'originality': 1}
+JUDGE E9_cadquery_glm_r1 glm {'function': 4, 'printability': 3, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_cadquery_glm_r1 glm {'function': 4, 'printability': 4, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_cadquery_glm_r1 deepseek {'function': 1, 'printability': 1, 'spec_fidelity': 2, 'osh_package': 4, 'originality': 2}
+JUDGE E9_cadquery_glm_r1 deepseek {'function': 1, 'printability': 1, 'spec_fidelity': 2, 'osh_package': 3, 'originality': 2}
+JUDGE E9_cadquery_deepseek_r1 glm {'function': 4, 'printability': 4, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_cadquery_deepseek_r1 glm {'function': 4, 'printability': 4, 'spec_fidelity': 4, 'osh_package': 4, 'originality': 3}
+JUDGE E9_cadquery_deepseek_r1 deepseek {'function': 4, 'printability': 5, 'spec_fidelity': 5, 'osh_package': 4, 'originality': 3}
+JUDGE E9_cadquery_deepseek_r1 deepseek {'function': 4, 'printability': 5, 'spec_fidelity': 5, 'osh_package': 4, 'originality': 4}
+saved e9 4 runs, 16 judgements
+EXIT=0

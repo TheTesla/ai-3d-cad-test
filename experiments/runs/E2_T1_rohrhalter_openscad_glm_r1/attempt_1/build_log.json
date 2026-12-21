@@ -1,0 +1,82 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/tools/squashfs-root/AppRun",
+      "-o",
+      "out.stl",
+      "part.scad"
+    ],
+    "timeout_s": 180,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 8000.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.611,
+    "peak_rss_mb": 55.7,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "",
+    "stderr": "Geometries in cache: 7\nGeometry cache size in bytes: 48296\nCGAL Polyhedrons in cache: 5\nCGAL cache size in bytes: 2063376\nTotal rendering time: 0:00:00.522\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      510\n   Halfedges:    1530\n   Edges:         765\n   Halffacets:    516\n   Facets:        258\n   Volumes:         2\n",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_openscad_glm_r1/attempt_1",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E2_T1_rohrhalter_openscad_glm_r1/attempt_1/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 162174,
+    "load_ok": true,
+    "triangles": 1028,
+    "vertices": 510,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": -4,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 10832.5693582312,
+    "bbox_mm": [
+      40.0,
+      30.0,
+      33.0
+    ],
+    "bbox_err_mm": 0.0,
+    "bbox_ok": true,
+    "volume_ref_mm3": 10840.0,
+    "volume_err_rel": 0.0006854835580074116,
+    "volume_ok": true,
+    "probes_total": 22,
+    "probes_correct": 22,
+    "probe_acc": 1.0,
+    "failed_probes": [],
+    "probe_ok": true,
+    "overhang_frac": 0.07620768199753625,
+    "overhang_area_mm2": 453.1153362211955,
+    "thickness": {
+      "min": 2.7368998284322696,
+      "p5": 3.98,
+      "median": 4.97400175476902,
+      "mean": 8.875926252592963,
+      "n": 250
+    },
+    "min_thickness_mm": 3.98,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 1,
+      "max": 8,
+      "items": {
+        "license": false,
+        "purpose": false,
+        "print_params": false,
+        "bom": false,
+        "source": true,
+        "build_instructions": false,
+        "attribution": false,
+        "oshw_freedoms": false
+      }
+    }
+  },
+  "error_class": "ok"
+}

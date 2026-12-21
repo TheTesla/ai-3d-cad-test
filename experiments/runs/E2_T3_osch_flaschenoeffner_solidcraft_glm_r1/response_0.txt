@@ -1,0 +1,136 @@
+===FILE: part.py===
+import os
+import solidcraft as sc
+
+# ---------------- Parameters (mm) ----------------
+PLATE_LX = 70.0          # X extent
+PLATE_WY = 32.0          # Y extent
+PLATE_HZ = 6.0           # Z extent
+X_MIN, X_MAX = -35.0, 35.0
+Y_MIN, Y_MAX = -16.0, 16.0
+CORNER_R = 5.0           # vertical corner fillet radius
+
+OPENER_X0 = 19.0         # opener cutout: x in [19,35], y in [-8,8], through Z, open to +X
+OPENER_Y0 = -8.0
+OPENER_Y1 = 8.0
+
+RING_D = 6.0             # keyring through-hole diameter
+RING_X = -25.0
+RING_Y = 0.0
+
+OUT_FILE = "out.stl"
+
+with sc.session() as d:
+    # Base plate: x in [-35,35], y in [-16,16], z in [0,6]
+    d.cmd.solid.box(
+        length=PLATE_LX,
+        width=PLATE_WY,
+        height=PLATE_HZ,
+        corner=[X_MIN, Y_MIN, 0.0],
+        body_name="Part",
+    )
+
+    # Round the four vertical corners (edges along Z at the outer corners)
+    d.cmd.solid.fillet(
+        edges=[
+            [X_MAX, Y_MAX, 0.0],
+            [X_MIN, Y_MAX, 0.0],
+            [X_MIN, Y_MIN, 0.0],
+            [X_MAX, Y_MIN, 0.0],
+        ],
+        radius=CORNER_R,
+    )
+
+    # Bottle opener cutout: rectangular pocket through full thickness, open to +X side.
+    # Cut box spanning x in [19, 35+margin], y in [-8,8], z in [0,6].
+    cut_margin = 5.0  # extend beyond +X face so the pocket is open to +X
+    d.cmd.solid.box(
+        length=(X_MAX + cut_margin) - OPENER_X0,
+        width=OPENER_Y1 - OPENER_Y0,
+        height=PLATE_HZ,
+        corner=[OPENER_X0, OPENER_Y0, 0.0],
+        body_name="OpenerCut",
+    )
+    d.cmd.solid.combine(target="Part", tools=["OpenerCut"], operation="cut")
+
+    # Keyring through-hole: diameter 6, center (x=-25, y=0), along Z
+    d.cmd.solid.hole(
+        position=[RING_X, RING_Y, PLATE_HZ],
+        diameter=RING_D,
+        targets=["Part"],
+    )
+
+    # Export STL
+    d.call("file.export", path=os.path.abspath(OUT_FILE), format="stl")
+===END FILE===
+===FILE: README.md===
+# Open-Source Bottle Opener Keychain (T3_osch_flaschenoeffner)
+
+## Purpose
+A compact, 3D-printable bottle opener designed as a keychain. The rectangular
+cutout on the +X side acts as the opener lip for crown caps, and a 6 mm
+through-hole on the -X side accepts a standard keyring. Fully parametric
+Open-Source Hardware design.
+
+## Geometry
+- Body plate: 70 mm (X) x 32 mm (Y) x 6 mm (Z), x in [-35,35], y in [-16,16], z in [0,6]
+- Vertical corner fillets: radius 5 mm (all four corners in XY plane)
+- Bottle opener cutout: x in [19,35], y in [-8,8], through full thickness, open to +X
+- Keyring hole: diameter 6 mm, center at (x=-25, y=0), through along Z
+
+## Print Parameters (FDM, 0.4 mm nozzle)
+- Material: PETG (PLA also works)
+- Layer height: 0.2 mm
+- Nozzle diameter: 0.4 mm
+- Infill: 40 % (gyroid or grid)
+- Perimeters (walls): 4
+- Top/bottom solid layers: 5
+- Orientation: flat on the print bed, Z axis up (as modeled, z in [0,6]); no supports needed
+- Bed adhesion: brim optional
+
+## Build Instructions
+Built with SolidCraft 0.68.0 (headless Python client).
+
+1. Install the `solidcraft` Python package and its headless engine as described
+   in the SolidCraft documentation.
+2. From the project root (with the project venv), run:
+
+   ```
+   .venv/bin/python part.py
+   ```
+
+3. The script writes `out.stl` in the current working directory.
+4. Slice `out.stl` with your favorite slicer (e.g. PrusaSlicer, Cura) using the
+   print parameters above and print it.
+
+## License
+This hardware design is licensed under the
+**CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0)**.
+See the `LICENSE` file in this repository.
+
+## Author
+CAD Engineer (R2) - Open-Source Hardware Experiment
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This design is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Copyright (c) 2024 CAD Engineer (R2)
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+You may redistribute and modify this source and make products using it, under
+the terms of the CERN-OHL-S v2 licence. This source is distributed WITHOUT ANY
+EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY
+AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for the
+applicable terms and conditions.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+3D printed body (part.py / out.stl),1,PETG (or PLA),FDM printed; 0.4 mm nozzle; 0.2 mm layer height; 40% infill; flat orientation
+Keyring (split ring),1,Steel,Approx. 25 mm split ring; fits the 6 mm through-hole at (x=-25,y=0)
+===END FILE===

@@ -1,0 +1,80 @@
+{
+  "run": {
+    "cmd": [
+      "/home/shelmert/ai-cad-lab/.venv/bin/python",
+      "part.py"
+    ],
+    "timeout_s": 300,
+    "max_rss_mb_cap": 3200.0,
+    "memory_limit_mb": 17425.0,
+    "preflight_ok": true,
+    "guard": "ok",
+    "time_s": 0.814,
+    "peak_rss_mb": 169.2,
+    "exit_code": 0,
+    "timed_out": false,
+    "oom_guard_killed": false,
+    "stdout": "[   0.0000] running rust implementation xyzcadrs 0.4.1 (replacing xyzcad version 0.7.3)\n[   0.0000] Compiling\n[   0.2933] Searching initial point on surface\n[   0.2938] Walking over entire surface\n[   0.3104] Converting corners into points\n[   0.3225] Converting corners into cubes\n[   0.3304] Converting coordinates into relations\n[   0.3499] Searching all marching cubes edges, cut by surface\n[   0.3507] Approximating exact coordinates of the cuts\n[   0.3534] Material 1\n[   0.3823]   Calculating closed surface: 33932 polygons, 0 repaired\n[   0.3974] wrote out.stl\n                               cubes                       33932\n                           materials                           1\n                         cube points                       67864\n                          cube edges                      169660\n                      surface points                       33932\n                      filtered cubes                       33932\n                            polygons                       33932\n                   repaired polygons                           0\n                   triangles written                       67864\n[   0.3975] Done.\n",
+    "stderr": "",
+    "cwd": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k/attempt_0",
+    "out_stl_exists": true
+  },
+  "val": {
+    "stl_path": "/home/shelmert/ai-cad-lab/experiments/runs/E1_T3_osch_flaschenoeffner_xyzcadrs_deepseek_r1_b32k/attempt_0/out.stl",
+    "stl_exists": true,
+    "stl_bytes": 3393284,
+    "load_ok": true,
+    "triangles": 67864,
+    "vertices": 33932,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler_number": 0,
+    "degenerate_faces": 0,
+    "components": 1,
+    "volume_mm3": 11595.74776180827,
+    "bbox_mm": [
+      70.0,
+      32.0,
+      6.00000002822876
+    ],
+    "bbox_err_mm": 2.8228759774151513e-08,
+    "bbox_ok": true,
+    "volume_ref_mm3": 11606.0,
+    "volume_err_rel": 0.0008833567285653716,
+    "volume_ok": true,
+    "probes_total": 17,
+    "probes_correct": 17,
+    "probe_acc": 1.0,
+    "failed_probes": [],
+    "probe_ok": true,
+    "overhang_frac": 0.0,
+    "overhang_area_mm2": 0.0,
+    "thickness": {
+      "min": 5.872633307393392,
+      "p5": 5.98000002822876,
+      "median": 5.98000002822876,
+      "mean": 12.725617376240665,
+      "n": 250
+    },
+    "min_thickness_mm": 5.98000002822876,
+    "fits_volume": true,
+    "printable": true,
+    "spec_ok": true,
+    "functional_ok": true,
+    "osh_det": {
+      "score": 8,
+      "max": 8,
+      "items": {
+        "license": true,
+        "purpose": true,
+        "print_params": true,
+        "bom": true,
+        "source": true,
+        "build_instructions": true,
+        "attribution": true,
+        "oshw_freedoms": true
+      }
+    }
+  },
+  "error_class": "ok"
+}

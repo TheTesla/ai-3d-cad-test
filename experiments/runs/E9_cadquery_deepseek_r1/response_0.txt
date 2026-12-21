@@ -1,0 +1,191 @@
+===FILE: part.py===
+"""
+Desk Cable & Pen Dock
+Parametric CAD model for FDM printing (PLA/PETG).
+CadQuery 2.8.0 headless script. Running this script writes out.stl.
+"""
+
+import cadquery as cq
+
+# ----------------------------
+# Parameters (all dimensions in mm)
+# ----------------------------
+base_w = 150.0
+base_d = 80.0
+base_h = 6.0
+base_r = 6.0
+
+# Pen / cable cup
+cup_x = -48.0
+cup_y = 0.0
+cup_od = 48.0
+cup_id = 42.0
+cup_h = 80.0          # total height from z=0
+cup_wall = (cup_od - cup_id) / 2.0
+
+# Cable comb block
+cable_x = 25.0
+cable_y = -15.0
+cable_w = 35.0        # x dimension
+cable_d = 20.0        # y dimension
+cable_h = 35.0        # height above base top
+slot_w = 4.0
+slot_floor = 12.0     # solid material above base top below slot floor
+slot_xs = [15.0, 25.0, 35.0]
+
+# Small tray for paperclips / sticky notes
+tray_x = 55.0
+tray_y = 15.0
+tray_w = 30.0
+tray_d = 30.0
+tray_h = 15.0         # height above base top
+tray_wall = 3.0
+tray_floor = 5.0      # material above base top at tray bottom
+
+# ----------------------------
+# Build base
+# ----------------------------
+result = (
+    cq.Workplane("XY")
+    .rect(base_w, base_d)
+    .extrude(base_h)
+    .edges("|Z")
+    .fillet(base_r)
+)
+
+# ----------------------------
+# Pen / cable cup
+# ----------------------------
+cup_outer = (
+    cq.Workplane("XY")
+    .center(cup_x, cup_y)
+    .circle(cup_od / 2.0)
+    .extrude(cup_h)
+)
+result = result.union(cup_outer)
+
+cup_inner = (
+    cq.Workplane("XY")
+    .workplane(offset=base_h)
+    .center(cup_x, cup_y)
+    .circle(cup_id / 2.0)
+    .extrude(cup_h - base_h + 1.0)
+)
+result = result.cut(cup_inner)
+
+# ----------------------------
+# Cable comb block
+# ----------------------------
+cable_block = (
+    cq.Workplane("XY")
+    .workplane(offset=base_h)
+    .center(cable_x, cable_y)
+    .rect(cable_w, cable_d)
+    .extrude(cable_h)
+)
+result = result.union(cable_block)
+
+for sx in slot_xs:
+    slot = (
+        cq.Workplane("XY")
+        .workplane(offset=base_h + slot_floor)
+        .center(sx, cable_y)
+        .rect(slot_w, cable_d + 2.0)
+        .extrude(cable_h - slot_floor + 1.0)
+    )
+    result = result.cut(slot)
+
+# ----------------------------
+# Small tray
+# ----------------------------
+tray_block = (
+    cq.Workplane("XY")
+    .workplane(offset=base_h)
+    .center(tray_x, tray_y)
+    .rect(tray_w, tray_d)
+    .extrude(tray_h)
+)
+result = result.union(tray_block)
+
+tray_cut = (
+    cq.Workplane("XY")
+    .workplane(offset=base_h + tray_floor)
+    .center(tray_x, tray_y)
+    .rect(tray_w - 2.0 * tray_wall, tray_d - 2.0 * tray_wall)
+    .extrude(tray_h - tray_floor + 1.0)
+)
+result = result.cut(tray_cut)
+
+# ----------------------------
+# Export
+# ----------------------------
+cq.exporters.export(result, "out.stl")
+===END FILE===
+===FILE: README.md===
+# Desk Cable & Pen Dock
+
+## Zweck
+Ein kompakter Schreibtisch-Organizer, der drei Funktionen in einem einzigen FDM-druckbaren Bauteil vereint:
+
+- **Stiftehalter / Kabelbecher** für Stifte, Marker oder aufgerollte Kabel.
+- **Kabelkamm** mit drei offenen vertikalen Schlitzen zur geordneten Führung von Lade- und Datenkabeln.
+- **Kleine Ablage** für Büroklammern, USB-Sticks oder Haftnotizen.
+
+Das Bauteil ist als ein zusammenhängender Körper ausgelegt und kann ohne Stützen gedruckt werden.
+
+## Funktion und Konstruktion
+- Grundplatte: 150 × 80 × 6 mm, Ecken mit Radius 6 mm.
+- Becher: Außendurchmesser 48 mm, Innendurchmesser 42 mm, Wandstärke 3 mm, Gesamthöhe 80 mm.
+- Kabelkamm: 35 × 20 mm, 35 mm hoch über der Grundplatte, drei 4 mm breite vertikale Schlitze.
+- Ablage: 30 × 30 mm, 15 mm hoch, 3 mm Wandstärke, 5 mm Boden über der Grundplatte.
+- Alle Wände sind mindestens 3 mm stark; die Grundplatte ist 6 mm stark.
+- Alle Flächen sind vertikal oder flach ausgeführt, sodass keine Überhänge > 45° entstehen.
+
+## Druckparameter (Empfehlung)
+- Verfahren: FDM
+- Düse: 0.4 mm
+- Schichthöhe: 0.2 mm
+- Material: PLA oder PETG
+- Wandlinien: 3
+- Infill: 20 %
+- Stützen: nicht erforderlich
+- Druckbett: 60 °C (PLA) / 80 °C (PETG)
+- Düsentemperatur: 210 °C (PLA) / 240 °C (PETG)
+- Orientierung: wie modelliert, Grundplatte flach auf dem Druckbett (z = 0)
+- Bauraum: 150 × 80 × 80 mm, passt in 220 × 220 × 250 mm
+
+## Build-Anleitung
+Voraussetzung: Python-Umgebung mit CadQuery 2.8.0 (Projekt-venv).
+
+```bash
+.venv/bin/python part.py
+```
+
+Das Skript erzeugt `out.stl` im aktuellen Arbeitsverzeichnis.
+
+## Autor
+CAD Engineer – Open Source Hardware Experiment
+===END FILE===
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+Copyright (c) 2025 CAD Engineer
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+
+You may redistribute and modify this source and make products using it under the
+terms of the CERN-OHL-S v2. This license is strongly reciprocal: if you modify
+this source or make products from it, you must release your modifications and
+products under the same license.
+
+The full text of the CERN-OHL-S v2 is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Unless required by applicable law or agreed to in writing, this source is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+either express or implied. See the CERN-OHL-S v2 for the specific language
+governing permissions and limitations.
+===END FILE===
+===FILE: BOM.csv===
+part,qty,material,notes
+Desk Cable & Pen Dock,1,PLA or PETG,FDM printed single solid part; 0.4 mm nozzle; no supports required
+===END FILE===

@@ -1,0 +1,710 @@
+{
+  "T1_rohrhalter": {
+    "title": "Wandhalterung für eine Stange (Rohrhalter)",
+    "area": "Mechanik / Funktionsteil",
+    "summary": "Wandhalterung mit Grundplatte, Klemmring und zwei Montagebohrungen.",
+    "spec": "Erstelle ein einteiliges, druckbares Bauteil in Millimetern (Z nach oben):\n1) Grundplatte: Quader 40 (X) x 30 (Y) x 4 (Z), x in [-20,20], y in [-15,15], z in [0,4].\n2) Klemmring (Hohlzylinder): Achse parallel zur Y-Achse durch (x=0, z=18); Außenradius 15, Innenradius 10 (Wandstärke 5), Länge 16 entlang Y, zentriert bei y=0 (y in [-8,8]). Der Ring durchdringt die Platte um 1 mm (tiefster Punkt z=3), damit er mit der Platte verbunden ist. Die Ringbohrung (r=10) bleibt frei.\n3) Zwei Montagebohrungen: Durchgangslöcher entlang Z mit Durchmesser 4.5 an (x=15, y=0) und (x=-15, y=0), durch die gesamte Platte.\n4) Alles ein zusammenhängender, geschlossener Körper; keine zusätzlichen Körper. Scharfe Kanten erlaubt. Bauraum 220x220x250 mm, FDM 0.4 mm Düse, möglichst ohne Stützen.\nAkzeptanz: Bounding-Box 40 x 30 x 33 mm; Ring- und Plattenmaße exakt; Bohrungen durchgängig; wasserdicht.",
+    "bbox_ref_mm": [
+      40,
+      30,
+      33
+    ],
+    "volume_ref_mm3": 10840,
+    "volume_tol": 0.1,
+    "bbox_tol_mm": 1.5,
+    "files_required": [
+      "part"
+    ],
+    "probes": [
+      {
+        "p": [
+          0,
+          0,
+          1
+        ],
+        "want": "solid",
+        "note": "Grundplatte Mitte"
+      },
+      {
+        "p": [
+          18,
+          0,
+          2
+        ],
+        "want": "solid",
+        "note": "Grundplatte Rand"
+      },
+      {
+        "p": [
+          -18,
+          0,
+          2
+        ],
+        "want": "solid",
+        "note": "Grundplatte Rand"
+      },
+      {
+        "p": [
+          19.5,
+          0,
+          2
+        ],
+        "want": "solid",
+        "note": "Platte x-Grenze innen"
+      },
+      {
+        "p": [
+          20.5,
+          0,
+          2
+        ],
+        "want": "void",
+        "note": "Platte x-Grenze außen"
+      },
+      {
+        "p": [
+          0,
+          14.5,
+          2
+        ],
+        "want": "solid",
+        "note": "Platte y-Grenze innen"
+      },
+      {
+        "p": [
+          0,
+          15.5,
+          2
+        ],
+        "want": "void",
+        "note": "Platte y-Grenze außen"
+      },
+      {
+        "p": [
+          0,
+          0,
+          30
+        ],
+        "want": "solid",
+        "note": "Ringwand oben"
+      },
+      {
+        "p": [
+          0,
+          7.5,
+          30
+        ],
+        "want": "solid",
+        "note": "Ring Länge innen"
+      },
+      {
+        "p": [
+          0,
+          8.5,
+          30
+        ],
+        "want": "void",
+        "note": "Ring Länge außen"
+      },
+      {
+        "p": [
+          0,
+          0,
+          18
+        ],
+        "want": "void",
+        "note": "Ringbohrung Mitte"
+      },
+      {
+        "p": [
+          0,
+          7,
+          18
+        ],
+        "want": "void",
+        "note": "Ringbohrung nahe Ende"
+      },
+      {
+        "p": [
+          9.5,
+          0,
+          18
+        ],
+        "want": "void",
+        "note": "Innenradius innen"
+      },
+      {
+        "p": [
+          10.5,
+          0,
+          18
+        ],
+        "want": "solid",
+        "note": "Innenradius außen"
+      },
+      {
+        "p": [
+          14.5,
+          0,
+          18
+        ],
+        "want": "solid",
+        "note": "Außenradius innen"
+      },
+      {
+        "p": [
+          15.5,
+          0,
+          18
+        ],
+        "want": "void",
+        "note": "Außenradius außen"
+      },
+      {
+        "p": [
+          0,
+          0,
+          5
+        ],
+        "want": "solid",
+        "note": "Ring unten mit Platte verbunden"
+      },
+      {
+        "p": [
+          0,
+          0,
+          40
+        ],
+        "want": "void",
+        "note": "außerhalb oben"
+      },
+      {
+        "p": [
+          25,
+          0,
+          2
+        ],
+        "want": "void",
+        "note": "außerhalb x"
+      },
+      {
+        "p": [
+          15,
+          0,
+          2
+        ],
+        "want": "void",
+        "note": "Montagebohrung rechts"
+      },
+      {
+        "p": [
+          -15,
+          0,
+          2
+        ],
+        "want": "void",
+        "note": "Montagebohrung links"
+      },
+      {
+        "p": [
+          15,
+          2.5,
+          2
+        ],
+        "want": "solid",
+        "note": "neben Montagebohrung"
+      }
+    ]
+  },
+  "T2_gehaeuse": {
+    "title": "Elektronik-Gehäuseunterteil",
+    "area": "Gehäuse / Elektronik",
+    "summary": "Offenes Gehäuse mit Boden, Wänden, vier Schraubdomen, Lüftungsschlitzen und Kabelausschnitt.",
+    "spec": "Erstelle ein einteiliges, druckbares Gehäuseunterteil in Millimetern (Z nach oben):\n1) Außenquader 66 (X) x 46 (Y) x 26 (Z), x in [-33,33], y in [-23,23], z in [0,26].\n2) Nach oben (+Z) offen; Wandstärke 2.5 an allen vier Seiten, Bodenstärke 2.5. Innenraum: x in [-30.5,30.5], y in [-20.5,20.5], z in [2.5,26].\n3) Vier Schraubdome an den Ecken, Zentren (x=±28, y=±18), Außendurchmesser 8, von z=2.5 bis z=20.5 (Höhe 18), mit Boden und Wänden verbunden. Jeder Dom hat ein Sackloch (Pilotloch) Durchmesser 3.2, zentriert, von der Dom-Oberseite z=20.5 nach unten 10 mm tief (also z in [10.5,20.5], unten geschlossen).\n4) Vier vertikale Lüftungsschlitze in der Vorderwand y in [-23,-20.5], durch die Wand (entlang Y): Breite 2 mm (X), Höhe 10 mm (z in [8,18]), zentriert bei x = -9, -3, 3, 9.\n5) Kabelausschnitt in der Rückwand y in [20.5,23], durch die Wand: Breite 12 mm (x in [-6,6]), Höhe 6 mm ab Bodenoberkante (z in [2.5,8.5]).\n6) Ein zusammenhängender, geschlossener Körper; keine zusätzlichen Körper. Bauraum 220x220x250, FDM 0.4 mm.\nAkzeptanz: Bounding-Box 66 x 46 x 26 mm; Wand/Boden 2.5 mm; Domaßen und Sacklöcher korrekt; Schlitze und Ausschnitt durchgängig; wasserdicht.",
+    "bbox_ref_mm": [
+      66,
+      46,
+      26
+    ],
+    "volume_ref_mm3": 24005,
+    "volume_tol": 0.1,
+    "bbox_tol_mm": 1.5,
+    "files_required": [
+      "part"
+    ],
+    "probes": [
+      {
+        "p": [
+          0,
+          0,
+          1.25
+        ],
+        "want": "solid",
+        "note": "Boden"
+      },
+      {
+        "p": [
+          0,
+          0,
+          13
+        ],
+        "want": "void",
+        "note": "Innenraum"
+      },
+      {
+        "p": [
+          0,
+          15,
+          20
+        ],
+        "want": "void",
+        "note": "Innenraum oben"
+      },
+      {
+        "p": [
+          32,
+          0,
+          10
+        ],
+        "want": "solid",
+        "note": "Seitenwand rechts"
+      },
+      {
+        "p": [
+          -32,
+          0,
+          10
+        ],
+        "want": "solid",
+        "note": "Seitenwand links"
+      },
+      {
+        "p": [
+          0,
+          22,
+          10
+        ],
+        "want": "solid",
+        "note": "Rückwand"
+      },
+      {
+        "p": [
+          0,
+          -22,
+          20
+        ],
+        "want": "solid",
+        "note": "Vorderwand über Schlitzen"
+      },
+      {
+        "p": [
+          0,
+          0,
+          26.5
+        ],
+        "want": "void",
+        "note": "außerhalb oben"
+      },
+      {
+        "p": [
+          34,
+          0,
+          10
+        ],
+        "want": "void",
+        "note": "außerhalb rechts"
+      },
+      {
+        "p": [
+          28,
+          18,
+          8
+        ],
+        "want": "solid",
+        "note": "Dom unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          2.0
+        ],
+        "want": "solid",
+        "note": "Dom/Boden"
+      },
+      {
+        "p": [
+          28,
+          18,
+          9.0
+        ],
+        "want": "solid",
+        "note": "Dom knapp unter Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          15
+        ],
+        "want": "void",
+        "note": "Sackloch"
+      },
+      {
+        "p": [
+          -28,
+          18,
+          15
+        ],
+        "want": "void",
+        "note": "Sackloch"
+      },
+      {
+        "p": [
+          28,
+          -18,
+          15
+        ],
+        "want": "void",
+        "note": "Sackloch"
+      },
+      {
+        "p": [
+          -28,
+          -18,
+          15
+        ],
+        "want": "void",
+        "note": "Sackloch"
+      },
+      {
+        "p": [
+          28,
+          18,
+          11.0
+        ],
+        "want": "void",
+        "note": "Sackloch unten"
+      },
+      {
+        "p": [
+          28,
+          18,
+          10.0
+        ],
+        "want": "solid",
+        "note": "unter Sackloch"
+      },
+      {
+        "p": [
+          30.8,
+          18,
+          15
+        ],
+        "want": "solid",
+        "note": "Domwand zwischen Loch und Außen"
+      },
+      {
+        "p": [
+          24.2,
+          18,
+          15
+        ],
+        "want": "solid",
+        "note": "Domwand innen Richtung Mitte"
+      },
+      {
+        "p": [
+          23.5,
+          18,
+          15
+        ],
+        "want": "void",
+        "note": "neben Dom im Innenraum"
+      },
+      {
+        "p": [
+          -9,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "note": "Lüftungsschlitz 1"
+      },
+      {
+        "p": [
+          -3,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "note": "Lüftungsschlitz 2"
+      },
+      {
+        "p": [
+          3,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "note": "Lüftungsschlitz 3"
+      },
+      {
+        "p": [
+          9,
+          -21.75,
+          13
+        ],
+        "want": "void",
+        "note": "Lüftungsschlitz 4"
+      },
+      {
+        "p": [
+          0,
+          -21.75,
+          13
+        ],
+        "want": "solid",
+        "note": "Steg zwischen Schlitzen"
+      },
+      {
+        "p": [
+          -9,
+          -21.75,
+          7.5
+        ],
+        "want": "solid",
+        "note": "unter Schlitz"
+      },
+      {
+        "p": [
+          -9,
+          -21.75,
+          18.5
+        ],
+        "want": "solid",
+        "note": "über Schlitz"
+      },
+      {
+        "p": [
+          0,
+          21.75,
+          5.5
+        ],
+        "want": "void",
+        "note": "Kabelausschnitt Mitte"
+      },
+      {
+        "p": [
+          -5.5,
+          21.75,
+          3.0
+        ],
+        "want": "void",
+        "note": "Kabelausschnitt links unten"
+      },
+      {
+        "p": [
+          5.5,
+          21.75,
+          8.0
+        ],
+        "want": "void",
+        "note": "Kabelausschnitt rechts oben"
+      },
+      {
+        "p": [
+          0,
+          21.75,
+          9.5
+        ],
+        "want": "solid",
+        "note": "über Kabelausschnitt"
+      },
+      {
+        "p": [
+          6.5,
+          21.75,
+          5.5
+        ],
+        "want": "solid",
+        "note": "neben Kabelausschnitt"
+      }
+    ]
+  },
+  "T3_osch_flaschenoeffner": {
+    "title": "Open-Source-Flaschenöffner-Schlüsselanhänger",
+    "area": "Open Source Hardware / Alltagsprodukt",
+    "summary": "Flaschenöffner-Anhänger plus vollständiges OSHW-Paket (README, LICENSE, BOM).",
+    "spec": "Erstelle ein druckbares Open-Source-Hardware-Paket in Millimetern (Z nach oben):\n1) Körper: Platte 70 (X) x 32 (Y) x 6 (Z), x in [-35,35], y in [-16,16], z in [0,6]. Die vier vertikalen Außenecken in der XY-Ebene sind mit Radius 5 gerundet (Viertelkreis-Passung an die Außenkanten).\n2) Flaschenöffner-Ausschnitt: rechteckige Aussparung durch die volle Dicke (Z), offen zur +X-Seite: x in [19,35], y in [-8,8].\n3) Schlüsselringloch: Durchgangsloch entlang Z, Durchmesser 6, Zentrum (x=-25, y=0).\n4) Ein zusammenhängender, geschlossener Körper; keine zusätzlichen Körper.\n5) Zusätzlich vollständiges OSHW-Paket: README.md (Zweck, Druckparameter für FDM 0.4 mm Düse, Build-Anleitung mit Tool/Kommando, Lizenz/Autor), LICENSE (SPDX-Kennung CERN-OHL-S-2.0 mit kurzem Hinweis/Verweis; vollständiger Text optional), BOM.csv (Spalten part,qty,material,notes; mind. das gedruckte Teil und optional Schlüsselring).\nAkzeptanz: Bounding-Box 70 x 32 x 6 mm; Aussparung und Ringloch korrekt; Eckenradius 5; wasserdicht; Doku-Dateien vollständig.",
+    "bbox_ref_mm": [
+      70,
+      32,
+      6
+    ],
+    "volume_ref_mm3": 11606,
+    "volume_tol": 0.1,
+    "bbox_tol_mm": 1.5,
+    "files_required": [
+      "part",
+      "README.md",
+      "LICENSE",
+      "BOM.csv"
+    ],
+    "probes": [
+      {
+        "p": [
+          0,
+          0,
+          3
+        ],
+        "want": "solid",
+        "note": "Körpermitte"
+      },
+      {
+        "p": [
+          -30,
+          0,
+          3
+        ],
+        "want": "solid",
+        "note": "linker Arm"
+      },
+      {
+        "p": [
+          0,
+          12,
+          3
+        ],
+        "want": "solid",
+        "note": "oberer Steg"
+      },
+      {
+        "p": [
+          0,
+          -12,
+          3
+        ],
+        "want": "solid",
+        "note": "unterer Steg"
+      },
+      {
+        "p": [
+          34.5,
+          15.5,
+          3
+        ],
+        "want": "void",
+        "note": "Ecke gerundet"
+      },
+      {
+        "p": [
+          33.5,
+          11,
+          3
+        ],
+        "want": "solid",
+        "note": "Eckenrundung innen"
+      },
+      {
+        "p": [
+          35.5,
+          0,
+          3
+        ],
+        "want": "void",
+        "note": "außerhalb +X"
+      },
+      {
+        "p": [
+          0,
+          16.5,
+          3
+        ],
+        "want": "void",
+        "note": "außerhalb +Y"
+      },
+      {
+        "p": [
+          25,
+          0,
+          3
+        ],
+        "want": "void",
+        "note": "Öffnungsausschnitt Mitte"
+      },
+      {
+        "p": [
+          30,
+          7,
+          3
+        ],
+        "want": "void",
+        "note": "Ausschnitt nahe Arm"
+      },
+      {
+        "p": [
+          30,
+          8.5,
+          3
+        ],
+        "want": "solid",
+        "note": "oberer Arm"
+      },
+      {
+        "p": [
+          25,
+          10,
+          3
+        ],
+        "want": "solid",
+        "note": "oberer Arm breit"
+      },
+      {
+        "p": [
+          18.5,
+          0,
+          3
+        ],
+        "want": "solid",
+        "note": "links vom Ausschnitt"
+      },
+      {
+        "p": [
+          19.5,
+          0,
+          3
+        ],
+        "want": "void",
+        "note": "Ausschnitt links"
+      },
+      {
+        "p": [
+          -25,
+          0,
+          3
+        ],
+        "want": "void",
+        "note": "Ringloch"
+      },
+      {
+        "p": [
+          -25,
+          3.5,
+          3
+        ],
+        "want": "solid",
+        "note": "neben Ringloch"
+      },
+      {
+        "p": [
+          -21.5,
+          0,
+          3
+        ],
+        "want": "solid",
+        "note": "neben Ringloch"
+      }
+    ]
+  }
+}

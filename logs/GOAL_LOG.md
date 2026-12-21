@@ -1,0 +1,64 @@
+# Goal Log
+
+Long-running goal: Erforschung KI-generierter 3D-Konstruktionen fuer 3D-Druck und Open Source Hardware.
+
+## Goal Checkpoint 01 — 2026-12-21T11:25:20+01:00
+**Phase:** Phase 0: Projektaufbau
+
+Ausgangslage geklärt: zwei Modelle (glm-5.3-flash, deepseek-v4.1-flash-1214) über http://127.0.0.1:4000/v1 erreichbar; 7 Tool-Varianten + Legacy installiert (Python-Pakete); OpenSCAD AppImage läuft; FreeCAD-Installation läuft noch. AGENTS.md eingefroren, Strategie/Kritik/Plan/Rollen/Metriken/Hypothesen geschrieben. Nächster Schritt: FreeCAD-Status prüfen, Cheatsheets verifizieren, Harness bauen.
+
+## Goal Checkpoint 02 — 2026-12-21T11:30:31+01:00
+**Phase:** Phase 1: Tools, Tasks, Validator
+
+Alle 7 Tool-Varianten headless verifiziert (OpenSCAD AppImage 2021.01, CadQuery 2.8.0, build123d 0.15.0, FreeCAD 1.1.3, SolidCraft 0.68.0, xyzcadrs 0.4.1, xyzcadrs+fuzzyometry 0.0.11). Referenzimplementierungen T1 in 6 Tools + T2/T3 in CadQuery bestehen alle Probes (22/22, 33/33, 17/17), Bbox exakt, wasserdicht, druckbar. Dabei zwei echte Fallstricke entdeckt und korrigiert: (1) fuzzyometry fz_and_chamfer ist AND/Subtraktion, fz_or_chamfer ist OR/Vereinigung, r>0 nötig; ursprünglicher Cheatsheet-Text war falsch; (2) trimesh braucht rtree/embreex für contains/Ray-Casts. Validator-Metriken (Probes, Overhang, Wanddicke via Ray-Cast, OSHW-Precheck) funktionieren. Nächster Schritt: E1-Harness + Einzeltest, dann Matrix.
+
+## Goal Checkpoint 03 — 2026-12-21T11:31:26+01:00
+**Phase:** Phase 1b: OOM-Prozess + Skill
+
+Auftrag OOM-Prävention umgesetzt: (1) experiments/oom_guard.py mit Prozessgruppen-Watchdog, RSS-Summe über gesamten Prozessbaum, Per-Job-Cap 3200 MB, oom_score_adj=800, Timeout-Kill, Temp-Datei-Logs, Thread-Caps OMP/OPENBLAS/MKL/NUMBA/MALLOC_ARENA_MAX; (2) in harness.run_tool integriert (jeder CAD-Build); (3) Fail-Test verifiziert: hog.py mit 50-MB-Blöcken wird bei Cap 150 MB mit Peak 209 MB, Exitcode -9, oom_guard_killed=true getötet; (4) docs/OOM_PROCESS.md + Skill oom-safe-jobs (devops) mit Regeln, Pitfalls (kein RLIMIT_AS, free irreführend, Kindprozesse zählen, Pipes vermeiden) und Skript. Session 3001: SLURM_MEM_PER_NODE=17425 MB, 5 Kerne, 17 GB; Batch mit max 2 Workern. Nächster Schritt: E1-Harness + Einzellauf.
+
+## Goal Checkpoint 04 — 2026-12-21T11:39:19+01:00
+**Phase:** Phase 2: E1 Baseline + Token-Budget-Befund
+
+E1 (42 Zellen) abgeschlossen: spec_ok 29/42 (69%). Großer Modellunterschied: DeepSeek 19/21, GLM 10/21 bei identischem Budget/Cheatsheet. Tool-Effekt: OpenSCAD 5/6, CadQuery 5/6, FreeCAD 5/6, build123d 4/6, SolidCraft 4/6, xyzcadrs 4/6, xyzcadrs+fuzzyometry 2/6. 5 DeepSeek-Zellen verbrauchten 8192 Completion-Tokens komplett im Reasoning -> leerer Content; mit max_tokens=32768 wiederholt, alle 5 dann spec+functional ok. Methodische Erkenntnis: Reasoning-Budget ist Konfundierung; max_tokens muss Modell-Reasoning abdecken, Truncation-Rate separat berichten. Fehlermuster: Einzelprobe-Fehler (Ringaußenradius, Lochpositionen), Koordinaten-/Rotationsfehler (FreeCAD y-Spiegelung, build123d translate im Builder, Sketch-Zentrierung), API-Halluzination (SolidCraft d.combine statt d.cmd.solid.combine), fuzzyometry AND/OR-Verwechslung (Modell-Prior schlägt Cheatsheet). Nächster Schritt: E2 Reparatur-Loop läuft; parallel E3/E4/E5/E6/E7/E8 vorbereiten.
+
+## Goal Checkpoint 05 — 2026-12-21T11:44:00+01:00
+**Phase:** Phase 2b: Cheatsheet-Fehler entdeckt (fuzzyometry)
+
+Selbstaudit entdeckt eigenen Dokumentationsfehler: Im fuzzyometry-Cheatsheet stand anfangs 'max(a,b) für Union' (falsch bei SDF-Konvention negativ=innen; korrekt ist min(a,b), max=Intersection, max(body,-hole)=Subtraktion). Die E1-Probes (Bbox/Volumen) haben das aufgedeckt: GLM/DeepSeek-Fuzzyometry-Zellen, die max(plate,ring) nutzten, ergaben nur 10.7x16x1 mm statt 40x30x33. Konsequenz: Cheatsheet korrigiert; Fuzzyometry-E1-Zellen (6) und abhängige E2-Fuzzy-Zellen werden mit v2 wiederholt; alte Läufe bleiben als Evidenz für 'Doku-Fehler wirkt wie Modellfehler' dokumentiert. Lehre: Cheatsheets müssen semantisch per Referenz-Probes validiert werden, nicht nur syntaktisch (Smoke-Test).
+
+## Goal Checkpoint 06 — 2026-12-21T11:46:17+01:00
+**Phase:** Phase 2c: E3 Ergebnis + laufende E4/E5
+
+E3 (ohne Cheatsheet, T1, solidcraft/xyzcadrs/fuzzyometry x 2 Modelle): 0/6 build/spec_ok – alle sechs Läufe scheitern an API-Halluzinationen (AttributeError/NameError), Runtime oder Parse; mit Cheatsheet waren dieselben Tools teils erfolgreich. Starker Beleg für H3 (Dokumentations-Grounding), aber Konfundierung durch Cheatsheet-Fehler bei fuzzyometry wird per v2-Rerun bereinigt. E4 Rolle-Pipeline läuft (erste Ergebnisse: DeepSeek-Pipeline erfolgreich, GLM teils spec/runtime-Fehler; Tokenkosten deutlich höher, z. B. 32k bei DeepSeek-T1-OpenSCAD). E5 Reviewer-Audit zeigt erste Fehlklassifikationen: DeepSeek code_only stuft saubere T1-Referenz als fail ein (konservativ), GLM ohne Metriken ebenso bei T2; mit Metriken korrekt pass. Das stützt H6 (Evidenz verbessert Kalibrierung) und zeigt Overcaution ohne Evidenz.
+
+## Goal Checkpoint 07 — 2026-12-21T11:48:30+01:00
+**Phase:** Phase 3: E4 abgeschlossen, E1v2/E5/E8 laufen
+
+E4 Rolle-Pipeline (12 Zellen, 2 Tools x 3 Aufgaben x 2 Modelle) fertig: GLM 6/6? (Details nach Analyse), DeepSeek 6/6 spec+func; Tokenkosten 7.7k–32k pro Zelle, deutlich über E1 (2.5–5.7k Median). Reviewer- und OSH-Auditor-Rollen liefern JSON; erste Reviews zeigten teils falsche Fails (z. B. GLM T2 OpenSCAD spec_volume trotz Pipeline). E1v2 fuzzyometry: DeepSeek besteht T1/T2 mit korrigiertem Cheatsheet (vorher bbox-Fail), GLM scheitert weiter an Probes/Volumen – Cheatsheet-Fehler erklärte einen Teil, nicht alle Fuzzy-Fehler. E5 Reviewer-Audit sequenziell langsam, E8 Repeats gestartet.
+
+## Goal Checkpoint 08 — 2026-12-21T12:09:05+01:00
+**Phase:** Phase 4: E5/E6/E9 + Red-Team-Kritik
+
+E5: 8 Defekte + 2 saubere Referenzen; beide Modelle erkennen 6/6 Defekte, ohne Metriken je 1 False Positive, mit Rohmetriken 8/8 korrekt – aber n=8, nur 2 Negative, daher explorativ. E6: 6 Artefakte; DeepSeek 4/6→6/6 mit Metriken, GLM 5/6→4/6 trotz Konfidenz 75→89; Evidenz hilft modellabhängig. E9: 2/4 druckbar (beide DeepSeek), alle 4 Doku-Score 8/8; DeepSeek-OpenSCAD brauchte 65536 Tokens (32k truncation); Judge-Divergenz bei GLM-Entwürfen (GLM-Judge hoch, DeepSeek-Judge niedrig), konfundiert mit objektiver Qualität. R6-Critic eingeholt; Kernkritik: Rescue-/Cheatsheet-Konfundierung, E2 nicht signifikant, E5/E6/E9 zu klein, Probes handgewählt, E4-Vergleich unfair. Reaktionen: Drei-Regel-Sensitivitätstabelle (14/21 vs 10/21 streng; 17/21 vs 10/21 v2; 20/21 vs 10/21 primär), E2 als Richtungshinweis relabelt, E4 gegen E2 (11/12 vs 10/12), OSH-Score als Doku-Compliance relabelt.
+
+## Goal Checkpoint 09 — 2026-12-21T12:09:05+01:00
+**Phase:** Phase 5: Statistische Schärfung
+
+E2-p=0,0625 ausdrücklich nicht signifikant; 5 Build-Regressionen baubar→syntax dokumentiert; 9/12 non-spec-Zellen haben probe_acc>=0,88 (meist 21/22) → Binärmetrik sensitiv, aber Fehlerbeispiele im Code verifiziert. E3-Wilson-KI 0–46% ergänzt; Temperatur-Effekt auf 'nicht nachweisbar bei n=3' abgeschwächt; E7 LOC/Trivialität/legacy-724MB-RSS korrigiert. Alle Claims mit [EIGENE ERKENNTNIS]/[RECHERCHE]/[ANNAHME] markiert.
+
+## Goal Checkpoint 10 — 2026-12-21T12:09:05+01:00
+**Phase:** Phase 6: Publikation + Literatur
+
+PUBLICATION.md (≈56 KB) und PUBLICATION.html erzeugt; 10 Abschnitte inkl. Strategie, Kritik/C1-C12, Methoden, E1-E9, Hypothesentabelle, Red-Team-Antworten, Empfehlungen, Limitationen/Nachhaken, Conclusion, verifiziertes Verzeichnis. 37 Quellen zitiert, 37 bekannt, 25 arXiv-IDs per API nachgeprüft (keine Abweichung), 0 fehlende/unbenutzte Schlüssel; References per arXiv/OpenAlex/HTTP geprüft. CONCLUSION.md separat.
+
+## Goal Checkpoint 11 — 2026-12-21T12:09:05+01:00
+**Phase:** Phase 7: Integritätscheck
+
+verify_publication.py: alle 37 Zitate aufgelöst, arXiv-Recheck 25/25 ok, Artefakte vorhanden, 147 Run-Zeilen (E1 53 inkl. Rescues/v2, E2 48, E3 6, E4 12, E8 24, E9 4). HTML baut. Größte offene Punkte: physischer Druck/Slicer, E10 Organik, kontrollierter E3-A/B, größere E5/E6/E9-Stichproben, Pipeline ohne Reviewer, reale OSH-Projekte.
+
+## Goal Checkpoint 12 — 2026-12-21T12:09:05+01:00
+**Phase:** Phase 8: Abschluss
+
+Alle Experimente, Analysen, Skill oom-safe-jobs, AGENTS.md (eingefroren), Rollen, Cheatsheets, Rohdaten, Publikation und Conclusion liegen unter ~/ai-cad-lab. Keine laufenden Batch-Prozesse; Session 3001 (nicht von mir gestartet) unangetastet. Nächster Schritt nur auf Nutzerwunsch: Slicer-/Druckvalidierung oder größere Replikation.
+

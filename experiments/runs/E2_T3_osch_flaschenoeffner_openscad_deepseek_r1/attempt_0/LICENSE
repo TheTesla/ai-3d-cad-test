@@ -1,0 +1,22 @@
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+Open-Source Flaschenöffner-Schlüsselanhänger (T3_osch_flaschenoeffner)
+Copyright (C) 2024 T3 Open Source Hardware Contributors
+
+This hardware design is licensed under the CERN Open Hardware Licence Version 2 -
+Strongly Reciprocal (CERN-OHL-S-2.0).
+
+Sie dürfen dieses Design unter den Bedingungen der CERN-OHL-S-2.0 nutzen, ändern,
+weitergeben und kommerziell verwerten. Bei Weitergabe von Änderungen oder
+Kombinationen gelten die stark reziproken Bestimmungen: abgeleitete Werke und
+Kombinationen sind unter derselben Lizenz (CERN-OHL-S-2.0) zu veröffentlichen.
+
+Dieses Programm/Design wird OHNE JEDE GEWÄHRLEISTUNG bereitgestellt, insbesondere
+ohne Gewährleistung der Marktgängigkeit oder Eignung für einen bestimmten Zweck.
+
+Der vollständige Lizenztext ist verfügbar unter:
+https://ohwr.org/cernohl
+(Files: cern_ohl_s_v2.txt / cern_ohl_s_v2.pdf)
+
+Hinweis: Der vollständige Text ist optional; diese Datei nennt die SPDX-Kennung und
+verweist auf die offizielle Quelle.

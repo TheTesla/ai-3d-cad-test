@@ -1,0 +1,125 @@
+===FILE: part.py===
+from numba import njit
+from xyzcadrs import render_and_save
+from fuzzyometry import bodies as fzb, combinations as cmb
+
+# Parameters (mm)
+L = 70.0          # body length in X
+W = 32.0          # body width in Y
+H = 6.0           # body height in Z
+CORNER_R = 5.0    # corner radius in XY plane
+OPENER_X0 = 19.0  # opener cutout start (open to +X)
+OPENER_Y = 8.0    # opener cutout half width in Y
+RING_D = 6.0      # keyring hole diameter
+RING_X = -25.0    # keyring hole center X
+RING_Y = 0.0      # keyring hole center Y
+
+@njit
+def field(p):
+    x, y, z, params = p
+    # bounding-box guard
+    if x < -40.0 or x > 40.0 or y < -20.0 or y > 20.0 or z < -1.0 or z > 7.0:
+        return 0
+
+    # Body: plate centered in XY, z from 0 to H, rounded corners r=5
+    body = fzb.fz_cuboid((x, y, z - H / 2.0), (L, W, H), CORNER_R)
+
+    # Opener cutout: rectangular slot through full thickness, open to +X
+    # x in [19, 35], y in [-8, 8], all z
+    # SDF of slot (positive inside slot): distance from rectangle extended to +X
+    dx = x - OPENER_X0
+    dy = y
+    qx = max(-dx, 0.0)  # distance outside slot in x (slot is x >= 19)
+    qy = max(abs(dy) - OPENER_Y, 0.0)
+    # slot SDF: positive inside slot region, negative outside
+    # inside slot when x >= 19 AND |y| <= 8
+    slot = max(OPENER_X0 - x, abs(y) - OPENER_Y)
+
+    # Keyring hole: cylinder along Z, d=6, center (-25, 0)
+    ring_r = ((x - RING_X) ** 2 + (y - RING_Y) ** 2) ** 0.5 - RING_D / 2.0
+    ring = max(ring_r, abs(z - H / 2.0) - H / 2.0)
+
+    # Subtract both cutouts
+    s = cmb.fz_and_chamfer(0.15, body, -slot)
+    s = cmb.fz_and_chamfer(0.15, s, -ring)
+
+    return 1 if s < 0 else 0
+
+render_and_save(field, "out.stl", 0.5)
+===END FILE===
+
+===FILE: README.md===
+# Open-Source Flaschenöffner-Schlüsselanhänger
+
+## Zweck
+Ein kompakter 3D-gedruckter Flaschenöffner mit integriertem Schlüsselring-Loch.
+Der Flaschenöffner-Ausschnitt ist an der +X-Seite offen und ermöglicht das Abheben
+von Kronkorken. Das Schlüsselringloch (Durchmesser 6 mm) dient zur Befestigung
+am Schlüsselbund.
+
+## Abmessungen
+- Körper: 70 mm (X) × 32 mm (Y) × 6 mm (Z)
+- Eckradius: 5 mm (alle vier vertikalen Ecken)
+- Flaschenöffner-Ausschnitt: x ∈ [19, 35], y ∈ [-8, 8], durch die volle Dicke
+- Schlüsselringloch: Ø 6 mm, Zentrum bei (x=-25, y=0)
+
+## Druckparameter (FDM, 0.4 mm Düse)
+- **Material:** PETG (alternativ PLA für Prototypen)
+- **Düse:** 0.4 mm
+- **Schichthöhe:** 0.2 mm
+- **Füllung (Infill):** 40 %, Gyroid oder Grid
+- **Wandungen (Perimeter):** 3
+- **Orientierung:** Flach auf dem Druckbett (Z=0 unten), keine Stützen erforderlich
+- **Unterstützungen:** keine
+- **Haftung:** Brim empfohlen bei kleinen Druckbetten
+
+## Build-Anleitung
+### Voraussetzungen
+- Python 3.10+ mit venv
+- Pakete: `xyzcadrs` (0.4.1), `fuzzyometry` (0.0.11), `numba`
+
+### Schritte
+1. Repository klonen oder Dateien in ein Projektverzeichnis kopieren.
+2. Virtuelle Umgebung aktivieren:
+   ```bash
+   source .venv/bin/activate
+   ```
+3. STL erzeugen:
+   ```bash
+   .venv/bin/python part.py
+   ```
+   Die Datei `out.stl` wird im aktuellen Verzeichnis erzeugt.
+4. STL in den Slicer laden (z. B. PrusaSlicer, Cura) und mit obigen Parametern slicen.
+
+## Lizenz
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0).
+Siehe Datei `LICENSE`.
+
+## Autor
+Open Source Hardware Community
+===END FILE===
+
+===FILE: LICENSE===
+SPDX-License-Identifier: CERN-OHL-S-2.0
+
+This work is licensed under the CERN Open Hardware Licence Version 2 - Strongly
+Reciprocal (CERN-OHL-S-2.0).
+
+The full licence text is available at:
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Copyright (c) 2024 Open Source Hardware Community
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+You may redistribute and modify this documentation and, at your option, the
+source and the physical products, and make and distribute physical products
+under the terms of the CERN-OHL-S v2 or, at your option, any later version.
+There is no warranty of any kind. You should have received a copy of the
+CERN-OHL-S v2 along with this source; if not, see the URL above.
+===END FILE===
+
+===FILE: BOM.csv===
+part,qty,material,notes
+flaschenoeffner_schluesselanhaenger,1,PETG,3D-gedruckt; 0.4mm Duese; 0.2mm Schichthoehe; 40% Infill; flach drucken
+schluesselring,1,Stahl,optional; Durchmesser 25mm; zur Befestigung am Schluesselbund
+===END FILE===
