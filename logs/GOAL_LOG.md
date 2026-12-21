@@ -92,3 +92,8 @@ E12 für D3 erweitert (Kugelketten-Griff): 14 Zellen generiert/gebaut/validiert.
 
 E16 D4 Stirnzahnrad (vereinfachte Stufenzähne, N=17, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher; Variante N=19) identisch in allen 7 Tools implementiert, je 2 Basis-Builds + Variante validiert (wasserdicht, 1 Körper, Bbox ±1,5, Volumen ±5%, 10 Probes). Alle 7 bestehen Basis und Variante. Punkte: OpenSCAD 90,8 (#1, 2,6 s, 70 MB), FreeCAD 89,3, xyzcadrs 88,0, xyzcadrs+fuzzy 87,9, SolidCraft 85,9, build123d 81,2, CadQuery 81,0. Bugfix SolidCraft circular pattern/combine. Figur fig_e16_d4_zahnrad.png, docs/AMBITIOUS_PARTS.md.
 
+## Goal Checkpoint 19 — 2026-12-21T14:42:48+01:00
+**Phase:** Goal-Zyklus 19: Nature-Stil-Manuskript (Forschungsfrage, Erkenntnis, Conclusion)
+
+Neues Manuskript publication/NATURE_PAPER.md/.html (englisch, Nature-Stil) mit klarer Forschungsfrage (Modell vs. CAD-Kernel vs. Evaluationsprotokoll vs. Disziplin), strukturierter Abstract, Hypothesen H1-H4, Ergebnissen (E1/E2/E3/E4/E5/E6/E9/E11/E12/E16), Diskussion, Conclusion, Methods, Limitations und verifizierter Referenzliste. Enthält neue E16-Zahnrad-Ergebnisse (alle 7 Tools bestehen; OpenSCAD 90,8 P.).
+

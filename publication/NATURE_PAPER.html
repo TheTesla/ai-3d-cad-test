@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deterministic execution reveals task-dependent limits of language models and CAD kernels</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:900px;margin:2rem auto;padding:0 1.2rem;line-height:1.55;color:#111;background:#fff}
+h1{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.9rem;line-height:1.2;border-bottom:2px solid #222;padding-bottom:.5rem}
+h2{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.35rem;margin-top:2rem;border-bottom:1px solid #ccc;padding-bottom:.2rem}
+h3{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.1rem;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em}
+th,td{border:1px solid #bbb;padding:.35rem .5rem;vertical-align:top}
+th{background:#f2f2f2}
+code{font-family:Menlo,Consolas,monospace;background:#f6f6f6;padding:.1rem .25rem}
+blockquote{border-left:4px solid #999;margin-left:0;padding-left:1rem;color:#444}
+img{max-width:100%;height:auto}
+</style></head><body>
+<h1 id="deterministic-execution-reveals-task-dependent-limits-of-language-models-and-cad-kernels-in-machine-generatable-hardware-design">Deterministic execution reveals task-dependent limits of language models and CAD kernels in machine-generatable hardware design</h1>
+<p><strong>AI-CAD Research Lab</strong> · 21 December 2026 · Technical preprint (Nature-style manuscript)</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>Large language models (LLMs) can generate computer-aided design (CAD) code, but claims of "printable", "watertight" or "specification-compliant" outputs are unreliable unless grounded in execution. We ask <strong>which factors actually limit reliable, open-hardware-ready CAD generation from natural-language specifications: the language model, the CAD kernel, the evaluation protocol, or the engineering discipline?</strong> Across 42 baseline cells (two local open-weight models × seven headless CAD kernels × three tasks) and a deterministic validator (mesh watertightness, single-body check, bounding box, volume, solid/void probes, overhang, wall thickness, documentation score), DeepSeek-V4.1-Flash produced 20/21 specification-compliant, printable parts versus 10/21 for GLM-5.3-Flash; the direction survived stricter analyses (14/21 vs 10/21) but the effect size depended on documented token-budget and cheatsheet corrections. A deterministic repair loop improved 30/42 to 35/42 (exact McNemar p = 0.0625; not significant). Role-based pipelines gave no quality gain at 4–6× token cost. On three complex reference workpieces built identically in all seven kernels (bearing block, finned enclosure, organic handle), all 21 tool–part combinations passed specification; FreeCAD led mechanics (98.6/100) and electronics (97.2), xyzcadrs led organic geometry (88.9), and fuzzy SDF blending gave the smoothest surfaces (0.7% sharp edges) at +3.3% volume. On the fully specified complex bearing block, GLM surprisingly solved 7/7 tool cells versus DeepSeek 6/7 (one OpenSCAD duplicate-body error), while on the organic handle each solved 12/14 cells overall. An ambitious gear workpiece (17-tooth stepped spur gear with hub, keyway and lightening holes, plus 19-tooth variant) was built identically in all seven kernels and passed in all 21 builds; OpenSCAD scored highest (90.8) on this geometry. We conclude that <strong>deterministic execution, not prose self-assessment, must be the epistemic ground truth</strong>, that model and kernel rankings are task-dependent rather than universal, and that a verification-driven workflow with versioned, semantically tested tool documentation is required for trustworthy open-source hardware generation.</p>
+<hr />
+<h2 id="research-question-and-hypotheses">Research question and hypotheses</h2>
+<p><strong>Central question.</strong> Under what conditions can open-weight LLMs convert an explicit mechanical specification into functionally valid, printable and Open Source Hardware (OSHW)-compliant CAD across diverse CAD kernels, and how do model capability, CAD-kernel capability and evaluation methodology interact?</p>
+<p>We pre-specified four working hypotheses:
+1. <strong>H1 (verification hierarchy):</strong> Model success rates drop substantially from build success to specification/functional success, and errors are predominantly semantic-geometric rather than syntactic.
+2. <strong>H2 (kernel comparison):</strong> After controlling task, model and output format, kernel choice affects success less than model choice on simple parts, but kernel strengths diverge by engineering discipline on complex parts (precision mechanics/electronics vs. organic/freeform geometry).
+3. <strong>H3 (process interventions):</strong> Deterministic repair feedback and role-based agent pipelines reduce semantic failures at measurable token cost; documentation quality is a causal factor.
+4. <strong>H4 (self-assessment):</strong> LLM reviewers and self-assessments overclaim correctness without raw measurement evidence; deterministic metrics improve calibration.</p>
+<hr />
+<h2 id="results">Results</h2>
+<h3 id="1-baseline-execution-separates-semantic-geometry-errors-from-build-failures">1. Baseline: execution separates semantic geometry errors from build failures</h3>
+<p>In the 42-cell baseline (E1: two models, seven kernels — OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft, xyzcadrs and xyzcadrs+fuzzyometry — three tasks: pipe holder T1, electronics enclosure T2, OSHW bottle opener T3; T = 0.2, verified cheatsheets), <strong>40/42 runs produced an STL</strong>, but only <strong>30/42</strong> satisfied full specification. DeepSeek achieved <strong>20/21</strong> specification-compliant and printable cells (95%), GLM <strong>10/21</strong> (48%). At kernel level, OpenSCAD, CadQuery and FreeCAD led at 5/6, build123d, SolidCraft and xyzcadrs at 4/6, and xyzcadrs+fuzzyometry at 3/6. Error classes were <code>ok</code> 30, <code>spec_probes</code> 8, <code>spec_bbox</code> 1, <code>spec_volume</code> 1, <code>api</code> 1, <code>syntax</code> 1.</p>
+<p>A sensitivity analysis exposed a token-budget artefact: 5/21 DeepSeek first runs consumed all 8,192 completion tokens in reasoning with empty content; at 32,768 tokens all five passed. Under the strict first-run rule DeepSeek fell to 14/21 (vs. GLM 10/21); with corrected fuzzyometry cheatsheet but no token rescue it was 17/21 vs. 10/21; under the primary rule 20/21 vs. 10/21. <strong>The direction was robust, but the effect size was protocol-dependent</strong> — a finding that would have been invisible without keeping truncated runs in the dataset.</p>
+<h3 id="2-process-interventions-repair-helps-directionally-roles-do-not-help-quality">2. Process interventions: repair helps directionally, roles do not help quality</h3>
+<ul>
+<li><strong>Deterministic repair loop (E2):</strong> 42 cells improved from 30/42 to <strong>35/42</strong> (83%); 5 improved, 0 worsened in the binary functional metric, exact McNemar <strong>p = 0.0625</strong> (not significant at α = 0.05). Seven cells exhausted three repair rounds (&gt;20k tokens in one cell), and five GLM cells regressed from buildable to syntax errors — a failure mode hidden by the binary functional metric.</li>
+<li><strong>Cheatsheet grounding (E3):</strong> without tool documentation, SolidCraft, xyzcadrs and fuzzyometry achieved <strong>0/6</strong> build/specification success; with verified cheatsheets the same combinations partly succeeded. An own documentation error (<code>max</code> instead of <code>min</code> for SDF union in fuzzyometry) caused 0/3 DeepSeek failures that flipped to 3/3 after correction — a lesson that cheatsheets must be tested semantically with reference probes.</li>
+<li><strong>Role pipeline (E4):</strong> Spec Engineer → CAD Engineer → Reviewer → OSH Auditor achieved 10/12 on the matched subset, equal to single-shot E1 10/12 and below deterministic repair E2 11/12, at 14,391 median tokens versus 3,835 (E2) and 2,928 (E1). Reviewer verdicts included <code>unknown</code> and false failures; OSH auditor scores suffered a ceiling effect.</li>
+<li><strong>Reviewer and self-assessment calibration (E5/E6/E9):</strong> with injected defects, both models detected 6/6 code-visible defects; without raw metrics each produced one false positive on clean references, with metrics both were 8/8 correct (n=8, only two clean references — exploratory). In self-assessment (n=6), GLM scored 5/6 without and 4/6 with metrics while mean confidence rose 75→89; DeepSeek improved 4/6→6/6 (confidence 80.7→93). Blind LLM judges diverged by model on open-brief designs (GLM judge 4/5 vs. DeepSeek judge 1–2.5/5 on GLM designs), confounded with objectively lower deterministic metrics.</li>
+</ul>
+<h3 id="3-complex-workpieces-across-all-seven-kernels-reveal-discipline-specific-winners">3. Complex workpieces across all seven kernels reveal discipline-specific winners</h3>
+<p>To test kernel capability independent of LLM ability (E11), we authored identical parametric reference models in <strong>all seven</strong> kernels: D1 bearing block (Mechanics: base plate, upright block with transverse Ø20 bore, two ribs, two Ø7 mounting holes), D2 electronics enclosure (open housing 90×60×35, 2.5 mm walls, four bosses with Ø3.2 pilot holes, four vent slots, cable cut-out, four cooling fins), and D3 organic handle (base disc, stem of five r7 spheres, arch of thirteen r5.5 spheres on R12). Each was built twice plus one parametric variant (L 80→100; H 35→45; stem lift 26→36), validated deterministically, and scored on a 100-point rubric (accuracy 40, build time 15, RAM 10, parametricity 15, code effort 10, mesh robustness 10).</p>
+<p><strong>All 21 tool×part combinations passed <code>spec_ok</code></strong>, including variants; differentiation came from speed, memory, code effort, parametric robustness and surface smoothness. Results:</p>
+<table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th style="text-align: right;">D1 Mechanics</th>
+<th style="text-align: right;">D2 Enclosure</th>
+<th style="text-align: right;">D3 Organic</th>
+<th style="text-align: right;">Mean</th>
+<th>Ranks (D1/D2/D3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FreeCAD</td>
+<td style="text-align: right;"><strong>98.6</strong></td>
+<td style="text-align: right;"><strong>97.2</strong></td>
+<td style="text-align: right;">87.0</td>
+<td style="text-align: right;"><strong>94.3</strong></td>
+<td>1 / 1 / 3</td>
+</tr>
+<tr>
+<td>SolidCraft</td>
+<td style="text-align: right;">81.3</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">84.2</td>
+<td>3 / 3 / 4</td>
+</tr>
+<tr>
+<td>OpenSCAD</td>
+<td style="text-align: right;">85.0</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">83.1</td>
+<td>2 / 2 / 7</td>
+</tr>
+<tr>
+<td>xyzcadrs</td>
+<td style="text-align: right;">74.7</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;"><strong>88.9</strong></td>
+<td style="text-align: right;">81.8</td>
+<td>6 / 5 / 1</td>
+</tr>
+<tr>
+<td>build123d</td>
+<td style="text-align: right;">78.3</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">81.0</td>
+<td>4 / 4 / 5</td>
+</tr>
+<tr>
+<td>CadQuery</td>
+<td style="text-align: right;">77.9</td>
+<td style="text-align: right;">81.1</td>
+<td style="text-align: right;">78.9</td>
+<td style="text-align: right;">79.3</td>
+<td>5 / 6 / 6</td>
+</tr>
+<tr>
+<td>xyzcadrs+fuzzy</td>
+<td style="text-align: right;">72.9</td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">78.9</td>
+<td>7 / 7 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>FreeCAD won mechanics (0.30 s build, exact volume) and electronics (0.61 s). OpenSCAD was runner-up in both (85.0/86.7) but slowest in organic geometry (66.8 s, 632 MB) because of CSG of many high-resolution spheres. <strong>xyzcadrs</strong> won organic geometry (0.81 s, exact volume); <strong>xyzcadrs+fuzzyometry</strong> was second (87.2) with the smoothest surface (0.7% edge fraction &gt;45° vs. 0.9–1.8% for B-Rep/xyzcadrs) at +3.3% volume from SDF blends. SolidCraft was the most consistent all-rounder (ranks 3/3/4); build123d and CadQuery were mid-field with higher RAM (321–476 MB).</p>
+<h3 id="4-llm-bridge-task-dependent-model-reversal-and-a-semantic-csg-failure">4. LLM bridge: task-dependent model reversal and a semantic CSG failure</h3>
+<p>In E12, both models solved the complex D1 bearing block in all seven kernels single-shot (T = 0.2, max_tokens 32768, role prompt + verified cheatsheet, no repair), validated identically. <strong>GLM passed 7/7; DeepSeek 6/7</strong> (median 2,170 tokens/2.4 s vs. 6,483/17.3 s). The sole failure — DeepSeek/OpenSCAD — was a semantic CSG bug: the model emitted a top-level <code>union()</code> containing the full body <em>plus</em> a <code>difference()</code> copy cutting the holes; OpenSCAD unions both top-level objects, so the uncut <code>union()</code> refilled the bore and mounting holes (volume +23.1%, 10/14 probes, bbox exact, <code>spec_volume</code>). On the organic D3 handle, GLM passed 5/7 and DeepSeek 6/7 (syntax, two-body mesh and runtime errors); across both complex parts each model passed 12/14 cells. This reverses the simple-task ranking of E1 (GLM 10/21 vs. DeepSeek 20/21) — with n=7 per cell, a descriptive observation (one discordant pair, exact McNemar p = 1.0), not a significance claim.</p>
+<h3 id="5-ambitious-engineering-part-stepped-spur-gear-in-all-seven-kernels">5. Ambitious engineering part: stepped spur gear in all seven kernels</h3>
+<p>We extended the benchmark to an ambitious power-transmission component, D4 (Getriebe/Zahnrad): a simplified 17-tooth stepped spur gear (module 2.5, face width 12 mm, hub Ø20×24 mm, Ø10 bore with keyway, six lightening holes), plus a 19-tooth parametric variant, implemented identically in <strong>all seven</strong> kernels (72 primitive tooth boxes, boolean cuts; 10 solid/void probes; analytic reference volume). <strong>All seven kernels passed base and variant</strong> (volume error 0.17–0.28%, bbox error 0.13–0.19 mm, 10/10 probes, watertight, one body, deterministic). Rubric scores: <strong>OpenSCAD 90.8</strong> (2.64 s, 70 MB), FreeCAD 89.3 (2.46 s, 86 MB), xyzcadrs 88.0 (1.01 s), xyzcadrs+fuzzy 87.9, SolidCraft 85.9 (1.63 s), build123d 81.2, CadQuery 81.0 (476 MB). Kernel differences persist in efficiency and code effort (17–41 LOC) while correctness saturates.</p>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<p>Three insights emerge. First, <strong>the bottleneck is semantic geometry, not compilation</strong>: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.</p>
+<p>Second, <strong>model and kernel rankings are task-dependent</strong>. GLM was weaker on varied simple tasks (10/21) but matched or exceeded DeepSeek on a fully coordinate-specified complex bearing block (7/7 vs. 6/7) and solved more Organic cells than expected; conversely, kernels showed clear discipline specialisation (FreeCAD in mechanics/electronics, xyzcadrs/fuzzyometry in organic geometry, OpenSCAD strong in CSG gears but costly for many-sphere booleans). Reporting a single universal winner would be misleading; the right unit is the model–kernel–task triple.</p>
+<p>Third, <strong>measurement discipline changes conclusions</strong>. Token-budget truncation, cheatsheet errors, mesh tessellation seams and helper-process RSS anomalies materially affected raw metrics (e.g., FreeCAD's 4 MB RSS in D1; OCC sphere-seam degenerate triangles; marching-cubes slivers). Transparent repair flags, sensitivity analyses and keeping negative runs preserved the rankings and made claims defensible.</p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Reliable machine-generatable hardware requires a <strong>verification-driven loop</strong>: machine-checkable specifications with probes; semantically tested, versioned kernel cheatsheets; sufficient reasoning token budgets; a deterministic build/mesh/probe validator; limited targeted repair; and human slicing/physical/licence review for OSHW readiness. Under this protocol, open-weight LLMs can produce specification-compliant parts across seven very different CAD kernels, and complex engineering parts (bearing block, finned enclosure, organic handle, stepped spur gear) are handled by all kernels when authored correctly. The decisive remaining gaps are physical print validation, real OSHW tolerances/assemblies, larger powered replications, and formal metrology — not the availability of CAD kernels.</p>
+<hr />
+<h2 id="methods-summary">Methods (summary)</h2>
+<p><strong>Models and prompts.</strong> Local OpenAI-compatible endpoint; GLM-5.3-Flash (non-reasoning) and DeepSeek-V4.1-Flash (reasoning); temperature 0.2; max_tokens 8192 (E1 initial) then 32768 (rescued cells and subsequent experiments); sentinel file format; role prompts in <code>agents/roles/</code>, verified cheatsheets in <code>tools/cheatsheets/</code>.</p>
+<p><strong>Deterministic validation.</strong> <code>experiments/validate.py</code>/<code>complex_benchmark.validate</code>: exit code 0 + STL; trimesh watertightness/winding; single connected component; bounding-box tolerance ±1.5 mm; volume ±5–10%; 10–33 hand-specified solid/void probes; overhang area fraction ≤30% and wall thickness ≥1 mm (proxy for FDM printability); deterministic repeatibility; parametric variant build. Mesh cleanup removes degenerate/duplicate triangles, sub-0.1% sliver components, non-manifold fins, and fills small boundary loops, recording every repair flag.</p>
+<p><strong>Scoring.</strong> 100 points: accuracy 40 (20×probe accuracy + 10×bbox + 10×volume), build time 15 (relative to fastest), RAM 10, parametricity 15 (7 partial), code effort 10 (fewer LOC better), mesh robustness 10 (4 watertight+single body, 3 deterministic, 3 raw-clean). Organic smoothness reported separately as fraction of face-adjacency angles &gt;45°.</p>
+<p><strong>Figures and reproducibility.</strong> <code>publication/figures/</code> contains STL-rendered comparison sheets with fixed cameras per workpiece (VTK/Xvfb) and score matrices; all code, prompts, responses, build logs, raw JSONL results and analysis scripts are in the repository (<code>experiments/</code>, <code>docs/</code>, <code>publication/</code>). E11: <code>experiments/complex_benchmark.py</code>; E12: <code>experiments/run_complex_llm.py</code>; E16: <code>experiments/ambitious_benchmark.py</code>; statistics in <code>experiments/analyze_*.py</code>.</p>
+<p><strong>Limitations.</strong> Small samples (42 baseline cells; 7 cells/model on complex tasks; one task per discipline); hand-chosen probes; proxy printability without slicer or physical printing; synthetic tasks; single temperature; seven kernels, one version each. Claims are directional and task-bounded, not universal.</p>
+<hr />
+<h2 id="references-verified-project-bibliography">References (verified project bibliography)</h2>
+<ol>
+<li>Zhang, L. et al. Large Language Models for Computer-Aided Design: A Survey. <em>ACM Computing Surveys</em> (2025). arXiv:2505.08137. DOI: 10.1145/3787499.</li>
+<li>Alrashedy, K. et al. Generating CAD Code with Vision-Language Models for 3D Designs. <em>ICLR</em> (2024). arXiv:2410.05340.</li>
+<li>Xie, H. &amp; Ju, F. Text-to-CadQuery: Automating CAD Model Generation from Text with Scalable Large Language Models. <em>IEEE T-ASE</em> (2025). arXiv:2505.06507.</li>
+<li>Doris, A. C. et al. CAD-Coder: An Open-Source Vision-Language Model for Computer-Aided Design Code Generation. <em>ASME IDETC/CIE</em> (2025). arXiv:2505.14646.</li>
+<li>Rukhovich, D. et al. CAD-Recode: Reverse Engineering CAD Code from Point Clouds. <em>ICCV</em> (2025). arXiv:2412.14042.</li>
+<li>Khan, M. S. et al. Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts. arXiv:2409.17106 (2024).</li>
+<li>Mallis, D. et al. CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers. <em>ICCV</em> (2025). arXiv:2412.13810.</li>
+<li>Wu, Y. et al. IterCAD: Iterative Program Repair for CAD Code Generation from Orthographic Views. <em>ACM MM</em> (2026). arXiv:2608.24020.</li>
+<li>Madaan, A. et al. Self-Refine: Iterative Refinement with Self-Feedback. <em>NeurIPS</em> (2023). arXiv:2303.17651.</li>
+<li>Chen, X. et al. Teaching Large Language Models to Self-Debug. <em>ICLR</em> (2023). arXiv:2304.05128.</li>
+<li>Hong, S. et al. MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework. <em>ICLR</em> (2023). arXiv:2308.00352.</li>
+<li>Fudos, I. et al. A Characterization of 3D Printability. <em>Computer-Aided Design and Applications</em> (2020). arXiv:2010.12930.</li>
+<li>Bonvoisin, J. et al. Standardisation of practices in Open Source Hardware. <em>Journal of Open Hardware</em> 4(1):2 (2020). arXiv:2004.07143.</li>
+<li>Open Source Hardware Association. Open Source Hardware Definition. https://oshwa.org/definition/.</li>
+<li>OpenSCAD 2021.01; CadQuery 2.8.0; build123d 0.15.0; FreeCAD 1.1.3; SolidCraft 0.68.0; xyzcadrs 0.4.1; xyzcad 0.7.3; fuzzyometry 0.0.11; trimesh 5.2.5 (software used).</li>
+</ol>
+</body></html>
