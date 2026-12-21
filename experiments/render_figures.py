@@ -105,7 +105,7 @@ def status_of(m):
     if m["spec"]:
         return "spec_ok (nicht druckbar)", AMBER
     if m["build"]:
-        return f"build_ok, spec_ok ✗ ({m['err']})", ORANGE
+        return f"build_ok, spec ✗ ({m['err']})", ORANGE
     if m["stl"] and os.path.exists(m["stl"]):
         return f"build ✗ ({m['err']})", RED
     return f"kein STL ({m['err']})", RED
@@ -199,7 +199,7 @@ def render_stl(path, bounds=None, size=(360, 270)):
         cam.SetPosition(cx + d[0] * diag * 2.5, cy + d[1] * diag * 2.5, cz + d[2] * diag * 2.5)
         cam.SetViewUp(0, 0, 1)
         cam.SetParallelScale(diag * 0.56)
-        cam.ResetCameraClippingRange()
+        ren.ResetCameraClippingRange()
     else:
         cam = ren.GetActiveCamera()
         cam.ParallelProjectionOn()
@@ -207,7 +207,7 @@ def render_stl(path, bounds=None, size=(360, 270)):
         cam.SetViewUp(0, 0, 1)
         ren.ResetCamera()
         cam.Zoom(0.95)
-        cam.ResetCameraClippingRange()
+        ren.ResetCameraClippingRange()
     win.Render()
     w2i.Modified()
     w2i.Update()
@@ -260,7 +260,7 @@ def fig_e1_task(task, e1):
     COLW = W + 8
     CELLH = H + 62
     LM = 130
-    TOP = 118
+    TOP = 152
     FOOT = 58
     width = LM + 7 * COLW + 10
     height = TOP + 2 * (CELLH + 12) + FOOT
@@ -271,7 +271,7 @@ def fig_e1_task(task, e1):
                      "daher sind Maß-/Lagefehler sichtbar.", font=FONT(14), fill=(80, 80, 80))
     # legend
     lx = 18
-    for label, col in [("functional_ok", GREEN), ("spec_ok, nicht druckbar", AMBER),
+    for label, col in [("functional_ok", GREEN), ("spec_ok (nicht druckbar)", AMBER),
                        ("build_ok, spec ✗", ORANGE), ("kein/ungültiges STL", RED)]:
         d.rectangle((lx, 84, lx + 16, 100), fill=col)
         d.text((lx + 22, 84), label, font=FONT(14), fill=DARK)
@@ -305,8 +305,8 @@ def fig_e1_task(task, e1):
             else:
                 thumb = placeholder((W, H), "kein STL")
             cell = tile(thumb, status, metric_lines(m), W, CELLH, W, H)
-            d.rectangle((cx, ry, cx + W - 1, ry + H - 1), outline=col, width=3)
             img.paste(cell, (cx, ry))
+            d.rectangle((cx, ry, cx + W - 1, ry + H - 1), outline=col, width=3)
         counts[model] = nfunc
     y = height - FOOT + 12
     d.text((18, y),
@@ -330,24 +330,32 @@ def fig_e2(rows, e2):
         if not init and fin:
             imp.append((b, r, it0))
     W, H = 360, 270
-    LH = 70
-    width = 180 + 2 * (W + 20) + 20
+    title_txt = "E2 Deterministischer Reparatur-Loop — verbesserte Zellen (initial → final)"
+    sub_txt = ("5 von 42 Zellen von functional_ok=False auf True verbessert; exakter McNemar p = 0,0625 "
+               "(nicht signifikant auf α=0,05). Feedback rein deterministisch (Compiler-/Metrik-Log), kein LLM-Reviewer.")
+    foot_txt = ("Wertung: Reparatur hilft in 5 Fällen, kostet bis zu 4 Versuche/21k Tokens und kann Regressionen erzeugen "
+                "(5 GLM-Zellen baubar→syntax, nicht gezeigt); kein Signifikanznachweis.")
+    _m = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    grid_w = 180 + 2 * (W + 20) + 20
+    width = int(max(grid_w, _m.textlength(title_txt, font=FONT(23, True)),
+                    _m.textlength(sub_txt, font=FONT(14)), _m.textlength(foot_txt, font=FONT(13)))) + 40
     height = 132 + len(imp) * (H + 76) + 50
     img = Image.new("RGB", (width, height), (255, 255, 255))
     d = ImageDraw.Draw(img)
-    d.text((18, 14), "E2 Deterministischer Reparatur-Loop — verbesserte Zellen (initial → final)", font=FONT(23, True), fill=DARK)
-    d.text((18, 50), "5 von 42 Zellen von functional_ok=False auf True verbessert; exakter McNemar p = 0,0625 "
-                     "(nicht signifikant auf α=0,05). Gebäude mit Compiler-/Metrik-Feedback, kein LLM-Reviewer.",
-           font=FONT(14), fill=(60, 60, 60))
+    d.text((18, 14), title_txt, font=FONT(23, True), fill=DARK)
+    d.text((18, 50), sub_txt, font=FONT(14), fill=(60, 60, 60))
     d.text((180 + 20 + W / 2 - 60, 88), "Initial (Versuch 0)", font=FONT(18, True), fill=RED)
     d.text((180 + 2 * (W + 20) - 60, 88), "Final nach Reparatur", font=FONT(18, True), fill=GREEN)
     y = 120
     for b, r, it0 in imp:
         task = r["task"]
         bounds = ref_bounds(task)
-        label = b.replace("E2_", "").replace("_r1", "")
-        d.text((10, y + H / 2 - 30), label.split("_")[0], font=FONT(16, True), fill=DARK)
-        d.text((10, y + H / 2 - 6), " · ".join(label.split("_")[1:]), font=FONT(13), fill=(90, 90, 90))
+        parts = b.replace("E2_", "").replace("_r1", "").split("_")
+        tkey, tool_id, model_id = parts[0], parts[-2], parts[-1]
+        task_label = {"T1": "T1 Rohrhalter", "T2": "T2 Gehäuse", "T3": "T3 Öffner"}.get(tkey, tkey)
+        d.text((10, y + H / 2 - 34), task_label, font=FONT(16, True), fill=DARK)
+        d.text((10, y + H / 2 - 10), TOOL_SHORT.get(tool_id, tool_id), font=FONT(14), fill=(60, 60, 60))
+        d.text((10, y + H / 2 + 10), MODEL_SHORT.get(model_id, model_id), font=FONT(13), fill=(90, 90, 90))
         init_stl = os.path.join(r["run_dir"], "attempt_0", "out.stl")
         fin_stl = (r.get("final_val") or {}).get("stl_path")
         for k, (stl, err, attempts) in enumerate([
@@ -368,9 +376,7 @@ def fig_e2(rows, e2):
                    fill=DARK)
         d.text((180 + W + 12, y + H / 2), "→", font=FONT(34, True), fill=DARK)
         y += H + 76
-    d.text((18, height - 38), "Wertung: Reparatur hilft in 5 Fällen, kostet bis zu 4 Versuche/21k Tokens und kann "
-                              "Regressionen erzeugen (5 GLM-Zellen baubar→syntax, nicht gezeigt); kein Signifikanznachweis.",
-           font=FONT(13), fill=(80, 80, 80))
+    d.text((18, height - 38), foot_txt, font=FONT(13), fill=(80, 80, 80))
     out = os.path.join(FIGDIR, "fig_e2_repair.png")
     img.save(out, optimize=True)
     print("wrote", out, img.size)
@@ -386,14 +392,20 @@ def fig_e9(rows):
         if sc:
             jscores[j["artifact"]].append(sum(sc.values()) / len(sc))
     W, H = 380, 285
-    order = [(m, t) for m in MODELS for t in ("openscad", "cadquery")]
-    width = 150 + 2 * (W + 14) + 14
+    title_txt = "E9 Offener Brief — Freiform-Designs (explorativ, n=4)"
+    sub_txt = ("Aufgabe ohne feste Maße; deterministische Prüfung + blinder LLM-Judge (5 Kriterien). "
+               "Doku-Score 8/8 in allen 4 Paketen, aber nur 2/4 druckbar.")
+    foot_txt = ("Bewertung: Deterministik schlägt Doku-Score — 4× OSH-Doku 8/8, aber nur 2/4 druckbar; "
+                "Judge-Scores sind nicht unabhängig (LLM bewertet LLM) und mit objektiver Qualität konfundiert.")
+    _m = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    grid_w = 150 + 2 * (W + 14) + 14
+    width = int(max(grid_w, _m.textlength(title_txt, font=FONT(24, True)),
+                    _m.textlength(sub_txt, font=FONT(14)), _m.textlength(foot_txt, font=FONT(13)))) + 40
     height = 132 + 2 * (H + 84) + 56
     img = Image.new("RGB", (width, height), (255, 255, 255))
     d = ImageDraw.Draw(img)
-    d.text((18, 14), "E9 Offener Brief — Freiform-Designs (explorativ, n=4)", font=FONT(24, True), fill=DARK)
-    d.text((18, 50), "Aufgabe ohne feste Maße; deterministische Prüfung + blinder LLM-Judge (5 Kriterien). "
-                     "Doku-Score 8/8 in allen 4 Paketen, aber nur 2/4 druckbar.", font=FONT(14), fill=(60, 60, 60))
+    d.text((18, 14), title_txt, font=FONT(24, True), fill=DARK)
+    d.text((18, 50), sub_txt, font=FONT(14), fill=(60, 60, 60))
     d.text((150, 86), "OpenSCAD", font=FONT(18, True), fill=DARK)
     d.text((150 + (W + 14), 86), "CadQuery", font=FONT(18, True), fill=DARK)
     y = 120
@@ -433,9 +445,7 @@ def fig_e9(rows):
             d.text((x + 4, y + H + 43), l2, font=FONT(13), fill=DARK)
             d.text((x + 4, y + H + 60), l3, font=FONT(13), fill=DARK)
         y += H + 84
-    d.text((18, height - 40), "Bewertung: Deterministik schlägt Doku-Score — 4× OSH-Doku 8/8, aber nur 2/4 druckbar; "
-                              "Judge-Scores sind nicht unabhängig (LLM bewertet LLM) und mit objektiver Qualität konfundiert.",
-           font=FONT(13), fill=(80, 80, 80))
+    d.text((18, height - 40), foot_txt, font=FONT(13), fill=(80, 80, 80))
     out = os.path.join(FIGDIR, "fig_e9_open_brief.png")
     img.save(out, optimize=True)
     print("wrote", out, img.size)
