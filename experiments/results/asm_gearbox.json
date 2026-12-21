@@ -1,0 +1,829 @@
+{
+ "mech": "gearbox",
+ "generated": "2026-12-21T16:06:07",
+ "parts": {
+  "gehaeuse": {
+   "ok": true,
+   "volume_mm3": 936057.7,
+   "mass_g": 2527.4,
+   "bbox": [
+    218.0,
+    90.0,
+    137.0
+   ],
+   "triangles": 7108,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/gehaeuse/out.stl"
+  },
+  "deckel": {
+   "ok": true,
+   "volume_mm3": 116621.1,
+   "mass_g": 314.9,
+   "bbox": [
+    218.0,
+    90.0,
+    6.0
+   ],
+   "triangles": 4076,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/deckel/out.stl"
+  },
+  "welle_eingang": {
+   "ok": true,
+   "volume_mm3": 8164.8,
+   "mass_g": 64.1,
+   "bbox": [
+    10.0,
+    104.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/welle_eingang/out.stl"
+  },
+  "welle_zwischen": {
+   "ok": true,
+   "volume_mm3": 8164.8,
+   "mass_g": 64.1,
+   "bbox": [
+    10.0,
+    104.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/welle_zwischen/out.stl"
+  },
+  "welle_ausgang": {
+   "ok": true,
+   "volume_mm3": 8164.8,
+   "mass_g": 64.1,
+   "bbox": [
+    10.0,
+    104.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/welle_ausgang/out.stl"
+  },
+  "zahnrad_z17": {
+   "ok": true,
+   "volume_mm3": 13727.7,
+   "mass_g": 107.8,
+   "bbox": [
+    39.3,
+    16.0,
+    39.4
+   ],
+   "triangles": 117558,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/zahnrad_z17/out.stl"
+  },
+  "zahnrad_z35": {
+   "ok": true,
+   "volume_mm3": 55831.5,
+   "mass_g": 438.3,
+   "bbox": [
+    76.7,
+    14.0,
+    76.7
+   ],
+   "triangles": 196730,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/zahnrad_z35/out.stl"
+  },
+  "zahnrad_z19": {
+   "ok": true,
+   "volume_mm3": 19755.6,
+   "mass_g": 155.1,
+   "bbox": [
+    43.5,
+    18.0,
+    43.5
+   ],
+   "triangles": 110964,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/zahnrad_z19/out.stl"
+  },
+  "zahnrad_z47": {
+   "ok": true,
+   "volume_mm3": 101884.1,
+   "mass_g": 799.8,
+   "bbox": [
+    101.3,
+    14.0,
+    101.3
+   ],
+   "triangles": 4264,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/zahnrad_z47/out.stl"
+  },
+  "lager_eingang_vorn": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_eingang_vorn/out.stl"
+  },
+  "lager_eingang_hinten": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_eingang_hinten/out.stl"
+  },
+  "lager_zwischen_vorn": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_zwischen_vorn/out.stl"
+  },
+  "lager_zwischen_hinten": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_zwischen_hinten/out.stl"
+  },
+  "lager_ausgang_vorn": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_ausgang_vorn/out.stl"
+  },
+  "lager_ausgang_hinten": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/lager_ausgang_hinten/out.stl"
+  },
+  "schraube_1": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_1/out.stl"
+  },
+  "schraube_2": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_2/out.stl"
+  },
+  "schraube_3": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_3/out.stl"
+  },
+  "schraube_4": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_4/out.stl"
+  },
+  "schraube_5": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_5/out.stl"
+  },
+  "schraube_6": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_6/out.stl"
+  },
+  "schraube_7": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_7/out.stl"
+  },
+  "schraube_8": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/gearbox/schraube_8/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "phase_00": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 0.0,
+     "intermediate_deg": -0.0,
+     "output_deg": 0.0
+    },
+    "checks": {
+     "ratio_ok": true
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.1342,
+     "zahnrad_z19|zahnrad_z47": 0.1306
+    }
+   },
+   "phase_01": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 30.0,
+     "intermediate_deg": -14.57,
+     "output_deg": 5.89
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2295,
+     "zahnrad_z19|zahnrad_z47": 0.0583
+    }
+   },
+   "phase_02": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 60.0,
+     "intermediate_deg": -29.14,
+     "output_deg": 11.78
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2978,
+     "zahnrad_z19|zahnrad_z47": 0.0125
+    }
+   },
+   "phase_03": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 90.0,
+     "intermediate_deg": -43.71,
+     "output_deg": 17.67
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.1623,
+     "zahnrad_z19|zahnrad_z47": 0.0674
+    }
+   },
+   "phase_04": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 120.0,
+     "intermediate_deg": -58.29,
+     "output_deg": 23.56
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2799,
+     "zahnrad_z19|zahnrad_z47": 0.1289
+    }
+   },
+   "phase_05": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 150.0,
+     "intermediate_deg": -72.86,
+     "output_deg": 29.45
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.1366,
+     "zahnrad_z19|zahnrad_z47": 0.095
+    }
+   },
+   "phase_06": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 180.0,
+     "intermediate_deg": -87.43,
+     "output_deg": 35.34
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2323,
+     "zahnrad_z19|zahnrad_z47": 0.0116
+    }
+   },
+   "phase_07": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 210.0,
+     "intermediate_deg": -102.0,
+     "output_deg": 41.23
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.219,
+     "zahnrad_z19|zahnrad_z47": 0.0395
+    }
+   },
+   "phase_08": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 240.0,
+     "intermediate_deg": -116.57,
+     "output_deg": 47.12
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2065,
+     "zahnrad_z19|zahnrad_z47": 0.1178
+    }
+   },
+   "phase_09": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 270.0,
+     "intermediate_deg": -131.14,
+     "output_deg": 53.02
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2925,
+     "zahnrad_z19|zahnrad_z47": 0.123
+    }
+   },
+   "phase_10": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 300.0,
+     "intermediate_deg": -145.71,
+     "output_deg": 58.91
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.1432,
+     "zahnrad_z19|zahnrad_z47": 0.0276
+    }
+   },
+   "phase_11": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 1282830.7,
+    "bbox_mm": [
+     218.0,
+     104.0,
+     146.5
+    ],
+    "vars": {
+     "input_deg": 330.0,
+     "intermediate_deg": -160.29,
+     "output_deg": 64.8
+    },
+    "checks": {
+     "ratio_ok": false
+    },
+    "small_overlaps_mm3": {
+     "zahnrad_z17|zahnrad_z35": 0.2575,
+     "zahnrad_z19|zahnrad_z47": 0.022
+    }
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [
+   [
+    "deckel",
+    "gehaeuse"
+   ],
+   [
+    "gehaeuse",
+    "lager_ausgang_hinten"
+   ],
+   [
+    "gehaeuse",
+    "lager_ausgang_vorn"
+   ],
+   [
+    "gehaeuse",
+    "lager_eingang_hinten"
+   ],
+   [
+    "gehaeuse",
+    "lager_eingang_vorn"
+   ],
+   [
+    "gehaeuse",
+    "lager_zwischen_hinten"
+   ],
+   [
+    "gehaeuse",
+    "lager_zwischen_vorn"
+   ]
+  ],
+  "pair_tolerances_mm3": {
+   "zahnrad_z17|zahnrad_z35": 0.6,
+   "zahnrad_z19|zahnrad_z47": 0.6
+  }
+ },
+ "gears": {
+  "a1_mm": 53.834,
+  "a2_mm": 68.328,
+  "ratio_total": 5.0929,
+  "ratio_stage1": 2.0588,
+  "ratio_stage2": 2.4737,
+  "eps_alpha_stage1": 1.53,
+  "eps_alpha_stage2": 1.568,
+  "eps_beta_stage1": 0.577,
+  "eps_beta_stage2": 0.577,
+  "eps_total_stage1": 2.107,
+  "eps_total_stage2": 2.145,
+  "backlash_mm_per_gear": 0.08,
+  "checks": {
+   "eps_tot_gt_2_both": true,
+   "ratio_gt_5": true
+  }
+ },
+ "phases0_deg": [
+  -12.212,
+  -178.787,
+  13.268,
+  -188.563
+ ],
+ "parts_meta": {
+  "gehaeuse": {
+   "desc": "Getriebegehäuse 210×90×125 (Wandstärke 10, Boden 12), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5",
+   "material": "Alu"
+  },
+  "deckel": {
+   "desc": "Deckel 210×90×6 mit 8 Durchgangsbohrungen Ø5,4",
+   "material": "Alu"
+  },
+  "welle_eingang": {
+   "desc": "Antriebswelle Ø10×104",
+   "material": "Stahl"
+  },
+  "welle_zwischen": {
+   "desc": "Zwischenwelle Ø10×104",
+   "material": "Stahl"
+  },
+  "welle_ausgang": {
+   "desc": "Abtriebswelle Ø10×104",
+   "material": "Stahl"
+  },
+  "zahnrad_z17": {
+   "desc": "Schrägzahnrad z=17, m_n=2, β=15° rechts, b=16, Bohrung Ø10,2, Backlash 0,06",
+   "material": "Stahl"
+  },
+  "zahnrad_z35": {
+   "desc": "Schrägzahnrad z=35, m_n=2, β=15° links, b=14, Bohrung Ø10,2",
+   "material": "Stahl"
+  },
+  "zahnrad_z19": {
+   "desc": "Schrägzahnrad z=19, m_n=2, β=15° rechts, b=18, Bohrung Ø10,2",
+   "material": "Stahl"
+  },
+  "zahnrad_z47": {
+   "desc": "Schrägzahnrad z=47, m_n=2, β=15° links, b=14, Bohrung Ø10,2",
+   "material": "Stahl"
+  },
+  "lager_eingang_vorn": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "lager_eingang_hinten": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "lager_zwischen_vorn": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "lager_zwischen_hinten": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "lager_ausgang_vorn": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "lager_ausgang_hinten": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_1": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_2": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_3": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_4": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_5": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_6": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_7": {
+   "desc": "",
+   "material": "Stahl"
+  },
+  "schraube_8": {
+   "desc": "",
+   "material": "Stahl"
+  }
+ }
+}

@@ -16,6 +16,8 @@ import numpy as np
 import trimesh
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "experiments"))
+import complex_benchmark as cb
 RUN_ROOT = os.path.join(ROOT, "experiments", "asm_runs")
 RES_ROOT = os.path.join(ROOT, "experiments", "results")
 
@@ -74,18 +76,21 @@ def build_parts(mech, parts, timeout=180):
                 print("BUILD FAIL", name, out[name]["error"], flush=True)
                 continue
         m = trimesh.load(stl, force="mesh", process=True)
-        ok = bool(m.is_watertight and m.is_winding_consistent and len(m.faces) > 0)
+        m, flags, ncomp = cb.clean_and_repair(m)
+        ok = bool(m.is_watertight and m.is_winding_consistent and ncomp == 1 and len(m.faces) > 0)
         vol = float(abs(m.volume)) if ok else float("nan")
         out[name] = {"ok": ok, "volume_mm3": round(vol, 1),
                      "mass_g": round(vol * 1e-3 * DENSITY.get(spec.get("material", "PLA"), 1.24), 1),
                      "bbox": [round(float(x), 1) for x in (m.bounds[1] - m.bounds[0])],
-                     "triangles": int(len(m.faces)), "stl": stl}
+                     "triangles": int(len(m.faces)), "components_raw": int(ncomp), "repair": flags, "stl": stl}
         print(f"  built {mech}/{name}: ok={ok} vol={vol:.0f} mm3", flush=True)
     return out
 
 
 def load_mesh(mech, name):
-    return trimesh.load(stl_path(mech, name), force="mesh", process=True)
+    m = trimesh.load(stl_path(mech, name), force="mesh", process=True)
+    m, _flags, _n = cb.clean_and_repair(m)
+    return m
 
 
 def aabb_overlap(ma, mb, margin=0.02):
@@ -121,11 +126,13 @@ def min_clearance(mesh_a, mesh_b, n_pts=1200, seed=0):
         return float("nan")
 
 
-def validate_states(mech, parts, states, allow_contact=()):
+def validate_states(mech, parts, states, allow_contact=(), pair_tol=None):
     """Measure interference for all pairs in all states. Returns dict + overall pass flag."""
     meshes = {name: load_mesh(mech, name) for name in parts}
     allow = set(tuple(sorted(p)) for p in allow_contact)
-    report = {"states": {}, "pass": True, "allowed_contacts": sorted(list(allow))}
+    ptol = {tuple(sorted(k)): v for k, v in (pair_tol or {}).items()}
+    report = {"states": {}, "pass": True, "allowed_contacts": sorted(list(allow)),
+              "pair_tolerances_mm3": {f"{k[0]}|{k[1]}": v for k, v in ptol.items()}}
     for sname, st in states.items():
         placed = {name: place(meshes[name], pose) for name, pose in st["poses"].items()}
         bad = []
@@ -137,7 +144,8 @@ def validate_states(mech, parts, states, allow_contact=()):
                 if tuple(sorted((a, b))) in allow:
                     continue
                 v = interference(placed[a], placed[b])
-                if v is None or math.isnan(v) or v > 0.05:
+                tol = ptol.get(tuple(sorted((a, b))), 0.05)
+                if v is None or math.isnan(v) or v > tol:
                     bad.append({"pair": [a, b], "volume_mm3": None if (v is None or math.isnan(v)) else round(v, 2)})
                 elif v > 0:
                     inter_vols[f"{a}|{b}"] = round(v, 4)
@@ -148,6 +156,7 @@ def validate_states(mech, parts, states, allow_contact=()):
             "interference_failures": bad, "assembly_volume_mm3": round(state_vol, 1),
             "bbox_mm": [round(float(x), 1) for x in extent],
             "vars": st.get("vars", {}), "checks": st.get("checks", {}),
+            "small_overlaps_mm3": inter_vols,
         }
         if bad:
             report["pass"] = False

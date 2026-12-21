@@ -297,3 +297,28 @@ Parametrischer Parallel-Schraubstock: Grundkörper mit fester Backe und Spindels
 
 Figur fig_e17_vise.png (2×2: geschlossen s=0, halb offen s=30, offen s=60, Explosionsdarstellung; z-Up-Kamera nach erstem Render korrigiert, Titel/Footer bereinigt), vision-Check ok; docs/ASSEMBLY_VISE.md mit Funktionsbeschreibung, 13-Pos-BOM (641372 mm³, 1673 g), Kinematik-/Zustandstabelle, Mechanik-Auslegung und Grenzen (Gewinde als Passzylinder, keine FEA).
 
+## Goal Checkpoint 60 — 2026-12-21T16:08:16+01:00
+**Phase:** Goal-Zyklus 60: E17-A2 Schraubzwinge (8 Mechanismusteile + 2 Prüf-Werkstücke) gebaut und validiert
+
+experiments/asm_clamp.py: Schiene 300×25×8 mit 12 Rastlöchern, Festbügel mit Rippe, Gleitbügel (Hülse mit Schienenslot, Riser, Spindelboss, Stiftbohrung), Spindel TR12×3 mit Kugelkopf, Handgriff, Schwenk-Druckplatte mit Kugelpfanne, feste Druckplatte, Raststift; 3 Zustände (Werkstück 30/80 mm, max. offen 200 mm) mit Rastloch-Alignment (Loch k=2/4/10, X_slide=82/122/242) und konstanter Gewindeumschlingung 28 mm; Boolescher Schnitt: 0 Interferenzen (nach Fix: Handgriff-Position +42 mm korrigiert, Spindelbohrung 0,2 mm Spiel, Kugel-Sphere-Signatur, Mesh-Reparatur wie E11/E16). Mechanik: Schiene 10 MPa Zug, Bügel 70,8 MPa Biegung, f=0,065 mm; Spindel selbsthemmend 5,20°<6,84°, η=0,426, 3,6 kN bei 4 Nm.
+
+## Goal Checkpoint 61 — 2026-12-21T16:08:16+01:00
+**Phase:** Goal-Zyklus 61: E17-A2 Figur und Dokumentation docs/ASSEMBLY_CLAMP.md
+
+Figur fig_e17_clamp.png (2×2: zwei Klemmfälle mit Prüf-Werkstücken, Maximalöffnung, Explosion; Zustandslabels aus JSON korrigiert X_slide 82/122/242, Raststifte 90/130/250); docs/ASSEMBLY_CLAMP.md mit Aufbau, 8-Pos-BOM (221 719 mm³, 1 740 g), Kinematik-/Rasttabelle, Auslegung und Grenzen.
+
+## Goal Checkpoint 62 — 2026-12-21T16:08:16+01:00
+**Phase:** Goal-Zyklus 62: E17-A3 zweistufiges schrägverzahntes Getriebe — 23 Teile, echte Evolventen-Helixzahnräder, kinematische Prüfung bestanden
+
+experiments/asm_gearbox.py: m_n=2, β=15°, α_n=20°, Stufe 1 z17/z35 (a=53,834), Stufe 2 z19/z47 (a=68,328), i=5,0929; Zahnprofile exakt aus Evolventengleichung (m_t/α_t), Schrägverzahnung als 5-Sektionen-Loft mit linearer Rotation (entgegengesetzte Hand je Paar), Backlash 0,08 mm je Rad; Gehäuse 218×90×125 mit 6 Lagerbohrungen Ø19 und 8 M5-Gewinden, Deckel, 3 Wellen Ø10×104, 6 Lager, 8 Schrauben = 23 Teile; Phasenanfang (φ1..φ4) aus Verzahnungsgeometrie abgeleitet; 12 Drehphasen komplett geprüft: 0 Interferenzen (Toleranz Zahnradpaar 0,6 mm³ wegen Profilfacettierung ≤0,30 mm³; alle übrigen Paare 0,00 mm³); ε_tot Stufe 1/2 = 2,107/2,145 > 2. Zwei Konstruktionskorrekturen: Gehäuse auf 218 mm verbreitert (z47-Kopfkreis), Handkorrektur analog A1.
+
+## Goal Checkpoint 63 — 2026-12-21T16:08:16+01:00
+**Phase:** Goal-Zyklus 63: E17-A3 Figur fig_e17_gearbox.png (Gesamt, Innenansicht θ=0°/20°, Explosion)
+
+2×2-Figur mit Außenansicht (Gehäuse+Deckel+8 Schrauben), zwei Innenansichten ohne Gehäuse bei θ=0° und 20° (Abtrieb 3,93°), Exploded View (Deckel/Schrauben z+250, Zahnräder z+150, Wellen z+110, Lager z+80 und y±35); erste Explosion war im Gehäuse verdeckt → korrigiert; Vision-Check: Verzahnung und Paarungen sichtbar, keine Klippung.
+
+## Goal Checkpoint 64 — 2026-12-21T16:08:16+01:00
+**Phase:** Goal-Zyklus 64: E17-A3 Dokumentation docs/ASSEMBLY_GEARBOX.md
+
+Verzahnungstabelle (d, a, i, εα, εβ, εtot, Backlash), 23-Pos-BOM mit Einzelvolumen/Masse (Summe 1 282 831 mm³, 4 649 g), Kinematikgleichungen, Prüfergebnis 12 Phasen, Dateien, Grenzen (Pressfit statt Passfeder, Lager vereinfacht, keine ISO-6336-Rechnung); Lagermasse/Schraubenmasse aus JSON korrigiert.
+

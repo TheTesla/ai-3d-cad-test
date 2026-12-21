@@ -43,7 +43,8 @@ def render_multi(items, bounds=None, size=(900, 650), direction=(1.0, -1.35, 0.8
     win.SetSize(*size)
     if bounds is None:
         bounds = ren.ComputeVisiblePropBounds()
-    (x0, x1), (y0, y1), (z0, z1) = bounds
+    b = list(np.ravel(np.asarray(bounds, dtype=float)))
+    (x0, x1), (y0, y1), (z0, z1) = ((b[0], b[1]), (b[2], b[3]), (b[4], b[5]))
     cx, cy, cz = (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2
     diag = float(np.linalg.norm([x1 - x0, y1 - y0, z1 - z0]))
     cam = ren.GetActiveCamera()

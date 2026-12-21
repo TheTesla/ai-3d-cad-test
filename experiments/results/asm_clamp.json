@@ -1,0 +1,389 @@
+{
+ "mech": "clamp",
+ "generated": "2026-12-21T16:00:16",
+ "parts": {
+  "schiene": {
+   "ok": true,
+   "volume_mm3": 56307.0,
+   "mass_g": 442.0,
+   "bbox": [
+    300.0,
+    25.0,
+    8.0
+   ],
+   "triangles": 6108,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/schiene/out.stl"
+  },
+  "festbuegel": {
+   "ok": true,
+   "volume_mm3": 83776.0,
+   "mass_g": 657.6,
+   "bbox": [
+    22.0,
+    28.0,
+    136.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/festbuegel/out.stl"
+  },
+  "gleitbuegel": {
+   "ok": true,
+   "volume_mm3": 52311.1,
+   "mass_g": 410.6,
+   "bbox": [
+    30.0,
+    28.0,
+    116.0
+   ],
+   "triangles": 2088,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/gleitbuegel/out.stl"
+  },
+  "spindel": {
+   "ok": true,
+   "volume_mm3": 14219.8,
+   "mass_g": 111.6,
+   "bbox": [
+    117.2,
+    20.0,
+    20.0
+   ],
+   "triangles": 7940,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/spindel/out.stl"
+  },
+  "handgriff": {
+   "ok": true,
+   "volume_mm3": 6845.8,
+   "mass_g": 53.7,
+   "bbox": [
+    13.0,
+    110.0,
+    13.0
+   ],
+   "triangles": 1508,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/handgriff/out.stl"
+  },
+  "druckplatte": {
+   "ok": true,
+   "volume_mm3": 3916.5,
+   "mass_g": 30.7,
+   "bbox": [
+    8.0,
+    26.0,
+    26.0
+   ],
+   "triangles": 4668,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/druckplatte/out.stl"
+  },
+  "backe_fest": {
+   "ok": true,
+   "volume_mm3": 3184.3,
+   "mass_g": 25.0,
+   "bbox": [
+    6.0,
+    26.0,
+    26.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/backe_fest/out.stl"
+  },
+  "steckstift": {
+   "ok": true,
+   "volume_mm3": 1158.8,
+   "mass_g": 9.1,
+   "bbox": [
+    12.0,
+    12.0,
+    29.0
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/steckstift/out.stl"
+  },
+  "werkstueck_30": {
+   "ok": true,
+   "volume_mm3": 60000.0,
+   "mass_g": 162.0,
+   "bbox": [
+    30.0,
+    40.0,
+    50.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/werkstueck_30/out.stl"
+  },
+  "werkstueck_80": {
+   "ok": true,
+   "volume_mm3": 160000.0,
+   "mass_g": 432.0,
+   "bbox": [
+    80.0,
+    40.0,
+    50.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp/werkstueck_80/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "werkstueck_30mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 281719.3,
+    "bbox_mm": [
+     300.0,
+     110.0,
+     137.0
+    ],
+    "vars": {
+     "opening_mm": 30.0,
+     "slide_x_mm": 82.0,
+     "pin_x_mm": 90.0,
+     "pin_hole_index": 2,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 3600.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    }
+   },
+   "werkstueck_80mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 381719.3,
+    "bbox_mm": [
+     300.0,
+     66.3,
+     147.9
+    ],
+    "vars": {
+     "opening_mm": 80.0,
+     "slide_x_mm": 122.0,
+     "pin_x_mm": 130.0,
+     "pin_hole_index": 4,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 9600.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    }
+   },
+   "max_open_200mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 221719.3,
+    "bbox_mm": [
+     348.5,
+     66.3,
+     147.9
+    ],
+    "vars": {
+     "opening_mm": 200.0,
+     "slide_x_mm": 242.0,
+     "pin_x_mm": 250.0,
+     "pin_hole_index": 10,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 24000.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    }
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [
+   [
+    "backe_fest",
+    "festbuegel"
+   ],
+   [
+    "backe_fest",
+    "werkstueck_30"
+   ],
+   [
+    "backe_fest",
+    "werkstueck_80"
+   ],
+   [
+    "druckplatte",
+    "werkstueck_30"
+   ],
+   [
+    "druckplatte",
+    "werkstueck_80"
+   ],
+   [
+    "festbuegel",
+    "schiene"
+   ]
+  ]
+ },
+ "mechanics": {
+  "clamp_force_N": 2000.0,
+  "bar_tension_MPa": 10.0,
+  "arm_bending_MPa": 70.8,
+  "arm_deflection_mm": 0.065,
+  "yield_S235_MPa": 235,
+  "thread_lead_angle_deg": 5.2,
+  "friction_angle_deg": 6.84,
+  "self_locking": true,
+  "efficiency_eta": 0.426,
+  "screw_force_N_at_4Nm": 3572.0,
+  "assumption": "F=2000 N, mu=0.12, S235, E=210 GPa [ANNAHME]"
+ },
+ "kinematics": [
+  {
+   "opening_mm": 30,
+   "slide_x_mm": 82.0,
+   "pin_x_mm": 90.0,
+   "pin_hole_index": 2,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 3600.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  },
+  {
+   "opening_mm": 80,
+   "slide_x_mm": 122.0,
+   "pin_x_mm": 130.0,
+   "pin_hole_index": 4,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 9600.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  },
+  {
+   "opening_mm": 200,
+   "slide_x_mm": 242.0,
+   "pin_x_mm": 250.0,
+   "pin_hole_index": 10,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 24000.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  }
+ ],
+ "bom_parts": [
+  "schiene",
+  "festbuegel",
+  "gleitbuegel",
+  "spindel",
+  "handgriff",
+  "druckplatte",
+  "backe_fest",
+  "steckstift"
+ ],
+ "parts_meta": {
+  "schiene": {
+   "desc": "Führungsschiene 300×25×8 mit 12 Rastlöchern Ø7 (Teilung 20 mm)",
+   "material": "Stahl"
+  },
+  "festbuegel": {
+   "desc": "Festbügel 22×28×136 mit Verstärkungsrippe unter dem Arm",
+   "material": "Stahl"
+  },
+  "gleitbuegel": {
+   "desc": "Gleitbügel: Hülse 30×28×24 mit Schienenslot, Riser 14×26×92, Spindelboss Ø28×28, Stiftbohrung Ø6,2, Gewindebohrung TR12",
+   "material": "Stahl"
+  },
+  "spindel": {
+   "desc": "Spindel TR12×3: Kugelkopf Ø10,4, Schaft Ø12×110, Kopf Ø20×12, Handgriffbohrung Ø8,4",
+   "material": "Stahl"
+  },
+  "handgriff": {
+   "desc": "Handgriff Ø8×110 mit Endknäufen Ø13",
+   "material": "Stahl"
+  },
+  "druckplatte": {
+   "desc": "Druckplatte Ø26×8 mit Kugelpfanne Ø10,8 (Schwenkbacke)",
+   "material": "Stahl"
+  },
+  "backe_fest": {
+   "desc": "Feste Druckplatte Ø26×6",
+   "material": "Stahl"
+  },
+  "steckstift": {
+   "desc": "Raststift Ø6×25 mit Kopf Ø12×4",
+   "material": "Stahl"
+  },
+  "werkstueck_30": {
+   "desc": "Prüf-Werkstück 30×40×50 (Testteil, nicht Teil der Baugruppe)",
+   "material": "Alu"
+  },
+  "werkstueck_80": {
+   "desc": "Prüf-Werkstück 80×40×50 (Testteil, nicht Teil der Baugruppe)",
+   "material": "Alu"
+  }
+ }
+}
