@@ -169,6 +169,15 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   (Semantikfehler statt Kompilierfehler; Aufgabenabhängigkeit von Modell/Kernel; Messdisziplin)
   und Conclusion.
 
+## F17 Weitere anspruchsvolle Bauteile: E16 D5–D7 (alle 7 Tools)
+- D5 Kreiselpumpe-Laufrad, D6 Faltenfilter, D7 Kettenrad: alle 21 Tool×Bauteil-Kombinationen
+  bestehen Basis und Variante (wasserfest, 1 Körper, Bbox ±1,5 mm, Volumen ±5/8 %, Probes,
+  Determinismus). Sieger: FreeCAD D5 (96,6) und D7 (93,5), OpenSCAD D6 (92,5) und D4 (90,8);
+  SolidCraft konsistent 2.–3. Stelle; implizite Tools bei dünnen Falten schwächer (77).
+  Synthese: docs/TOOL_SELECTION_MATRIX.md, docs/AMBITIOUS_PARTS.md, figures fig_e16_d4..d7.
+- Bilder für Zahnrad/Kette/Pumpe/Filter jetzt als 2×7-Matrizen; Markdown-Dateien und
+  PUBLICATION §4.13/NATURE_PAPER aktualisiert.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

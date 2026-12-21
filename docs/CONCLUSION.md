@@ -55,6 +55,12 @@ D1-Lagerbock besteht GLM in E12 überraschend 7/7 Zellen, DeepSeek 6/7 (einziger
 OpenSCAD-Doppelkörper deckt Bohrungen zu, +23,1 % Volumen) – Modellunterschiede sind aufgaben-
 und spezifikationsabhängig, nicht generell.
 
+**[EIGENE ERKENNTNIS] Weitere anspruchsvolle Bauteile (E16):** Auch Kreiselpumpe-Laufrad,
+Faltenfilter und Kettenrad wurden in allen sieben Tools identisch gebaut und bestanden
+Basis/Variante; FreeCAD gewinnt Pumpe (96,6) und Kettenrad (93,5), OpenSCAD den Faltenfilter
+(92,5) und das Stirnzahnrad (90,8); alle Tools sind korrekt, Unterschiede liegen in Effizienz,
+RAM, LOC und Parametrik (docs/TOOL_SELECTION_MATRIX.md).
+
 **[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
 präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
 versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer

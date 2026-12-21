@@ -113,3 +113,11 @@ Nature-Stil-Manuskript mit klarer Forschungsfrage, Ergebnissen und Conclusion li
 `publication/NATURE_PAPER.md`/`.html` bei. Zusätzlich entstanden Sensitivitätsanalysen
 (`docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md`). Goal-Checkpoints 17–26 dokumentieren
 die Arbeitsschritte.
+
+
+**Nachtrag (Goal-Zyklen 27–32):** Zusätzliche anspruchsvolle Referenzbauteile wurden in allen
+sieben Tools gebaut und bebildert: D5 Kreiselpumpe-Laufrad (fig_e16_d5_pumpe.png), D6 Faltenfilter
+(fig_e16_d6_filter.png), D7 Kettenrad (fig_e16_d7_kettenrad.png) sowie das bestehende D4 Zahnrad
+(fig_e16_d4_zahnrad.png). Alle 7 Tools bestehen; Tool-Auswahlmatrix in docs/TOOL_SELECTION_MATRIX.md;
+Markdown-Dateien (AMBITIOUS_PARTS, PUBLICATION §4.13, NATURE_PAPER, FINDINGS, CONCLUSION, README)
+und HTML wurden aktualisiert.

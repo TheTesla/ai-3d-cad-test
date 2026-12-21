@@ -162,3 +162,13 @@ NATURE_PAPER.md/.html um Abschnitt 'Further ambitious workpieces' (Pumpe, Filter
 
 docs/TOOL_SELECTION_MATRIX.md: optimale Tools je Disziplin (Mechanik/Elektronik/Organik/Getriebe/Pumpe/Filter/Kette) aus E11+E16, inkl. Kurzempfehlung.
 
+## Goal Checkpoint 33 — 2026-12-21T15:07:36+01:00
+**Phase:** Goal-Zyklus 33: FINDINGS/CONCLUSION/DIALOG um D5–D7 ergänzt
+
+FINDINGS F17, CONCLUSION-Absatz, DIALOG-Nachtrag und README-Verweis auf TOOL_SELECTION_MATRIX ergänzt.
+
+## Goal Checkpoint 34 — 2026-12-21T15:07:36+01:00
+**Phase:** Goal-Zyklus 34: Markdown-/Bild-Konsistenz und QA
+
+Markdown-Dateien aktualisiert (AMBITIOUS_PARTS mit Bild-Links, PUBLICATION Abb. 9–12, README, FINDINGS, CONCLUSION, DIALOG); verify_publication ok; HTML neu gebaut.
+

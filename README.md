@@ -18,6 +18,7 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `docs/AMBITIOUS_PARTS.md` — E16: anspruchsvolle Ingenieurbauteile (Getriebe/Zahnrad, Kreiselpumpe, Faltenfilter, Kettenrad) in allen 7 Tools
 - `publication/figures/fig_e16_*.png` — 2×7-Matrizen (Basis + Variante) der E16-Bauteile
 - `docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md` — Sensitivitätsanalysen
+- `docs/TOOL_SELECTION_MATRIX.md` — welche CAD-Software ist für welche Aufgabe optimal
 - `docs/DIALOG.md` — bereinigtes Dialogprotokoll (ohne Code/Tool-Logs)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
