@@ -75,6 +75,32 @@ PARTS = {
 }
 
 
+KETT_BASE = dict(N=12, M=4.5, T=10, H=22, HUB_R=14, BORE_R=6, KEY_W=4, KEY_EXT=8,
+                 HOLE_R=2.4, HOLE_RAD=17.5, NHOLES=6, WR=6.5, WT=4.0)
+KETT_VAR = dict(KETT_BASE, N=13)
+PARTS["D7_kettenrad"] = {
+    "title": "D7 Kettenantrieb — Kettenrad (Antriebstechnik)", "short": "D7 Kettenrad",
+    "discipline": "Antriebstechnik / Kette",
+    "desc": "Vereinfachtes Kettenrad mit 12 groben Zähnen (Teilkreis Ø54, Modul 4,5), Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaulöcher",
+    "base": KETT_BASE, "variant": KETT_VAR,
+    "bbox": gear_bbox(KETT_BASE), "bbox_variant": gear_bbox(KETT_VAR),
+    "vol": gear_vol(KETT_BASE), "vol_variant": gear_vol(KETT_VAR),
+    "res": 0.5, "vol_tol": 0.05,
+    "probes": [
+        {"p": [-10, 0, 16], "want": "solid", "note": "Nabe"},
+        {"p": [28, 0, 5], "want": "solid", "note": "Kettenzahn"},
+        {"p": [10, 10, 5], "want": "solid", "note": "Radkörper"},
+        {"p": [0, -28, 5], "want": "solid", "note": "Kettenzahn unten"},
+        {"p": [0, 0, 10], "want": "void", "note": "Bohrung"},
+        {"p": [17.5, 0, 5], "want": "void", "note": "Leichtbauloch"},
+        {"p": [7, 0, 15], "want": "void", "note": "Passfeder-Nut"},
+        {"p": [27.05, 7.25, 5], "want": "void", "note": "Zahnlücke"},
+        {"p": [0, 0, 24], "want": "void", "note": "über Nabe"},
+        {"p": [40, 0, 5], "want": "void", "note": "außen"},
+    ],
+}
+
+
 def code_gear(tool, p, res):
     N, M, T, H = p["N"], p["M"], p["T"], p["H"]
     rp, rt, rr = gear_dims(p)
@@ -234,7 +260,7 @@ render_and_save(field, "out.stl", {res})
     raise ValueError(tool)
 
 
-CODE_FUN = {"D4_getriebe": code_gear}
+CODE_FUN = {"D4_getriebe": code_gear, "D7_kettenrad": code_gear}
 ENV_EXTRA = {"freecad": {"QT_QPA_PLATFORM": "offscreen"}}
 
 

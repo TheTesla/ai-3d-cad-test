@@ -15,7 +15,8 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `docs/VISUAL_ANALYSIS.md` — visuelle Auswertung der STL-Ergebnisse mit Bewertung
 - `docs/COMPLEX_BENCHMARK.md` — E11: komplexe Werkstücke, Punkte je CAD-Tool und Disziplin
 - `docs/COMPLEX_LLM.md` — E12: LLMs auf komplexen Werkstücken (D1/D3, alle 7 Tools)
-- `docs/AMBITIOUS_PARTS.md` — E16: anspruchsvolle Ingenieurbauteile (Getriebe/Zahnrad) in allen 7 Tools
+- `docs/AMBITIOUS_PARTS.md` — E16: anspruchsvolle Ingenieurbauteile (Getriebe/Zahnrad, Kreiselpumpe, Faltenfilter, Kettenrad) in allen 7 Tools
+- `publication/figures/fig_e16_*.png` — 2×7-Matrizen (Basis + Variante) der E16-Bauteile
 - `docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md` — Sensitivitätsanalysen
 - `docs/DIALOG.md` — bereinigtes Dialogprotokoll (ohne Code/Tool-Logs)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`

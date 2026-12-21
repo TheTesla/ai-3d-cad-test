@@ -132,3 +132,23 @@ README um E16/Sensitivitäts-/Dialog-Artefakte und Kommandos ergänzt; alle neue
 
 10 Goal-Zyklen (17–26) abgeschlossen: E12-D3 LLM-Organik, E16 Getriebe-Zahnrad in allen 7 Tools, Nature-Stil-Manuskript, Integration in Publikation/FINDINGS/README, Scoring- und E1-Schwellen-Sensitivität, Dialogprotokoll. Arbeitsbaum sauber; alle Commits gepusht (main). Nächste optionale Schritte: weitere anspruchsvolle Bauteile (Wärmetauscher, Pumpe, Kettenrad) nach demselben Muster, physische/Slicer-Validierung.
 
+## Goal Checkpoint 27 — 2026-12-21T15:07:15+01:00
+**Phase:** Goal-Zyklus 27: E16 D5 Kreiselpumpe-Laufrad (alle 7 Tools)
+
+D5 Pumpenlaufrad (Rückenscheibe Ø70×4, Nabe Ø20×18, 6 radiale Schaufeln, 6 Ausgleichsbohrungen; Variante kürzere Schaufeln) in allen 7 Tools gebaut/validiert; alle spezifikationskonform; Punkte FreeCAD 96,6, OpenSCAD 89,3, SolidCraft 86,2, CadQuery/build123d ~78, xyzcadrs/fuzzy ~78. Figur fig_e16_d5_pumpe.png, docs/AMBITIOUS_PARTS.md.
+
+## Goal Checkpoint 28 — 2026-12-21T15:07:15+01:00
+**Phase:** Goal-Zyklus 28: E16 D6 Faltenfilter (alle 7 Tools)
+
+D6 Filtereinsatz (Innenrohr Ø24/20×40, 24 Faltenplatten, Endkappen Ø56×4; Variante Höhe 50) in allen 7 Tools; anfänglicher Implicit-Feld-Bug (invertierte Rendierung) korrigiert (Early-return-Feld); alle 7 spezifikationskonform; Punkte OpenSCAD 92,5, SolidCraft 91,4, FreeCAD 88,1, build123d 82,7, CadQuery 80,6, xyzcadrs 77,0, fuzzy 76,9.
+
+## Goal Checkpoint 29 — 2026-12-21T15:07:15+01:00
+**Phase:** Goal-Zyklus 29: E16 D7 Kettenrad/Kettentrieb (alle 7 Tools)
+
+D7 Kettenrad (12 grobe Zähne, Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaulöcher; Variante 13 Zähne) aus der Zahnrad-Generatorvorlage parametrisiert und in allen 7 Tools validiert; alle bestehen; Punkte FreeCAD 93,5, OpenSCAD 91,8, SolidCraft 89,3, xyzcadrs 88,0, fuzzy 87,9, build123d 83,1, CadQuery 82,8.
+
+## Goal Checkpoint 30 — 2026-12-21T15:07:15+01:00
+**Phase:** Goal-Zyklus 30: Bilder + MD-Update für komplexe Lösungen
+
+Fehlende Vergleichsbilder erzeugt: fig_e16_d5_pumpe.png, fig_e16_d6_filter.png, fig_e16_d7_kettenrad.png (2×7-Matrizen Basis+Variante; fig_e16_d4_zahnrad.png bestand bereits); docs/AMBITIOUS_PARTS.md um Bild-Links erweitert; PUBLICATION.md §4.13 mit Abb. 9–12 und Ergebnissen D5–D7 ergänzt; README/HTML aktualisiert; verify_publication ok (12 Bilder).
+

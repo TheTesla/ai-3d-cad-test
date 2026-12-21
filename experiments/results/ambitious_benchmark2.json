@@ -1,0 +1,1853 @@
+{
+  "generated": "2026-12-21T15:06:36",
+  "records": [
+    {
+      "part": "D5_pumpe",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.421,
+          "peak_rss_mb": 64.6,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2424,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22312.670660998974,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.001138384150891273,
+            "bbox": [
+              70.0,
+              70.0,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33663366336633666,
+            "smooth_frac_30": 0.6633663366336634,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.423,
+          "peak_rss_mb": 64.1,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2424,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22312.670660998974,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.001138384150891273,
+            "bbox": [
+              70.0,
+              70.0,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33663366336633666,
+            "smooth_frac_30": 0.6633663366336634,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.42,
+        "peak_rss_mb": 64.5,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2424,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21592.676250598975,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 0.001176039957305364,
+          "bbox": [
+            70.0,
+            70.0,
+            18.0
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33663366336633666,
+          "smooth_frac_30": 0.6633663366336634,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 468.2,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4646,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22333.13078126401,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.00022245485229213508,
+            "bbox": [
+              70.0,
+              69.97824096679688,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.021759033203125,
+            "sharp_frac_45": 0.3350552446549003,
+            "smooth_frac_30": 0.6649447553450998,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.624,
+          "peak_rss_mb": 460.8,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4646,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22333.13078126401,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.00022245485229213508,
+            "bbox": [
+              70.0,
+              69.97824096679688,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.021759033203125,
+            "sharp_frac_45": 0.3350552446549003,
+            "smooth_frac_30": 0.6649447553450998,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.624,
+        "peak_rss_mb": 465.8,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4646,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21613.13079418674,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 0.0002298632078331051,
+          "bbox": [
+            70.0,
+            69.97824096679688,
+            18.0
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.021759033203125,
+          "sharp_frac_45": 0.3350552446549003,
+          "smooth_frac_30": 0.6649447553450998,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.625,
+          "peak_rss_mb": 314.2,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4650,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22333.13262905886,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.00022237213286447645,
+            "bbox": [
+              70.0,
+              69.97824096679688,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.021759033203125,
+            "sharp_frac_45": 0.33505376344086024,
+            "smooth_frac_30": 0.6649462365591398,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.625,
+          "peak_rss_mb": 316.2,
+          "guard": "ok",
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4650,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22333.13262905886,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.00022237213286447645,
+            "bbox": [
+              70.0,
+              69.97824096679688,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.021759033203125,
+            "sharp_frac_45": 0.33505376344086024,
+            "smooth_frac_30": 0.6649462365591398,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.624,
+        "peak_rss_mb": 318.2,
+        "guard": "ok",
+        "loc": 13,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4650,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21613.132641981578,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 0.00022977773340028876,
+          "bbox": [
+            70.0,
+            69.97824096679688,
+            18.0
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.021759033203125,
+          "sharp_frac_45": 0.33505376344086024,
+          "smooth_frac_30": 0.6649462365591398,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 78.5,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8352,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22338.093884250364,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 2.7378110200837306e-07,
+            "bbox": [
+              69.99671000000001,
+              69.99836,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0032899999999926877,
+            "sharp_frac_45": 0.3342911877394636,
+            "smooth_frac_30": 0.6657088122605364,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 78.3,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8352,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22338.093884250364,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 2.7378110200837306e-07,
+            "bbox": [
+              69.99671000000001,
+              69.99836,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0032899999999926877,
+            "sharp_frac_45": 0.3342911877394636,
+            "smooth_frac_30": 0.6657088122605364,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.406,
+        "peak_rss_mb": 78.3,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 8352,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21618.093804258362,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 2.8659973061808625e-07,
+          "bbox": [
+            69.99671000000001,
+            69.99836,
+            18.0
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.0032899999999926877,
+          "sharp_frac_45": 0.3342911877394636,
+          "smooth_frac_30": 0.6657088122605364,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.621,
+          "peak_rss_mb": 153.6,
+          "guard": "ok",
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 17348,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22336.7090375761,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 6.22686094116599e-05,
+            "bbox": [
+              69.9984245300293,
+              69.99625778198242,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.003742218017578125,
+            "sharp_frac_45": 0.05287833371762355,
+            "smooth_frac_30": 0.9471216662823765,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.612,
+          "peak_rss_mb": 154.1,
+          "guard": "ok",
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 17348,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22336.7090375761,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 6.22686094116599e-05,
+            "bbox": [
+              69.9984245300293,
+              69.99625778198242,
+              18.0
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.003742218017578125,
+            "sharp_frac_45": 0.05287833371762355,
+            "smooth_frac_30": 0.9471216662823765,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.611,
+        "peak_rss_mb": 154.5,
+        "guard": "ok",
+        "loc": 14,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 18838,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21616.48475886269,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 7.471707214360876e-05,
+          "bbox": [
+            69.9975357055664,
+            69.99625778198242,
+            18.0
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.003742218017578125,
+          "sharp_frac_45": 0.04989914003609725,
+          "smooth_frac_30": 0.9501008599639027,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.018,
+          "peak_rss_mb": 172.3,
+          "guard": "ok",
+          "loc": 30,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 114288,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22329.23432728913,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.0003968857114467318,
+            "bbox": [
+              69.99928283691406,
+              69.99909973144531,
+              17.999999967384337
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0009002685546875,
+            "sharp_frac_45": 0.022697046059078817,
+            "smooth_frac_30": 0.9612674413178403,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.02,
+          "peak_rss_mb": 172.1,
+          "guard": "ok",
+          "loc": 30,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 114288,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22329.23432728913,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.0003968857114467318,
+            "bbox": [
+              69.99928283691406,
+              69.99909973144531,
+              17.999999967384337
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0009002685546875,
+            "sharp_frac_45": 0.022697046059078817,
+            "smooth_frac_30": 0.9612674413178403,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.016,
+        "peak_rss_mb": 171.6,
+        "guard": "ok",
+        "loc": 30,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 109648,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21609.0534836431,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 0.0004184695397328531,
+          "bbox": [
+            69.99928283691406,
+            69.99909973144531,
+            17.999999967384337
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.0009002685546875,
+          "sharp_frac_45": 0.022289508244564424,
+          "smooth_frac_30": 0.9619935308137555,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D5_pumpe",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D5_pumpe",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.02,
+          "peak_rss_mb": 182.3,
+          "guard": "ok",
+          "loc": 31,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 114288,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22329.23432728913,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.0003968857114467318,
+            "bbox": [
+              69.99928283691406,
+              69.99909973144531,
+              17.999999967384337
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0009002685546875,
+            "sharp_frac_45": 0.022697046059078817,
+            "smooth_frac_30": 0.9612674413178403,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D5_pumpe",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.02,
+          "peak_rss_mb": 172.3,
+          "guard": "ok",
+          "loc": 31,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 114288,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 22329.23432728913,
+            "volume_ref": 22338.1,
+            "volume_err_rel": 0.0003968857114467318,
+            "bbox": [
+              69.99928283691406,
+              69.99909973144531,
+              17.999999967384337
+            ],
+            "bbox_ref": [
+              70,
+              70,
+              18
+            ],
+            "bbox_err_mm": 0.0009002685546875,
+            "sharp_frac_45": 0.022697046059078817,
+            "smooth_frac_30": 0.9612674413178403,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D5_pumpe",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.016,
+        "peak_rss_mb": 192.1,
+        "guard": "ok",
+        "loc": 31,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D5_pumpe/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 109648,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 21609.0534836431,
+          "volume_ref": 21618.1,
+          "volume_err_rel": 0.0004184695397328531,
+          "bbox": [
+            69.99928283691406,
+            69.99909973144531,
+            17.999999967384337
+          ],
+          "bbox_ref": [
+            70,
+            70,
+            18
+          ],
+          "bbox_err_mm": 0.0009002685546875,
+          "sharp_frac_45": 0.022289508244564424,
+          "smooth_frac_30": 0.9619935308137555,
+          "probes_correct": 10,
+          "probes_total": 10,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.625,
+          "peak_rss_mb": 54.7,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1312,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36649.77329351199,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0006224458175314973,
+            "bbox": [
+              56.0,
+              56.0,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3821138211382114,
+            "smooth_frac_30": 0.6178861788617886,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 54.7,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1312,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36649.773293512,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0006224458175312989,
+            "bbox": [
+              56.0,
+              56.0,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3821138211382114,
+            "smooth_frac_30": 0.6178861788617886,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 54.7,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1312,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42739.33190888199,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 0.0005160750377211635,
+          "bbox": [
+            56.0,
+            56.0,
+            50.0
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3821138211382114,
+          "smooth_frac_30": 0.6178861788617886,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.859,
+          "peak_rss_mb": 466.8,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2088,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36668.19405000001,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.00012014283143234325,
+            "bbox": [
+              56.0,
+              55.98259353637695,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.017406463623046875,
+            "sharp_frac_45": 0.36398467432950193,
+            "smooth_frac_30": 0.6360153256704981,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.641,
+          "peak_rss_mb": 464.7,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2088,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36668.19405000001,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.00012014283143234325,
+            "bbox": [
+              56.0,
+              55.98259353637695,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.017406463623046875,
+            "sharp_frac_45": 0.36398467432950193,
+            "smooth_frac_30": 0.6360153256704981,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.647,
+        "peak_rss_mb": 463.7,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2088,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42757.107464102985,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 0.00010038342750744672,
+          "bbox": [
+            56.0,
+            55.98259353637695,
+            50.0
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.017406463623046875,
+          "sharp_frac_45": 0.36398467432950193,
+          "smooth_frac_30": 0.6360153256704981,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.032,
+          "peak_rss_mb": 324.5,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2280,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36670.19466019552,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 6.558956290194832e-05,
+            "bbox": [
+              56.0,
+              55.98259353637695,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.017406463623046875,
+            "sharp_frac_45": 0.36140350877192984,
+            "smooth_frac_30": 0.6385964912280702,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.033,
+          "peak_rss_mb": 324.5,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2280,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36670.19466019552,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 6.558956290194832e-05,
+            "bbox": [
+              56.0,
+              55.98259353637695,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.017406463623046875,
+            "sharp_frac_45": 0.36140350877192984,
+            "smooth_frac_30": 0.6385964912280702,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.031,
+        "peak_rss_mb": 323.9,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2280,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42759.73326498461,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 3.897755956060387e-05,
+          "bbox": [
+            56.0,
+            55.98259353637695,
+            50.0
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.017406463623046875,
+          "sharp_frac_45": 0.36140350877192984,
+          "smooth_frac_30": 0.6385964912280702,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.839,
+          "peak_rss_mb": 84.1,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3612,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36672.605767937384,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 1.5728193217351296e-07,
+            "bbox": [
+              55.997370000000004,
+              55.99868,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0026299999999963575,
+            "sharp_frac_45": 0.35105204872646734,
+            "smooth_frac_30": 0.6489479512735327,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.84,
+          "peak_rss_mb": 85.3,
+          "guard": "ok",
+          "loc": 10,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 3612,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36672.605767937384,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 1.5728193217351296e-07,
+            "bbox": [
+              55.997370000000004,
+              55.99868,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0026299999999963575,
+            "sharp_frac_45": 0.35105204872646734,
+            "smooth_frac_30": 0.6489479512735327,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.833,
+        "peak_rss_mb": 84.8,
+        "guard": "ok",
+        "loc": 10,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 3612,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42761.34573209199,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 1.2690863257501698e-06,
+          "bbox": [
+            55.997370000000004,
+            55.99868,
+            50.0
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.0026299999999963575,
+          "sharp_frac_45": 0.35105204872646734,
+          "smooth_frac_30": 0.6489479512735327,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.817,
+          "peak_rss_mb": 172.9,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 16790,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36678.43123931768,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0001590080691764982,
+            "bbox": [
+              55.998023986816406,
+              55.99737358093262,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0026264190673828125,
+            "sharp_frac_45": 0.11359936470121104,
+            "smooth_frac_30": 0.886400635298789,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.815,
+          "peak_rss_mb": 175.8,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 16790,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36678.43123931768,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0001590080691764982,
+            "bbox": [
+              55.998023986816406,
+              55.99737358093262,
+              40.0
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0026264190673828125,
+            "sharp_frac_45": 0.11359936470121104,
+            "smooth_frac_30": 0.886400635298789,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.815,
+        "peak_rss_mb": 173.8,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 23820,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42762.52082105773,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 2.621104682567733e-05,
+          "bbox": [
+            55.998023986816406,
+            55.99737358093262,
+            50.00000000000001
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.0026264190673828125,
+          "sharp_frac_45": 0.10296669465435208,
+          "smooth_frac_30": 0.897033305345648,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.827,
+          "peak_rss_mb": 344.9,
+          "guard": "ok",
+          "loc": 27,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 529852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36680.51892909932,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0002159358512710737,
+            "bbox": [
+              55.99983215332031,
+              55.99983215332031,
+              39.99999998703003
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0001678466796875,
+            "sharp_frac_45": 0.019176424108367368,
+            "smooth_frac_30": 0.9719569489844962,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.825,
+          "peak_rss_mb": 346.5,
+          "guard": "ok",
+          "loc": 27,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 529852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36680.51892909932,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0002159358512710737,
+            "bbox": [
+              55.99983215332031,
+              55.99983215332031,
+              39.99999998703003
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0001678466796875,
+            "sharp_frac_45": 0.019176424108367368,
+            "smooth_frac_30": 0.9719569489844962,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.232,
+        "peak_rss_mb": 399.3,
+        "guard": "ok",
+        "loc": 27,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 657052,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42767.91172004025,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 0.00015228032852632428,
+          "bbox": [
+            55.99983215332031,
+            55.99983215332031,
+            49.99999998703003
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.0001678466796875,
+          "sharp_frac_45": 0.0177976781137566,
+          "smooth_frac_30": 0.9741390331358858,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D6_filter",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D6_filter",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.827,
+          "peak_rss_mb": 343.7,
+          "guard": "ok",
+          "loc": 28,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 529852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36680.51892909932,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0002159358512710737,
+            "bbox": [
+              55.99983215332031,
+              55.99983215332031,
+              39.99999998703003
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0001678466796875,
+            "sharp_frac_45": 0.019176424108367368,
+            "smooth_frac_30": 0.9719569489844962,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D6_filter",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.826,
+          "peak_rss_mb": 342.4,
+          "guard": "ok",
+          "loc": 28,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 529852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 36680.51892909932,
+            "volume_ref": 36672.6,
+            "volume_err_rel": 0.0002159358512710737,
+            "bbox": [
+              55.99983215332031,
+              55.99983215332031,
+              39.99999998703003
+            ],
+            "bbox_ref": [
+              56,
+              56,
+              40
+            ],
+            "bbox_err_mm": 0.0001678466796875,
+            "sharp_frac_45": 0.019176424108367368,
+            "smooth_frac_30": 0.9719569489844962,
+            "probes_correct": 11,
+            "probes_total": 11,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D6_filter",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.231,
+        "peak_rss_mb": 399.3,
+        "guard": "ok",
+        "loc": 28,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D6_filter/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 657052,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 42767.91172004025,
+          "volume_ref": 42761.4,
+          "volume_err_rel": 0.00015228032852632428,
+          "bbox": [
+            55.99983215332031,
+            55.99983215332031,
+            49.99999998703003
+          ],
+          "bbox_ref": [
+            56,
+            56,
+            50
+          ],
+          "bbox_err_mm": 0.0001678466796875,
+          "sharp_frac_45": 0.0177976781137566,
+          "smooth_frac_30": 0.9741390331358858,
+          "probes_correct": 11,
+          "probes_total": 11,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    }
+  ]
+}

@@ -5,10 +5,13 @@ import json, os, statistics, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import ambitious_benchmark as ab
+import ambitious_benchmark2 as ab2
 
 TOOLS = ab.TOOLS
 TOOL_SHORT = ab.cb.TOOL_SHORT
-RES = os.path.join(ROOT, "experiments", "results", "ambitious_benchmark.json")
+FIGMAP = {"D4_getriebe": "fig_e16_d4_zahnrad.png", "D5_pumpe": "fig_e16_d5_pumpe.png", "D6_filter": "fig_e16_d6_filter.png", "D7_kettenrad": "fig_e16_d7_kettenrad.png"}
+RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json")]
+PARTS_ALL = {**ab.PARTS, **ab2.PARTS}
 
 
 def summarize(rec, part_spec):
@@ -78,8 +81,11 @@ def table(headers, rows):
 
 
 def main():
-    data = json.load(open(RES))["records"]
-    parts_present = [p for p in ab.PARTS if any(r["part"] == p for r in data)]
+    data = []
+    for rf in RES_FILES:
+        if os.path.exists(rf):
+            data += json.load(open(rf))["records"]
+    parts_present = [p for p in PARTS_ALL if any(r["part"] == p for r in data)]
     md = ["# E16 Anspruchsvolle Ingenieurbauteile: Tool-Vergleich (alle 7 Tools)\n",
           "**[EIGENE ERKENNTNIS]** Jedes Werkstück wurde von mir in allen sieben Tools "
           "(OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzyometry) "
@@ -89,11 +95,13 @@ def main():
           "Parametrik 15, LOC 10, Mesh 10).\n"]
     summary = {"parts": {}}
     for part in parts_present:
-        spec = ab.PARTS[part]
+        spec = PARTS_ALL[part]
         rows = [summarize(r, spec) for r in data if r["part"] == part]
         ranked = score(rows, spec)
         summary["parts"][part] = ranked
         md.append(f"## {spec['title']}\n")
+        if part in FIGMAP:
+            md.append(f"![{spec['title']}](../publication/figures/{FIGMAP[part]})\n")
         md.append(f"Geometrie: {spec['desc']}. Bbox {spec['bbox']} mm, Referenzvolumen "
                   f"{spec['vol']:.0f} mm³ (Variante: Bbox {spec['bbox_variant']}, "
                   f"Volumen {spec['vol_variant']:.0f} mm³).\n")

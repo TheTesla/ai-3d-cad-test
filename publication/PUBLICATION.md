@@ -555,6 +555,30 @@ SolidCraft 85,9, build123d 81,2, CadQuery 81,0 (476 MB). Details: `docs/AMBITIOU
 Abbildung `figures/fig_e16_d4_zahnrad.png`. Das englischsprachige Nature-Stil-Manuskript mit
 Forschungsfrage, Ergebnissen und Conclusion liegt als `publication/NATURE_PAPER.md` bei.
 
+![E16 D4 Getriebe: Zahnrad (2×7-Matrix, Basis und Variante)](figures/fig_e16_d4_zahnrad.png)
+
+*Abbildung 9: E16 D4 — Stirnzahnrad in allen 7 Tools, Basis (N=17) und Variante (N=19). [EIGENE ERKENNTNIS]*
+
+**[EIGENE ERKENNTNIS]** Weitere anspruchsvolle Bauteile nach demselben Muster (alle 7 Tools,
+Basis + Variante, identische Validierung): **D5 Kreiselpumpe-Laufrad** (Rückenscheibe, Nabe,
+6 radiale Schaufeln, 6 Ausgleichsbohrungen) — Sieger FreeCAD 96,6, OpenSCAD 89,3, SolidCraft 86,2;
+**D6 Faltenfilter** (Innenrohr, 24 Faltenplatten, Endkappen) — Sieger OpenSCAD 92,5, SolidCraft 91,4,
+FreeCAD 88,1; **D7 Kettenrad** (12 Zähne, Nabe, Nut, Leichtbaulöcher) — Sieger FreeCAD 93,5,
+OpenSCAD 91,8, SolidCraft 89,3; jeweils alle 7 Tools spezifikationskonform (Details
+`docs/AMBITIOUS_PARTS.md`).
+
+![E16 D5 Kreiselpumpe-Laufrad (2×7-Matrix)](figures/fig_e16_d5_pumpe.png)
+
+*Abbildung 10: E16 D5 — Kreiselpumpen-Laufrad mit 6 Schaufeln in allen 7 Tools. [EIGENE ERKENNTNIS]*
+
+![E16 D6 Faltenfilter (2×7-Matrix)](figures/fig_e16_d6_filter.png)
+
+*Abbildung 11: E16 D6 — Faltenfilter mit 24 Falten in allen 7 Tools. [EIGENE ERKENNTNIS]*
+
+![E16 D7 Kettenrad (2×7-Matrix)](figures/fig_e16_d7_kettenrad.png)
+
+*Abbildung 12: E16 D7 — Kettenrad (12 Zähne) in allen 7 Tools. [EIGENE ERKENNTNIS]*
+
 ---
 
 ## 5. Diskussion

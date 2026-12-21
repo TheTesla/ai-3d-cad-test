@@ -9,12 +9,20 @@ import render_figures as rf
 import ambitious_benchmark as ab
 
 TOOLS, TOOL_SHORT = rf.TOOLS, rf.TOOL_SHORT
-RES = os.path.join(ROOT, "experiments", "results", "ambitious_benchmark.json")
+RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json")]
 SUM = os.path.join(ROOT, "experiments", "results", "ambitious_summary.json")
 CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4_zahnrad.png",
                        "title": "E16 D4 Getriebe — Zahnrad (N=17, Variante N=19) in allen 7 CAD-Tools",
-                       "sub": "Vereinfachtes Stirnzahnrad (Stufenzähne, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher); identische Geometrie in jedem Tool, "
-                              "gleiche Kamera auf Soll-Bbox. Validiert: wasserdicht, 1 Körper, Bbox ±1,5 mm, Volumen ±5 %, 10 Probes, Determinismus."}}
+                       "sub": "Vereinfachtes Stirnzahnrad (Stufenzähne, Modul 2,5, Nabe, Passfeder-Nut, 6 Leichtbaulöcher); identische Geometrie in jedem Tool, gleiche Kamera auf Soll-Bbox. Validiert: wasserdicht, 1 Körper, Bbox ±1,5 mm, Volumen ±5 %, 10 Probes, Determinismus."},
+       "D5_pumpe": {"center": (0, 0, 9.0), "diag": 106.0, "file": "fig_e16_d5_pumpe.png",
+                    "title": "E16 D5 Kreiselpumpe — Laufrad (6 Schaufeln) in allen 7 CAD-Tools",
+                    "sub": "Halb-offenes Laufrad: Rückenscheibe Ø70×4, Nabe Ø20×18, 6 radiale Schaufeln 28×3×11, 6 Ausgleichsbohrungen; Variante kürzere Schaufeln."},
+       "D6_filter": {"center": (0, 0, 20.0), "diag": 94.0, "file": "fig_e16_d6_filter.png",
+                     "title": "E16 D6 Filtereinsatz — Faltenfilter (24 Falten) in allen 7 CAD-Tools",
+                     "sub": "Faltenfilter: Innenrohr Ø24/Ø20×40, 24 radiale Faltenplatten 15×1,4×40, Endkappen Ø56×4; Variante Höhe 40→50."},
+       "D7_kettenrad": {"center": (0, 0, 11.0), "diag": 97.0, "file": "fig_e16_d7_kettenrad.png",
+                        "title": "E16 D7 Kettenantrieb — Kettenrad (12 Zähne) in allen 7 CAD-Tools",
+                        "sub": "Vereinfachtes Kettenrad mit 12 groben Zähnen, Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaulöchern; Variante 13 Zähne."}}
 
 
 def render_fixed(stl, center, diag, size=(360, 270)):
@@ -26,7 +34,10 @@ def render_fixed(stl, center, diag, size=(360, 270)):
 def main():
     part = sys.argv[1] if len(sys.argv) > 1 else "D4_getriebe"
     cfg = CFG[part]
-    data = json.load(open(RES))["records"]
+    data = []
+    for _rf in RES_FILES:
+        if os.path.exists(_rf):
+            data += json.load(open(_rf))["records"]
     summ = json.load(open(SUM))["parts"].get(part, [])
     skey = {s["tool"]: s for s in summ}
     recs = {(r["part"], r["tool"]): r for r in data}

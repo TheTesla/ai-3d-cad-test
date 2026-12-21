@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T14:40:59",
+  "generated": "2026-12-21T15:04:49",
   "records": [
     {
       "part": "D4_getriebe",
@@ -53,8 +53,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 2.637,
-          "peak_rss_mb": 70.2,
+          "time_s": 2.638,
+          "peak_rss_mb": 71.6,
           "guard": "ok",
           "loc": 17,
           "val": {
@@ -96,8 +96,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 2.839,
-        "peak_rss_mb": 75.0,
+        "time_s": 2.64,
+        "peak_rss_mb": 68.6,
         "guard": "ok",
         "loc": 17,
         "val": {
@@ -143,8 +143,8 @@
           "variant": false,
           "tag": "base_0",
           "exit_code": 0,
-          "time_s": 3.456,
-          "peak_rss_mb": 465.7,
+          "time_s": 2.851,
+          "peak_rss_mb": 473.6,
           "guard": "ok",
           "loc": 17,
           "val": {
@@ -185,8 +185,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 3.261,
-          "peak_rss_mb": 475.7,
+          "time_s": 2.848,
+          "peak_rss_mb": 476.3,
           "guard": "ok",
           "loc": 17,
           "val": {
@@ -228,8 +228,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 3.27,
-        "peak_rss_mb": 462.8,
+        "time_s": 3.053,
+        "peak_rss_mb": 463.6,
         "guard": "ok",
         "loc": 17,
         "val": {
@@ -275,8 +275,8 @@
           "variant": false,
           "tag": "base_0",
           "exit_code": 0,
-          "time_s": 3.258,
-          "peak_rss_mb": 335.2,
+          "time_s": 2.851,
+          "peak_rss_mb": 345.1,
           "guard": "ok",
           "loc": 18,
           "val": {
@@ -317,8 +317,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 3.264,
-          "peak_rss_mb": 331.8,
+          "time_s": 2.851,
+          "peak_rss_mb": 328.0,
           "guard": "ok",
           "loc": 18,
           "val": {
@@ -360,8 +360,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 3.469,
-        "peak_rss_mb": 332.7,
+        "time_s": 3.051,
+        "peak_rss_mb": 337.4,
         "guard": "ok",
         "loc": 18,
         "val": {
@@ -407,8 +407,8 @@
           "variant": false,
           "tag": "base_0",
           "exit_code": 0,
-          "time_s": 2.453,
-          "peak_rss_mb": 85.9,
+          "time_s": 2.239,
+          "peak_rss_mb": 107.3,
           "guard": "ok",
           "loc": 17,
           "val": {
@@ -449,8 +449,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 2.458,
-          "peak_rss_mb": 86.2,
+          "time_s": 2.238,
+          "peak_rss_mb": 103.4,
           "guard": "ok",
           "loc": 17,
           "val": {
@@ -492,8 +492,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 3.057,
-        "peak_rss_mb": 99.9,
+        "time_s": 2.447,
+        "peak_rss_mb": 86.2,
         "guard": "ok",
         "loc": 17,
         "val": {
@@ -539,8 +539,8 @@
           "variant": false,
           "tag": "base_0",
           "exit_code": 0,
-          "time_s": 1.626,
-          "peak_rss_mb": 186.4,
+          "time_s": 1.632,
+          "peak_rss_mb": 190.6,
           "guard": "ok",
           "loc": 22,
           "val": {
@@ -581,8 +581,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 1.626,
-          "peak_rss_mb": 185.6,
+          "time_s": 1.634,
+          "peak_rss_mb": 187.5,
           "guard": "ok",
           "loc": 22,
           "val": {
@@ -624,8 +624,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 1.835,
-        "peak_rss_mb": 190.4,
+        "time_s": 1.836,
+        "peak_rss_mb": 187.4,
         "guard": "ok",
         "loc": 22,
         "val": {
@@ -671,8 +671,8 @@
           "variant": false,
           "tag": "base_0",
           "exit_code": 0,
-          "time_s": 1.015,
-          "peak_rss_mb": 185.3,
+          "time_s": 1.017,
+          "peak_rss_mb": 174.3,
           "guard": "ok",
           "loc": 40,
           "val": {
@@ -713,8 +713,8 @@
           "variant": false,
           "tag": "base_1",
           "exit_code": 0,
-          "time_s": 1.015,
-          "peak_rss_mb": 173.9,
+          "time_s": 1.017,
+          "peak_rss_mb": 184.6,
           "guard": "ok",
           "loc": 40,
           "val": {
@@ -756,8 +756,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 1.014,
-        "peak_rss_mb": 185.7,
+        "time_s": 1.018,
+        "peak_rss_mb": 180.6,
         "guard": "ok",
         "loc": 40,
         "val": {
@@ -804,7 +804,7 @@
           "tag": "base_0",
           "exit_code": 0,
           "time_s": 1.015,
-          "peak_rss_mb": 178.8,
+          "peak_rss_mb": 185.5,
           "guard": "ok",
           "loc": 41,
           "val": {
@@ -888,8 +888,8 @@
         "variant": true,
         "tag": "variant",
         "exit_code": 0,
-        "time_s": 1.02,
-        "peak_rss_mb": 180.9,
+        "time_s": 1.015,
+        "peak_rss_mb": 186.2,
         "guard": "ok",
         "loc": 41,
         "val": {
@@ -922,6 +922,1000 @@
           "probes_total": 10,
           "probe_acc": 1.0,
           "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.232,
+          "peak_rss_mb": 69.5,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2556,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23791.20524548872,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.0020368409671469552,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.35628586332811685,
+            "smooth_frac_30": 0.6437141366718832,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.231,
+          "peak_rss_mb": 71.2,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2556,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23791.20524548872,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.0020368409671469552,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.35628586332811685,
+            "smooth_frac_30": 0.6437141366718832,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.233,
+        "peak_rss_mb": 67.6,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2584,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27448.23426278502,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.0016248478329302558,
+          "bbox": [
+            66.9979,
+            67.49,
+            22.0
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5020999999999987,
+          "sharp_frac_45": 0.35810113519091846,
+          "smooth_frac_30": 0.6418988648090815,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.438,
+          "peak_rss_mb": 463.1,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4592,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23803.70493727665,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002563302386104041,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34610917537746805,
+            "smooth_frac_30": 0.6538908246225319,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.44,
+          "peak_rss_mb": 464.1,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4592,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23803.70493727665,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002563302386104041,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34610917537746805,
+            "smooth_frac_30": 0.6538908246225319,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.643,
+        "peak_rss_mb": 468.6,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4640,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27462.99498874505,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.0021634875775517906,
+          "bbox": [
+            66.99791717529297,
+            67.48999786376953,
+            22.0
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5020828247070312,
+          "sharp_frac_45": 0.3471264367816092,
+          "smooth_frac_30": 0.6528735632183909,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.44,
+          "peak_rss_mb": 322.9,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4656,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23804.402580707407,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.0025926856986460073,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3459335624284078,
+            "smooth_frac_30": 0.6540664375715922,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.252,
+          "peak_rss_mb": 323.2,
+          "guard": "ok",
+          "loc": 18,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4656,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23804.402580707407,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.0025926856986460073,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3459335624284078,
+            "smooth_frac_30": 0.6540664375715922,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.438,
+        "peak_rss_mb": 327.6,
+        "guard": "ok",
+        "loc": 18,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4692,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27463.653244358527,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.0021875082548883694,
+          "bbox": [
+            66.99791717529297,
+            67.48999786376953,
+            22.0
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5020828247070312,
+          "sharp_frac_45": 0.34697357203751067,
+          "smooth_frac_30": 0.6530264279624893,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.427,
+          "peak_rss_mb": 83.4,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8008,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23806.05234241237,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002662170282975952,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34065934065934067,
+            "smooth_frac_30": 0.6593406593406593,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.632,
+          "peak_rss_mb": 82.9,
+          "guard": "ok",
+          "loc": 17,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8008,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23806.05234241237,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002662170282975952,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34065934065934067,
+            "smooth_frac_30": 0.6593406593406593,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.626,
+        "peak_rss_mb": 108.9,
+        "guard": "ok",
+        "loc": 17,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 8044,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27465.498808860702,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.002254855511034576,
+          "bbox": [
+            66.99792,
+            67.49,
+            22.0
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5020800000000065,
+          "sharp_frac_45": 0.3412895740096138,
+          "smooth_frac_30": 0.6587104259903862,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.223,
+          "peak_rss_mb": 170.4,
+          "guard": "ok",
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 23388,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23806.541972712675,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002682792508470464,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.045892480474317314,
+            "smooth_frac_30": 0.9541075195256827,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.222,
+          "peak_rss_mb": 172.7,
+          "guard": "ok",
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 23388,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23806.541972712675,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002682792508470464,
+            "bbox": [
+              63.0,
+              63.0,
+              22.0
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.045892480474317314,
+            "smooth_frac_30": 0.9541075195256827,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.222,
+        "peak_rss_mb": 175.5,
+        "guard": "ok",
+        "loc": 22,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 23536,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27466.414361869854,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.002288265333855793,
+          "bbox": [
+            66.99791717529297,
+            67.48999786376953,
+            22.0
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5020828247070312,
+          "sharp_frac_45": 0.04968275549512803,
+          "smooth_frac_30": 0.950317244504872,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.017,
+          "peak_rss_mb": 188.4,
+          "guard": "ok",
+          "loc": 40,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 94128,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23797.940287271926,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002320507133807637,
+            "bbox": [
+              63.0,
+              63.0,
+              21.999999899101255
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 1.0089874535879062e-07,
+            "sharp_frac_45": 0.03555442234687518,
+            "smooth_frac_30": 0.9531984815003683,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 170.3,
+          "guard": "ok",
+          "loc": 40,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 94128,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23797.940287271926,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002320507133807637,
+            "bbox": [
+              63.0,
+              63.0,
+              21.999999899101255
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 1.0089874535879062e-07,
+            "sharp_frac_45": 0.03555442234687518,
+            "smooth_frac_30": 0.9531984815003683,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.014,
+        "peak_rss_mb": 171.7,
+        "guard": "ok",
+        "loc": 40,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 105184,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27435.701995526277,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.0011675276947434843,
+          "bbox": [
+            66.99523544311523,
+            67.37352752685547,
+            21.999999891853335
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5047645568847656,
+          "sharp_frac_45": 0.03556307676706216,
+          "smooth_frac_30": 0.9428366798499138,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D7_kettenrad",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D7_kettenrad",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.016,
+          "peak_rss_mb": 187.7,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 94128,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23797.940287271926,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002320507133807637,
+            "bbox": [
+              63.0,
+              63.0,
+              21.999999899101255
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 1.0089874535879062e-07,
+            "sharp_frac_45": 0.03555442234687518,
+            "smooth_frac_30": 0.9531984815003683,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D7_kettenrad",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 171.5,
+          "guard": "ok",
+          "loc": 41,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 94128,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23797.940287271926,
+            "volume_ref": 23742.8448464289,
+            "volume_err_rel": 0.002320507133807637,
+            "bbox": [
+              63.0,
+              63.0,
+              21.999999899101255
+            ],
+            "bbox_ref": [
+              63.0,
+              63.0,
+              22
+            ],
+            "bbox_err_mm": 1.0089874535879062e-07,
+            "sharp_frac_45": 0.03555442234687518,
+            "smooth_frac_30": 0.9531984815003683,
+            "probes_correct": 10,
+            "probes_total": 10,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D7_kettenrad",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.014,
+        "peak_rss_mb": 190.7,
+        "guard": "ok",
+        "loc": 41,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D7_kettenrad/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 105184,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 27435.701995526277,
+          "volume_ref": 27403.70740818857,
+          "volume_err_rel": 0.0011675276947434843,
+          "bbox": [
+            66.99523544311523,
+            67.37352752685547,
+            21.999999891853335
+          ],
+          "bbox_ref": [
+            67.5,
+            67.5,
+            22
+          ],
+          "bbox_err_mm": 0.5047645568847656,
+          "sharp_frac_45": 0.03556307676706216,
+          "smooth_frac_30": 0.9428366798499138,
+          "probes_correct": 9,
+          "probes_total": 10,
+          "probe_acc": 0.9,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                -28,
+                5
+              ],
+              "want": "solid",
+              "note": "Kettenzahn unten"
+            }
+          ]
         }
       }
     }
