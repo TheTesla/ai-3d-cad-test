@@ -107,3 +107,8 @@ PUBLICATION.md §4.13 (E16 Zahnrad), FINDINGS F16, README/Nature-Link ergänzt; 
 
 PUBLICATION.md §4.13 + FINDINGS F16 + README/Nature-Link nach korrigiertem Textanker eingefügt; HTML neu gebaut; verify_publication geprüft.
 
+## Goal Checkpoint 22 — 2026-12-21T14:43:20+01:00
+**Phase:** Goal-Zyklus 22: Sensitivitätsanalyse der E11-Punktebewertung
+
+Leave-one-criterion-out für alle drei Disziplinen: Sieger bleiben überwiegend stabil; Abhängigkeiten (Zeit/RAM für FreeCAD, LOC für OpenSCAD, Mesh für xyzcadrs) dokumentiert in docs/SCORING_SENSITIVITY.md.
+
