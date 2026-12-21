@@ -291,6 +291,34 @@ Fehleranalysen in F3 zeigen typische Ursachen: Rotationsvorzeichen in FreeCAD, n
 `translate` in build123d, Top-Face-Boolean in CadQuery, unendliche Zylinderbohrung in impliziten
 Feldern, API-Halluzination in SolidCraft, Sketch-Zentrierung in build123d.
 
+### 4.1.1 Visuelle Gegenüberstellung der E1-Ergebnisse
+**[EIGENE ERKENNTNIS]** Die folgenden Vergleichsbilder werden automatisch von
+`experiments/render_figures.py` aus den tatsächlich gebauten STL-Dateien gerendert (gleiche Kamera
+je Aufgabe, zentriert auf die Referenz-Bounding-Box; Statusrahmen und Kennzahlen kommen direkt aus
+`runs.jsonl`). Sie machen die numerischen Fehlerklassen visuell nachvollziehbar; Details in
+`docs/VISUAL_ANALYSIS.md`.
+
+![E1 T1 Rohrhalter: 2×7-Matrix aus GLM/DeepSeek und sieben Tools](figures/fig_e1_T1_rohrhalter.png)
+
+*Abbildung 1: E1 T1 Rohrhalter. `functional_ok` GLM 2/7, DeepSeek 6/7. GLM/FreeCAD ist sichtbar
+verschoben (Bbox-Fehler 9,0 mm, 17/22 Probes); die übrigen orangen Zellen scheitern an 1–2 von 22
+Probes bei Bbox-Fehler 0,0 mm und Volumenfehler ≤ 1,6 % und sind im Bild kaum von grünen Zellen
+zu unterscheiden. [EIGENE ERKENNTNIS]*
+
+![E1 T2 Gehäuse: 2×7-Matrix aus GLM/DeepSeek und sieben Tools](figures/fig_e1_T2_gehaeuse.png)
+
+*Abbildung 2: E1 T2 Gehäuse. `functional_ok` GLM 4/7, DeepSeek 7/7. GLM/build123d liefert ein
+geschlossenes statt oben offenes Gehäuse (24/33 Probes, Overhang 15,2 %); GLM/xyzcadrs+fuzzy
+platziert Schlitze/Ausschnitte falsch (29/33); GLM/SolidCraft liefert kein STL (`api`).
+[EIGENE ERKENNTNIS]*
+
+![E1 T3 OSHW-Flaschenöffner: 2×7-Matrix aus GLM/DeepSeek und sieben Tools](figures/fig_e1_T3_osch_flaschenoeffner.png)
+
+*Abbildung 3: E1 T3 OSHW-Öffner. `functional_ok` GLM 4/7, DeepSeek 7/7. GLM/xyzcadrs+fuzzy hat
+15,3 % Volumenfehler und 1,07 mm Bbox-Fehler; GLM/SolidCraft kein STL (`syntax`). Alle 14 Pakete
+erreichen den Doku-Score 8/8 – auch die geometrisch gescheiterten Zellen (Deckeneffekt).
+[EIGENE ERKENNTNIS]*
+
 ### 4.2 Token-Budget-Artefakt
 **[EIGENE ERKENNTNIS]** Im Erstlauf mit `max_tokens=8192` verbrauchten 5/21 DeepSeek-Zellen
 sämtliche 8192 Completion-Tokens im Reasoning (`reasoning_tokens=8192`), sodass der Content leer
@@ -310,6 +338,15 @@ Binärmetrik `functional_ok` nicht sichtbar macht, weil die Zellen vorher schon 
 7 Zellen blieben trotz drei Runden nicht spezifikationskonform, einzelne mit >20k Tokens. Der Loop
 ist also ein kostengünstiger Richtungsgewinn mit dokumentierten Regressionen und nichtsignifikantem
 Gesamteffekt bei dieser Stichprobengröße.
+
+![E2 Reparatur-Loop: Vorher/Nachher von 5 verbesserten Zellen](figures/fig_e2_repair.png)
+
+*Abbildung 4: E2 vorher/nachher der 5 verbesserten Zellen (GLM 4, DeepSeek 1; 30 initial
+funktional, 7 erfolglos nach 3 Runden). Sichtbare Korrekturen: verschobener Ring (FreeCAD T1),
+fehlende/verschobene Bohrung (OpenSCAD T1), überflüssige Ringgeometrie (xyzcadrs T1), falsch
+geschnittener Öffner (build123d T3), Syntaxfehler ohne STL (SolidCraft T3). Nicht gezeigt sind die
+5 GLM-Build-Regressionen `baubar→syntax`; bis zu 21,7k Tokens pro erfolgloser Zelle.
+[EIGENE ERKENNTNIS]*
 
 ### 4.4 E3 Cheatsheet-Ablation
 **[EIGENE ERKENNTNIS]** Ohne Cheatsheet (T1, SolidCraft/xyzcadrs/fuzzyometry × 2 Modelle):
@@ -427,6 +464,13 @@ Reasoning) – das Token-Budget muss bei offenen Aufgaben noch größer sein als
 GLM-Entwürfe mit Funktion 4/5, DeepSeek-Gutachter dieselben Entwürfe mit 1–2,5/5; bei den
 DeepSeek-Entwürfen urteilten beide hoch (4–5). Blinde LLM-Judges sind daher nur eingeschränkt
 ein belastbares Qualitätsmaß und ersetzen deterministische Metriken nicht.
+
+![E9 Offener Brief: 2×2-Matrix der Freiform-Entwürfe mit Metriken und Judge-Score](figures/fig_e9_open_brief.png)
+
+*Abbildung 5: E9 Offener Brief (n=4). Nur 2/4 Entwürfe sind druckbar (beide DeepSeek);
+GLM/OpenSCAD hat 2 Körper und Wanddicke p5 0,96 mm, GLM/CadQuery baut kein STL. Trotzdem 4×
+Doku-Score 8/8. Judge-Mittel: GLM-Entwürfe 3,00/2,80 vs. DeepSeek 4,10/4,05 – mit objektiver
+Qualität konfundiert, kein isolierter Bias-Nachweis. [EIGENE ERKENNTNIS]*
 
 ---
 
@@ -685,6 +729,8 @@ Metriken liegen unter `/home/shelmert/ai-cad-lab`:
   `experiments/microbench.py`, `experiments/verify_refs.py`;
 - `experiments/reference/` (Referenzimplementierungen), `experiments/runs/` (pro Run),
   `experiments/defects/` (E5), `experiments/microbench/` (E7);
+- `publication/figures/*.png` (Vergleichsbilder, erzeugt mit `experiments/render_figures.py`),
+  `docs/VISUAL_ANALYSIS.md` (visuelle Auswertung und Bewertung);
 - `agents/roles/*.md`, `tools/cheatsheets/*.md`, `literature/references.json`,
   `literature/BIBLIOGRAPHY.bib`, `logs/GOAL_LOG.md`.
 Wiederholung (Beispiele):
@@ -698,6 +744,7 @@ cd ~/ai-cad-lab
 .venv/bin/python experiments/microbench.py
 .venv/bin/python experiments/analyze.py
 .venv/bin/python experiments/verify_refs.py
+xvfb-run -a .venv/bin/python experiments/render_figures.py   # Vergleichsbilder (VTK offscreen)
 ```
 Für Batch-Läufe wurde die Slurm-Session `3001` (`srun --jobid 3001 --overlap`,
 `SLURM_MEM_PER_NODE=17425`) mit 2–3 Workern genutzt; jeder Tool-Lauf lief über den OOM-Guard.
