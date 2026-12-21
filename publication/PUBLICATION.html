@@ -943,6 +943,47 @@ OpenSCAD 91,8, SolidCraft 89,3; jeweils alle 7 Tools spezifikationskonform (Deta
 <p><em>Abbildung 11: E16 D6 — Faltenfilter mit 24 Falten in allen 7 Tools. [EIGENE ERKENNTNIS]</em></p>
 <p><img alt="E16 D7 Kettenrad (2×7-Matrix)" src="figures/fig_e16_d7_kettenrad.png" /></p>
 <p><em>Abbildung 12: E16 D7 — Kettenrad (12 Zähne) in allen 7 Tools. [EIGENE ERKENNTNIS]</em></p>
+<h3 id="414-weitere-bauteile-d8d12-gleichungsmodellierung-verrundungen-und-fasen">4.14 Weitere Bauteile D8–D12: Gleichungsmodellierung, Verrundungen und Fasen</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Fünf weitere Werkstücke wurden nach demselben Muster in <strong>allen sieben</strong>
+Tools implementiert, zweimal gebaut und mit parametrischer Variante validiert:
+<strong>D8 Rohrbündel-Wärmetauscher</strong> (2 Rohrplatten Ø60×6, 7 Rohre Ø6, 2 Stutzen; Variante H 60→72) —
+Sieger FreeCAD 97,8, OpenSCAD 85,2, SolidCraft 83,8; <strong>D9 Flanschkupplung</strong> (2 Flansche Ø50×8,
+Nabe, Bohrung mit Passfeder-Nut, 4 Schraubenlöcher; Variante L 20→28) — Sieger FreeCAD 97,0,
+OpenSCAD 87,1, SolidCraft 86,8; <strong>D10 Stehlager/Lagerbock</strong> (Grundplatte 80×26×8, Gehäusezylinder
+Ø36×26, Bohrung Ø24, 2 Stützwangen; Variante Achshöhe 30→34) — Sieger FreeCAD 96,1, OpenSCAD 93,3,
+SolidCraft 92,5. Alle 21 Kombinationen D8–D10 bestehen (Volumenfehler 0,003–0,17 % gegen
+analytische Referenz, Bbox ≤0,02 mm, 100 % Probes).</p>
+<p><strong>[EIGENE ERKENNTNIS] D11 Evolventen-Stirnzahnrad</strong> (M=3, N=15, α=20°, Variante N=17): Anders als
+die vereinfachten Stufenzähne in D4 werden die Flanken hier aus der Evolventengleichung
+inv(α_r)=tan(α_r)−α_r, φ(r)=π/(2N)+inv(α)−inv(acos(r_b/r)) erzeugt. Jedes Tool reizt dabei seine
+eigene Kurvenfähigkeit aus: BSpline-Flanken mit echten Kopf-/Fußbögen in CadQuery (makeSpline),
+build123d (make_spline+three_point_arc), FreeCAD (Part.BSplineCurve+ArcOfCircle); natives
+<code>gear.insert</code> in SolidCraft; Polygonzug in OpenSCAD (kein Spline-Primitiv); analytisches implizites
+Feld mit derselben inv()-Formel in xyzcadrs. Alle sieben bestehen (Volumenfehler ≤0,06 %, Bbox
+≤0,024 mm, Probes 100 %): FreeCAD 89,3, SolidCraft 88,1, xyzcadrs 85,5, fuzzy 85,2, OpenSCAD
+83,8, build123d 78,0, CadQuery 76,6. <strong>[EIGENE ERKENNTNIS] Methodisch:</strong> Eine naive periodische
+Spline durch alle 270 Profilpunkte brachte OCC auf 32–45 s und ~1,8 GB RAM (im 4-GB-Job vom
+OOM-Guard abgebrochen); die idiomatische Konstruktion aus Flanken-BSplines und Bögen braucht in
+FreeCAD 1,0 s/104 MB, in build123d 2,0 s/325 MB. Ein Tool nicht schwächer zu nutzen als es ist,
+ist also nicht nur fairer Vergleich, sondern auch der effizientere Modellierungsweg.</p>
+<p><strong>[EIGENE ERKENNTNIS] D12 Verrundete Klemmplatte mit Fasen</strong> (60×40×12, alle 12 Außenkanten R3
+verrundet, Zentralbohrung Ø16 und 4 Bohrungen Ø6 mit 1,5-mm-Fasen oben/unten; Variante R=4):
+CadQuery, build123d, FreeCAD und SolidCraft nutzen ihre fillet-/chamfer-Operationen, OpenSCAD baut
+die Verrundung über hull() aus 8 Kugeln und schneidet Kegel für die Fasen, xyzcadrs nutzt ein
+exaktes Rounded-Box-SDF und einen analytischen Fasenradius r(z). Alle sieben bestehen mit
+Volumenfehler ≤0,05 % am analytischen Steiner-Referenzvolumen (23882,9 mm³); Sieger FreeCAD 95,8
+(0,61 s), SolidCraft 88,2, xyzcadrs 85,5; OpenSCAD letzter (79,3), weil hull() 15,0 s braucht
+(alle anderen 0,61–1,63 s). Details: <code>docs/AMBITIOUS_PARTS.md</code>, Abb. 13–17.</p>
+<p><img alt="E16 D8 Rohrbündel-Wärmetauscher (2×7-Matrix)" src="figures/fig_e16_d8_waermetauscher.png" /></p>
+<p><em>Abbildung 13: E16 D8 — Rohrbündel-Wärmetauscher in allen 7 Tools, Basis und Variante (H=60→72). [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E16 D9 Flanschkupplung (2×7-Matrix)" src="figures/fig_e16_d9_kupplung.png" /></p>
+<p><em>Abbildung 14: E16 D9 — Flanschkupplung in allen 7 Tools, Basis und Variante (L=20→28). [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E16 D10 Stehlager-Lagerbock (2×7-Matrix)" src="figures/fig_e16_d10_lagerbock.png" /></p>
+<p><em>Abbildung 15: E16 D10 — Stehlager/Lagerbock in allen 7 Tools, Basis und Variante (Achshöhe 30→34). [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E16 D11 Evolventen-Stirnzahnrad (2×7-Matrix)" src="figures/fig_e16_d11_evolventenrad.png" /></p>
+<p><em>Abbildung 16: E16 D11 — Evolventen-Stirnzahnrad aus der Evolventengleichung in allen 7 Tools, Basis N=15 und Variante N=17. [EIGENE ERKENNTNIS]</em></p>
+<p><img alt="E16 D12 Klemmplatte mit Verrundungen und Fasen (2×7-Matrix)" src="figures/fig_e16_d12_klemmplatte.png" /></p>
+<p><em>Abbildung 17: E16 D12 — Verrundete Klemmplatte mit Bohrungsfasen in allen 7 Tools, Basis R=3 und Variante R=4. [EIGENE ERKENNTNIS]</em></p>
 <hr />
 <h2 id="5-diskussion">5. Diskussion</h2>
 <h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>

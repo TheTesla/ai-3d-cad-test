@@ -69,6 +69,35 @@ D5 (Kreiselpumpe-Laufrad: back disc Ø70×4, hub Ø20×18, six radial vanes, six
 
 ---
 
+### 7. Equation-driven geometry, fillets and chamfers (D8–D12)
+
+Five further workpieces were implemented in all seven kernels with parametric variants: a
+shell-and-tube heat exchanger (D8: two tube sheets Ø60×6, seven Ø6 tubes, two nozzles), a flange
+coupling (D9: two Ø50×8 flanges, hub, Ø10 bore with keyway, four bolt holes), a pillow block
+(D10: 80×26×8 base, Ø36×26 housing, Ø24 bore, two webs, two mounting holes), an involute spur
+gear (D11: module 3, N=15, pressure angle 20°, hub, keyway, six lightening holes) and a rounded
+clamp plate with chamfered bores (D12: 60×40×12, all twelve outer edges R3, one Ø16 and four Ø6
+holes with 1.5 mm chamfers). **All 35 tool×part combinations passed specification and variant
+checks** (watertight, one body, bbox ±1.5 mm, volume ±5 %, 11–14 probes, 100 % probe accuracy).
+FreeCAD won D8–D10 and D12 (95.8–97.8 points); on D11 FreeCAD scored 89.3, SolidCraft 88.1, the
+implicit kernels 85–86 and OpenSCAD 83.8.
+
+D11 deliberately replaces the simplified stepped teeth of D4 with true involute flanks computed
+from the involute equation inv(α)=tan α−α, with half-width φ(r)=π/(2N)+inv(α)−inv(acos(r_b/r)).
+Each kernel was exercised at its strongest: B-spline flanks with true tip and root arcs in
+CadQuery, build123d and FreeCAD; the native `gear.insert` involute generator in SolidCraft; a
+point polygon in OpenSCAD (which has no spline primitive); and an analytic implicit field
+evaluating the same inv() expression in xyzcadrs. **A naive single periodic spline through all
+270 profile points made OCC run 32–45 s and use about 1.8 GB RAM (killed by the memory guard in a
+4 GB session), whereas the idiomatic per-flank B-spline construction took 1.0 s / 104 MB in
+FreeCAD and 2.0 s / 325 MB in build123d.** D12 tested edge blending: native fillet/chamfer
+operations in CadQuery, build123d, FreeCAD and SolidCraft, a hull of eight spheres plus cone cuts
+in OpenSCAD, and an exact rounded-box SDF with an analytic chamfer radius in xyzcadrs all matched
+the analytic Steiner rounded-box volume within 0.05 %; OpenSCAD's hull approach cost 15 s versus
+0.6–1.6 s for native blending. The lesson for benchmark design is that each tool must be used
+through its idiomatic high-level capabilities — equation-driven curves, native gear features,
+fillets and chamfers — not through its weakest primitive.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

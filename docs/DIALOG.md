@@ -121,3 +121,26 @@ sieben Tools gebaut und bebildert: D5 Kreiselpumpe-Laufrad (fig_e16_d5_pumpe.png
 (fig_e16_d4_zahnrad.png). Alle 7 Tools bestehen; Tool-Auswahlmatrix in docs/TOOL_SELECTION_MATRIX.md;
 Markdown-Dateien (AMBITIOUS_PARTS, PUBLICATION §4.13, NATURE_PAPER, FINDINGS, CONCLUSION, README)
 und HTML wurden aktualisiert.
+
+**Nutzer (Zwischenruf):** xyzcadrs arbeitet ja mit implicit surface geometry. Hattest Du das
+verstanden?
+
+**Nutzer (Zwischenruf):** da geht natürlich deutlich mehr als im beispiel, auch freecad kann mehr,
+also keine stufenzahnräder, sondern modellierung mit der entsprechenden gleichung...
+
+**Nutzer (Zwischenruf):** es macht natürlich nur sinn, wenn man die funktionalität ausreizt und die
+tools nicht schwächer nutzt, als sie tatsächlich sind
+
+**Nutzer (Zwischenruf):** natürlich macht es auch sinn verrundungen und fasen zu bauen
+
+**Nachtrag (Goal-Zyklen 37–46):** Drei weitere anspruchsvolle Bauteile (D8 Wärmetauscher,
+D9 Flanschkupplung, D10 Lagerbock) sowie das Evolventenzahnrad D11 (echte Evolventenflanken aus
+inv(α_r)=tan(α_r)−α_r, je Tool idiomatisch: BSpline in CadQuery/build123d/FreeCAD, natives
+gear.insert in SolidCraft, Polygon in OpenSCAD, implizites Feld in xyzcadrs) und die verrundete
+Klemmplatte D12 (fillet/chamfer-Operationen, OpenSCAD hull(), SDF) wurden in allen sieben Tools
+gebaut, validiert, gescort und bebildert. Alle 49 Tool×Bauteil-Kombinationen der fünf neuen
+Bauteile bestehen Basis und Variante. Wichtigste Methodenlehre: Tools nicht schwächer nutzen als
+sie sind — eine naive periodische Spline durch 270 Profilpunkte kostete 1,8 GB RAM (OOM-Kill),
+die idiomatische BSpline-Konstruktion nur 104 MB; OpenSCADs hull() 15 s gegenüber 0,6–1,6 s für
+native Verrundungen. Dokumente (AMBITIOUS_PARTS, PUBLICATION §4.14, NATURE_PAPER, FINDINGS F18–F20,
+CONCLUSION, TOOL_SELECTION_MATRIX, README) und HTML wurden aktualisiert.

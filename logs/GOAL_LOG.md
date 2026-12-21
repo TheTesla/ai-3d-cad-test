@@ -222,3 +222,13 @@ D12 (60×40×12, alle 12 Außenkanten R3, Zentralbohrung Ø16 + 4×Ø6 mit 1,5-m
 
 analyze_ambitious um benchmark5 erweitert, docs/AMBITIOUS_PARTS.md enthält 9 Werkstücke D4–D12; Sieger D12: FreeCAD 95,8 vor SolidCraft 88,2, xyzcadrs 85,5, fuzzy 85,4, build123d 84,4, CadQuery 83,6, OpenSCAD 79,3 (hull-Zeit). Figur fig_e16_d12_klemmplatte.png gerendert.
 
+## Goal Checkpoint 45 — 2026-12-21T15:43:01+01:00
+**Phase:** Goal-Zyklus 45: PUBLICATION §4.14 mit D8–D12 und Abb. 13–17 ergänzt
+
+publication/PUBLICATION.md um Abschnitt 4.14 erweitert: D8–D10 (alle 7 Tools bestehen, FreeCAD-Siege), D11 Evolventenzahnrad mit Gleichung/idiomatischer Modellierung (BSpline vs. naive periodische Spline: 1,0 s/104 MB vs. 32 s/1,8 GB OOM), D12 Verrundungen/Fasen (analytisches Steiner-Volumen, OpenSCAD hull() 15 s); fünf neue Abbildungen 13–17 eingebunden; alle Bildlinks geprüft (keine fehlend).
+
+## Goal Checkpoint 46 — 2026-12-21T15:43:01+01:00
+**Phase:** Goal-Zyklus 46: Nature-Paper, FINDINGS F18–F20, CONCLUSION, DIALOG, TOOL_SELECTION_MATRIX, README, HTML-Build; Abschluss 10-Zyklen-Runde 37–46
+
+NATURE_PAPER.md um Abschnitt 7 'Equation-driven geometry, fillets and chamfers (D8–D12)' erweitert; FINDINGS F18–F20, CONCLUSION-Absatz, DIALOG-Nachtrag inkl. Nutzer-Zwischenrufe (implizites Feld, volle Tool-Funktionalität statt Stufenzähne, Verrundungen/Fasen) und Tool-Auswahlmatrix um D8–D12 + Gleichungs-/Fillet-Empfehlungen ergänzt; reproduzierbarer HTML-Builder scripts/build_html.py erzeugt PUBLICATION.html und NATURE_PAPER.html; verify_publication ok (25 arXiv-IDs, 147 Runs, 44 Checkpoints); Bildlink-Prüfung ok. 10 Zyklen 37–46 abgeschlossen: D8–D12 in allen 7 Tools (49 Kombinationen, alle bestehen), Scoring, Figuren, Publikation und HTML aktualisiert.
+

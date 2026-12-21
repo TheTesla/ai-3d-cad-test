@@ -1,17 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deterministic execution reveals task-dependent limits of language models and CAD kernels</title>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;max-width:900px;margin:2rem auto;padding:0 1.2rem;line-height:1.55;color:#111;background:#fff}
-h1{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.9rem;line-height:1.2;border-bottom:2px solid #222;padding-bottom:.5rem}
-h2{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.35rem;margin-top:2rem;border-bottom:1px solid #ccc;padding-bottom:.2rem}
-h3{font-family:'Helvetica Neue',Arial,sans-serif;font-size:1.1rem;margin-top:1.5rem}
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KI-gestützte 3D-Konstruktion — Nature-Stil-Manuskript</title><style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:980px;margin:2rem auto;padding:0 1.2rem;line-height:1.55;color:#1a1a1a;background:#fff}
+h1,h2,h3{font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.25}
+h1{border-bottom:3px solid #333;padding-bottom:.4rem}
+h2{margin-top:2.2rem;border-bottom:1px solid #ccc;padding-bottom:.2rem}
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em}
 th,td{border:1px solid #bbb;padding:.35rem .5rem;vertical-align:top}
 th{background:#f2f2f2}
-code{font-family:Menlo,Consolas,monospace;background:#f6f6f6;padding:.1rem .25rem}
+code,pre{font-family:Menlo,Consolas,monospace;background:#f6f6f6}
+pre{padding:.8rem;overflow-x:auto;border:1px solid #ddd}
 blockquote{border-left:4px solid #999;margin-left:0;padding-left:1rem;color:#444}
-img{max-width:100%;height:auto}
+img{max-width:100%;height:auto;border:1px solid #ddd;margin:.6rem 0}
+em{color:#333}
 </style></head><body><h1 id="deterministic-execution-reveals-task-dependent-limits-of-language-models-and-cad-kernels-in-machine-generatable-hardware-design">Deterministic execution reveals task-dependent limits of language models and CAD kernels in machine-generatable hardware design</h1>
 <p><strong>AI-CAD Research Lab</strong> · 21 December 2026 · Technical preprint (Nature-style manuscript)</p>
 <hr />
@@ -118,6 +117,32 @@ img{max-width:100%;height:auto}
 <h3 id="6-further-ambitious-workpieces-pump-impeller-pleated-filter-and-sprocket">6. Further ambitious workpieces: pump impeller, pleated filter and sprocket</h3>
 <p>D5 (Kreiselpumpe-Laufrad: back disc Ø70×4, hub Ø20×18, six radial vanes, six balance holes), D6 (Faltenfilter: inner tube Ø24/Ø20×40, 24 pleat plates 15×1.4×40, end caps Ø56×4) and D7 (Kettenrad: 12 coarse teeth, hub Ø28×22, bore Ø12 with keyway, six lightening holes) were implemented identically in all seven kernels with parametric variants (shorter vanes, height 40→50, 13 teeth). <strong>All 21 tool×part combinations passed specification and variant checks.</strong> Rubric winners: FreeCAD for the pump impeller (96.6) and sprocket (93.5); OpenSCAD for the pleated filter (92.5) and spur gear (90.8); SolidCraft was runner-up for filter (91.4) and consistently top-three; xyzcadrs/fuzzyometry trailed on thin pleats (76.9–77.0) due to volume/effort trade-offs. Across all seven E16/D4–D7 parts, correctness saturates while efficiency and code effort determine differences.</p>
 <hr />
+<h3 id="7-equation-driven-geometry-fillets-and-chamfers-d8d12">7. Equation-driven geometry, fillets and chamfers (D8–D12)</h3>
+<p>Five further workpieces were implemented in all seven kernels with parametric variants: a
+shell-and-tube heat exchanger (D8: two tube sheets Ø60×6, seven Ø6 tubes, two nozzles), a flange
+coupling (D9: two Ø50×8 flanges, hub, Ø10 bore with keyway, four bolt holes), a pillow block
+(D10: 80×26×8 base, Ø36×26 housing, Ø24 bore, two webs, two mounting holes), an involute spur
+gear (D11: module 3, N=15, pressure angle 20°, hub, keyway, six lightening holes) and a rounded
+clamp plate with chamfered bores (D12: 60×40×12, all twelve outer edges R3, one Ø16 and four Ø6
+holes with 1.5 mm chamfers). <strong>All 35 tool×part combinations passed specification and variant
+checks</strong> (watertight, one body, bbox ±1.5 mm, volume ±5 %, 11–14 probes, 100 % probe accuracy).
+FreeCAD won D8–D10 and D12 (95.8–97.8 points); on D11 FreeCAD scored 89.3, SolidCraft 88.1, the
+implicit kernels 85–86 and OpenSCAD 83.8.</p>
+<p>D11 deliberately replaces the simplified stepped teeth of D4 with true involute flanks computed
+from the involute equation inv(α)=tan α−α, with half-width φ(r)=π/(2N)+inv(α)−inv(acos(r_b/r)).
+Each kernel was exercised at its strongest: B-spline flanks with true tip and root arcs in
+CadQuery, build123d and FreeCAD; the native <code>gear.insert</code> involute generator in SolidCraft; a
+point polygon in OpenSCAD (which has no spline primitive); and an analytic implicit field
+evaluating the same inv() expression in xyzcadrs. <strong>A naive single periodic spline through all
+270 profile points made OCC run 32–45 s and use about 1.8 GB RAM (killed by the memory guard in a
+4 GB session), whereas the idiomatic per-flank B-spline construction took 1.0 s / 104 MB in
+FreeCAD and 2.0 s / 325 MB in build123d.</strong> D12 tested edge blending: native fillet/chamfer
+operations in CadQuery, build123d, FreeCAD and SolidCraft, a hull of eight spheres plus cone cuts
+in OpenSCAD, and an exact rounded-box SDF with an analytic chamfer radius in xyzcadrs all matched
+the analytic Steiner rounded-box volume within 0.05 %; OpenSCAD's hull approach cost 15 s versus
+0.6–1.6 s for native blending. The lesson for benchmark design is that each tool must be used
+through its idiomatic high-level capabilities — equation-driven curves, native gear features,
+fillets and chamfers — not through its weakest primitive.</p>
 <h2 id="discussion">Discussion</h2>
 <p>Three insights emerge. First, <strong>the bottleneck is semantic geometry, not compilation</strong>: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.</p>
 <p>Second, <strong>model and kernel rankings are task-dependent</strong>. GLM was weaker on varied simple tasks (10/21) but matched or exceeded DeepSeek on a fully coordinate-specified complex bearing block (7/7 vs. 6/7) and solved more Organic cells than expected; conversely, kernels showed clear discipline specialisation (FreeCAD in mechanics/electronics, xyzcadrs/fuzzyometry in organic geometry, OpenSCAD strong in CSG gears but costly for many-sphere booleans). Reporting a single universal winner would be misleading; the right unit is the model–kernel–task triple.</p>

@@ -178,6 +178,28 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
 - Bilder für Zahnrad/Kette/Pumpe/Filter jetzt als 2×7-Matrizen; Markdown-Dateien und
   PUBLICATION §4.13/NATURE_PAPER aktualisiert.
 
+## F18 Weitere Referenzbauteile: E16 D8–D10 (alle 7 Tools)
+- D8 Rohrbündel-Wärmetauscher, D9 Flanschkupplung, D10 Stehlager: alle 21 Tool×Bauteil-
+  Kombinationen bestehen Basis und Variante (wasserdicht, 1 Körper, 100 % Probes, Bbox ≤0,02 mm,
+  Volumenfehler 0,003–0,17 % gegen analytische Referenz). Sieger jeweils FreeCAD (97,8 / 97,0 /
+  96,1), dahinter OpenSCAD und SolidCraft.
+
+## F19 Gleichungsgetriebene Modellierung: E16 D11 Evolventenzahnrad (alle 7 Tools)
+- D11 nutzt echte Evolventenflanken aus inv(α_r)=tan(α_r)−α_r; jedes Tool idiomatisch: BSpline-
+  Flanken + Kopf-/Fußbögen in CadQuery/build123d/FreeCAD, natives gear.insert in SolidCraft,
+  Polygon in OpenSCAD, implizites Feld mit derselben Gleichung in xyzcadrs. Alle 7 bestehen
+  (Volumenfehler ≤0,06 %, Bbox ≤0,024 mm); FreeCAD 89,3 vor SolidCraft 88,1, xyzcadrs 85,5.
+- **Lektion:** Tools nicht schwächer nutzen als sie sind. Eine naive periodische Spline durch 270
+  Profilpunkte kostete in OCC 32–45 s und ~1,8 GB RAM (OOM-Guard-Kill bei 4 GB); die idiomatische
+  BSpline-Konstruktion braucht 1,0 s/104 MB (FreeCAD) bzw. 2,0 s/325 MB (build123d).
+
+## F20 Verrundungen und Fasen: E16 D12 Klemmplatte (alle 7 Tools)
+- D12 (alle 12 Kanten R3, 5 Bohrungen mit 1,5-mm-Fasen, Variante R=4): native fillet/chamfer-
+  Operationen in CadQuery/build123d/FreeCAD/SolidCraft, hull() aus 8 Kugeln + Kegel in OpenSCAD,
+  exaktes Rounded-Box-SDF + analytischer Fasenradius in xyzcadrs. Alle 7 bestehen, Volumenfehler
+  ≤0,05 % am analytischen Steiner-Volumen (23882,9 mm³); FreeCAD 95,8 (0,61 s), SolidCraft 88,2;
+  OpenSCAD 79,3, weil hull() 15,0 s kostet (übrige 0,61–1,63 s).
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

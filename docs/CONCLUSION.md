@@ -61,6 +61,15 @@ Basis/Variante; FreeCAD gewinnt Pumpe (96,6) und Kettenrad (93,5), OpenSCAD den 
 (92,5) und das Stirnzahnrad (90,8); alle Tools sind korrekt, Unterschiede liegen in Effizienz,
 RAM, LOC und Parametrik (docs/TOOL_SELECTION_MATRIX.md).
 
+**[EIGENE ERKENNTNIS] Gleichungsgetriebene Modellierung, Verrundungen und Fasen (E16 D8–D12):**
+Wärmetauscher, Flanschkupplung, Stehlager, Evolventenzahnrad und verrundete Klemmplatte bestehen
+in allen sieben Tools (35/35 Kombinationen). FreeCAD gewinnt vier der fünf Bauteile (95,8–97,8),
+das Evolventenzahnrad mit 89,3 vor dem nativen SolidCraft-Zahnrad (88,1). Werden die Tools mit
+ihrer eigentlichen Gleichungs-/Kurvenfähigkeit genutzt (BSplines, gear.insert, implizites
+inv()-Feld, native fillet/chamfer-Operationen), bleiben Fehler klein (≤0,06 % Volumen) und
+Laufzeiten kurz; Hilfskonstruktionen wie eine periodische Spline durch 270 Punkte oder OpenSCADs
+hull() aus 8 Kugeln sind um Größenordnungen teurer (OOM bzw. 15 s).
+
 **[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
 präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
 versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer
