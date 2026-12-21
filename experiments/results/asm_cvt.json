@@ -1,6 +1,6 @@
 {
  "mech": "cvt",
- "generated": "2026-12-21T16:12:26",
+ "generated": "2026-12-21T17:35:07",
  "parts": {
   "gehaeuse": {
    "ok": true,
@@ -249,7 +249,7 @@
      "belt_len_ok": true,
      "misalign_lt_0.5mm": true,
      "wrap_ge_120deg": true,
-     "r2_in_range_32_60": true
+     "r2_in_range": true
     },
     "small_overlaps_mm3": {}
    },
@@ -281,7 +281,7 @@
      "belt_len_ok": true,
      "misalign_lt_0.5mm": true,
      "wrap_ge_120deg": true,
-     "r2_in_range_32_60": true
+     "r2_in_range": true
     },
     "small_overlaps_mm3": {}
    },
@@ -313,7 +313,7 @@
      "belt_len_ok": true,
      "misalign_lt_0.5mm": true,
      "wrap_ge_120deg": true,
-     "r2_in_range_32_60": true
+     "r2_in_range": true
     },
     "small_overlaps_mm3": {}
    }
@@ -372,21 +372,69 @@
    "wrap_small_pulley_deg": 169.5
   }
  ],
+ "params": {
+  "A": 180.0,
+  "ZAX": 74.0,
+  "TAN_A": 0.22,
+  "W_GAP": 12.0,
+  "BELT_W": 8.0,
+  "BELT_T": 3.0,
+  "R_NOM": 42.0,
+  "R_DISK": 60.0,
+  "R_MIN": 32.0,
+  "R_MAX": 60.0,
+  "PLATE_T": 2.0,
+  "R1_STATES": [
+   32.0,
+   42.0,
+   50.0
+  ],
+  "X0": -70.0,
+  "GW": 320.0,
+  "GY_HALF": 85.0,
+  "BASE_T": 12.0,
+  "WALL_T": 10.0,
+  "WALL_H": 130.0,
+  "BEARING_R": 8.2,
+  "BEARING_L": 14.0,
+  "SHAFT_R": 8.0,
+  "SHAFT_L": 156.0,
+  "COLLAR_R": 22.0,
+  "COLLAR_L": 6.0,
+  "COLLAR_Y": [
+   60.0,
+   -66.0
+  ],
+  "DISK_T": 10.0,
+  "HUB_R": 22.0,
+  "HUB_T": 10.0,
+  "CONE_R_IN": 32.0,
+  "CONE_H": 6.16,
+  "BORE_R": 8.2,
+  "BORE_L": 30.0,
+  "SPRING_TORUS_R": 10.5,
+  "SPRING_TUBE": 1.8,
+  "SPRING_N": 6,
+  "SPRING_PITCH": 3.2,
+  "SPRING_END_GAP": 2.8,
+  "SPRING_OUT_GAP": 1.0,
+  "SPRING_END_COMP": 17.8
+ },
  "parts_meta": {
   "gehaeuse": {
    "desc": "Gehäuse: Grundplatte 320×170×12, zwei Lagerwände 10 mm mit 4 Wellenbohrungen Ø16,4",
    "material": "Alu"
   },
   "riemen_r32": {
-   "desc": "Keilriemen 8×3 mm, L=623,894 mm, r1=32, r2 siehe Tabelle",
+   "desc": "Keilriemen 8×3 mm, L=623.894 mm, r1=32, r2=51.338",
    "material": "Gummi"
   },
   "riemen_r42": {
-   "desc": "Keilriemen 8×3 mm, L=623,894 mm, r1=42, r2=42",
+   "desc": "Keilriemen 8×3 mm, L=623.894 mm, r1=42, r2=42.000",
    "material": "Gummi"
   },
   "riemen_r50": {
-   "desc": "Keilriemen 8×3 mm, L=623,894 mm, r1=50, r2 siehe Tabelle",
+   "desc": "Keilriemen 8×3 mm, L=623.894 mm, r1=50, r2=33.519",
    "material": "Gummi"
   },
   "welle_1": {
@@ -398,19 +446,19 @@
    "material": "Stahl"
   },
   "scheibe_fest_ein": {
-   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12.4°, Nabe Ø44×10, Bohrung Ø16.4; gespiegelt eingebaut",
    "material": "Alu"
   },
   "scheibe_bew_ein": {
-   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12.4°, Nabe Ø44×10, Bohrung Ø16.4; gespiegelt eingebaut",
    "material": "Alu"
   },
   "scheibe_fest_aus": {
-   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12.4°, Nabe Ø44×10, Bohrung Ø16.4; gespiegelt eingebaut",
    "material": "Alu"
   },
   "scheibe_bew_aus": {
-   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12.4°, Nabe Ø44×10, Bohrung Ø16.4; gespiegelt eingebaut",
    "material": "Alu"
   },
   "feder_1": {

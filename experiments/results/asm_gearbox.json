@@ -1,6 +1,6 @@
 {
  "mech": "gearbox",
- "generated": "2026-12-21T16:45:52",
+ "generated": "2026-12-21T17:41:03",
  "parts": {
   "gehaeuse": {
    "ok": true,
@@ -454,7 +454,7 @@
      "output_deg": 5.89
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2295,
@@ -475,7 +475,7 @@
      "output_deg": 11.78
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2978,
@@ -496,7 +496,7 @@
      "output_deg": 17.67
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.1623,
@@ -517,7 +517,7 @@
      "output_deg": 23.56
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2799,
@@ -538,7 +538,7 @@
      "output_deg": 29.45
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.1366,
@@ -559,7 +559,7 @@
      "output_deg": 35.34
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2323,
@@ -580,7 +580,7 @@
      "output_deg": 41.23
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.219,
@@ -601,7 +601,7 @@
      "output_deg": 47.12
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2065,
@@ -622,7 +622,7 @@
      "output_deg": 53.02
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2925,
@@ -643,7 +643,7 @@
      "output_deg": 58.91
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.1432,
@@ -664,7 +664,7 @@
      "output_deg": 64.8
     },
     "checks": {
-     "ratio_ok": false
+     "ratio_ok": true
     },
     "small_overlaps_mm3": {
      "zahnrad_z17|zahnrad_z35": 0.2575,

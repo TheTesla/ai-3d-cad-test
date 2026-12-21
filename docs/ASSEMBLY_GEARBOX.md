@@ -63,3 +63,10 @@ OSHW-Paket `hardware/getriebe_fest/`.
 - Keine Festigkeits-/Lebensdauerrechnung (ISO 6336 nicht angewandt); ε-Werte und Geometrie sind
   deterministisch geprüft.
 - Der 5-Sektionen-Loft ersetzt die exakte Helixfläche mit <0,01 mm Sehnenfehler.
+
+## Parametrik
+- Parameterquelle: `DEFAULTS`/`PARAMS` in `experiments/asm_gearbox.py`; Überschreiben per Umgebungs-JSON
+  `ASM_GEARBOX_PARAMS`, eigene Run-/Ergebnisnamen per `ASM_VARIANT_SUFFIX`; `constraints()` prüft den
+  Parametersatz vor dem Build; Teilquellen, Posen, Kinematik und Kennzahlen werden aus den
+  Parametern erzeugt.
+- Variantenbeispiele (neu gebaut und interferenzgeprüft): `docs/E19_PARAM_VARIANTS.md`.

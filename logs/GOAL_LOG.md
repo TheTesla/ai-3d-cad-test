@@ -402,3 +402,43 @@ Vier komplexe E17-Bauteile (Schraubstock-Grundkörper, Schrägzahnrad z17, Schie
 
 PUBLICATION §4.17 mit Erfolgsmatrix, NATURE Tool-Success-Absatz, FINDINGS F23, DIALOG-Eintrag, README-Einträge; verify_publication um E18-Artefakte + maintainability_baseline erweitert (alle OK, 23 Bildlinks, 24 PNG); make_hardware_packages + build_html neu; py_compile OK.
 
+## Goal Checkpoint 81 — 2026-12-21T17:33:29+01:00
+**Phase:** Goal-Zyklus 81: asm_vise auf Ein-Quelle-Parameter refaktoriert, Baseline verifiziert
+
+DEFAULTS/PARAMS + ASM_VISE_PARAMS/ASM_VARIANT_SUFFIX; alle 13 Teilquellen, Posen, Kinematik und Mechanik aus Parametern via part_sources(); constraints() prüft Maße/Gewinde-Selbsthemmung; Build 13/13 ok, 3 Zustände 0 Interferenzen, VALIDATION PASS; Ergebnisse (Teilvolumen, BBox 235×150×84, Zustandsvolumen 641 372 mm³, Kinematik/Mechanik) bitgenau identisch zur Baseline (Vergleichsskript).
+
+## Goal Checkpoint 82 — 2026-12-21T17:33:29+01:00
+**Phase:** Goal-Zyklus 82: asm_clamp auf Ein-Quelle-Parameter refaktoriert, Baseline verifiziert
+
+14 Parameter-Gruppen (DEFAULTS/PARAMS, ASM_CLAMP_PARAMS/ASM_VARIANT_SUFFIX), part_sources() erzeugt alle 10 Teile, x_slide/poses/kinematics/mechanics/constraints() parametrisiert (Raststift-Raster, 24-mm-Gewindeumschlingung, Selbsthemmung geprüft); Build 10/10 ok, 3 Zustände 0 Interferenzen, VALIDATION PASS, Ergebnisse identisch zur Baseline (Volumen/BBox/Kinematik/Mechanik).
+
+## Goal Checkpoint 83 — 2026-12-21T17:34:48+01:00
+**Phase:** Goal-Zyklus 83: asm_shift auf Ein-Quelle-Parameter refaktoriert, Baseline verifiziert
+
+DEFAULTS/PARAMS (Zahnräder ZA…ZC2, Breiten, M, ALPHA, BACKLASH, Gehäuse, Muffe/Gabel, Posen); ASM_SHIFT_PARAMS/ASM_VARIANT_SUFFIX; Teilnamen der Zahnräder aus Zähnezahlen (GAIN), part_sources() erzeugt 25 Teilquellen, constraints() prüft Unterschnitt, α, gleiche Achsabstände beider Stufen, Schaltweg/Klauenhöhe, Gehäuselänge; Build 25/25 ok, 6 Zustände 0 Interferenzen, VALIDATION PASS, Ergebnisse (Volumen 932 067,7 mm³, BBox, Phasen, i1=5,078/i2=3,110) identisch zur Baseline (nach Angleich des Gabel-Bogens 15°-Raster).
+
+## Goal Checkpoint 84 — 2026-12-21T17:35:15+01:00
+**Phase:** Goal-Zyklus 84: asm_cvt auf Ein-Quelle-Parameter refaktoriert, Baseline verifiziert
+
+DEFAULTS/PARAMS (A, ZAX, TAN_A, W_GAP, BELT_W/T, R_NOM/R_DISK/R_MIN/R_MAX, Scheiben/Welle/Feder/Gehäuse, R1_STATES); ASM_CVT_PARAMS/ASM_VARIANT_SUFFIX; Teilquellen inkl. Riemen-Polygone aus Parametern; constraints() prüft Riemenlängen-Lösung r2 in R_MIN…R_MAX je Zustand, Riemendicke<Spaltweite, Kegelbereich; Build 12/12 ok, 3 Stellungen 0 Interferenzen, VALIDATION PASS, states_geo/Volumen/BBox identisch zur Baseline.
+
+## Goal Checkpoint 85 — 2026-12-21T17:42:06+01:00
+**Phase:** Goal-Zyklus 85: Refactoring-Integration verifiziert (Hardware-BOMs, Docs, Wartbarkeitsbilanz)
+
+make_hardware_packages regen: BOMs für Schraubstock/Schaltgetriebe unverändert (Nummernformate in Beschreibungen auf deutsche Dezimalkomma und TR12×3/m=1,5 korrigiert), CVT-BOM nennt nun explizit r2=51,338/42/33,519 statt 'siehe Tabelle'; rsync-identische Teilvolumina/Massen. py_compile aller Experimente/Skripte OK, verify_publication OK. main r2_in_range-Label beim CVT verallgemeinert (numerisch identisch). maintainability_report final neu + docs/MAINTAINABILITY_NOTES.md mit Bewertung/Maßnahmen/verbleibender Schuld geschrieben; docstrings in asm_gearbox vollständig (100 %), Literal-Duplikation asm_* 512→302.
+
+## Goal Checkpoint 86 — 2026-12-21T17:42:06+01:00
+**Phase:** Goal-Zyklus 86: E19 — fünf parametrische Varianten der E17-Baugruppen validiert
+
+experiments/e19_param_variants.py: Varianten long (Schraubstock 200 mm/Öffnung 80), p25 (25-mm-Zwingenraster), z2 (Schaltgetriebe 17/35·19/33·25/27), a200 (CVT a=200) und beta10 (Getriebe β=10°, B=20/18) in CPU-Session gebaut und interferenzgeprüft: 5/5 VALIDATION PASS, 0 Interferenzfehler, Teile 13/10/25/12/23, Erwartungen erfüllt, all_ok true. Dabei drei Fehler aufgedeckt: Spindelspitze im XL-Rohr (3 mm, → constraints()-Prüfung in asm_vise), ε_tot<2 bei β=10°/B=18 (→ B1/B2=20, B3/B4=18), Vorzeichenfehler im ratio_ok-Check des Getriebes (double negation; im Nennbetrieb nur bei θ=0 wahr) → korrigiert, Nenn-Getriebe neu validiert PASS. Output docs/E19_PARAM_VARIANTS.md + e19_param_variants.json + 5 Varianten-Ergebnisdateien.
+
+## Goal Checkpoint 87 — 2026-12-21T17:42:06+01:00
+**Phase:** Goal-Zyklus 87: E19 und Wartbarkeit in Publikation/Nature/FINDINGS/CONCLUSION/DIALOG/README/ASSEMBLY-Docs integriert, QA
+
+PUBLICATION §4.18 mit Variantentabelle und Befunden, NATURE-Paper-Absatz, FINDINGS F24, CONCLUSION-Absatz, DIALOG-Nachtrag 81–88, README-Einträge/Kommandos, Parametrik-Abschnitt in allen fünf ASSEMBLY-Docs; verify_publication um E19/MAINTAINABILITY-Artefakte erweitert (alle OK), build_html neu (PUBLICATION.html 97 KB, NATURE 30 KB), hardware-Pakete neu, py_compile OK, 23 Bildlinks/24 PNG ohne Fehler.
+
+## Goal Checkpoint 88 — 2026-12-21T17:42:06+01:00
+**Phase:** Goal-Zyklus 88: Abschluss Runde 81–88 — parametrische Baugruppen, E19, Wartbarkeit
+
+Zyklus 81–88 abgeschlossen: asm_vise/asm_clamp/asm_shift/asm_cvt auf Ein-Quelle-Parameter refaktoriert (Nominalergebnisse identisch zur Baseline verifiziert), Wartbarkeitsbilanz final (Literal-Duplikation asm_* 512→302 = −41 %, Doc-Quote 0–18 %→32–100 %, MI 21–31 Grade A), E19 mit fünf validierten Varianten und drei aufgedeckten/korrigierten Fehlern, alle Dokumentationen/HTML/Artefakte aktualisiert und geprüft; Commit auf main gepusht.
+

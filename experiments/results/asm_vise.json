@@ -1,6 +1,6 @@
 {
  "mech": "vise",
- "generated": "2026-12-21T15:57:44",
+ "generated": "2026-12-21T17:32:13",
  "parts": {
   "grundkoerper": {
    "ok": true,
@@ -12,6 +12,12 @@
     84.0
    ],
    "triangles": 6596,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/grundkoerper/out.stl"
   },
   "bewegliche_backe": {
@@ -24,6 +30,12 @@
     69.8
    ],
    "triangles": 2544,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/bewegliche_backe/out.stl"
   },
   "mutter": {
@@ -36,6 +48,12 @@
     30.0
    ],
    "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/mutter/out.stl"
   },
   "spindel": {
@@ -48,6 +66,12 @@
     25.6
    ],
    "triangles": 2102,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/spindel/out.stl"
   },
   "handgriff": {
@@ -60,6 +84,12 @@
     15.0
    ],
    "triangles": 1508,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/handgriff/out.stl"
   },
   "fuehrungsstange_1": {
@@ -72,19 +102,13 @@
     14.0
    ],
    "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/fuehrungsstange_1/out.stl"
-  },
-  "fuehrungsstange_2": {
-   "ok": true,
-   "volume_mm3": 21542.4,
-   "mass_g": 169.1,
-   "bbox": [
-    140.0,
-    14.0,
-    14.0
-   ],
-   "triangles": 500,
-   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/fuehrungsstange_2/out.stl"
   },
   "backe_fest": {
    "ok": true,
@@ -96,6 +120,12 @@
     40.0
    ],
    "triangles": 2568,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/backe_fest/out.stl"
   },
   "backe_bew": {
@@ -108,7 +138,31 @@
     40.0
    ],
    "triangles": 2568,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/backe_bew/out.stl"
+  },
+  "fuehrungsstange_2": {
+   "ok": true,
+   "volume_mm3": 21542.4,
+   "mass_g": 169.1,
+   "bbox": [
+    140.0,
+    14.0,
+    14.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/fuehrungsstange_2/out.stl"
   },
   "schraube_f1": {
    "ok": true,
@@ -120,6 +174,12 @@
     10.6
    ],
    "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_f1/out.stl"
   },
   "schraube_f2": {
@@ -132,6 +192,12 @@
     10.6
    ],
    "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_f2/out.stl"
   },
   "schraube_m1": {
@@ -144,6 +210,12 @@
     10.6
    ],
    "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_m1/out.stl"
   },
   "schraube_m2": {
@@ -156,6 +228,12 @@
     10.6
    ],
    "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
    "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/vise/schraube_m2/out.stl"
   }
  },
@@ -182,7 +260,8 @@
     "checks": {
      "thread_eng_ge_15mm": true,
      "rod_eng_ge_20mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    },
    "mid_30mm": {
     "interference_failures": [],
@@ -205,7 +284,8 @@
     "checks": {
      "thread_eng_ge_15mm": true,
      "rod_eng_ge_20mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    },
    "open_60mm": {
     "interference_failures": [],
@@ -228,7 +308,8 @@
     "checks": {
      "thread_eng_ge_15mm": true,
      "rod_eng_ge_20mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    }
   },
   "pass": true,
@@ -249,7 +330,8 @@
     "fuehrungsstange_2",
     "grundkoerper"
    ]
-  ]
+  ],
+  "pair_tolerances_mm3": {}
  },
  "mechanics": {
   "thread": "TR16x4",
@@ -260,6 +342,78 @@
   "hand_torque_Nm": 10.0,
   "clamping_force_N_estimate": 6698.0,
   "assumption": "mu=0.12 lubricated steel/bronze, eta from screw formula [ANNAHME]"
+ },
+ "params": {
+  "BASE_L": 170.0,
+  "BASE_W": 90.0,
+  "BASE_T": 14.0,
+  "X_BASE0": -125.0,
+  "JAW_FIX_L": 25.0,
+  "JAW_FIX_H": 84.0,
+  "TUBE_R": 16.0,
+  "TUBE_L": 65.0,
+  "TUBE_BORE_R": 13.5,
+  "Z_AXIS": 47.0,
+  "Y_GUIDE": 32.0,
+  "Z_GUIDE": 22.0,
+  "ROD_R": 7.0,
+  "ROD_L": 140.0,
+  "ROD_CLEAR": 0.15,
+  "D_BORE": 26.0,
+  "SPINDLE_R": 8.0,
+  "SPINDLE_LEN": 139.0,
+  "SPINDLE_COLLAR_R": 12.8,
+  "SPINDLE_COLLAR_L": 8.0,
+  "SPINDLE_COLLAR_X": 26.4,
+  "HANDLE_HOLE_R": 5.25,
+  "HANDLE_HOLE_X": 40.0,
+  "NUT_R": 15.0,
+  "NUT_L": 16.0,
+  "NUT_BORE_R": 8.1,
+  "NUT_POCKET_CLEAR": 0.15,
+  "JAW_T": 26.0,
+  "JAW_W": 90.0,
+  "JAW_H": 69.8,
+  "JAW_Z_CLEAR": 0.2,
+  "PLATE_T": 6.0,
+  "PLATE_W": 84.0,
+  "PLATE_H": 40.0,
+  "PLATE_Z": 34.0,
+  "PLATE_HOLE_R": 8.5,
+  "V_NOTCH_Z": [
+   27.0,
+   34.0
+  ],
+  "V_HALF": 1.5,
+  "V_DEPTH": 1.2,
+  "SCREW_R": 3.0,
+  "SCREW_L": 13.5,
+  "SCREW_HEAD_R": 5.3,
+  "SCREW_HEAD_L": 4.0,
+  "SCREW_COUNTER_R": 3.2,
+  "HANDLE_R": 5.0,
+  "HANDLE_L": 150.0,
+  "HANDLE_KNOB_R": 7.5,
+  "HANDLE_KNOB_L": 9.0,
+  "MOUNT_R": 4.5,
+  "MOUNT_DX": [
+   45.0,
+   150.0
+  ],
+  "MOUNT_Z": -1.0,
+  "MOUNT_L": 16.0,
+  "PITCH": 4.0,
+  "TR_D2": 14.0,
+  "MU": 0.12,
+  "T_HAND": 10.0,
+  "THREAD_ENG_X1": -105.0,
+  "X_FACE_0": -88.0,
+  "OPENING_MAX": 60.0,
+  "STATES": [
+   0.0,
+   30.0,
+   60.0
+  ]
  },
  "kinematics": [
   {
@@ -318,16 +472,16 @@
    "desc": "Führungsstange Ø14×140, Passsitz in fester Backe, Gleitsitz (0,15) in beweglicher Backe",
    "material": "Stahl"
   },
-  "fuehrungsstange_2": {
-   "desc": "Führungsstange Ø14×140",
-   "material": "Stahl"
-  },
   "backe_fest": {
    "desc": "Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen",
    "material": "Stahl"
   },
   "backe_bew": {
    "desc": "Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen",
+   "material": "Stahl"
+  },
+  "fuehrungsstange_2": {
+   "desc": "Führungsstange Ø14×140",
    "material": "Stahl"
   },
   "schraube_f1": {

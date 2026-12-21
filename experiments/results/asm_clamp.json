@@ -1,6 +1,6 @@
 {
  "mech": "clamp",
- "generated": "2026-12-21T16:00:16",
+ "generated": "2026-12-21T17:32:43",
  "parts": {
   "schiene": {
    "ok": true,
@@ -207,7 +207,8 @@
     "checks": {
      "pin_aligned": true,
      "thread_eng_ge_24mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    },
    "werkstueck_80mm": {
     "interference_failures": [],
@@ -231,7 +232,8 @@
     "checks": {
      "pin_aligned": true,
      "thread_eng_ge_24mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    },
    "max_open_200mm": {
     "interference_failures": [],
@@ -255,7 +257,8 @@
     "checks": {
      "pin_aligned": true,
      "thread_eng_ge_24mm": true
-    }
+    },
+    "small_overlaps_mm3": {}
    }
   },
   "pass": true,
@@ -284,7 +287,8 @@
     "festbuegel",
     "schiene"
    ]
-  ]
+  ],
+  "pair_tolerances_mm3": {}
  },
  "mechanics": {
   "clamp_force_N": 2000.0,
@@ -299,9 +303,105 @@
   "screw_force_N_at_4Nm": 3572.0,
   "assumption": "F=2000 N, mu=0.12, S235, E=210 GPa [ANNAHME]"
  },
+ "params": {
+  "BAR_L": 300.0,
+  "BAR_W": 25.0,
+  "BAR_T": 8.0,
+  "HOLE_X0": 50.0,
+  "HOLE_PITCH": 20.0,
+  "N_HOLES": 12,
+  "HOLE_R": 3.5,
+  "FIX_L": 22.0,
+  "FIX_WID": 28.0,
+  "FIX_H": 136.0,
+  "FIX_Z0": -16.0,
+  "RIB_L": 18.0,
+  "RIB_W": 8.0,
+  "RIB_H": 90.0,
+  "RIB_X": 4.0,
+  "RIB_Y": -4.0,
+  "RIB_Z": 8.0,
+  "SLIDE_L": 30.0,
+  "SLIDE_WID": 28.0,
+  "SLIDE_H": 24.0,
+  "SLIDE_Z0": -16.0,
+  "RISER_L": 14.0,
+  "RISER_WID": 26.0,
+  "RISER_H": 92.0,
+  "RISER_X": 16.0,
+  "RISER_Y": -13.0,
+  "RISER_Z": 8.0,
+  "BOSS_R": 14.0,
+  "BOSS_L": 28.0,
+  "BOSS_X": 2.0,
+  "BOSS_Z": 80.0,
+  "SLOT_DZ": 0.15,
+  "PIN_HOLE_R": 3.1,
+  "PIN_HOLE_L": 26.5,
+  "PIN_DX": 8.0,
+  "PIN_Z0": -17.0,
+  "BORE_R": 6.15,
+  "BORE_L": 34.0,
+  "BORE_X": -1.0,
+  "SPINDLE_BALL_R": 5.2,
+  "SHAFT_R": 6.0,
+  "SHAFT_L": 110.0,
+  "SHAFT_X": 2.0,
+  "HEAD_R": 10.0,
+  "HEAD_L": 12.0,
+  "HEAD_X": 100.0,
+  "HANDLE_HOLE_R": 4.2,
+  "HANDLE_HOLE_X": 106.0,
+  "HANDLE_R": 4.0,
+  "HANDLE_L": 110.0,
+  "KNOB_R": 6.5,
+  "KNOB_L": 8.0,
+  "PAD_R": 13.0,
+  "PAD_T": 8.0,
+  "PAD_BALL_R": 5.4,
+  "FIXPAD_R": 13.0,
+  "FIXPAD_T": 6.0,
+  "ST_PIN_R": 3.0,
+  "ST_PIN_L": 25.0,
+  "ST_HEAD_R": 6.0,
+  "ST_HEAD_L": 4.0,
+  "WS_L": [
+   30.0,
+   80.0
+  ],
+  "WS_W": 40.0,
+  "WS_H": 50.0,
+  "FACE_Z": 80.0,
+  "PITCH": 3.0,
+  "TR_D2": 10.5,
+  "MU": 0.12,
+  "T_HAND": 4.0,
+  "CLAMP_FORCE": 2000.0,
+  "E_STEEL": 210000.0,
+  "ARM_LEVER": 80.0,
+  "X_SLIDE_0": 42.0,
+  "MAX_OPEN": 200.0,
+  "STATES": [
+   [
+    30.0,
+    2,
+    "werkstueck_30"
+   ],
+   [
+    80.0,
+    4,
+    "werkstueck_80"
+   ],
+   [
+    200.0,
+    10,
+    null
+   ]
+  ]
+ },
  "kinematics": [
   {
-   "opening_mm": 30,
+   "opening_mm": 30.0,
    "slide_x_mm": 82.0,
    "pin_x_mm": 90.0,
    "pin_hole_index": 2,
@@ -312,7 +412,7 @@
    "mesh_ok": true
   },
   {
-   "opening_mm": 80,
+   "opening_mm": 80.0,
    "slide_x_mm": 122.0,
    "pin_x_mm": 130.0,
    "pin_hole_index": 4,
@@ -323,7 +423,7 @@
    "mesh_ok": true
   },
   {
-   "opening_mm": 200,
+   "opening_mm": 200.0,
    "slide_x_mm": 242.0,
    "pin_x_mm": 250.0,
    "pin_hole_index": 10,
@@ -358,7 +458,7 @@
    "material": "Stahl"
   },
   "spindel": {
-   "desc": "Spindel TR12×3: Kugelkopf Ø10,4, Schaft Ø12×110, Kopf Ø20×12, Handgriffbohrung Ø8,4",
+   "desc": "Spindel TR21×3: Kugelkopf Ø10,4, Schaft Ø12×110, Kopf Ø20×12, Handgriffbohrung Ø8,4",
    "material": "Stahl"
   },
   "handgriff": {

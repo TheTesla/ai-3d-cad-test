@@ -36,6 +36,7 @@ Y_HALF, WALL_Y, COVER_T = float(PARAMS["Y_HALF"]), float(PARAMS["WALL_Y"]), floa
 
 
 def dims(z):
+    """Teilkreis-, Kopf-, Fuß- und Grundkreisradien eines Schrägzahnrads (z Zähne)."""
     beta = math.radians(BETA)
     an = math.radians(ALPHA_N)
     m_t = M_N / math.cos(beta)
@@ -58,6 +59,7 @@ _NM = {k: f"zahnrad_z{z}" for k, z in GEAR_NAMES.items()}
 
 
 def constraints(P=None):
+    """Prüft Parametersatz P (Zähnezahlen, β, Breiten, Eingriffsverhältnisse); Liste von Fehlern."""
     p = dict(PARAMS if P is None else P)
     errs = []
     zs = [int(p["Z1"]), int(p["Z2"]), int(p["Z3"]), int(p["Z4"])]
@@ -75,6 +77,7 @@ def constraints(P=None):
     m_n = float(p["M_N"]); m_t = m_n / math.cos(beta); at = math.atan(math.tan(an) / math.cos(beta))
 
     def eps(za, zb, b):
+        """Gesamtüberdeckung εα+εβ eines Zahnradpaars (za, zb) mit Breite b."""
         rp_a = m_t * za / 2; rp_b = m_t * zb / 2
         rb_a = rp_a * math.cos(at); rb_b = rp_b * math.cos(at)
         rt_a = rp_a + m_n; rt_b = rp_b + m_n
@@ -92,7 +95,9 @@ def constraints(P=None):
 
 
 def phase_consts():
+    """Montage-Phasenwinkel, damit Zähne/Lücken bei θ=0 ineinandergreifen."""
     def k(z):
+        """Zahnlücken-Mittenwinkel (Radiant) für z Zähne."""
         return math.tan(math.radians(BETA)) / dims(z)["rp"]
     p1 = k(Z1) * YC1
     k2 = -k(Z2)
@@ -107,6 +112,7 @@ PH0 = phase_consts()
 
 
 def layout():
+    """Berechnet Gehäuselage (x0, x1, Wandpositionen, Höhe) aus Achsabständen und Breiten."""
     xs = [0.0, A1, A1, A1 + A2]
     rts = [D15["rt"], D35["rt"], D19["rt"], D47["rt"]]
     x_min = min(cx - rt for cx, rt in zip(xs, rts))
@@ -131,6 +137,7 @@ COVER_Z = WALL_H + COVER_T
 
 
 def profile_pts(z, nsamp=NSAMP, nroot=NROOT):
+    """Punktliste der Evolventen-Stirnradkontur (z Zähne, Schrägung über Loft/Versatz)."""
     beta = math.radians(BETA)
     d = dims(z)
     rp, rt, rf, rb, at = d["rp"], d["rt"], d["rf"], d["rb"], d["alpha_t"]
@@ -139,6 +146,7 @@ def profile_pts(z, nsamp=NSAMP, nroot=NROOT):
     phi_root = psi_p + inv_a
 
     def phi(r):
+        """Polarwinkel des Evolventenpunkts auf Radius r."""
         ar = math.acos(min(1.0, rb / r))
         return psi_p + inv_a - (math.tan(ar) - ar)
 
@@ -162,6 +170,7 @@ def profile_pts(z, nsamp=NSAMP, nroot=NROOT):
 
 
 def gear_code(z, width, hand=1, bore_r=5.1):
+    """CadQuery-Quellcode eines schrägverzahnten Zahnrads (Loft über NSECT Schichten)."""
     d = dims(z)
     pts_src = ",".join(f"({x:.4f},{y:.4f})" for x, y in profile_pts(z))
     return f'''import cadquery as cq, math
@@ -183,6 +192,7 @@ cq.exporters.export(p, "out.stl")
 
 
 def housing_code():
+    """CadQuery-Quellcode des Getriebegehäuses aus dem berechneten Layout."""
     L = LAY
     x0, yh = L["x0"], Y_HALF
     lines = ["import cadquery as cq",
@@ -201,6 +211,7 @@ def housing_code():
 
 
 def cover_code():
+    """CadQuery-Quellcode des Getriebedeckels mit Schraubenlöchern."""
     L = LAY
     lines = ["import cadquery as cq",
              f"p = cq.Solid.makeBox({L['total_w']:.3f}, {2*Y_HALF:.3f}, {COVER_T:.3f}, cq.Vector({L['x0']:.3f}, {-Y_HALF:.3f}, {WALL_H:.3f}))"]
@@ -211,17 +222,20 @@ def cover_code():
 
 
 def shaft_code():
+    """CadQuery-Quellcode einer Welle (Ø10-Schaft mit definierter Länge)."""
     return ("import cadquery as cq\np = cq.Solid.makeCylinder(5.0, 104.0, cq.Vector(0, -52, 0), cq.Vector(0, 1, 0))\n"
             "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
 
 
 def bearing_code():
+    """CadQuery-Quellcode eines Wälzlagerrings (vereinfacht)."""
     return ("import cadquery as cq\np = cq.Solid.makeCylinder(9.3, 9.0, cq.Vector(0, -4.5, 0), cq.Vector(0, 1, 0))\n"
             "p = p.cut(cq.Solid.makeCylinder(5.2, 11.0, cq.Vector(0, -5.5, 0), cq.Vector(0, 1, 0)))\n"
             "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
 
 
 def screw_code():
+    """CadQuery-Quellcode einer Zylinderschraube M5."""
     return ("import cadquery as cq\np = cq.Solid.makeCylinder(2.5, 18.0, cq.Vector(0, 0, -18), cq.Vector(0, 0, 1))\n"
             "p = p.fuse(cq.Solid.makeCylinder(4.2, 3.5, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1)))\n"
             "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
@@ -258,6 +272,7 @@ ALLOW_CONTACT = [("gehaeuse", "deckel")] + [(f"lager_{ax}_{side}", "gehaeuse") f
 
 
 def poses(theta_deg):
+    """Starre Platzierungen aller Teile für Eingangsdrehwinkel theta_deg."""
     th = math.radians(theta_deg)
     ph1 = PH0[0] + th
     phm = -th * Z1 / Z2
@@ -283,9 +298,11 @@ def poses(theta_deg):
 
 
 def gear_checks():
+    """Kennzahlen und Prüfungen der Verzahnung (Achsabstände, Übersetzungen, ε, Spiel)."""
     beta = math.radians(BETA)
 
     def eps_pair(za, zb):
+        """Überdeckung eines Paars (za, zb) mit Modul M_N, α_n, β und jeweiliger Breite."""
         da, db = dims(za), dims(zb)
         at = da["alpha_t"]; m_t = da["m_t"]
         a = da["rp"] + db["rp"]
@@ -306,6 +323,7 @@ def gear_checks():
 
 
 def make_states(n_phases=None):
+    """Zustandsliste über n_phases gleichmäßig verteilte Eingangsdrehwinkel."""
     n_phases = n_phases or N_PHASES
     st = {}
     for i in range(n_phases):
@@ -314,11 +332,12 @@ def make_states(n_phases=None):
                                 "vars": {"input_deg": round(th, 1),
                                          "intermediate_deg": round(-th * Z1 / Z2, 2),
                                          "output_deg": round(th * Z1 * Z3 / (Z2 * Z4), 2)},
-                                "checks": {"ratio_ok": abs((th * Z1 * Z3 / (Z2 * Z4)) - (-(-th * Z1 / Z2) * (-Z3 / Z4))) < 1e-6}}
+                                "checks": {"ratio_ok": abs((th * Z1 * Z3 / (Z2 * Z4)) - ((-th * Z1 / Z2) * (-Z3 / Z4))) < 1e-6}}
     return st
 
 
 def main():
+    """CLI: build|validate|export|all mit constraints()-Vorprüfung."""
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
     errs = constraints()
     if errs:

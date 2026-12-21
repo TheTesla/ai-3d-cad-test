@@ -1,0 +1,489 @@
+{
+ "mech": "clamp_var_p25",
+ "generated": "2026-12-21T17:36:34",
+ "parts": {
+  "schiene": {
+   "ok": true,
+   "volume_mm3": 56922.5,
+   "mass_g": 446.8,
+   "bbox": [
+    300.0,
+    25.0,
+    8.0
+   ],
+   "triangles": 5092,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/schiene/out.stl"
+  },
+  "festbuegel": {
+   "ok": true,
+   "volume_mm3": 83776.0,
+   "mass_g": 657.6,
+   "bbox": [
+    22.0,
+    28.0,
+    136.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/festbuegel/out.stl"
+  },
+  "gleitbuegel": {
+   "ok": true,
+   "volume_mm3": 52311.1,
+   "mass_g": 410.6,
+   "bbox": [
+    30.0,
+    28.0,
+    116.0
+   ],
+   "triangles": 2088,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/gleitbuegel/out.stl"
+  },
+  "spindel": {
+   "ok": true,
+   "volume_mm3": 14219.8,
+   "mass_g": 111.6,
+   "bbox": [
+    117.2,
+    20.0,
+    20.0
+   ],
+   "triangles": 7940,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/spindel/out.stl"
+  },
+  "handgriff": {
+   "ok": true,
+   "volume_mm3": 6845.8,
+   "mass_g": 53.7,
+   "bbox": [
+    13.0,
+    110.0,
+    13.0
+   ],
+   "triangles": 1508,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/handgriff/out.stl"
+  },
+  "druckplatte": {
+   "ok": true,
+   "volume_mm3": 3916.5,
+   "mass_g": 30.7,
+   "bbox": [
+    8.0,
+    26.0,
+    26.0
+   ],
+   "triangles": 4668,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/druckplatte/out.stl"
+  },
+  "backe_fest": {
+   "ok": true,
+   "volume_mm3": 3184.3,
+   "mass_g": 25.0,
+   "bbox": [
+    6.0,
+    26.0,
+    26.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/backe_fest/out.stl"
+  },
+  "steckstift": {
+   "ok": true,
+   "volume_mm3": 1158.8,
+   "mass_g": 9.1,
+   "bbox": [
+    12.0,
+    12.0,
+    29.0
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/steckstift/out.stl"
+  },
+  "werkstueck_30": {
+   "ok": true,
+   "volume_mm3": 60000.0,
+   "mass_g": 162.0,
+   "bbox": [
+    30.0,
+    40.0,
+    50.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/werkstueck_30/out.stl"
+  },
+  "werkstueck_80": {
+   "ok": true,
+   "volume_mm3": 160000.0,
+   "mass_g": 432.0,
+   "bbox": [
+    80.0,
+    40.0,
+    50.0
+   ],
+   "triangles": 12,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/clamp_var_p25/werkstueck_80/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "werkstueck_30mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 282334.8,
+    "bbox_mm": [
+     300.0,
+     110.0,
+     137.0
+    ],
+    "vars": {
+     "opening_mm": 30.0,
+     "slide_x_mm": 67.0,
+     "pin_x_mm": 75.0,
+     "pin_hole_index": 1,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 3600.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "werkstueck_80mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 382334.8,
+    "bbox_mm": [
+     300.0,
+     66.3,
+     147.9
+    ],
+    "vars": {
+     "opening_mm": 80.0,
+     "slide_x_mm": 117.0,
+     "pin_x_mm": 125.0,
+     "pin_hole_index": 3,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 9600.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "max_open_200mm": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 222334.8,
+    "bbox_mm": [
+     348.5,
+     66.3,
+     147.9
+    ],
+    "vars": {
+     "opening_mm": 200.0,
+     "slide_x_mm": 242.0,
+     "pin_x_mm": 250.0,
+     "pin_hole_index": 8,
+     "pin_aligned": true,
+     "thread_engagement_mm": 28.0,
+     "spindle_angle_deg": 24000.0,
+     "extended_mm": 0.0,
+     "mesh_ok": true
+    },
+    "checks": {
+     "pin_aligned": true,
+     "thread_eng_ge_24mm": true
+    },
+    "small_overlaps_mm3": {}
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [
+   [
+    "backe_fest",
+    "festbuegel"
+   ],
+   [
+    "backe_fest",
+    "werkstueck_30"
+   ],
+   [
+    "backe_fest",
+    "werkstueck_80"
+   ],
+   [
+    "druckplatte",
+    "werkstueck_30"
+   ],
+   [
+    "druckplatte",
+    "werkstueck_80"
+   ],
+   [
+    "festbuegel",
+    "schiene"
+   ]
+  ],
+  "pair_tolerances_mm3": {}
+ },
+ "mechanics": {
+  "clamp_force_N": 2000.0,
+  "bar_tension_MPa": 10.0,
+  "arm_bending_MPa": 70.8,
+  "arm_deflection_mm": 0.065,
+  "yield_S235_MPa": 235,
+  "thread_lead_angle_deg": 5.2,
+  "friction_angle_deg": 6.84,
+  "self_locking": true,
+  "efficiency_eta": 0.426,
+  "screw_force_N_at_4Nm": 3572.0,
+  "assumption": "F=2000 N, mu=0.12, S235, E=210 GPa [ANNAHME]"
+ },
+ "params": {
+  "BAR_L": 300.0,
+  "BAR_W": 25.0,
+  "BAR_T": 8.0,
+  "HOLE_X0": 50.0,
+  "HOLE_PITCH": 25.0,
+  "N_HOLES": 10,
+  "HOLE_R": 3.5,
+  "FIX_L": 22.0,
+  "FIX_WID": 28.0,
+  "FIX_H": 136.0,
+  "FIX_Z0": -16.0,
+  "RIB_L": 18.0,
+  "RIB_W": 8.0,
+  "RIB_H": 90.0,
+  "RIB_X": 4.0,
+  "RIB_Y": -4.0,
+  "RIB_Z": 8.0,
+  "SLIDE_L": 30.0,
+  "SLIDE_WID": 28.0,
+  "SLIDE_H": 24.0,
+  "SLIDE_Z0": -16.0,
+  "RISER_L": 14.0,
+  "RISER_WID": 26.0,
+  "RISER_H": 92.0,
+  "RISER_X": 16.0,
+  "RISER_Y": -13.0,
+  "RISER_Z": 8.0,
+  "BOSS_R": 14.0,
+  "BOSS_L": 28.0,
+  "BOSS_X": 2.0,
+  "BOSS_Z": 80.0,
+  "SLOT_DZ": 0.15,
+  "PIN_HOLE_R": 3.1,
+  "PIN_HOLE_L": 26.5,
+  "PIN_DX": 8.0,
+  "PIN_Z0": -17.0,
+  "BORE_R": 6.15,
+  "BORE_L": 34.0,
+  "BORE_X": -1.0,
+  "SPINDLE_BALL_R": 5.2,
+  "SHAFT_R": 6.0,
+  "SHAFT_L": 110.0,
+  "SHAFT_X": 2.0,
+  "HEAD_R": 10.0,
+  "HEAD_L": 12.0,
+  "HEAD_X": 100.0,
+  "HANDLE_HOLE_R": 4.2,
+  "HANDLE_HOLE_X": 106.0,
+  "HANDLE_R": 4.0,
+  "HANDLE_L": 110.0,
+  "KNOB_R": 6.5,
+  "KNOB_L": 8.0,
+  "PAD_R": 13.0,
+  "PAD_T": 8.0,
+  "PAD_BALL_R": 5.4,
+  "FIXPAD_R": 13.0,
+  "FIXPAD_T": 6.0,
+  "ST_PIN_R": 3.0,
+  "ST_PIN_L": 25.0,
+  "ST_HEAD_R": 6.0,
+  "ST_HEAD_L": 4.0,
+  "WS_L": [
+   30.0,
+   80.0
+  ],
+  "WS_W": 40.0,
+  "WS_H": 50.0,
+  "FACE_Z": 80.0,
+  "PITCH": 3.0,
+  "TR_D2": 10.5,
+  "MU": 0.12,
+  "T_HAND": 4.0,
+  "CLAMP_FORCE": 2000.0,
+  "E_STEEL": 210000.0,
+  "ARM_LEVER": 80.0,
+  "X_SLIDE_0": 42.0,
+  "MAX_OPEN": 200.0,
+  "STATES": [
+   [
+    30.0,
+    1,
+    "werkstueck_30"
+   ],
+   [
+    80.0,
+    3,
+    "werkstueck_80"
+   ],
+   [
+    200.0,
+    8,
+    null
+   ]
+  ]
+ },
+ "kinematics": [
+  {
+   "opening_mm": 30.0,
+   "slide_x_mm": 67.0,
+   "pin_x_mm": 75.0,
+   "pin_hole_index": 1,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 3600.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  },
+  {
+   "opening_mm": 80.0,
+   "slide_x_mm": 117.0,
+   "pin_x_mm": 125.0,
+   "pin_hole_index": 3,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 9600.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  },
+  {
+   "opening_mm": 200.0,
+   "slide_x_mm": 242.0,
+   "pin_x_mm": 250.0,
+   "pin_hole_index": 8,
+   "pin_aligned": true,
+   "thread_engagement_mm": 28.0,
+   "spindle_angle_deg": 24000.0,
+   "extended_mm": 0.0,
+   "mesh_ok": true
+  }
+ ],
+ "bom_parts": [
+  "schiene",
+  "festbuegel",
+  "gleitbuegel",
+  "spindel",
+  "handgriff",
+  "druckplatte",
+  "backe_fest",
+  "steckstift"
+ ],
+ "parts_meta": {
+  "schiene": {
+   "desc": "Führungsschiene 300×25×8 mit 10 Rastlöchern Ø7 (Teilung 25 mm)",
+   "material": "Stahl"
+  },
+  "festbuegel": {
+   "desc": "Festbügel 22×28×136 mit Verstärkungsrippe unter dem Arm",
+   "material": "Stahl"
+  },
+  "gleitbuegel": {
+   "desc": "Gleitbügel: Hülse 30×28×24 mit Schienenslot, Riser 14×26×92, Spindelboss Ø28×28, Stiftbohrung Ø6,2, Gewindebohrung TR12",
+   "material": "Stahl"
+  },
+  "spindel": {
+   "desc": "Spindel TR12×3: Kugelkopf Ø10,4, Schaft Ø12×110, Kopf Ø20×12, Handgriffbohrung Ø8,4",
+   "material": "Stahl"
+  },
+  "handgriff": {
+   "desc": "Handgriff Ø8×110 mit Endknäufen Ø13",
+   "material": "Stahl"
+  },
+  "druckplatte": {
+   "desc": "Druckplatte Ø26×8 mit Kugelpfanne Ø10,8 (Schwenkbacke)",
+   "material": "Stahl"
+  },
+  "backe_fest": {
+   "desc": "Feste Druckplatte Ø26×6",
+   "material": "Stahl"
+  },
+  "steckstift": {
+   "desc": "Raststift Ø6×25 mit Kopf Ø12×4",
+   "material": "Stahl"
+  },
+  "werkstueck_30": {
+   "desc": "Prüf-Werkstück 30×40×50 (Testteil, nicht Teil der Baugruppe)",
+   "material": "Alu"
+  },
+  "werkstueck_80": {
+   "desc": "Prüf-Werkstück 80×40×50 (Testteil, nicht Teil der Baugruppe)",
+   "material": "Alu"
+  }
+ }
+}

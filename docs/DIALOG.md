@@ -169,3 +169,13 @@ Dokumentationen und OSHW-Pakete (BOM, Aufbauanleitung, CERN-OHL-S-2.0) unter har
 sieben Tools nachgebaut und bewertet (docs/E18_E17_TOOL_MATRIX.md, PUBLICATION §4.17): 27/28
 spezifikationskonform, 1 eingeschränkt (SolidCraft Schrägzahnrad: natives gear.insert nur als
 Stirnrad um Z), 0 Fehlschläge.
+
+**Nutzer:** weiter gehts
+
+**Nachtrag (Goal-Zyklen 81–88):** Die fünf Baugruppen-Module wurden auf Ein-Quelle-Parameter
+refaktoriert (DEFAULTS/PARAMS + ASM_<MECH>_PARAMS + constraints(); Nominalergebnisse numerisch
+identisch zur Baseline). E19: fünf parametrische Varianten (Schraubstock XL, 25-mm-Zwingenraster,
+neues Schaltgetriebe 17/35·19/33·25/27, CVT a=200 mm, Getriebe β=10°) neu gebaut und mit 0
+Interferenzen validiert — dabei drei latente Fehler gefunden und korrigiert (Spindelspitze,
+Überdeckung, ratio_ok-Vorzeichen). Wartbarkeit: Literal-Duplikation −41 %, Doc-Quote 32–100 %
+(docs/MAINTAINABILITY.md, docs/E19_PARAM_VARIANTS.md).

@@ -75,3 +75,10 @@ OSHW-Paket `hardware/schaltgetriebe/`.
 - Die Figur-Innenansichten zeigen die Schaltstellung primär über die Muffenlage (Zahl in der
   Beschriftung) — die Verdeckung durch die großen Losräder erlaubt keine direkte Sicht auf die
   Klauen (in der Prüfung geometrisch nachgewiesen).
+
+## Parametrik
+- Parameterquelle: `DEFAULTS`/`PARAMS` in `experiments/asm_shift.py`; Überschreiben per Umgebungs-JSON
+  `ASM_SHIFT_PARAMS`, eigene Run-/Ergebnisnamen per `ASM_VARIANT_SUFFIX`; `constraints()` prüft den
+  Parametersatz vor dem Build; Teilquellen, Posen, Kinematik und Kennzahlen werden aus den
+  Parametern erzeugt.
+- Variantenbeispiele (neu gebaut und interferenzgeprüft): `docs/E19_PARAM_VARIANTS.md`.

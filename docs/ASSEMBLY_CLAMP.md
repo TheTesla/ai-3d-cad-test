@@ -67,3 +67,10 @@ OSHW-Paket `hardware/schraubzwinge/`.
 - Gewinde als Passzylinder (Spiel 0,15 mm), Steigung analytisch; keine Helix-Geometrie.
 - Keine FEA/Toleranzketten; Festigkeiten sind Überschlagsrechnungen `[ANNAHME]`.
 - Der Raststift ist im Modell gerade eingesteckt; eine Federsicherung ist nicht modelliert.
+
+## Parametrik
+- Parameterquelle: `DEFAULTS`/`PARAMS` in `experiments/asm_clamp.py`; Überschreiben per Umgebungs-JSON
+  `ASM_CLAMP_PARAMS`, eigene Run-/Ergebnisnamen per `ASM_VARIANT_SUFFIX`; `constraints()` prüft den
+  Parametersatz vor dem Build; Teilquellen, Posen, Kinematik und Kennzahlen werden aus den
+  Parametern erzeugt.
+- Variantenbeispiele (neu gebaut und interferenzgeprüft): `docs/E19_PARAM_VARIANTS.md`.

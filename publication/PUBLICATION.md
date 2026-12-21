@@ -744,6 +744,34 @@ und build123d liefern die exakten B-Rep-Referenzen (Vol.err ≤ 0,007 %), brauch
 
 ---
 
+### 4.18 E19 — Parametrische Varianten der E17-Baugruppen und Wartbarkeitsbilanz
+**[EIGENE ERKENNTNIS]** Alle fünf Baugruppen-Module wurden auf eine Parameterquelle umgestellt
+(`DEFAULTS`/`PARAMS`, Umgebungs-JSON `ASM_<MECH>_PARAMS`, `ASM_VARIANT_SUFFIX`); alle
+Teilquellen werden aus den Parametern erzeugt, `constraints()` prüft Parametersätze vor dem
+Build. Die Nominalergebnisse aller fünf Baugruppen sind nach dem Umbau numerisch identisch zur
+Baseline (Teilvolumina, Bounding-Box, Zustandsvolumen, Kinematik, Mechanik). In E19 wurde je
+Baugruppe eine alternative Auslegung vollständig neu gebaut und mit exakter Boolescher
+Interferenzprüfung validiert (`docs/E19_PARAM_VARIANTS.md`,
+`experiments/results/e19_param_variants.json`):
+
+| Variante | Änderung | Teile | Zustände | Interferenzen | VALIDATION |
+|---|---|---|---|---|---|
+| long | Schraubstock XL: Platte 200 mm, Öffnung 0…80 mm, Schutzrohr 80 mm | 13 | 3 | 0 | PASS |
+| p25 | Schraubzwinge mit 25-mm-Rastteilung (10 Löcher) | 10 | 3 | 0 | PASS |
+| z2 | Schaltgetriebe 17/35 · 19/33 · 25/27 (Achsabstand 39 mm) | 25 | 6 | 0 | PASS |
+| a200 | CVT mit Achsabstand 200 mm, r1 = 34/44/54 mm | 12 | 3 | 0 | PASS |
+| beta10 | Schräggetriebe β = 10°, Breiten B1/B2 = 20 mm, B3/B4 = 18 mm | 23 | 6 | 0 | PASS |
+
+**Befunde:** Die parametrisierten Läufe deckten drei Fehler auf, die im Nominalbetrieb
+unbemerkt blieben: die Spindelspitze ragte im XL-Schraubstock 3 mm in die Schutzrohr-Stirnwand
+(→ neue Spitzenprüfung in `constraints()` von `asm_vise`), das Getriebe mit β = 10° verfehlte
+mit 18-mm-Rädern die Zielüberdeckung ε_tot ≥ 2 (→ B1/B2 = 20 mm), und das Phasenkriterium
+`ratio_ok` in `asm_gearbox` war vorzeichenfehlerbehaftet (doppelte Negation; im Nennbetrieb nur
+bei θ = 0 wahr) und wurde korrigiert. Wartbarkeit (radon/AST, `docs/MAINTAINABILITY.md`):
+Zahlenliteral-Überschuss der fünf `asm_*`-Module 512 → 302 (−41 %), Docstring-Quote 0–18 % →
+32–100 %, LOC +61…+124; der radon-MI sinkt von 34–49 auf 21–31, weil Quelltext-Generatoren als
+Komplexität zählen — alle Module bleiben Grade A.
+
 ## 5. Diskussion
 
 ### 5.1 Hypothesenprüfung

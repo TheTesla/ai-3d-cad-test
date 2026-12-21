@@ -235,6 +235,22 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   (Vol.err 0,025 %); OpenSCAD exakt via linear_extrude(twist=…) mit Twist-Phasenkompensation.
 - Doku: docs/E18_E17_TOOL_MATRIX.md, Daten: experiments/results/e18_e17_matrix.json.
 
+## F24 Parametrische E17-Baugruppen-Varianten und Wartbarkeit (E19)
+- Alle fünf Baugruppen-Module auf Ein-Quelle-Parameter refaktoriert (DEFAULTS/PARAMS,
+  ASM_<MECH>_PARAMS, ASM_VARIANT_SUFFIX, part_sources(), constraints()); Nominalergebnisse
+  numerisch identisch zur Baseline.
+- E19: fünf Varianten neu gebaut + exakt interferenzgeprüft, alle PASS mit 0 Fehlern:
+  Schraubstock XL (200 mm, Öffnung 80 mm, 13 Teile/3 Zustände), Zwinge 25-mm-Raster (10/3),
+  Schaltgetriebe 17/35·19/33·25/27 (25/6, i1=3,576, i2=2,224), CVT a=200 mm (12/3),
+  Getriebe β=10° mit B=20/18 mm (23/6, ε_tot 2,12/2,11).
+- Drei Fehler durch Parametrisierung aufgedeckt: Spindelspitze im XL-Rohr (3 mm), ε_tot<2 bei
+  β=10°/B=18, Vorzeichenfehler im ratio_ok-Check des Getriebes; constraints() erweitert, Check
+  korrigiert.
+- Wartbarkeit: Literal-Duplikation asm_* 512→302 (−41 %), Doc-Quote 32–100 % (vorher 0–18 %),
+  LOC +61…+124, MI 21–31 (Grade A; Metrik-Effekt der Generatoren). Doku:
+  docs/E19_PARAM_VARIANTS.md, docs/MAINTAINABILITY.md, Daten:
+  experiments/results/e19_param_variants.json.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

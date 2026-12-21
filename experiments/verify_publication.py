@@ -68,6 +68,10 @@ checks = {
     "e18_e17_matrix_summary.json": "experiments/results/e18_e17_matrix_summary.json",
     "e18_e17_tool_matrix": "docs/E18_E17_TOOL_MATRIX.md",
     "maintainability_baseline.json": "experiments/results/maintainability_baseline.json",
+    "e19_param_variants.json": "experiments/results/e19_param_variants.json",
+    "E19_PARAM_VARIANTS.md": "docs/E19_PARAM_VARIANTS.md",
+    "maintainability_final.json": "experiments/results/maintainability_final.json",
+    "MAINTAINABILITY.md": "docs/MAINTAINABILITY.md",
 }
 ok = []
 for name, rel in checks.items():

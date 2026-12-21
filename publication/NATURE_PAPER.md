@@ -146,6 +146,16 @@ CSG components (0.20–0.61 s), SolidCraft fastest overall (0.51 s mean), wherea
 provide the exact B-Rep references at 305–543 MB peak RAM; xyzcadrs models the involute helical
 gear analytically as an implicit field in 1.0 s with 0.025 % volume error.
 
+**Parametric regeneration and maintainability (E19).** All five E17 assemblies were
+refactored to a single parameter source (DEFAULTS/PARAMS plus environment-JSON overrides and a
+variant suffix) with generated part sources and pre-build constraint checks; nominal results
+stayed numerically identical. Five alternative designs — a 200 mm XL vise (0–80 mm opening), a
+25-mm-pitch clamp, a re-geared shift gearbox (17/35, 19/33, 25/27), a 200 mm CVT and a β = 10°
+helical gearbox — rebuilt and validated with zero interference, exposing three latent defects
+(spindle-tip collision in the XL tube, ε_tot < 2 at β = 10°, and a sign error in the gearbox
+phase-rotation check). Numeric-literal duplication in the assembly modules fell by 41 %
+(512→302) and docstring coverage rose from 0–18 % to 32–100 %.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

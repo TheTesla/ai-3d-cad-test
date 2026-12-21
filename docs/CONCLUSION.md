@@ -90,3 +90,11 @@ Build-/Mesh-/Probe-Validator → maximal 3 gezielte Reparaturen → OSHW-Checkli
 physischer Drucktest sowie menschliche Endprüfung. Rollen sind nützlich für Struktur und
 Compliance, nicht als Ersatz für Verifikation. Größte offene Fragen: physische Druckvalidierung,
 Organik-/Baugruppen-Aufgaben, größere Stichproben und formale Spezifikations-/Metrologieverfahren.
+
+**[EIGENE ERKENNTNIS] Parametrische Baugruppen (E19):** Alle fünf Baugruppen lassen sich aus
+einer Parameterquelle regenerieren; fünf alternative Auslegungen (XL-Schraubstock, 25-mm-
+Zwingenraster, neues Schaltgetriebe 17/35·19/33·25/27, CVT mit a=200 mm, Getriebe β=10°)
+validieren mit 0 Interferenzen. Die Parametrisierung deckte drei latente Fehler auf
+(Spindelspitze, Überdeckung, Phasenkriterium) und senkte die Zahlenliteral-Duplikation um
+41 %; der radon-MI sinkt durch die Quelltextgeneratoren (Metrik-Artefakt), alle Module bleiben
+Grade A.

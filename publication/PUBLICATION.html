@@ -1126,6 +1126,78 @@ Mittel (0,51 s, aber Feature-Abweichung), OpenSCAD liefert das Schrägzahnrad ex
 baut sogar das Evolventen-Schrägzahnrad als analytisches Feld in 1,0 s (Vol.err 0,025 %). CadQuery
 und build123d liefern die exakten B-Rep-Referenzen (Vol.err ≤ 0,007 %), brauchen aber 305–543 MB RAM.</p>
 <hr />
+<h3 id="418-e19-parametrische-varianten-der-e17-baugruppen-und-wartbarkeitsbilanz">4.18 E19 — Parametrische Varianten der E17-Baugruppen und Wartbarkeitsbilanz</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Alle fünf Baugruppen-Module wurden auf eine Parameterquelle umgestellt
+(<code>DEFAULTS</code>/<code>PARAMS</code>, Umgebungs-JSON <code>ASM_&lt;MECH&gt;_PARAMS</code>, <code>ASM_VARIANT_SUFFIX</code>); alle
+Teilquellen werden aus den Parametern erzeugt, <code>constraints()</code> prüft Parametersätze vor dem
+Build. Die Nominalergebnisse aller fünf Baugruppen sind nach dem Umbau numerisch identisch zur
+Baseline (Teilvolumina, Bounding-Box, Zustandsvolumen, Kinematik, Mechanik). In E19 wurde je
+Baugruppe eine alternative Auslegung vollständig neu gebaut und mit exakter Boolescher
+Interferenzprüfung validiert (<code>docs/E19_PARAM_VARIANTS.md</code>,
+<code>experiments/results/e19_param_variants.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Änderung</th>
+<th>Teile</th>
+<th>Zustände</th>
+<th>Interferenzen</th>
+<th>VALIDATION</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>long</td>
+<td>Schraubstock XL: Platte 200 mm, Öffnung 0…80 mm, Schutzrohr 80 mm</td>
+<td>13</td>
+<td>3</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>p25</td>
+<td>Schraubzwinge mit 25-mm-Rastteilung (10 Löcher)</td>
+<td>10</td>
+<td>3</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>z2</td>
+<td>Schaltgetriebe 17/35 · 19/33 · 25/27 (Achsabstand 39 mm)</td>
+<td>25</td>
+<td>6</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a200</td>
+<td>CVT mit Achsabstand 200 mm, r1 = 34/44/54 mm</td>
+<td>12</td>
+<td>3</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>beta10</td>
+<td>Schräggetriebe β = 10°, Breiten B1/B2 = 20 mm, B3/B4 = 18 mm</td>
+<td>23</td>
+<td>6</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Befunde:</strong> Die parametrisierten Läufe deckten drei Fehler auf, die im Nominalbetrieb
+unbemerkt blieben: die Spindelspitze ragte im XL-Schraubstock 3 mm in die Schutzrohr-Stirnwand
+(→ neue Spitzenprüfung in <code>constraints()</code> von <code>asm_vise</code>), das Getriebe mit β = 10° verfehlte
+mit 18-mm-Rädern die Zielüberdeckung ε_tot ≥ 2 (→ B1/B2 = 20 mm), und das Phasenkriterium
+<code>ratio_ok</code> in <code>asm_gearbox</code> war vorzeichenfehlerbehaftet (doppelte Negation; im Nennbetrieb nur
+bei θ = 0 wahr) und wurde korrigiert. Wartbarkeit (radon/AST, <code>docs/MAINTAINABILITY.md</code>):
+Zahlenliteral-Überschuss der fünf <code>asm_*</code>-Module 512 → 302 (−41 %), Docstring-Quote 0–18 % →
+32–100 %, LOC +61…+124; der radon-MI sinkt von 34–49 auf 21–31, weil Quelltext-Generatoren als
+Komplexität zählen — alle Module bleiben Grade A.</p>
 <h2 id="5-diskussion">5. Diskussion</h2>
 <h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>
 <table>

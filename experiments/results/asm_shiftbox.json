@@ -1,6 +1,6 @@
 {
  "mech": "shiftbox",
- "generated": "2026-12-21T16:11:41",
+ "generated": "2026-12-21T17:34:46",
  "parts": {
   "gehaeuse": {
    "ok": true,
@@ -619,6 +619,127 @@
   "zc1": 35,
   "zc2": 29
  },
+ "params": {
+  "M": 1.5,
+  "ALPHA": 20.0,
+  "BACKLASH": 0.05,
+  "ZA": 15,
+  "ZD": 37,
+  "ZE1": 17,
+  "ZE2": 23,
+  "ZC1": 35,
+  "ZC2": 29,
+  "W_A": 14.0,
+  "W_D": 14.0,
+  "W_E1": 12.0,
+  "W_E2": 12.0,
+  "W_C1": 10.0,
+  "W_C2": 10.0,
+  "BORE": 5.1,
+  "SHAFT_R": 5.0,
+  "NSAMP": 7,
+  "NROOT": 2,
+  "ZC": 60.0,
+  "YA": -30.0,
+  "YD": -30.0,
+  "YE1": 12.0,
+  "YE2": 36.0,
+  "YC1": 12.0,
+  "YC2": 36.0,
+  "YHUB": 24.0,
+  "Y_SLEEVE0": 24.0,
+  "SHIFT": 2.5,
+  "DOG_X": 11.0,
+  "DOG_LUG": [
+   5.0,
+   2.0,
+   5.0
+  ],
+  "X0": -40.0,
+  "W": 120.0,
+  "Y_HALF": 62.0,
+  "WALL_T": 10.0,
+  "WALL_H": 100.0,
+  "BASE_T": 12.0,
+  "COVER_T": 6.0,
+  "MID_WALL_Y": -5.0,
+  "BEARING_BORE_R": 9.5,
+  "BEARING_BORE_L": 12.0,
+  "MID_BORE_R": 5.3,
+  "ROD_BORE_R": 6.3,
+  "ROD_BORE_L": 126.0,
+  "SHIFT_ROD_Z": 15.0,
+  "SHIFT_ROD_R": 6.0,
+  "SHIFT_ROD_L": 130.0,
+  "BEARING_R": 9.3,
+  "BEARING_W": 9.0,
+  "BEARING_BORE": 5.2,
+  "SCREW_R": 2.5,
+  "SCREW_L": 18.0,
+  "SCREW_HEAD_R": 4.2,
+  "SCREW_HEAD_L": 3.5,
+  "SCREW_BORE_R": 2.6,
+  "SCREW_BORE_Z": 86.0,
+  "SCREW_BORE_L": 15.0,
+  "SCREW_HOLE_R": 2.7,
+  "SCREW_HOLE_L": 8.0,
+  "SCREWS": [
+   [
+    -35.0,
+    30.0
+   ],
+   [
+    -35.0,
+    -30.0
+   ],
+   [
+    75.0,
+    30.0
+   ],
+   [
+    75.0,
+    -30.0
+   ],
+   [
+    -35.0,
+    58.0
+   ],
+   [
+    75.0,
+    -58.0
+   ]
+  ],
+  "SLEEVE_R": 14.0,
+  "SLEEVE_L": 5.0,
+  "SLEEVE_GROOVE_R": 15.0,
+  "SLEEVE_GROOVE_IN": 12.5,
+  "SLEEVE_GROOVE_W": 3.0,
+  "SLEEVE_GROOVE_Y": -1.5,
+  "SLEEVE_BORE_R": 9.2,
+  "HUB_R": 9.0,
+  "HUB_L": 10.0,
+  "FORK_R_OUT": 15.0,
+  "FORK_R_IN": 12.7,
+  "FORK_ANG": [
+   -125,
+   -55
+  ],
+  "FORK_TH": 2.6,
+  "FORK_STEM": [
+   8.0,
+   2.4,
+   30.2
+  ],
+  "FORK_STEM_Z": -45.0,
+  "FORK_BOSS_R": 9.0,
+  "FORK_BOSS_L": 8.0,
+  "FORK_BORE_R": 6.1,
+  "FORK_BORE_Y": -5.0,
+  "THETA_LIST": [
+   0.0,
+   15.0
+  ]
+ },
  "phase_consts": {
   "phiA0": 0.0,
   "phiD0": -3.226500563146274,
@@ -649,19 +770,19 @@
    "material": "Stahl"
   },
   "zahnrad_z15": {
-   "desc": "Festrad Antrieb z=15, m=1,5, b=14",
+   "desc": "Festrad Antrieb z=15, m=1.5, b=14",
    "material": "Stahl"
   },
   "zahnrad_z37": {
-   "desc": "Festrad Vorgelege z=37, m=1,5, b=14",
+   "desc": "Festrad Vorgelege z=37, m=1.5, b=14",
    "material": "Stahl"
   },
   "zahnrad_z17": {
-   "desc": "Festrad Vorgelege E1 z=17, m=1,5, b=12",
+   "desc": "Festrad Vorgelege E1 z=17, m=1.5, b=12",
    "material": "Stahl"
   },
   "zahnrad_z23": {
-   "desc": "Festrad Vorgelege E2 z=23, m=1,5, b=12",
+   "desc": "Festrad Vorgelege E2 z=23, m=1.5, b=12",
    "material": "Stahl"
   },
   "zahnrad_z35_klauen": {

@@ -1,0 +1,473 @@
+{
+ "mech": "cvt_var_a200",
+ "generated": "2026-12-21T17:37:47",
+ "parts": {
+  "gehaeuse": {
+   "ok": true,
+   "volume_mm3": 1476353.9,
+   "mass_g": 3986.2,
+   "bbox": [
+    320.0,
+    170.0,
+    142.0
+   ],
+   "triangles": 2060,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/gehaeuse/out.stl"
+  },
+  "riemen_r34": {
+   "ok": true,
+   "volume_mm3": 16183.2,
+   "mass_g": 19.4,
+   "bbox": [
+    290.4,
+    8.0,
+    109.8
+   ],
+   "triangles": 728,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/riemen_r34/out.stl"
+  },
+  "riemen_r44": {
+   "ok": true,
+   "volume_mm3": 16229.5,
+   "mass_g": 19.5,
+   "bbox": [
+    291.0,
+    8.0,
+    91.0
+   ],
+   "triangles": 728,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/riemen_r44/out.stl"
+  },
+  "riemen_r54": {
+   "ok": true,
+   "volume_mm3": 16177.1,
+   "mass_g": 19.4,
+   "bbox": [
+    290.3,
+    8.0,
+    110.9
+   ],
+   "triangles": 736,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 2
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/riemen_r54/out.stl"
+  },
+  "welle_1": {
+   "ok": true,
+   "volume_mm3": 47179.7,
+   "mass_g": 370.4,
+   "bbox": [
+    44.0,
+    156.0,
+    44.0
+   ],
+   "triangles": 2516,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/welle_1/out.stl"
+  },
+  "welle_2": {
+   "ok": true,
+   "volume_mm3": 47179.7,
+   "mass_g": 370.4,
+   "bbox": [
+    44.0,
+    156.0,
+    44.0
+   ],
+   "triangles": 2516,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/welle_2/out.stl"
+  },
+  "scheibe_fest_ein": {
+   "ok": true,
+   "volume_mm3": 164887.5,
+   "mass_g": 445.2,
+   "bbox": [
+    120.0,
+    26.2,
+    120.0
+   ],
+   "triangles": 2142,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/scheibe_fest_ein/out.stl"
+  },
+  "scheibe_bew_ein": {
+   "ok": true,
+   "volume_mm3": 164887.5,
+   "mass_g": 445.2,
+   "bbox": [
+    120.0,
+    26.2,
+    120.0
+   ],
+   "triangles": 2142,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/scheibe_bew_ein/out.stl"
+  },
+  "scheibe_fest_aus": {
+   "ok": true,
+   "volume_mm3": 164887.5,
+   "mass_g": 445.2,
+   "bbox": [
+    120.0,
+    26.2,
+    120.0
+   ],
+   "triangles": 2142,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/scheibe_fest_aus/out.stl"
+  },
+  "scheibe_bew_aus": {
+   "ok": true,
+   "volume_mm3": 164887.5,
+   "mass_g": 445.2,
+   "bbox": [
+    120.0,
+    26.2,
+    120.0
+   ],
+   "triangles": 2142,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/scheibe_bew_aus/out.stl"
+  },
+  "feder_1": {
+   "ok": true,
+   "volume_mm3": 3879.5,
+   "mass_g": 4.8,
+   "bbox": [
+    24.6,
+    19.6,
+    24.6
+   ],
+   "triangles": 142632,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/feder_1/out.stl"
+  },
+  "feder_2": {
+   "ok": true,
+   "volume_mm3": 3879.5,
+   "mass_g": 4.8,
+   "bbox": [
+    24.6,
+    19.6,
+    24.6
+   ],
+   "triangles": 142632,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/cvt_var_a200/feder_2/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "r1_34": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 2254205.7,
+    "bbox_mm": [
+     330.0,
+     170.0,
+     142.0
+    ],
+    "vars": {
+     "r1": 34.0,
+     "r2": 53.401,
+     "ratio_speed": 0.6367,
+     "ratio_driven_over_input": 1.5706,
+     "T_mov_in": 12.2,
+     "T_mov_out": -7.932,
+     "shift_in_mm": 2.2,
+     "shift_out_mm": 2.068,
+     "y_belt_in": 2.2,
+     "y_belt_out": 2.068,
+     "y_belt_misalign_mm": 0.132,
+     "belt_len": 676.46,
+     "L_nominal": 676.46,
+     "wrap_small_pulley_deg": 168.9
+    },
+    "checks": {
+     "belt_len_ok": true,
+     "misalign_lt_0.5mm": true,
+     "wrap_ge_120deg": true,
+     "r2_in_range": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "r1_44": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 2254252.1,
+    "bbox_mm": [
+     330.0,
+     170.0,
+     142.0
+    ],
+    "vars": {
+     "r1": 44.0,
+     "r2": 44.0,
+     "ratio_speed": 1.0,
+     "ratio_driven_over_input": 1.0,
+     "T_mov_in": 10.0,
+     "T_mov_out": -10.0,
+     "shift_in_mm": 0.0,
+     "shift_out_mm": -0.0,
+     "y_belt_in": 0.0,
+     "y_belt_out": -0.0,
+     "y_belt_misalign_mm": 0.0,
+     "belt_len": 676.46,
+     "L_nominal": 676.46,
+     "wrap_small_pulley_deg": 180.0
+    },
+    "checks": {
+     "belt_len_ok": true,
+     "misalign_lt_0.5mm": true,
+     "wrap_ge_120deg": true,
+     "r2_in_range": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "r1_54": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 2254199.6,
+    "bbox_mm": [
+     330.0,
+     170.0,
+     142.0
+    ],
+    "vars": {
+     "r1": 54.0,
+     "r2": 33.319,
+     "ratio_speed": 1.6207,
+     "ratio_driven_over_input": 0.617,
+     "T_mov_in": 7.8,
+     "T_mov_out": -12.35,
+     "shift_in_mm": -2.2,
+     "shift_out_mm": -2.35,
+     "y_belt_in": -2.2,
+     "y_belt_out": -2.35,
+     "y_belt_misalign_mm": 0.15,
+     "belt_len": 676.46,
+     "L_nominal": 676.46,
+     "wrap_small_pulley_deg": 168.1
+    },
+    "checks": {
+     "belt_len_ok": true,
+     "misalign_lt_0.5mm": true,
+     "wrap_ge_120deg": true,
+     "r2_in_range": true
+    },
+    "small_overlaps_mm3": {}
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [],
+  "pair_tolerances_mm3": {}
+ },
+ "states_geo": [
+  {
+   "r1": 34.0,
+   "r2": 53.401,
+   "ratio_speed": 0.6367,
+   "ratio_driven_over_input": 1.5706,
+   "T_mov_in": 12.2,
+   "T_mov_out": -7.932,
+   "shift_in_mm": 2.2,
+   "shift_out_mm": 2.068,
+   "y_belt_in": 2.2,
+   "y_belt_out": 2.068,
+   "y_belt_misalign_mm": 0.132,
+   "belt_len": 676.46,
+   "L_nominal": 676.46,
+   "wrap_small_pulley_deg": 168.9
+  },
+  {
+   "r1": 44.0,
+   "r2": 44.0,
+   "ratio_speed": 1.0,
+   "ratio_driven_over_input": 1.0,
+   "T_mov_in": 10.0,
+   "T_mov_out": -10.0,
+   "shift_in_mm": 0.0,
+   "shift_out_mm": -0.0,
+   "y_belt_in": 0.0,
+   "y_belt_out": -0.0,
+   "y_belt_misalign_mm": 0.0,
+   "belt_len": 676.46,
+   "L_nominal": 676.46,
+   "wrap_small_pulley_deg": 180.0
+  },
+  {
+   "r1": 54.0,
+   "r2": 33.319,
+   "ratio_speed": 1.6207,
+   "ratio_driven_over_input": 0.617,
+   "T_mov_in": 7.8,
+   "T_mov_out": -12.35,
+   "shift_in_mm": -2.2,
+   "shift_out_mm": -2.35,
+   "y_belt_in": -2.2,
+   "y_belt_out": -2.35,
+   "y_belt_misalign_mm": 0.15,
+   "belt_len": 676.46,
+   "L_nominal": 676.46,
+   "wrap_small_pulley_deg": 168.1
+  }
+ ],
+ "params": {
+  "A": 200.0,
+  "ZAX": 74.0,
+  "TAN_A": 0.22,
+  "W_GAP": 12.0,
+  "BELT_W": 8.0,
+  "BELT_T": 3.0,
+  "R_NOM": 44.0,
+  "R_DISK": 60.0,
+  "R_MIN": 32.0,
+  "R_MAX": 60.0,
+  "PLATE_T": 2.0,
+  "R1_STATES": [
+   34.0,
+   44.0,
+   54.0
+  ],
+  "X0": -70.0,
+  "GW": 320.0,
+  "GY_HALF": 85.0,
+  "BASE_T": 12.0,
+  "WALL_T": 10.0,
+  "WALL_H": 130.0,
+  "BEARING_R": 8.2,
+  "BEARING_L": 14.0,
+  "SHAFT_R": 8.0,
+  "SHAFT_L": 156.0,
+  "COLLAR_R": 22.0,
+  "COLLAR_L": 6.0,
+  "COLLAR_Y": [
+   60.0,
+   -66.0
+  ],
+  "DISK_T": 10.0,
+  "HUB_R": 22.0,
+  "HUB_T": 10.0,
+  "CONE_R_IN": 32.0,
+  "CONE_H": 6.16,
+  "BORE_R": 8.2,
+  "BORE_L": 30.0,
+  "SPRING_TORUS_R": 10.5,
+  "SPRING_TUBE": 1.8,
+  "SPRING_N": 6,
+  "SPRING_PITCH": 3.2,
+  "SPRING_END_GAP": 2.8,
+  "SPRING_OUT_GAP": 1.0,
+  "SPRING_END_COMP": 17.8
+ },
+ "parts_meta": {
+  "gehaeuse": {
+   "desc": "Gehäuse: Grundplatte 320×170×12, zwei Lagerwände 10 mm mit 4 Wellenbohrungen Ø16,4",
+   "material": "Alu"
+  },
+  "riemen_r34": {
+   "desc": "Keilriemen 8×3 mm, L=676,46 mm, r1=34, r2=53,401",
+   "material": "Gummi"
+  },
+  "riemen_r44": {
+   "desc": "Keilriemen 8×3 mm, L=676,46 mm, r1=44, r2=44",
+   "material": "Gummi"
+  },
+  "riemen_r54": {
+   "desc": "Keilriemen 8×3 mm, L=676,46 mm, r1=54, r2=33,319",
+   "material": "Gummi"
+  },
+  "welle_1": {
+   "desc": "Welle Ø16×156 mit 2 Anlaufscheiben Ø44×6 (Federwiderlager)",
+   "material": "Stahl"
+  },
+  "welle_2": {
+   "desc": "Welle Ø16×156 mit 2 Anlaufscheiben Ø44×6 (Federwiderlager)",
+   "material": "Stahl"
+  },
+  "scheibe_fest_ein": {
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "material": "Alu"
+  },
+  "scheibe_bew_ein": {
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "material": "Alu"
+  },
+  "scheibe_fest_aus": {
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "material": "Alu"
+  },
+  "scheibe_bew_aus": {
+   "desc": "Kegelscheibe Ø120, Kegel-Halbwinkel 12,4°, Nabe Ø44×10, Bohrung Ø16,4; gespiegelt eingebaut",
+   "material": "Alu"
+  },
+  "feder_1": {
+   "desc": "Schraubendruckfeder (vereinfacht: 6 Tori Ø21/3,6, Länge ~19,7 mm)",
+   "material": "Federstahl"
+  },
+  "feder_2": {
+   "desc": "Schraubendruckfeder (vereinfacht: 6 Tori Ø21/3,6, Länge ~19,7 mm)",
+   "material": "Federstahl"
+  }
+ }
+}

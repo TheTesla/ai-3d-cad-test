@@ -80,3 +80,10 @@ Senkbohrungen 0,2 mm. Die Variante mit 13 Teilen hat ein Baugruppen-Bbox von 235
 - Keine Krafteinwirkung/Toleranzanalyse (FEA); Festigkeiten sind Überschlagsrechnungen `[ANNAHME]`.
 - Fügekontakte Backe/Spannbacke und Stange/Grundkörper sind als Press-/Schraubkontakt definiert und
   von der Interferenzprüfung ausgenommen.
+
+## Parametrik
+- Parameterquelle: `DEFAULTS`/`PARAMS` in `experiments/asm_vise.py`; Überschreiben per Umgebungs-JSON
+  `ASM_VISE_PARAMS`, eigene Run-/Ergebnisnamen per `ASM_VARIANT_SUFFIX`; `constraints()` prüft den
+  Parametersatz vor dem Build; Teilquellen, Posen, Kinematik und Kennzahlen werden aus den
+  Parametern erzeugt.
+- Variantenbeispiele (neu gebaut und interferenzgeprüft): `docs/E19_PARAM_VARIANTS.md`.

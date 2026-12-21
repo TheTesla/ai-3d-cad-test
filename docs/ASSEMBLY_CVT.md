@@ -68,3 +68,10 @@ OSHW-Paket `hardware/cvt/`.
   modelliert; bewegliche Scheiben sitzen mit Bohrung Ø16,4 auf der Welle.
 - Federn als Ringstapel vereinfacht, keine Vorspannkraft/Charakteristik.
 - Riemen ist je Zustand ein starrer Körper (3 Varianten), kein elastischer Körper.
+
+## Parametrik
+- Parameterquelle: `DEFAULTS`/`PARAMS` in `experiments/asm_cvt.py`; Überschreiben per Umgebungs-JSON
+  `ASM_CVT_PARAMS`, eigene Run-/Ergebnisnamen per `ASM_VARIANT_SUFFIX`; `constraints()` prüft den
+  Parametersatz vor dem Build; Teilquellen, Posen, Kinematik und Kennzahlen werden aus den
+  Parametern erzeugt.
+- Variantenbeispiele (neu gebaut und interferenzgeprüft): `docs/E19_PARAM_VARIANTS.md`.
