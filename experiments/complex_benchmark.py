@@ -72,7 +72,7 @@ PARTS = OrderedDict([
             {"p": [20, 10, 4], "want": "solid", "note": "Grundplatte"},
             {"p": [-20, -10, 4], "want": "solid", "note": "Grundplatte"},
             {"p": [0, 10, 10], "want": "solid", "note": "Lagerblock"},
-            {"p": [0, -16, 34], "want": "solid", "note": "Lagerblock oben"},
+            {"p": [0, -16, 38], "want": "solid", "note": "Lagerblock oben"},
             {"p": [8, 0, 12], "want": "solid", "note": "Lagerblock unter Bohrung"},
             {"p": [21, 0, 14], "want": "solid", "note": "Rippe rechts"},
             {"p": [-21, 0, 14], "want": "solid", "note": "Rippe links"},
@@ -427,7 +427,7 @@ def field(p):
     solid = solid or boss
     if not solid:
         return 0
-    if (-hx <= y <= -hx+WT+1) and (SLOT_Z <= z <= SLOT_Z+SLOT_H):
+    if (-hy <= y <= -hy+WT+1) and (SLOT_Z <= z <= SLOT_Z+SLOT_H):
         if (abs(x+18) <= SLOT_W/2) or (abs(x+6) <= SLOT_W/2) or (abs(x-6) <= SLOT_W/2) or (abs(x-18) <= SLOT_W/2):
             return 0
     if (hy-WT-1 <= y <= hy+1) and (abs(x) <= 8) and (8 <= z <= 16):
@@ -645,18 +645,20 @@ def clean_and_repair(mesh):
         mesh.remove_unreferenced_vertices()
     n_comp = 1
     if len(mesh.faces):
-        labels = trimesh.graph.connected_components(mesh.face_adjacency, min_len=1,
-                                                     nodes=np.arange(len(mesh.faces)))
+        comps = trimesh.graph.connected_components(mesh.face_adjacency, min_len=1,
+                                                   nodes=np.arange(len(mesh.faces)))
         tris = mesh.triangles
         sv = np.einsum("ij,ij->i", tris[:, 0], np.cross(tris[:, 1], tris[:, 2])) / 6.0
-        cvol = np.array([abs(float(sv[labels == lab].sum())) for lab in range(len(labels))])
+        cvol = np.array([abs(float(sv[idx].sum())) for idx in comps])
         total_cv = float(cvol.sum())
-        keep = [lab for lab in range(len(labels)) if total_cv > 0 and cvol[lab] >= 1e-3 * total_cv]
+        keep = [i for i in range(len(comps)) if total_cv > 0 and cvol[i] >= 1e-3 * total_cv]
         if not keep:
             keep = [int(np.argmax(cvol))]
-        if len(keep) < len(labels):
+        if len(keep) < len(comps):
             flags["sliver_removed"] = True
-            mask = np.isin(labels, keep)
+            mask = np.zeros(len(mesh.faces), dtype=bool)
+            for i in keep:
+                mask[comps[i]] = True
             mesh.update_faces(mask)
             mesh.remove_unreferenced_vertices()
         n_comp = len(keep)

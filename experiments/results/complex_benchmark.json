@@ -1,0 +1,3106 @@
+{
+  "generated": "2026-12-21T14:05:00",
+  "records": [
+    {
+      "part": "D1_lagerbock",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 49.9,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 15,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 856,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51685.0397082724,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0001062146533919782,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34579439252336447,
+            "smooth_frac_30": 0.6542056074766355,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 50.0,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 15,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 856,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51685.03970827239,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.00010621465339225971,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.34579439252336447,
+            "smooth_frac_30": 0.6542056074766355,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.406,
+        "peak_rss_mb": 50.3,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 15,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 840,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58109.6667316468,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 0.0003297000363783342,
+          "bbox": [
+            100.0,
+            40.0,
+            40.0
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.34285714285714286,
+          "smooth_frac_30": 0.6571428571428571,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 458.8,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1598,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51670.74254613844,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.00038280617090902106,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3400083437630371,
+            "smooth_frac_30": 0.6599916562369629,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.623,
+          "peak_rss_mb": 457.9,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1598,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51670.74254613844,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.00038280617090902106,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3400083437630371,
+            "smooth_frac_30": 0.6599916562369629,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 457.6,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1584,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58095.455999491816,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 8.506918176440809e-05,
+          "bbox": [
+            100.0,
+            40.0,
+            40.0
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3383838383838384,
+          "smooth_frac_30": 0.6616161616161617,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.42,
+          "peak_rss_mb": 308.9,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1598,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51670.742830455834,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0003828006705321942,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3400083437630371,
+            "smooth_frac_30": 0.6599916562369629,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.419,
+          "peak_rss_mb": 308.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 1598,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51670.742830455834,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0003828006705321942,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3400083437630371,
+            "smooth_frac_30": 0.6599916562369629,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 308.2,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 1584,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58095.45628380922,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 8.50740761504218e-05,
+          "bbox": [
+            100.0,
+            40.0,
+            40.0
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3383838383838384,
+          "smooth_frac_30": 0.6616161616161617,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.203,
+          "peak_rss_mb": 3.9,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2832,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51667.32280367289,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0004489641782954876,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3370998116760829,
+            "smooth_frac_30": 0.6629001883239172,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.406,
+          "peak_rss_mb": 3.8,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2832,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51667.32280367289,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0004489641782954876,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3370998116760829,
+            "smooth_frac_30": 0.6629001883239172,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.203,
+        "peak_rss_mb": 3.8,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 14,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2820,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58092.00977941063,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 2.5744176236682087e-05,
+          "bbox": [
+            100.0,
+            40.0,
+            40.0
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33617021276595743,
+          "smooth_frac_30": 0.6638297872340425,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.608,
+          "peak_rss_mb": 147.1,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 11852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51679.916930990614,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.000205319407817739,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.03403082461469232,
+            "smooth_frac_30": 0.9659691753853077,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.609,
+          "peak_rss_mb": 145.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 11852,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51679.916930990614,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.000205319407817739,
+            "bbox": [
+              80.0,
+              40.0,
+              40.0
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.03403082461469232,
+            "smooth_frac_30": 0.9659691753853077,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.406,
+        "peak_rss_mb": 143.9,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 14,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 10816,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58107.99381490221,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 0.00030090158683588545,
+          "bbox": [
+            100.0,
+            40.0,
+            40.0
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.035133136094674555,
+          "smooth_frac_30": 0.9648668639053254,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 174.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 89372,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51656.62820410742,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0006558608683752332,
+            "bbox": [
+              80.0,
+              40.0,
+              39.99999995384216
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 4.615783666395146e-08,
+            "sharp_frac_45": 0.017589401602291544,
+            "smooth_frac_30": 0.9759283295290099,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.014,
+          "peak_rss_mb": 174.5,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 24,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 89372,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51656.62820410742,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0006558608683752332,
+            "bbox": [
+              80.0,
+              40.0,
+              39.99999995384216
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 4.615783666395146e-08,
+            "sharp_frac_45": 0.017589401602291544,
+            "smooth_frac_30": 0.9759283295290099,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.014,
+        "peak_rss_mb": 170.0,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 24,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 100072,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58081.84843530648,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 0.00014917842909535785,
+          "bbox": [
+            100.0,
+            40.0,
+            39.99999995384216
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 4.615783666395146e-08,
+          "sharp_frac_45": 0.016288272443840436,
+          "smooth_frac_30": 0.9770232099554987,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D1_lagerbock",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D1_lagerbock",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.029,
+          "peak_rss_mb": 198.7,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 88888,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51613.815013479856,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0014841207184399677,
+            "bbox": [
+              80.0,
+              40.0,
+              39.99999986763001
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 1.3236999052423926e-07,
+            "sharp_frac_45": 0.018457684576845768,
+            "smooth_frac_30": 0.9725947259472595,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D1_lagerbock",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.033,
+          "peak_rss_mb": 198.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 22,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 88888,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 51613.815013479856,
+            "volume_ref": 51690.53,
+            "volume_err_rel": 0.0014841207184399677,
+            "bbox": [
+              80.0,
+              40.0,
+              39.99999986763001
+            ],
+            "bbox_ref": [
+              80,
+              40,
+              40
+            ],
+            "bbox_err_mm": 1.3236999052423926e-07,
+            "sharp_frac_45": 0.018457684576845768,
+            "smooth_frac_30": 0.9725947259472595,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D1_lagerbock",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.027,
+        "peak_rss_mb": 199.9,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 22,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D1_lagerbock/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 98632,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 58026.20158596308,
+          "volume_ref": 58090.51428697315,
+          "volume_err_rel": 0.00110711192351235,
+          "bbox": [
+            100.0,
+            40.0,
+            39.99999986763001
+          ],
+          "bbox_ref": [
+            100,
+            40,
+            40
+          ],
+          "bbox_err_mm": 1.3236999052423926e-07,
+          "sharp_frac_45": 0.017506150809743964,
+          "smooth_frac_30": 0.971442669045881,
+          "probes_correct": 12,
+          "probes_total": 14,
+          "probe_acc": 0.8571428571428571,
+          "failed_probes": [
+            {
+              "p": [
+                28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung rechts"
+            },
+            {
+              "p": [
+                -28,
+                0,
+                4
+              ],
+              "want": "void",
+              "note": "Montagebohrung links"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.23,
+          "peak_rss_mb": 80.9,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 25,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2256,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44304.997453120006,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0001685622734660331,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3416075650118203,
+            "smooth_frac_30": 0.6583924349881797,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.229,
+          "peak_rss_mb": 80.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 25,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 2256,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44304.997453120006,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0001685622734660331,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.3416075650118203,
+            "smooth_frac_30": 0.6583924349881797,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.229,
+        "peak_rss_mb": 81.0,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 25,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 2256,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53241.19504832,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 0.00019139455490816944,
+          "bbox": [
+            96.0,
+            60.0,
+            45.0
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.3416075650118203,
+          "smooth_frac_30": 0.6583924349881797,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.233,
+          "peak_rss_mb": 463.8,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4240,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44310.54661810788,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 4.33341970198157e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33773584905660375,
+            "smooth_frac_30": 0.6622641509433962,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.028,
+          "peak_rss_mb": 462.2,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4240,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44310.54661810788,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 4.33341970198157e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33773584905660375,
+            "smooth_frac_30": 0.6622641509433962,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.231,
+        "peak_rss_mb": 469.8,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 19,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4240,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53248.76674899523,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 4.9206696688984785e-05,
+          "bbox": [
+            96.0,
+            60.0,
+            45.0
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33773584905660375,
+          "smooth_frac_30": 0.6622641509433962,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.03,
+          "peak_rss_mb": 320.7,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4240,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44310.54661810788,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 4.33341970198157e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33773584905660375,
+            "smooth_frac_30": 0.6622641509433962,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.825,
+          "peak_rss_mb": 315.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 4240,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44310.54661810788,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 4.33341970198157e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33773584905660375,
+            "smooth_frac_30": 0.6622641509433962,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.825,
+        "peak_rss_mb": 311.9,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 19,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 4240,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53248.76674899523,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 4.9206696688984785e-05,
+          "bbox": [
+            96.0,
+            60.0,
+            45.0
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33773584905660375,
+          "smooth_frac_30": 0.6622641509433962,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.612,
+          "peak_rss_mb": 99.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 21,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7536,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44311.8854151472,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 1.3121547305532573e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33581033262561927,
+            "smooth_frac_30": 0.6641896673743808,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.612,
+          "peak_rss_mb": 97.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 21,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 7536,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44311.8854151472,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 1.3121547305532573e-05,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.33581033262561927,
+            "smooth_frac_30": 0.6641896673743808,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.609,
+        "peak_rss_mb": 95.0,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 21,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 7536,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53250.59363145919,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 1.4899938417571886e-05,
+          "bbox": [
+            96.0,
+            60.0,
+            45.0
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.33581033262561927,
+          "smooth_frac_30": 0.6641896673743808,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 157.2,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 26,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 39662,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44301.85154564094,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.00023955600732372123,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.020204057620224227,
+            "smooth_frac_30": 0.9797959423797757,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.017,
+          "peak_rss_mb": 158.0,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 26,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 39662,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44301.85154564094,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.00023955600732372123,
+            "bbox": [
+              96.0,
+              60.0,
+              35.0
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.020204057620224227,
+            "smooth_frac_30": 0.9797959423797757,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.02,
+        "peak_rss_mb": 155.3,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 26,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 56204,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53235.22744945723,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 0.0003034592200876087,
+          "bbox": [
+            96.0,
+            60.0,
+            45.0
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.014328754774274666,
+          "smooth_frac_30": 0.9856712452257254,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.217,
+          "peak_rss_mb": 224.2,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 202172,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44377.6240832108,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0014704038060997756,
+            "bbox": [
+              96.0,
+              60.0,
+              34.99999995384216
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 4.615783666395146e-08,
+            "sharp_frac_45": 0.01668216502120307,
+            "smooth_frac_30": 0.9774218652104808,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.22,
+          "peak_rss_mb": 224.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 202172,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44377.6240832108,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0014704038060997756,
+            "bbox": [
+              96.0,
+              60.0,
+              34.99999995384216
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 4.615783666395146e-08,
+            "sharp_frac_45": 0.01668216502120307,
+            "smooth_frac_30": 0.9774218652104808,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.419,
+        "peak_rss_mb": 228.5,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 34,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 242812,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53334.416773171426,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 0.0015592025651659281,
+          "bbox": [
+            96.0,
+            60.0,
+            44.99999995384216
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 4.615783666395146e-08,
+          "sharp_frac_45": 0.014859232657364545,
+          "smooth_frac_30": 0.9802453475665672,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D2_gehaeuse",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D2_gehaeuse",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 3.67,
+          "peak_rss_mb": 247.7,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 33,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 201956,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44329.15006175422,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0003764899509730573,
+            "bbox": [
+              96.0,
+              60.0,
+              35.00000009269714
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 9.269714240645044e-08,
+            "sharp_frac_45": 0.015881347092105872,
+            "smooth_frac_30": 0.9786950292803053,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D2_gehaeuse",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 3.655,
+          "peak_rss_mb": 231.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 33,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 201956,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 44329.15006175422,
+            "volume_ref": 44312.46686327737,
+            "volume_err_rel": 0.0003764899509730573,
+            "bbox": [
+              96.0,
+              60.0,
+              35.00000009269714
+            ],
+            "bbox_ref": [
+              96,
+              60,
+              35
+            ],
+            "bbox_err_mm": 9.269714240645044e-08,
+            "sharp_frac_45": 0.015881347092105872,
+            "smooth_frac_30": 0.9786950292803053,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D2_gehaeuse",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 3.854,
+        "peak_rss_mb": 249.7,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 33,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D2_gehaeuse/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 242592,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 53262.59164073345,
+          "volume_ref": 53251.38707384724,
+          "volume_err_rel": 0.00021040892081691432,
+          "bbox": [
+            96.0,
+            60.0,
+            45.00000009269714
+          ],
+          "bbox_ref": [
+            96,
+            60,
+            45
+          ],
+          "bbox_err_mm": 9.269714240645044e-08,
+          "sharp_frac_45": 0.01386965220067713,
+          "smooth_frac_30": 0.9816481994459834,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 71.485,
+          "peak_rss_mb": 627.8,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 8,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 29452,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15345.487304668315,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0020947667942335726,
+            "bbox": [
+              40.0,
+              40.0,
+              43.4934
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.006599999999998829,
+            "sharp_frac_45": 0.018108560822128663,
+            "smooth_frac_30": 0.9014894291276201,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 62.175,
+          "peak_rss_mb": 632.3,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 8,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 29452,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15345.487304668315,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0020947667942335726,
+            "bbox": [
+              40.0,
+              40.0,
+              43.4934
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.006599999999998829,
+            "sharp_frac_45": 0.018108560822128663,
+            "smooth_frac_30": 0.9014894291276201,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 64.584,
+        "peak_rss_mb": 648.1,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 8,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 31500,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16616.598291004942,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.002167919256040059,
+          "bbox": [
+            40.0,
+            40.0,
+            53.4934
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.006599999999998829,
+          "sharp_frac_45": 0.027767195767195767,
+          "smooth_frac_30": 0.9078941798941799,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 2.274,
+          "peak_rss_mb": 499.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 15,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 45382,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15368.457592018573,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0006010266802856205,
+            "bbox": [
+              40.0,
+              39.98756790161133,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.012432098388671875,
+            "sharp_frac_45": 0.01518957589646409,
+            "smooth_frac_30": 0.9601897962481454,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 2.242,
+          "peak_rss_mb": 501.7,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 15,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 45382,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15368.457592018573,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0006010266802856205,
+            "bbox": [
+              40.0,
+              39.98756790161133,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.012432098388671875,
+            "sharp_frac_45": 0.01518957589646409,
+            "smooth_frac_30": 0.9601897962481454,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 2.298,
+        "peak_rss_mb": 507.1,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 15,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 49204,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16641.877422814894,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.000649899246675112,
+          "bbox": [
+            40.0,
+            39.98756790161133,
+            53.5
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.012432098388671875,
+          "sharp_frac_45": 0.020838414221066037,
+          "smooth_frac_30": 0.9632821179849876,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.826,
+          "peak_rss_mb": 338.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46762,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15368.756791395464,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0005815699749986192,
+            "bbox": [
+              40.0,
+              39.98756790161133,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.012432098388671875,
+            "sharp_frac_45": 0.015254551416392228,
+            "smooth_frac_30": 0.9597536461229204,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.832,
+          "peak_rss_mb": 353.0,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46762,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15368.756791395464,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0005815699749986192,
+            "bbox": [
+              40.0,
+              39.98756790161133,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.012432098388671875,
+            "sharp_frac_45": 0.015254551416392228,
+            "smooth_frac_30": 0.9597536461229204,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.832,
+        "peak_rss_mb": 358.5,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 13,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 50644,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16642.20883868318,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.0006299976170124004,
+          "bbox": [
+            40.0,
+            39.98756790161133,
+            53.5
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.012432098388671875,
+          "sharp_frac_45": 0.020719795698075454,
+          "smooth_frac_30": 0.9628386383382039,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.663,
+          "peak_rss_mb": 188.0,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 142352,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15377.668351250744,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 2.0580938148370206e-06,
+            "bbox": [
+              39.99812,
+              39.99906,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.0018799999999998818,
+            "sharp_frac_45": 0.008781049792064741,
+            "smooth_frac_30": 0.9752397811996553,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.665,
+          "peak_rss_mb": 177.5,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 13,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 142352,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15377.668351250744,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 2.0580938148370206e-06,
+            "bbox": [
+              39.99812,
+              39.99906,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.0018799999999998818,
+            "sharp_frac_45": 0.008781049792064741,
+            "smooth_frac_30": 0.9752397811996553,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.694,
+        "peak_rss_mb": 205.2,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 13,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 156542,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16652.71281372354,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 7.69468226810244e-07,
+          "bbox": [
+            39.99812,
+            39.99906,
+            53.5
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.0018799999999998818,
+          "sharp_frac_45": 0.01188605400893477,
+          "smooth_frac_30": 0.9774842108401153,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 3.047,
+          "peak_rss_mb": 160.0,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46372,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15366.730839822021,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0007133160471318581,
+            "bbox": [
+              39.998952865600586,
+              39.99978256225586,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.0010471343994140625,
+            "sharp_frac_45": 0.008467753529428678,
+            "smooth_frac_30": 0.9769257310445959,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 3.047,
+          "peak_rss_mb": 158.3,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 14,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46372,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15366.730839822021,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0007133160471318581,
+            "bbox": [
+              39.998952865600586,
+              39.99978256225586,
+              43.5
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.0010471343994140625,
+            "sharp_frac_45": 0.008467753529428678,
+            "smooth_frac_30": 0.9769257310445959,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 3.045,
+        "peak_rss_mb": 145.2,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 14,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 47854,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16638.533184941814,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.0008507218083665909,
+          "bbox": [
+            39.99630928039551,
+            39.99691200256348,
+            53.5
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.0036907196044921875,
+          "sharp_frac_45": 0.012524205569719006,
+          "smooth_frac_30": 0.9784901297000599,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 177.8,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 27,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 71418,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 1,
+            "volume": 15377.623054226826,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 5.003724430498994e-06,
+            "bbox": [
+              39.99946975708008,
+              39.99946975708008,
+              43.49807352266312
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.001926477336880339,
+            "sharp_frac_45": 0.012564526216546716,
+            "smooth_frac_30": 0.9829174717858243,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.812,
+          "peak_rss_mb": 178.6,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 27,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 71418,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 1,
+            "volume": 15377.623054226826,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 5.003724430498994e-06,
+            "bbox": [
+              39.99946975708008,
+              39.99946975708008,
+              43.49807352266312
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.001926477336880339,
+            "sharp_frac_45": 0.012564526216546716,
+            "smooth_frac_30": 0.9829174717858243,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.813,
+        "peak_rss_mb": 183.3,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 27,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 78340,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": true,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 16650.30684297577,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.00014370985030842963,
+          "bbox": [
+            39.99946975708008,
+            39.99946975708008,
+            53.49807352266312
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.001926477336880339,
+          "sharp_frac_45": 0.013164837035145946,
+          "smooth_frac_30": 0.9809888520125947,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "part": "D3_griff",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D3_griff",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.218,
+          "peak_rss_mb": 184.4,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 23,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 69320,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15891.140978384536,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0333886718029702,
+            "bbox": [
+              39.99946975708008,
+              39.99946975708008,
+              43.62951943278313
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.12951943278312683,
+            "sharp_frac_45": 0.007491825351029044,
+            "smooth_frac_30": 0.9884689363339104,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D3_griff",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.217,
+          "peak_rss_mb": 184.2,
+          "guard": "ok",
+          "timed_out": false,
+          "oom_guard_killed": false,
+          "loc": 23,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 69320,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 15891.140978384536,
+            "volume_ref": 15377.7,
+            "volume_err_rel": 0.0333886718029702,
+            "bbox": [
+              39.99946975708008,
+              39.99946975708008,
+              43.62951943278313
+            ],
+            "bbox_ref": [
+              40,
+              40,
+              43.5
+            ],
+            "bbox_err_mm": 0.12951943278312683,
+            "sharp_frac_45": 0.007491825351029044,
+            "smooth_frac_30": 0.9884689363339104,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D3_griff",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.216,
+        "peak_rss_mb": 180.0,
+        "guard": "ok",
+        "timed_out": false,
+        "oom_guard_killed": false,
+        "loc": 23,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/complex_runs/D3_griff/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 75804,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 17115.284965163773,
+          "volume_ref": 16652.7,
+          "volume_err_rel": 0.027778376189072806,
+          "bbox": [
+            39.99946975708008,
+            39.99946975708008,
+            53.62951943278313
+          ],
+          "bbox_ref": [
+            40,
+            40,
+            53.5
+          ],
+          "bbox_err_mm": 0.12951943278312683,
+          "sharp_frac_45": 0.006982920866093258,
+          "smooth_frac_30": 0.9894200833729091,
+          "probes_correct": 13,
+          "probes_total": 14,
+          "probe_acc": 0.9285714285714286,
+          "failed_probes": [
+            {
+              "p": [
+                0,
+                0,
+                45
+              ],
+              "want": "void",
+              "note": "über Bogen"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

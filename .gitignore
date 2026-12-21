@@ -19,6 +19,9 @@ tools/squashfs-root/
 tools/*.AppImage
 *.AppImage
 
+# E11 transient build dirs (source is embedded in complex_benchmark.py; results in results/)
+experiments/complex_runs/
+
 # Generated geometry / build outputs
 *.stl
 *.3mf
