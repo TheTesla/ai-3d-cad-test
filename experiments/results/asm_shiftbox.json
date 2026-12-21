@@ -1,0 +1,732 @@
+{
+ "mech": "shiftbox",
+ "generated": "2026-12-21T16:11:41",
+ "parts": {
+  "gehaeuse": {
+   "ok": true,
+   "volume_mm3": 707937.0,
+   "mass_g": 1911.4,
+   "bbox": [
+    120.0,
+    124.0,
+    112.0
+   ],
+   "triangles": 7640,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/gehaeuse/out.stl"
+  },
+  "deckel": {
+   "ok": true,
+   "volume_mm3": 88455.9,
+   "mass_g": 238.8,
+   "bbox": [
+    120.0,
+    124.0,
+    6.0
+   ],
+   "triangles": 3060,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/deckel/out.stl"
+  },
+  "welle_eingang": {
+   "ok": true,
+   "volume_mm3": 4867.5,
+   "mass_g": 38.2,
+   "bbox": [
+    10.0,
+    62.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/welle_eingang/out.stl"
+  },
+  "welle_ausgang": {
+   "ok": true,
+   "volume_mm3": 4867.5,
+   "mass_g": 38.2,
+   "bbox": [
+    10.0,
+    62.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/welle_ausgang/out.stl"
+  },
+  "welle_vorgelege": {
+   "ok": true,
+   "volume_mm3": 10048.9,
+   "mass_g": 78.9,
+   "bbox": [
+    10.0,
+    128.0,
+    10.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/welle_vorgelege/out.stl"
+  },
+  "zahnrad_z15": {
+   "ok": true,
+   "volume_mm3": 4189.8,
+   "mass_g": 32.9,
+   "bbox": [
+    25.3,
+    14.0,
+    25.4
+   ],
+   "triangles": 1584,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z15/out.stl"
+  },
+  "zahnrad_z37": {
+   "ok": true,
+   "volume_mm3": 32292.7,
+   "mass_g": 253.5,
+   "bbox": [
+    58.4,
+    14.0,
+    58.5
+   ],
+   "triangles": 3168,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z37/out.stl"
+  },
+  "zahnrad_z17": {
+   "ok": true,
+   "volume_mm3": 4926.0,
+   "mass_g": 38.7,
+   "bbox": [
+    28.3,
+    12.0,
+    28.5
+   ],
+   "triangles": 1728,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z17/out.stl"
+  },
+  "zahnrad_z23": {
+   "ok": true,
+   "volume_mm3": 9959.6,
+   "mass_g": 78.2,
+   "bbox": [
+    37.4,
+    12.0,
+    37.5
+   ],
+   "triangles": 2160,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z23/out.stl"
+  },
+  "zahnrad_z35_klauen": {
+   "ok": true,
+   "volume_mm3": 20731.7,
+   "mass_g": 162.7,
+   "bbox": [
+    55.4,
+    12.0,
+    55.5
+   ],
+   "triangles": 3088,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z35_klauen/out.stl"
+  },
+  "zahnrad_z29_klauen": {
+   "ok": true,
+   "volume_mm3": 13977.1,
+   "mass_g": 109.7,
+   "bbox": [
+    46.4,
+    12.0,
+    46.5
+   ],
+   "triangles": 2656,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/zahnrad_z29_klauen/out.stl"
+  },
+  "klauenhuelse": {
+   "ok": true,
+   "volume_mm3": 1774.1,
+   "mass_g": 13.9,
+   "bbox": [
+    28.0,
+    9.0,
+    28.0
+   ],
+   "triangles": 2172,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/klauenhuelse/out.stl"
+  },
+  "klauenhabe": {
+   "ok": true,
+   "volume_mm3": 1726.8,
+   "mass_g": 13.6,
+   "bbox": [
+    18.0,
+    10.0,
+    18.0
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/klauenhabe/out.stl"
+  },
+  "schaltgabel": {
+   "ok": true,
+   "volume_mm3": 1612.7,
+   "mass_g": 12.7,
+   "bbox": [
+    18.0,
+    8.0,
+    43.6
+   ],
+   "triangles": 1240,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schaltgabel/out.stl"
+  },
+  "schaltstange": {
+   "ok": true,
+   "volume_mm3": 14696.6,
+   "mass_g": 115.4,
+   "bbox": [
+    12.0,
+    130.0,
+    12.0
+   ],
+   "triangles": 500,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schaltstange/out.stl"
+  },
+  "lager_1": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/lager_1/out.stl"
+  },
+  "lager_2": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/lager_2/out.stl"
+  },
+  "lager_3": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/lager_3/out.stl"
+  },
+  "lager_4": {
+   "ok": true,
+   "volume_mm3": 1680.2,
+   "mass_g": 13.2,
+   "bbox": [
+    18.6,
+    9.0,
+    18.6
+   ],
+   "triangles": 1008,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/lager_4/out.stl"
+  },
+  "schraube_1": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_1/out.stl"
+  },
+  "schraube_2": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_2/out.stl"
+  },
+  "schraube_3": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_3/out.stl"
+  },
+  "schraube_4": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_4/out.stl"
+  },
+  "schraube_5": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_5/out.stl"
+  },
+  "schraube_6": {
+   "ok": true,
+   "volume_mm3": 547.2,
+   "mass_g": 4.3,
+   "bbox": [
+    8.4,
+    8.4,
+    21.5
+   ],
+   "triangles": 1004,
+   "components_raw": 1,
+   "repair": {
+    "sliver_removed": false,
+    "repaired_faces": 0,
+    "filled_loops": 0
+   },
+   "stl": "/home/shelmert/ai-cad-lab/experiments/asm_runs/shiftbox/schraube_6/out.stl"
+  }
+ },
+ "validation": {
+  "states": {
+   "neutral_00": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "neutral",
+     "input_deg": 0.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 0.0
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "neutral_15": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "neutral",
+     "input_deg": 15.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 0.0
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "gear1_00": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "gear1",
+     "input_deg": 0.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 0.0
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "gear1_15": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "gear1",
+     "input_deg": 15.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 2.954
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "gear2_00": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "gear2",
+     "input_deg": 0.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 0.0
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   },
+   "gear2_15": {
+    "interference_failures": [],
+    "assembly_volume_mm3": 932067.7,
+    "bbox_mm": [
+     120.0,
+     130.0,
+     121.5
+    ],
+    "vars": {
+     "mode": "gear2",
+     "input_deg": 15.0,
+     "ratio_gear1": 5.0784,
+     "ratio_gear2": 3.1101,
+     "output_deg": 4.823
+    },
+    "checks": {
+     "mode_ok": true
+    },
+    "small_overlaps_mm3": {}
+   }
+  },
+  "pass": true,
+  "allowed_contacts": [
+   [
+    "deckel",
+    "gehaeuse"
+   ],
+   [
+    "gehaeuse",
+    "lager_1"
+   ],
+   [
+    "gehaeuse",
+    "lager_2"
+   ],
+   [
+    "gehaeuse",
+    "lager_3"
+   ],
+   [
+    "gehaeuse",
+    "lager_4"
+   ],
+   [
+    "klauenhabe",
+    "klauenhuelse"
+   ]
+  ],
+  "pair_tolerances_mm3": {
+   "zahnrad_z15|zahnrad_z37": 0.6,
+   "zahnrad_z17|zahnrad_z35_klauen": 0.6,
+   "zahnrad_z23|zahnrad_z29_klauen": 0.6
+  }
+ },
+ "ratios": {
+  "i1": 5.0784,
+  "i2": 3.1101,
+  "za": 15,
+  "zd": 37,
+  "ze1": 17,
+  "ze2": 23,
+  "zc1": 35,
+  "zc2": 29
+ },
+ "phase_consts": {
+  "phiA0": 0.0,
+  "phiD0": -3.226500563146274,
+  "offE1": 0.08490790955648109,
+  "offE2": 0.08490790955648109,
+  "phiC1": 0.08975979010256552,
+  "phiC2": 0.10833078115826873
+ },
+ "parts_meta": {
+  "gehaeuse": {
+   "desc": "Gehäuse 118×124×100 mit drei Querwänden (vorn/mitte/hinten), 4 Lagerbohrungen Ø19, 3 Durchführbohrungen Ø10,6, Schaltstangenbohrung Ø12,6; 6 M5-Gewinde",
+   "material": "Alu"
+  },
+  "deckel": {
+   "desc": "Deckel 118×124×6 mit 6 Bohrungen Ø5,4",
+   "material": "Alu"
+  },
+  "welle_eingang": {
+   "desc": "Antriebswelle Ø10×62 (y −64…−2)",
+   "material": "Stahl"
+  },
+  "welle_ausgang": {
+   "desc": "Abtriebswelle Ø10×62 (y +2…+64)",
+   "material": "Stahl"
+  },
+  "welle_vorgelege": {
+   "desc": "Vorgelegewelle Ø10×128 (y −64…+64)",
+   "material": "Stahl"
+  },
+  "zahnrad_z15": {
+   "desc": "Festrad Antrieb z=15, m=1,5, b=14",
+   "material": "Stahl"
+  },
+  "zahnrad_z37": {
+   "desc": "Festrad Vorgelege z=37, m=1,5, b=14",
+   "material": "Stahl"
+  },
+  "zahnrad_z17": {
+   "desc": "Festrad Vorgelege E1 z=17, m=1,5, b=12",
+   "material": "Stahl"
+  },
+  "zahnrad_z23": {
+   "desc": "Festrad Vorgelege E2 z=23, m=1,5, b=12",
+   "material": "Stahl"
+  },
+  "zahnrad_z35_klauen": {
+   "desc": "Losrad Gang 1 z=35 mit 4 Klauenzähnen (+y)",
+   "material": "Stahl"
+  },
+  "zahnrad_z29_klauen": {
+   "desc": "Losrad Gang 2 z=29 mit 4 Klauenzähnen (−y)",
+   "material": "Stahl"
+  },
+  "klauenhuelse": {
+   "desc": "Schaltmuffe Ø28/18,4×7 mit Ringnut und 4+4 Klauenzähnen (45° versetzt)",
+   "material": "Stahl"
+  },
+  "klauenhabe": {
+   "desc": "Klauennabe Ø18×10 auf Abtriebswelle",
+   "material": "Stahl"
+  },
+  "schaltgabel": {
+   "desc": "Schaltgabel (Sektor 70°, Radius 12,7–15,0) mit Stiel und Boss Ø18",
+   "material": "Stahl"
+  },
+  "schaltstange": {
+   "desc": "Schaltstange Ø12×130 bei (x=0, z=15)",
+   "material": "Stahl"
+  },
+  "lager_1": {
+   "desc": "Wälzlager (vereinfacht) Ø18,6/10,4×9",
+   "material": "Stahl"
+  },
+  "lager_2": {
+   "desc": "Wälzlager (vereinfacht) Ø18,6/10,4×9",
+   "material": "Stahl"
+  },
+  "lager_3": {
+   "desc": "Wälzlager (vereinfacht) Ø18,6/10,4×9",
+   "material": "Stahl"
+  },
+  "lager_4": {
+   "desc": "Wälzlager (vereinfacht) Ø18,6/10,4×9",
+   "material": "Stahl"
+  },
+  "schraube_1": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  },
+  "schraube_2": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  },
+  "schraube_3": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  },
+  "schraube_4": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  },
+  "schraube_5": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  },
+  "schraube_6": {
+   "desc": "Zylinderschraube M5×18",
+   "material": "Stahl"
+  }
+ }
+}

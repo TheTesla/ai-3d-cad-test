@@ -322,3 +322,38 @@ experiments/asm_gearbox.py: m_n=2, β=15°, α_n=20°, Stufe 1 z17/z35 (a=53,834
 
 Verzahnungstabelle (d, a, i, εα, εβ, εtot, Backlash), 23-Pos-BOM mit Einzelvolumen/Masse (Summe 1 282 831 mm³, 4 649 g), Kinematikgleichungen, Prüfergebnis 12 Phasen, Dateien, Grenzen (Pressfit statt Passfeder, Lager vereinfacht, keine ISO-6336-Rechnung); Lagermasse/Schraubenmasse aus JSON korrigiert.
 
+## Goal Checkpoint 65 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 65: E17-A4 Schaltgetriebe (2 Gänge + Leerlauf) gebaut und validiert
+
+experiments/asm_shift.py: Constant-Mesh-Getriebe mit koaxialen Ein-/Abtriebswellen und Vorgelege x=39, m=1,5 α=20°, 27 Teile (Gehäuse mit drei Querwänden, Deckel, 3 Wellen, 6 Zahnräder inkl. 2 Losräder mit Klauenzähnen, Klauennabe, Schaltmuffe mit Ringnut und 8 Klauenzähnen, Schaltgabel, Schaltstange, 4 Lager, 6 Schrauben). Verzahnungsphasen aus Evolventen-Meshing abgeleitet; Übersetzungen i1=(37/15)(35/17)=5,078, i2=(37/15)(29/23)=3,110; 6 Zustände (Leerlauf/Gang1/Gang2 × θ=0°/15°): 0 Interferenzen (nach Korrekturen: Sleeve/Nabe-Geometrie auf 5 mm gekürzt, Gabelstiel dünner 2,4 mm und außerhalb des Sleeve-Radius geführt, Klauen-Überdeckung 2 mm).
+
+## Goal Checkpoint 66 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 66: E17-A4 Figur fig_e17_shiftbox.png
+
+2×2: Gesamtansicht Gehäuse/Deckel, Innenansichten Leerlauf/Gang1/Gang2 (Gehäuse ausgeblendet, Kamera seitlich auf Gabel/Schaltstange gerichtet); Vision-Check: Zahnradzug plausibel, Klauenmuffe durch große Losräder verdeckt → als Grenze in Doku vermerkt.
+
+## Goal Checkpoint 67 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 67: E17-A4 Doku docs/ASSEMBLY_SHIFTBOX.md
+
+Aufbau/Funktion, 27-Pos-BOM (932 068 mm³, 3 215 g), Kinematik- und Schalttabelle (Muffenposition 24/21,5/26,5 mm, Klauenüberdeckung 2 mm, Leerlauf 1 mm), Prüfergebnis 6 Zustände, Dateien, Grenzen.
+
+## Goal Checkpoint 68 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 68: E17-A5 Keilriemen-CVT gebaut und validiert
+
+experiments/asm_cvt.py: 2 Kegelscheibenpaare (Ø120, α=12,4°), feste/verschiebbare Scheiben auf 2 Wellen (a=180 mm), 3 zustandsparametrische Keilriemen (Polygonzug mit äußerer/innerer Kontur, 8×3 mm) und 2 vereinfachte Federn, Gehäuse; r2 aus exakter Riemenlängengleichung (Bisektion) zu r1∈{32,42,50} → r2={51,338;42;33,519}, i=r2/r1=1,604/1,000/0,670, Verschiebungen ±1,76–2,20 mm, Riemenebene ≤0,15 mm versetzt, Umschlingung ≥167,7°. 3 Zustände: 0 Interferenzen (nach Feder-Positionskorrektur 1,8 mm).
+
+## Goal Checkpoint 69 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 69: E17-A5 Figur fig_e17_cvt.png
+
+2×2: Gesamtansicht mit Gehäuse (r1=r2=42) + drei Innenansichten r1=32/42/50 mit unterschiedlich tief sitzendem Keilriemen (Belt-Spans divergieren/konvergieren); Vision-Check bestätigt plausible Riemenlagen, weist auf Verdeckung der Umschlingung durch Scheibenvorderkanten hin (dokumentiert).
+
+## Goal Checkpoint 70 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 70: E17-A5 Doku docs/ASSEMBLY_CVT.md
+
+Geometrie, Riemenlängengleichung, Übersetzungstabelle (r1/r2/i/Verschiebung/Riemenebene/Umschlingung), 12-Pos-BOM (2 252 939 mm³, 6 571 g), Prüfergebnisse (0 Interferenzen, alle analytischen Checks bestanden), Grenzen (keine Schlupf-/Lebensdauerrechnung, Federn als Ringstapel, Riemen starr je Zustand).
+
+## Goal Checkpoint 71 — 2026-12-21T16:14:23+01:00
+**Phase:** Goal-Zyklus 71: Fünf echte Baugruppen komplett (Schraubstock, Schraubzwinge, Getriebe fest, Schaltgetriebe, CVT) — Zwischenstand
+
+Alle vom Nutzer genannten Aufbauten liegen als validierte Mehrtteil-Baugruppen vor: A1 Schraubstock (13 Teile, 3 Zustände), A2 Schraubzwinge (8+2 Teile, 3 Zustände), A3 schrägverzahntes Getriebe (23 Teile, 12 Phasen, εtot>2), A4 Schaltgetriebe (27 Teile, 6 Zustände), A5 CVT (12 Teile, 3 Zustände); Insgesamt 83 Teile-Instanzen, über 40 geprüfte Zustände, exakte Boolesche Interferenzprüfung, Kinematik-/Mechanik-Checks, 5 Figuren, 5 Dokumente.
+
