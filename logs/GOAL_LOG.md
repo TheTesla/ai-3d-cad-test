@@ -152,3 +152,13 @@ D7 Kettenrad (12 grobe Zähne, Nabe Ø28×22, Bohrung Ø12 mit Nut, 6 Leichtbaul
 
 Fehlende Vergleichsbilder erzeugt: fig_e16_d5_pumpe.png, fig_e16_d6_filter.png, fig_e16_d7_kettenrad.png (2×7-Matrizen Basis+Variante; fig_e16_d4_zahnrad.png bestand bereits); docs/AMBITIOUS_PARTS.md um Bild-Links erweitert; PUBLICATION.md §4.13 mit Abb. 9–12 und Ergebnissen D5–D7 ergänzt; README/HTML aktualisiert; verify_publication ok (12 Bilder).
 
+## Goal Checkpoint 31 — 2026-12-21T15:07:29+01:00
+**Phase:** Goal-Zyklus 31: Nature-Paper um D5–D7 erweitert
+
+NATURE_PAPER.md/.html um Abschnitt 'Further ambitious workpieces' (Pumpe, Filter, Kettenrad; alle 21 Kombinationen spec_ok; Sieger FreeCAD/OpenSCAD) ergänzt.
+
+## Goal Checkpoint 32 — 2026-12-21T15:07:29+01:00
+**Phase:** Goal-Zyklus 32: Tool-Auswahlmatrix erstellt
+
+docs/TOOL_SELECTION_MATRIX.md: optimale Tools je Disziplin (Mechanik/Elektronik/Organik/Getriebe/Pumpe/Filter/Kette) aus E11+E16, inkl. Kurzempfehlung.
+

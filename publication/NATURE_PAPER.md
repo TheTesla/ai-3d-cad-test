@@ -63,6 +63,10 @@ In E12, both models solved the complex D1 bearing block in all seven kernels sin
 
 We extended the benchmark to an ambitious power-transmission component, D4 (Getriebe/Zahnrad): a simplified 17-tooth stepped spur gear (module 2.5, face width 12 mm, hub Ø20×24 mm, Ø10 bore with keyway, six lightening holes), plus a 19-tooth parametric variant, implemented identically in **all seven** kernels (72 primitive tooth boxes, boolean cuts; 10 solid/void probes; analytic reference volume). **All seven kernels passed base and variant** (volume error 0.17–0.28%, bbox error 0.13–0.19 mm, 10/10 probes, watertight, one body, deterministic). Rubric scores: **OpenSCAD 90.8** (2.64 s, 70 MB), FreeCAD 89.3 (2.46 s, 86 MB), xyzcadrs 88.0 (1.01 s), xyzcadrs+fuzzy 87.9, SolidCraft 85.9 (1.63 s), build123d 81.2, CadQuery 81.0 (476 MB). Kernel differences persist in efficiency and code effort (17–41 LOC) while correctness saturates.
 
+### 6. Further ambitious workpieces: pump impeller, pleated filter and sprocket
+
+D5 (Kreiselpumpe-Laufrad: back disc Ø70×4, hub Ø20×18, six radial vanes, six balance holes), D6 (Faltenfilter: inner tube Ø24/Ø20×40, 24 pleat plates 15×1.4×40, end caps Ø56×4) and D7 (Kettenrad: 12 coarse teeth, hub Ø28×22, bore Ø12 with keyway, six lightening holes) were implemented identically in all seven kernels with parametric variants (shorter vanes, height 40→50, 13 teeth). **All 21 tool×part combinations passed specification and variant checks.** Rubric winners: FreeCAD for the pump impeller (96.6) and sprocket (93.5); OpenSCAD for the pleated filter (92.5) and spur gear (90.8); SolidCraft was runner-up for filter (91.4) and consistently top-three; xyzcadrs/fuzzyometry trailed on thin pleats (76.9–77.0) due to volume/effort trade-offs. Across all seven E16/D4–D7 parts, correctness saturates while efficiency and code effort determine differences.
+
 ---
 
 ## Discussion
