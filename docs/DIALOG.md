@@ -144,3 +144,9 @@ sie sind — eine naive periodische Spline durch 270 Profilpunkte kostete 1,8 GB
 die idiomatische BSpline-Konstruktion nur 104 MB; OpenSCADs hull() 15 s gegenüber 0,6–1,6 s für
 native Verrundungen. Dokumente (AMBITIOUS_PARTS, PUBLICATION §4.14, NATURE_PAPER, FINDINGS F18–F20,
 CONCLUSION, TOOL_SELECTION_MATRIX, README) und HTML wurden aktualisiert.
+
+**Nachtrag (Goal-Zyklen 47–52):** Ergänzend wurde eine virtuelle Slicer-/Schichtanalyse (N1)
+implementiert und über alle 63 Basis-STLs der E16-Bauteile D4–D12 ausgeführt: stützenfrei
+D4/D5/D7/D11, Brücken bei D6/D10, echte Überhänge bei D8 (obere Rohrplatte) und D9 (oberer
+Flansch). Befund und Grenzen in docs/SLICER_VALIDATION.md und fig_n1_slicer.png; in PUBLICATION
+§4.15 und NATURE_PAPER Abschnitt 8 integriert.

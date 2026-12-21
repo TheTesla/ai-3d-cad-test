@@ -200,6 +200,15 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   ≤0,05 % am analytischen Steiner-Volumen (23882,9 mm³); FreeCAD 95,8 (0,61 s), SolidCraft 88,2;
   OpenSCAD 79,3, weil hull() 15,0 s kostet (übrige 0,61–1,63 s).
 
+## F21 Druckbarkeit je Schicht (N1, virtueller Slicer): E16 D4–D12
+- Schichtanalyse (dz=0,2 mm, 63 STLs): D4/D5/D7/D11 stützenfrei; D12 nur Fasenauslauf (58–103 mm²,
+  Brücke); D6 ~1 282 mm² und D10 ~504 mm² Brücken; **D8 (~2 518 mm²) und D9 (~1 455 mm²) echte
+  Überhänge** (obere Rohrplatte bzw. oberer Flansch) → Stützen/Umorientierung nötig, obwohl
+  `spec_ok` erfüllt ist. Auflage 1. Schicht 1 155–3 678 mm²; implizite Tools bis ~5 % kleiner.
+- Proxy ohne G-Code/echten Slicer (CuraEngine/PrusaSlicer fehlen); Brücken-/Dünnwand-Schwellen
+  (5 mm Radius, 1,0 mm) sind `[ANNAHME]`-Heuristiken → `docs/SLICER_VALIDATION.md`,
+  `figures/fig_n1_slicer.png`.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

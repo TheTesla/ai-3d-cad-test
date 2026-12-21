@@ -252,3 +252,13 @@ experiments/analyze_slice.py erzeugt Tabelle je Bauteil (Mittel über 7 Tools, V
 
 Figur mit gestapelten Balken (Überhang rot/Brücke orange, Anteil der Schnittfläche) und drei Schichtflächen-Profilen (D8, D9, D6 mit markierten Überhangschichten); vision_analyze fand Überlappung von Überschrift und Legende — behoben (Legende eigene Zeile, Layout verschoben), neu gerendert.
 
+## Goal Checkpoint 51 — 2026-12-21T15:48:39+01:00
+**Phase:** Goal-Zyklus 51: N1 in PUBLICATION §4.15 (Abb. 18), NATURE-Paper, FINDINGS F21, CONCLUSION, DIALOG, README integriert
+
+PUBLICATION §4.15 beschreibt Methode und Befunde (stützenfrei D4/D5/D7/D11, Brücken D6/D10, echte Überhänge D8 2 516–2 524 mm² und D9 1 374–1 419 mm², Auflage 1 155–3 678 mm², implizite Tools bis ~5 % kleiner) inkl. Abb. 18; NATURE_PAPER neuer Abschnitt 8; FINDINGS F21, CONCLUSION-Absatz, DIALOG-Nachtrag, README-Artefakte/Kommandos ergänzt; docs/SLICER_VALIDATION.md verlinkt.
+
+## Goal Checkpoint 52 — 2026-12-21T15:48:40+01:00
+**Phase:** Goal-Zyklus 52: HTML neu gebaut und Integritätscheck bestanden
+
+scripts/build_html.py neu ausgeführt: PUBLICATION.html (87 kB) und NATURE_PAPER.html (26 kB) enthalten N1-Abschnitt und Abb. 18; verify_publication ok (25 arXiv-IDs, 147 Runs, 50 Checkpoints, keine fehlenden/nicht zitierten Quellen), Bildlink-Prüfung zuvor ohne Fehler.
+

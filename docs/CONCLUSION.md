@@ -70,6 +70,12 @@ inv()-Feld, native fillet/chamfer-Operationen), bleiben Fehler klein (≤0,06 % 
 Laufzeiten kurz; Hilfskonstruktionen wie eine periodische Spline durch 270 Punkte oder OpenSCADs
 hull() aus 8 Kugeln sind um Größenordnungen teurer (OOM bzw. 15 s).
 
+**[EIGENE ERKENNTNIS] Schichtweise Druckbarkeit (N1):** Die virtuelle Slicer-Analyse trennt
+stützenfreie Teile (D4, D5, D7, D11), reine Brückenteile (D6, D10) und echte Überhangfälle
+(D8 obere Rohrplatte ~2 518 mm², D9 oberer Flansch ~1 455 mm²). `spec_ok` und der bisherige
+Proxy hätten das nicht gezeigt; für die OSHW-Paketierung heißt das: Stütz-/Orientierungsangabe
+oder Geometrieanpassung mitliefern.
+
 **[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
 präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
 versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer

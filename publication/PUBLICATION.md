@@ -633,6 +633,29 @@ Volumenfehler ≤0,05 % am analytischen Steiner-Referenzvolumen (23882,9 mm³); 
 
 *Abbildung 17: E16 D12 — Verrundete Klemmplatte mit Bohrungsfasen in allen 7 Tools, Basis R=3 und Variante R=4. [EIGENE ERKENNTNIS]*
 
+### 4.15 N1 — Schichtweise Druckbarkeitsanalyse (virtueller Slicer)
+**[EIGENE ERKENNTNIS]** Die binäre Proxy-Metrik `printable` (Overhang-Flächenanteil, Wanddicke)
+sagt nichts über Stützbedarf im konkreten Druckaufbau. Für alle 63 Basis-STLs der E16-Bauteile
+D4–D12 (7 Tools) wurden daher horizontale Schnitte im Abstand dz = 0,2 mm (Raster 0,25 mm)
+ausgewertet: Auflagefläche der ersten Schicht, nicht gestützte Fläche je Schicht (Material weiter
+als dz von der Schicht darunter entfernt, also >45°-Überhang), getrennt nach echten Überhängen
+(Gestaltradius ≥5 mm) und Brücken (<5 mm), sowie Dünnwandanteil (<1,0 mm per morphologischem
+Öffnen). Das ist ein Proxy ohne G-Code und ohne echten Slicer (`[ANNAHME]` für die
+Druckbarkeitsdeutung). Ergebnis: **D4, D5, D7, D11 sind praktisch stützenfrei** (echte
+Überhangfläche 0–0,4 mm²), **D12** hat nur 58–103 mm² Fasenauslauf (Brücke). **D6** (~1 282 mm²
+obere Kappe) und **D10** (~504 mm² Gehäuseunterseite) sind Brücken. **D8 Wärmetauscher**
+(2 516–2 524 mm²: obere Rohrplatte frei über dem Rohrbündel) und **D9 Flanschkupplung**
+(1 374–1 419 mm²: oberer Flansch über dem Hub) enthalten dagegen echte Überhänge und sind im
+Liegendruck ohne Stützen nicht druckbar — ein Befund, der weder aus `spec_ok` noch aus dem
+bisherigen Proxy folgte. Die Auflagefläche der ersten Schicht liegt bei 1 155–3 678 mm²; implizite
+Tools (xyzcadrs) liefern bis ~5 % kleinere Auflageflächen und bei D6 ~11 % weniger nicht gestützte
+Fläche (Marching-Cubes-Auflösung 0,5 mm). Details: `docs/SLICER_VALIDATION.md`.
+
+![N1 Schichtweise Druckbarkeitsanalyse (Überhänge, Brücken, Schichtprofile)](figures/fig_n1_slicer.png)
+
+*Abbildung 18: N1 — nicht gestützte Fläche je Bauteil (Überhang rot, Brücke orange) und
+Schichtflächenprofile von D8, D9, D6. [EIGENE ERKENNTNIS]*
+
 ---
 
 ## 5. Diskussion

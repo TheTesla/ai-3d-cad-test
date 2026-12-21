@@ -98,6 +98,22 @@ the analytic Steiner rounded-box volume within 0.05 %; OpenSCAD's hull approach 
 through its idiomatic high-level capabilities — equation-driven curves, native gear features,
 fillets and chamfers — not through its weakest primitive.
 
+### 8. Layer-wise printability check (N1)
+
+The binary printability proxy (overhang surface fraction, wall thickness) does not reveal support
+needs in a specific build orientation. We therefore sliced all 63 base STLs of D4–D12 in 0.2 mm
+layers (0.25 mm raster) and measured the first-layer contact area, unsupported area per layer
+(material farther than dz from the layer below, i.e. >45° overhang), split into true overhangs
+(inscribed radius ≥5 mm) and bridges (<5 mm), and thin-wall area (<1.0 mm by morphological
+opening). **D4, D5, D7 and D11 are essentially support-free** (true overhang area 0–0.4 mm²);
+D12 shows only 58–103 mm² of chamfer run-out classified as bridge. D6 (~1 282 mm² top cap) and
+D10 (~504 mm² housing underside) need bridges only. **D8 (2 516–2 524 mm²: the upper tube sheet
+stands free over the tube bundle) and D9 (1 374–1 419 mm²: the upper flange overhangs the hub)
+contain true overhangs and are not printable lying down without supports** — a fact invisible in
+`spec_ok` and in the old proxy. First-layer contact areas are 1 155–3 678 mm²; the implicit
+kernel gives up to ~5 % smaller contact areas (marching-cubes resolution 0.5 mm). This remains a
+virtual-slicer proxy without G-code or a real slicer.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

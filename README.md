@@ -18,6 +18,7 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `docs/AMBITIOUS_PARTS.md` — E16: anspruchsvolle Ingenieurbauteile (D4 Stufenzahnrad, D5 Kreiselpumpe, D6 Faltenfilter, D7 Kettenrad, D8 Wärmetauscher, D9 Flanschkupplung, D10 Lagerbock, D11 Evolventenzahnrad, D12 Klemmplatte mit Fasen) in allen 7 Tools
 - `publication/figures/fig_e16_*.png` — 2×7-Matrizen (Basis + Variante) der E16-Bauteile D4–D12 (u. a. D11 Evolventenzahnrad aus der Evolventengleichung, D12 Klemmplatte mit Verrundungen/Fasen)
 - `docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md` — Sensitivitätsanalysen
+- `docs/SLICER_VALIDATION.md` — N1: schichtweise Druckbarkeitsanalyse (virtueller Slicer) der E16-STLs
 - `docs/TOOL_SELECTION_MATRIX.md` — welche CAD-Software ist für welche Aufgabe optimal
 - `docs/DIALOG.md` — bereinigtes Dialogprotokoll (ohne Code/Tool-Logs)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
@@ -44,6 +45,8 @@ xvfb-run -a .venv/bin/python experiments/render_e12_figure.py      # E12-Bild
 .venv/bin/python experiments/ambitious_benchmark5.py # E16 D12 Klemmplatte mit Verrundungen und Fasen
 .venv/bin/python experiments/analyze_ambitious.py
 xvfb-run -a .venv/bin/python experiments/render_ambitious_figure.py D4_getriebe
+.venv/bin/python experiments/slice_analysis.py      # N1 Schichtanalyse (Session: gpu run -g 0)
+.venv/bin/python experiments/analyze_slice.py       # N1-Auswertung + fig_n1_slicer.png
 .venv/bin/python scripts/build_html.py              # PUBLICATION.html + NATURE_PAPER.html
 ```
 Modelle: `http://127.0.0.1:4000/v1` (OpenAI-kompatibel, beliebiger Key), IDs `glm-5.3-flash`,
