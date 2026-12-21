@@ -62,3 +62,18 @@ verify_publication.py: alle 37 Zitate aufgelöst, arXiv-Recheck 25/25 ok, Artefa
 
 Alle Experimente, Analysen, Skill oom-safe-jobs, AGENTS.md (eingefroren), Rollen, Cheatsheets, Rohdaten, Publikation und Conclusion liegen unter ~/ai-cad-lab. Keine laufenden Batch-Prozesse; Session 3001 (nicht von mir gestartet) unangetastet. Nächster Schritt nur auf Nutzerwunsch: Slicer-/Druckvalidierung oder größere Replikation.
 
+## Goal Checkpoint 13 — 2026-12-21T14:10:28+01:00
+**Phase:** Phase 9: Visuelle Auswertung + Kriterienkritik
+
+Vergleichsbilder aus echten STL-Dateien (E1 T1-T3, E2 vorher/nachher, E9) automatisch mit deterministischen Kennzahlen gerendert (experiments/render_figures.py, VTK unter Xvfb, gleiche Kamera je Aufgabe). docs/VISUAL_ANALYSIS.md ergänzt; Kritik an Kriterien dokumentiert: OSH-Score geometrie-blind, probe_acc als Kontinuum, E2 nicht signifikant, Schwellen-Doku-Fehler (Overhang 0,25 vs. 0,30) korrigiert. Alle 7 Tools in den E1-Bildern; E2 zeigt nur die 5 verbesserten Zellen (nicht als Tool-Vergleich gemeint).
+
+## Goal Checkpoint 14 — 2026-12-21T14:10:28+01:00
+**Phase:** Phase 10: E11 komplexe Werkstücke (3 Disziplinen x 7 Tools)
+
+Drei komplexere Referenzwerkstücke in allen 7 Tools parametrisch implementiert (D1 Lagerbock, D2 Gehäuse mit Kühlrippen/Bossen/Schlitzen, D3 organischer Griff aus 18 Kugeln/SDF-Blends), je 2 Basis-Builds + Variante = 63 Builds in gpu run -g 0. Bugfixes im Benchmark: unvollständige Kugel in CadQuery (angleDegrees), Probe-Fehler D1, Slot-y-Bereich D2, Mesh-Reparatur (OCC-Seam-Degenerate, Marching-Cubes-Sliver/Loecher, nicht-manifold-Finnen) mit Flags. Ergebnis: alle 21 Kombinationen spec_ok; 100-Punkte-Rubrik (Genauigkeit 40, Zeit 15, RAM 10, Parametrik 15, LOC 10, Mesh 10). Sieger: FreeCAD D1 (98,6) und D2 (97,2), xyzcadrs D3 (88,9); glätteste Organik xyzcadrs+fuzzy (0,7% Kanten >45°, +3,3% Volumen). OpenSCAD in D3 66,8 s -> langsamstes Tool.
+
+## Goal Checkpoint 15 — 2026-12-21T14:10:28+01:00
+**Phase:** Phase 11: E11-Analyse, Bilder und Publikation
+
+experiments/analyze_complex.py erzeugt docs/COMPLEX_BENCHMARK.md + complex_summary.json; experiments/render_complex_figures.py erzeugt 3x7-STL-Matrix und Punkte-Matrix (visual geprüft). Publikation um Abschnitt 4.11 (Tabellen, Abb. 6-7, Tool-Wahl je Disziplin, alle 7 Tools), Empfehlung 10, Abstract-Satz und Anhang ergänzt; HTML neu gebaut; verify_publication.py ok (7 Bilder, 37 Quellen). Zwischencommits e95c2ae, 29c4463, ae5fe52, 57053a5 gepusht. Nächster Schritt: E12 prüfen, ob LLMs die komplexe D1-Aufgabe in allen 7 Tools lösen können (Brücke zwischen E1 und E11).
+
