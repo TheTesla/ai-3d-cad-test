@@ -272,3 +272,13 @@ Versionen erhoben und festgehalten: Host (Linux 7.0.0-43, Shared GPU Pool, 8-GB-
 
 verify_publication.py prüft nun zusätzlich ambitious_summary.json, n1_slice.json, SLICER_VALIDATION.md, ENVIRONMENT.md sowie alle 18 Bildlinks in PUBLICATION.md gegen publication/figures (19 PNGs). Lauf: alle Artefakte OK, keine fehlenden Bildlinks, 25 arXiv-IDs ohne Probleme, 147 Runs in runs.jsonl, 52 Goal-Checkpoints.
 
+## Goal Checkpoint 55 — 2026-12-21T15:49:13+01:00
+**Phase:** Goal-Zyklus 55: Abschluss-QA — Kompilierung, Idempotenz, Dateibestand
+
+py_compile aller experiments/*.py und scripts/build_html.py OK; analyze_ambitious.py, analyze_slice.py, build_html.py und verify_publication.py idempotent nachgerechnet (keine Fehler, 18/18 Bildlinks in PUBLICATION.md, 19 PNGs, 54 Checkpoints, 147 Runs); Bildlink-Prüfung über 7 Markdown-Dateien ohne Fehler; D8–D12: 35 Tool-Verzeichnisse mit 105/105 STLs (3 Builds je Tool×Bauteil); nur docs/PUBLICATION_CHECK.md durch den Verify-Lauf aktualisiert.
+
+## Goal Checkpoint 56 — 2026-12-21T15:49:13+01:00
+**Phase:** Goal-Zyklus 56: Abschluss der 10-Zyklen-Runde 47–56 und Gesamtstand
+
+Zyklen 47–56 abgeschlossen: N1 virtueller Slicer (Implementierung, 63-STL-Lauf, Auswertung, Figur, Integration in Publikation/Nature/FINDINGS/README, HTML), Umgebungsdokumentation, erweiterter Integritätscheck und Abschluss-QA. Ergebnis der Runde 37–56: 5 neue Werkstücke (D8–D12, inkl. Evolventenzahnrad mit Gleichung und Klemmplatte mit Verrundungen/Fasen) in allen 7 Tools, 49/49 Kombinationen spezifikationskonform, Tool-idiomatische Modellierung als Methodenlehre (OCC-Spline-OOM vermieden: 1,0 s/104 MB statt 32 s/1,8 GB), N1 zeigt echte Überhänge bei D8/D9. Arbeitsbaum sauber, alle Commits auf main gepusht; 56 Goal-Checkpoints im Log.
+
