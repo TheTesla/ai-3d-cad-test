@@ -103,8 +103,13 @@ forschungsfrage, erkenntnis und conclusion
 
 **Nutzer:** exportiere bitte auch unseren dialog (ohne code/toollog) ins git
 
-**Assistent (Arbeitsstand):** E12 wurde auf D3 (organischer Griff) erweitert; parallel
-entsteht E16 mit anspruchsvollen Ingenieurbauteilen (u. a. Getriebe/Zahnrad, geplant
-Wärmetauscher/Kreiselpumpe) in allen sieben Tools sowie ein Nature-Stil-Manuskript mit
-klarer Forschungsfrage, Ergebnissen und Conclusion. Ergebnisse und Commits folgen in den
-weiteren Goal-Zyklen (17–26). Dieses Protokoll wird bei Bedarf fortgeschrieben.
+**Assistent (Arbeitsstand):** E12 wurde auf D3 (organischer Griff) erweitert: GLM 5/7, DeepSeek
+6/7 (gesamt über D1+D3 je 12/14). E16 wurde mit einem anspruchsvollen Getriebe-Bauteil begonnen:
+D4 Stirnzahnrad (N=17, Variante N=19, Nabe, Passfeder-Nut, sechs Leichtbaulöcher) wurde identisch
+in allen sieben Tools gebaut und validiert; alle sieben bestehen Basis und Variante. Punkte:
+OpenSCAD 90,8, FreeCAD 89,3, xyzcadrs 88,0, xyzcadrs+fuzzy 87,9, SolidCraft 85,9, build123d 81,2,
+CadQuery 81,0 (`docs/AMBITIOUS_PARTS.md`, `figures/fig_e16_d4_zahnrad.png`). Ein englischsprachiges
+Nature-Stil-Manuskript mit klarer Forschungsfrage, Ergebnissen und Conclusion liegt als
+`publication/NATURE_PAPER.md`/`.html` bei. Zusätzlich entstanden Sensitivitätsanalysen
+(`docs/SCORING_SENSITIVITY.md`, `docs/E1_SENSITIVITY.md`). Goal-Checkpoints 17–26 dokumentieren
+die Arbeitsschritte.

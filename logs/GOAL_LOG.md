@@ -117,3 +117,8 @@ Leave-one-criterion-out für alle drei Disziplinen: Sieger bleiben überwiegend 
 
 spec_ok der 42 Primärzellen unter variierten Volumen-/Bbox-/Probe-Schwellen neu berechnet; Modellrichtung DeepSeek>GLM bleibt stabil, absolute Quoten variieren; docs/E1_SENSITIVITY.md.
 
+## Goal Checkpoint 24 — 2026-12-21T14:43:31+01:00
+**Phase:** Goal-Zyklus 24: Dialogprotokoll aktualisiert
+
+docs/DIALOG.md um E12-D3, E16-Getriebe, Nature-Manuskript und Sensitivitätsanalysen im Arbeitsstand ergänzt (weiterhin ohne Code/Tool-Logs).
+
