@@ -44,6 +44,17 @@ DeepSeek-Zellen wurden bei 8192 Tokens im Reasoning abgeschnitten und bestanden 
 auf 32768 alle; im offenen Brief reichten 32768 nicht, 65536 bestand (50 684 Completion-Tokens,
 47 716 Reasoning).
 
+**[EIGENE ERKENNTNIS] Komplexere Werkstücke (E11, E12):** In einem deterministischen
+Referenzbenchmark mit drei komplexeren Werkstücken (Lagerbock, Gehäuse mit Kühlrippen, organischer
+Griff) über alle sieben Tools bestehen zwar alle 21 Kombinationen die Spezifikation, aber die
+Tool-Stärken unterscheiden sich klar nach Disziplin: FreeCAD gewinnt Mechanik (98,6 P.) und
+Elektronik (97,2 P.), xyzcadrs die Organik (88,9 P.); xyzcadrs+fuzzyometry liefert die glätteste
+Oberfläche (0,7 % Kanten >45°) bei +3,3 % Volumen; OpenSCAD ist in Mechanik/Elektronik stark,
+in der Organik wegen teurer Kugel-CSGs aber mit 66,8 s das langsamste Tool. Auf dem komplexen
+D1-Lagerbock besteht GLM in E12 überraschend 7/7 Zellen, DeepSeek 6/7 (einziger Fehler:
+OpenSCAD-Doppelkörper deckt Bohrungen zu, +23,1 % Volumen) – Modellunterschiede sind aufgaben-
+und spezifikationsabhängig, nicht generell.
+
 **[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
 präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
 versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer

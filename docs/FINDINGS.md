@@ -130,6 +130,37 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   keine OOM-Kills durch Kernel. Der Guard schützt dennoch vor pathologischen Generierungen
   (z. B. zu feine implizite Auflösung) und hält Batches reproduzierbar.
 
+## F13 Visuelle Gegenprobe (E1-Bilder, E2, E9)
+- Die automatisch aus den STL-Dateien gerenderten Vergleichsbilder (`experiments/render_figures.py`,
+  `docs/VISUAL_ANALYSIS.md`) bestätigen die Fehlerklassen: grobe Lage-/Geometriefehler (GLM/FreeCAD
+  T1 9 mm verschoben, GLM/build123d T2 geschlossenes Gehäuse) vs. Grenzfälle mit 21/22 Probes bei
+  Bbox 0 mm, die im Bild kaum von grünen Zellen zu unterscheiden sind. E9: 4× Doku-Score 8/8, aber
+  nur 2/4 druckbar. Kriterienkritik führte zur Korrektur des Overhang-Schwellen-Doku-Fehlers
+  (0,25 → tatsächlich 0,30) und zur Einordnung des OSH-Scores als Doku-Compliance-Maß.
+
+## F14 Komplexe Werkstücke: E11 (3 Disziplinen × alle 7 Tools)
+- Deterministischer Referenzbenchmark (ich implementierte jedes Werkstück in jedem Tool, 2 Builds +
+  Variante): D1 Lagerbock (Mechanik), D2 Gehäuse mit Bossen/Schlitzen/Kühlrippen (Elektronik),
+  D3 organischer Griff aus 18 Kugeln/SDF-Blends. **Alle 21 Tool×Werkstück-Kombinationen bestehen
+  `spec_ok`**; Unterschiede liegen in Zeit, RAM, LOC, Parametrik, Mesh und Glätte
+  (`docs/COMPLEX_BENCHMARK.md`).
+- 100-Punkte-Rubrik: FreeCAD gewinnt Mechanik (98,6) und Elektronik (97,2); xyzcadrs gewinnt
+  Organik (88,9) vor xyzcadrs+fuzzy (87,2; glätteste Oberfläche mit 0,7 % Kanten >45 %, aber
+  +3,3 % Volumen durch SDF-Blends). OpenSCAD ist in D1/D2 Zweiter, in D3 mit 66,8 s und 632 MB
+  letzter (CSG vieler Kugeln teuer). build123d (4/4/5), CadQuery (5/6/6), SolidCraft (3/3/4,
+  konsistentester Allrounder). FreeCADs 4 MB Peak-RSS in D1 ist ein Messartefakt; Vorsprung bleibt
+  ohne RAM-Punkte.
+
+## F15 LLM auf komplexem Werkstück: E12 (D1, alle 7 Tools)
+- Single-Shot (T=0,2, max_tokens 32768, Cheatsheet, kein Repair): **GLM 7/7**, **DeepSeek 6/7**.
+  Einziger Fehler: DeepSeek/OpenSCAD erzeugt ein doppeltes Top-Level-`union()` (einmal ungeschnitten)
+  plus `difference()`; das äußere Union füllt die Bohrungen wieder zu → Volumen +23,1 %, Probes
+  10/14, Bbox korrekt (`spec_volume`). Beide Modelle brauchen für die präzise D1-Spezifikation
+  keine Reasoning-Rescues; GLM: Median 2170 Tokens/2,4 s, DeepSeek 6483 Tokens/17,3 s.
+- Kontrast zu E1: dort GLM 10/21 vs. DeepSeek 20/21 auf einfacheren Aufgaben; auf der
+  vollständig koordinatenspezifizierten D1-Aufgabe dreht sich das Bild (n=7 je Modell, nur ein
+  diskordantes Paar → keine Signifikanzaussage). Modellunterschiede sind aufgabenabhängig.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

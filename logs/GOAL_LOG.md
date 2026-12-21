@@ -77,3 +77,8 @@ Drei komplexere Referenzwerkstücke in allen 7 Tools parametrisch implementiert 
 
 experiments/analyze_complex.py erzeugt docs/COMPLEX_BENCHMARK.md + complex_summary.json; experiments/render_complex_figures.py erzeugt 3x7-STL-Matrix und Punkte-Matrix (visual geprüft). Publikation um Abschnitt 4.11 (Tabellen, Abb. 6-7, Tool-Wahl je Disziplin, alle 7 Tools), Empfehlung 10, Abstract-Satz und Anhang ergänzt; HTML neu gebaut; verify_publication.py ok (7 Bilder, 37 Quellen). Zwischencommits e95c2ae, 29c4463, ae5fe52, 57053a5 gepusht. Nächster Schritt: E12 prüfen, ob LLMs die komplexe D1-Aufgabe in allen 7 Tools lösen können (Brücke zwischen E1 und E11).
 
+## Goal Checkpoint 16 — 2026-12-21T14:15:13+01:00
+**Phase:** Phase 12: E12 LLM auf komplexem D1-Lagerbock
+
+E12: Beide Modelle lösten die komplexe D1-Aufgabe in allen 7 Tools je einmal (Single-Shot, T=0,2, max_tokens 32768, Cheatsheet). GLM 7/7, DeepSeek 6/7; GLM Median 2170 Tokens/2,4 s, DeepSeek 6483/17,3 s. Einziger Fehler: DeepSeek/OpenSCAD erzeugt doppeltes Top-Level-union() (ungeschnitten) + difference()-Kopie -> Bohrungen wieder zugedeckt, Volumen +23,1%, 10/14 Probes (spec_volume). Dokumentiert in docs/COMPLEX_LLM.md, Figur fig_e12_llm_d1.png, Publikation Abschnitt 4.12 + Abstract/Limitationen/Anhang, FINDINGS F13-F15, CONCLUSION; verify_publication ok (8 Bilder). Zwischencommit bf564bc gepusht.
+

@@ -14,6 +14,7 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `publication/` — finales Paper (`PUBLICATION.md`, `PUBLICATION.html`) und Vergleichsbilder (`figures/`)
 - `docs/VISUAL_ANALYSIS.md` — visuelle Auswertung der STL-Ergebnisse mit Bewertung
 - `docs/COMPLEX_BENCHMARK.md` — E11: komplexe Werkstücke, Punkte je CAD-Tool und Disziplin
+- `docs/COMPLEX_LLM.md` — E12: LLMs auf dem komplexen D1-Lagerbock (alle 7 Tools)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
 
@@ -28,6 +29,9 @@ xvfb-run -a .venv/bin/python experiments/render_figures.py  # Vergleichsbilder (
 .venv/bin/python experiments/complex_benchmark.py # E11: 3 Werkstücke x 7 Tools (Session: gpu run -g 0)
 .venv/bin/python experiments/analyze_complex.py    # E11-Punkte/Tabellen
 xvfb-run -a .venv/bin/python experiments/render_complex_figures.py  # E11-Bilder
+.venv/bin/python experiments/run_complex_llm.py --stage generate  # E12 Modellaufrufe
+.venv/bin/python experiments/analyze_complex_llm.py                # E12-Tabellen
+xvfb-run -a .venv/bin/python experiments/render_e12_figure.py      # E12-Bild
 ```
 Modelle: `http://127.0.0.1:4000/v1` (OpenAI-kompatibel, beliebiger Key), IDs `glm-5.3-flash`,
 `deepseek-v4.1-flash-1214`. Kein GPU nötig; CAD-Builds sind CPU-Jobs.

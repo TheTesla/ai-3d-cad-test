@@ -49,7 +49,7 @@ wasserdichte und deterministische Meshes; implizite Verfahren haben ~1,4 % Volum
 Speicherkollaterale; maximaler beobachteter RSS war 468 MB. Unsere Empfehlung ist ein
 verifikationsgetriebener Prozess: präzise Spezifikation mit Probes, semantisch getestete
 Cheatsheets, ausreichendes Token-Budget, 1–3 deterministische Reparaturrunden, unabhängiger
-Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein. In einem zusätzlichen Referenzbenchmark mit drei komplexeren Werkstücken (Lagerbock, Gehäuse mit Kühlrippen, organischer Griff) über <strong>alle sieben</strong> Tools gewinnt FreeCAD die Disziplinen Mechanik und Elektronik, xyzcadrs die Organik (glätteste Oberfläche: xyzcadrs+fuzzyometry).</p>
+Validator und explizite OSHW-Checkliste – nicht die Hoffnung auf Rollen-Prompts allein. In einem zusätzlichen Referenzbenchmark mit drei komplexeren Werkstücken (Lagerbock, Gehäuse mit Kühlrippen, organischer Griff) über <strong>alle sieben</strong> Tools gewinnt FreeCAD die Disziplinen Mechanik und Elektronik, xyzcadrs die Organik (glätteste Oberfläche: xyzcadrs+fuzzyometry). Auf dem komplexen D1-Lagerbock besteht GLM in E12 7/7 Zellen, DeepSeek 6/7 (einziger Fehler: OpenSCAD-Doppelkörper deckt Bohrungen zu) – Modellunterschiede sind aufgabenabhängig.</p>
 <hr />
 <h2 id="1-einleitung">1. Einleitung</h2>
 <p><strong>[EIGENE ERKENNTNIS]</strong> Generative KI verspricht, Konstruktion für 3D-Druck und Open Source
@@ -898,6 +898,26 @@ mit 66,8 s (vs. 0,8–3,1 s) und 632 MB das langsamste Tool – CSG vieler Kugel
 Allrounder (3/3/4). <strong>Glätte/Organik-Spezialist</strong> ist xyzcadrs+fuzzyometry. <strong>Messhinweis:</strong>
 FreeCAD zeigte in D1 nur 4 MB Peak-RSS (Messartefakt; D2/D3 100–188 MB); der Vorsprung bleibt
 auch ohne RAM-Punkte bestehen.</p>
+<h3 id="412-e12-sprachmodelle-auf-dem-komplexen-d1-lagerbock">4.12 E12: Sprachmodelle auf dem komplexen D1-Lagerbock</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Als Brücke zwischen E1 (einfache LLM-Aufgaben) und E11 (von mir
+implementierte komplexe Referenzen) lösten beide Modelle die D1-Aufgabe (Grundplatte, Lagerblock,
+Querbohrung Ø20, zwei Rippen, zwei Montagebohrungen) in <strong>allen sieben</strong> Tools je einmal
+(Single-Shot, T=0,2, max_tokens 32768, Rollen-Prompt <code>cad_engineer</code> + verifiziertes Cheatsheet,
+kein Repair; Validierung identisch zu E11-D1). Ergebnis: <strong>GLM 7/7</strong>, <strong>DeepSeek 6/7</strong>.
+GLM braucht Median 2 170 Tokens/2,4 s, DeepSeek 6 483 Tokens/17,3 s. Der einzige Fehlschlag
+(DeepSeek/OpenSCAD) ist ein semantischer CSG-Fehler: Das Modell erzeugt ein Top-Level-<code>union()</code>
+mit dem vollen Körper und zusätzlich ein <code>difference()</code> mit einer Kopie; OpenSCAD vereinigt
+beide top-level Objekte, sodass das ungeschnittene <code>union()</code> die Bohrungen wieder zufüllt –
+Volumen +23,1 %, 10/14 Probes, Bbox korrekt (<code>spec_volume</code>). Das ist ein lehrreiches Beispiel
+dafür, dass Compiler-/Syntaxprüfung semantische CSG-Strukturfehler nicht findet.</p>
+<p><img alt="E12: Sprachmodelle auf komplexem D1-Lagerbock (2×7-Matrix)" src="figures/fig_e12_llm_d1.png" /></p>
+<p><em>Abbildung 8: E12 — GLM 7/7, DeepSeek 6/7 auf dem komplexen D1-Lagerbock; einziger Fehler:
+DeepSeek/OpenSCAD (<code>spec_volume</code>, Bohrungen durch doppeltes <code>union()</code> zugedeckt).
+[EIGENE ERKENNTNIS]</em></p>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Gegenüber E1 (GLM 10/21, DeepSeek 20/21 auf einfacheren Aufgaben)
+dreht sich das Bild auf der streng koordinatenspezifizierten D1-Aufgabe; mit n=7 je Modell und
+nur einem diskordanten Paar ist das keine Signifikanzaussage (exakter McNemar p=1,0), sondern
+ein Hinweis, dass Modellunterschiede von Aufgabenklarheit und Fehlermechanismen abhängen.</p>
 <hr />
 <h2 id="5-diskussion">5. Diskussion</h2>
 <h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>
@@ -1124,7 +1144,7 @@ Metrologie; (L3) Aufgaben synthetisch und maßhaltig, keine Baugruppen/Gewinde/S
 Stichprobe; (L5) LLM-Reviews/Judges selbst unsicher; (L6) nur Code-Generierung, keine
 Tool-Call-Agenten oder Trainingsanpassung; (L7) Generalisierung auf andere Modelle/Tools nicht
 belegt; (L8) OSHW-Score grob, keine Rechtsprüfung; (L9) Messung von Overhang/Wanddicke nur
-indikativ.</p>
+indikativ. (L10) E11/E12 sind kleine Referenzstichproben (ein Werkstück je Disziplin, 7+7 LLM-Zellen, keine Repeats).</p>
 <p><strong>[EIGENE ERKENNTNIS]</strong> Weitere Experimente (Nachhaken):
 (N1) Slicer- und Druckvalidierung (PrusaSlicer/Cura headless, Filament/Zeit/Fehler) für 
 erfolgreiche und grenzwertige Teile; Vergleich mit Overhang-/Wanddicke-Metriken.
@@ -1230,6 +1250,9 @@ Metriken liegen unter <code>/home/shelmert/ai-cad-lab</code>:
 - <code>experiments/complex_benchmark.py</code> (E11-Referenzmodelle aller 7 Tools), <code>experiments/analyze_complex.py</code>,
   <code>experiments/results/complex_benchmark.json</code>, <code>experiments/results/complex_summary.json</code>,
   <code>docs/COMPLEX_BENCHMARK.md</code>;
+- <code>experiments/run_complex_llm.py</code> (E12), <code>experiments/analyze_complex_llm.py</code>,
+  <code>experiments/llm_complex/</code> (14 Zellen: Prompt, Antwort, generierter Code, Build-Log/Validierung),
+  <code>experiments/results/complex_llm.jsonl</code>, <code>docs/COMPLEX_LLM.md</code>;
 - <code>agents/roles/*.md</code>, <code>tools/cheatsheets/*.md</code>, <code>literature/references.json</code>,
   <code>literature/BIBLIOGRAPHY.bib</code>, <code>logs/GOAL_LOG.md</code>.
 Wiederholung (Beispiele):</p>
@@ -1244,6 +1267,10 @@ Wiederholung (Beispiele):</p>
 .venv/bin/python experiments/verify_refs.py
 xvfb-run -a .venv/bin/python experiments/render_figures.py   # Vergleichsbilder (VTK offscreen)
 xvfb-run -a .venv/bin/python experiments/render_complex_figures.py  # E11-Bilder
+.venv/bin/python experiments/run_complex_llm.py --stage generate  # E12 Modellaufrufe (Login-Shell)
+gpu run --wait -g 0 -t 10m .venv/bin/python experiments/run_complex_llm.py --stage build
+.venv/bin/python experiments/analyze_complex_llm.py
+xvfb-run -a .venv/bin/python experiments/render_e12_figure.py
 </code></pre>
 <p>Für Batch-Läufe wurde die Slurm-Session <code>3001</code> (<code>srun --jobid 3001 --overlap</code>,
 <code>SLURM_MEM_PER_NODE=17425</code>) mit 2–3 Workern genutzt; jeder Tool-Lauf lief über den OOM-Guard.
