@@ -1,10 +1,10 @@
-# E17-A4 — Baugruppe Schaltgetriebe (2 Gänge + Leerlauf, 27 Teile)
+# E17-A4 — Baugruppe Schaltgetriebe (2 Gänge + Leerlauf, 25 Teile)
 
 **[EIGENE ERKENNTNIS]** Funktionsfähiges Constant-Mesh-Schaltgetriebe mit Klauenkupplung:
 Antriebs- und Abtriebswelle koaxial (x=0), Vorgelegewelle bei x=39 mm; Schaltmuffe auf der
 Abtriebswelle kuppelt wahlweise das Losrad z35 (Gang 1, i=5,078), das Losrad z29 (Gang 2,
 i=3,110) oder keins (Leerlauf); Schaltgabel und Schaltstange bewegen die Muffe axial.
-27 Teile, 6 geprüfte Zustände (3 Schaltstellungen × 2 Drehphasen), 0 Interferenzen
+25 Teile, 6 geprüfte Zustände (3 Schaltstellungen × 2 Drehphasen), 0 Interferenzen
 (`experiments/asm_shift.py`, `experiments/render_shift_cvt.py`, Abb.
 `publication/figures/fig_e17_shiftbox.png`).
 
@@ -57,7 +57,7 @@ Abtrieb wird nur im jeweiligen Gang über die Klauenkupplung mitgenommen.
 | Gang 1 | 21,5 (−2,5) | Klauen z35/Muffe, 2 mm Überdeckung | θ_ein/5,078 | 0°, 15° |
 | Gang 2 | 26,5 (+2,5) | Klauen z29/Muffe, 2 mm Überdeckung | θ_ein/3,110 | 0°, 15° |
 
-**[EIGENE ERKENNTNIS] Kollisionsprüfung:** 6 Zustände, alle 27 Teile paarweise per Booleschem
+**[EIGENE ERKENNTNIS] Kollisionsprüfung:** 6 Zustände, alle 25 Teile paarweise per Booleschem
 Schnitt: **0 Interferenzen** (Zahnradpaare mit Kontakttoleranz 0,6 mm³ wegen
 Profilfacettierung; alle übrigen 0,00 mm³). Freigänge: Muffenbohrung/Nabe 0,2 mm,
 Gabel/Nut 0,2 mm radial und 0,2 mm axial, Gabelstiel/Schaltstange 0,1 mm, Muffe/Losrad im

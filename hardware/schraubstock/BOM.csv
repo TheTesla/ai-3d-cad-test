@@ -1,0 +1,14 @@
+part,qty,material,volume_mm3,mass_g,description
+backe_bew,1,Stahl,17482.0,137.2,Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen
+backe_fest,1,Stahl,17482.0,137.2,Spannbacke 6×84×40 mit 3 V-Nuten und 2 Senkbohrungen
+bewegliche_backe,1,Grauguss / PLA,148161.6,183.7,"Bewegliche Backe 26×90×69,8 mit 2 Führungsbohrungen Ø14,3 (Spiel 0,15), Spindelbohrung Ø17, 2 Gewindebohrungen M6"
+fuehrungsstange_1,1,Stahl,21542.4,169.1,"Führungsstange Ø14×140, Passsitz in fester Backe, Gleitsitz (0,15) in beweglicher Backe"
+fuehrungsstange_2,1,Stahl,21542.4,169.1,Führungsstange Ø14×140
+grundkoerper,1,Grauguss / PLA,361525.8,448.3,"Grundplatte 170×90×14 mit fester Backe 25×90×84, hinterem Spindelschutzrohr Ø32/27, Muttertasche Ø30,3, Führungsbohrungen Ø14, 4 Befestigungsbohrungen Ø9"
+handgriff,1,Stahl,13542.5,106.3,Handgriff Ø10×150 mit Endknäufen Ø15 (abgerundet)
+mutter,1,Bronze,8008.5,70.5,"Gewindemutter TR16×4 in fester Backe, Ø30×16, Kernbohrung Ø16,2 (Spiel 0,1)"
+schraube_f1,1,Stahl,734.4,5.8,"Zylinderschraube M6×13,5 mit Kopf Ø10,6×4 (feste Backe, oben)"
+schraube_f2,1,Stahl,734.4,5.8,"Zylinderschraube M6×13,5 (feste Backe, unten)"
+schraube_m1,1,Stahl,734.4,5.8,"Zylinderschraube M6×13,5 (bewegliche Backe, oben)"
+schraube_m2,1,Stahl,734.4,5.8,"Zylinderschraube M6×13,5 (bewegliche Backe, unten)"
+spindel,1,Stahl,29147.3,228.8,"Trapezgewindespindel TR16×4, Schaft Ø16×139 in beweglicher Backe gelagert, Bund Ø25,6×8, Handgriffbohrung Ø10,5"

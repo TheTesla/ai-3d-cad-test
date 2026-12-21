@@ -76,6 +76,13 @@ stützenfreie Teile (D4, D5, D7, D11), reine Brückenteile (D6, D10) und echte �
 Proxy hätten das nicht gezeigt; für die OSHW-Paketierung heißt das: Stütz-/Orientierungsangabe
 oder Geometrieanpassung mitliefern.
 
+**[EIGENE ERKENNTNIS] Echte Baugruppen (E17):** Schraubstock, Schraubzwinge, zweistufiges
+Schräggetriebe, 2-Gang-Schaltgetriebe und Keilriemen-CVT wurden als komplette Mehrtteil-Baugruppen
+mit Kinematik, Boolescher Interferenzprüfung und OSHW-Paketen umgesetzt. Der entscheidende Schritt
+über einzelne Werkstücke hinaus ist eine Assembly-Ebene (Platzierung, Zustände, Kinematik,
+Interferenz), die die einzelnen CAD-Kernel nicht einheitlich mitbringen: FreeCAD/CadQuery/
+build123d/SolidCraft unterstützen Mehrteil-Dokumente, OpenSCAD nur STL-Import, xyzcadrs gar nicht.
+
 **[EIGENE ERKENNTNIS]** Der optimale Prozess ist eine verifikationsgetriebene Schleife:
 präzise, koordinatenbasierte Spezifikation mit Akzeptanz-Probes → semantisch getestetes,
 versioniertes Cheatsheet → Code-Generierung mit ausreichendem Token-Budget → deterministischer

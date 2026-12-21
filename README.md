@@ -21,6 +21,8 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `docs/SLICER_VALIDATION.md` — N1: schichtweise Druckbarkeitsanalyse (virtueller Slicer) der E16-STLs
 - `docs/TOOL_SELECTION_MATRIX.md` — welche CAD-Software ist für welche Aufgabe optimal
 - `docs/DIALOG.md` — bereinigtes Dialogprotokoll (ohne Code/Tool-Logs)
+- `docs/ASSEMBLY_*.md` — E17: fünf Mehrtteil-Baugruppen (Schraubstock, Schraubzwinge, Getriebe fest/schrägverzahnt, Schaltgetriebe, CVT) + Werkzeugvergleich (`docs/ASSEMBLY_TOOLS.md`)
+- `hardware/` — OSHW-Pakete der fünf Baugruppen (BOM.csv, Aufbauanleitung, Lizenz, Quellenverweis)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
 
@@ -45,6 +47,13 @@ xvfb-run -a .venv/bin/python experiments/render_e12_figure.py      # E12-Bild
 .venv/bin/python experiments/ambitious_benchmark5.py # E16 D12 Klemmplatte mit Verrundungen und Fasen
 .venv/bin/python experiments/analyze_ambitious.py
 xvfb-run -a .venv/bin/python experiments/render_ambitious_figure.py D4_getriebe
+.venv/bin/python experiments/asm_vise.py all         # E17-A1 Schraubstock (build/validate/export)
+.venv/bin/python experiments/asm_clamp.py all        # E17-A2 Schraubzwinge
+.venv/bin/python experiments/asm_gearbox.py all      # E17-A3 Schrägzahnradgetriebe (i=5,093)
+.venv/bin/python experiments/asm_shift.py all        # E17-A4 Schaltgetriebe 2 Gänge + Leerlauf
+.venv/bin/python experiments/asm_cvt.py all          # E17-A5 Keilriemen-CVT
+.venv/bin/python experiments/e17_tool_assembly.py    # E17 Werkzeugvergleich Baugruppen
+.venv/bin/python experiments/make_hardware_packages.py  # OSHW-Pakete hardware/
 .venv/bin/python experiments/slice_analysis.py      # N1 Schichtanalyse (Session: gpu run -g 0)
 .venv/bin/python experiments/analyze_slice.py       # N1-Auswertung + fig_n1_slicer.png
 .venv/bin/python scripts/build_html.py              # PUBLICATION.html + NATURE_PAPER.html

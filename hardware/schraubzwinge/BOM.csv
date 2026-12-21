@@ -1,0 +1,9 @@
+part,qty,material,volume_mm3,mass_g,description
+backe_fest,1,Stahl,3184.3,25.0,Feste Druckplatte Ø26×6
+druckplatte,1,Stahl,3916.5,30.7,"Druckplatte Ø26×8 mit Kugelpfanne Ø10,8 (Schwenkbacke)"
+festbuegel,1,Stahl,83776.0,657.6,Festbügel 22×28×136 mit Verstärkungsrippe unter dem Arm
+gleitbuegel,1,Stahl,52311.1,410.6,"Gleitbügel: Hülse 30×28×24 mit Schienenslot, Riser 14×26×92, Spindelboss Ø28×28, Stiftbohrung Ø6,2, Gewindebohrung TR12"
+handgriff,1,Stahl,6845.8,53.7,Handgriff Ø8×110 mit Endknäufen Ø13
+schiene,1,Stahl,56307.0,442.0,Führungsschiene 300×25×8 mit 12 Rastlöchern Ø7 (Teilung 20 mm)
+spindel,1,Stahl,14219.8,111.6,"Spindel TR12×3: Kugelkopf Ø10,4, Schaft Ø12×110, Kopf Ø20×12, Handgriffbohrung Ø8,4"
+steckstift,1,Stahl,1158.8,9.1,Raststift Ø6×25 mit Kopf Ø12×4

@@ -114,6 +114,26 @@ contain true overhangs and are not printable lying down without supports** — a
 kernel gives up to ~5 % smaller contact areas (marching-cubes resolution 0.5 mm). This remains a
 virtual-slicer proxy without G-code or a real slicer.
 
+### 9. Multi-part mechanism assemblies with kinematics and interference checking (E17)
+
+Five complete machine assemblies were built as parametric B-Rep models, placed rigidly in several
+kinematic states and checked pairwise with exact boolean intersection:
+a 13-part parallel bench vise (opening s=0/30/60 mm, TR16×4 spindle, self-locking 5.20°<6.84°,
+0 interference), an 8-part F-clamp with a 20 mm-pitch locking bar and TR12×3 swivel-pad screw
+(openings 30/80/200 mm), a 23-part two-stage helical gearbox (m_n=2, β=15°, α=20°; z17→z35 and
+z19→z47, i=5.0929; true involute helical teeth, opposite hands, total contact ratio 2.11/2.15;
+12 rotation phases, 0 interference), a 25-part constant-mesh 2-speed+neutral gearbox with dog
+clutch (coaxial input/output, i1=5.078, i2=3.110; 6 shift/angle states, 0 interference) and a
+12-part V-belt CVT (sheaves Ø120, cone half-angle 12.4°, centre distance 180 mm, constant belt
+length 623.894 mm; r2 solved from the belt-length equation; i=r2/r1 = 1.604/1.000/0.670 at
+±2 mm sheave shift; belt-plane misalignment ≤0.15 mm). Across all five assemblies more than 40
+states were validated with zero interferences. **A verified tool comparison (docs/ASSEMBLY_TOOLS.md)
+shows that FreeCAD, CadQuery, build123d and SolidCraft support multi-part documents (CadQuery and
+SolidCraft expose constraint/joint APIs; SolidCraft additionally motion simulation), whereas
+OpenSCAD only imports and places STLs and xyzcadrs failed to render two separate islands in one
+field (one box missing).** Open hardware packages (BOM, build instructions, CERN-OHL-S-2.0
+notice) are provided under `hardware/`.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

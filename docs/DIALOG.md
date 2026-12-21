@@ -150,3 +150,15 @@ implementiert und über alle 63 Basis-STLs der E16-Bauteile D4–D12 ausgeführt
 D4/D5/D7/D11, Brücken bei D6/D10, echte Überhänge bei D8 (obere Rohrplatte) und D9 (oberer
 Flansch). Befund und Grenzen in docs/SLICER_VALIDATION.md und fig_n1_slicer.png; in PUBLICATION
 §4.15 und NATURE_PAPER Abschnitt 8 integriert.
+
+**Nutzer:** alles ziemlich trivial. Wo sind die echten aufbauten? Also ein ganzer Schraubstock?
+Eine Schraubzwinge? Ein Getriebe mit fester übersetzung, mit schrägverzahnung, mit gangschaltung,
+ein CVT?
+
+**Nachtrag (Goal-Zyklen 57–76):** Als Antwort entstanden fünf echte Mehrtteil-Baugruppen mit
+Kinematik und deterministischer Interferenzprüfung: A1 Parallel-Schraubstock (13 Teile),
+A2 Schraubzwinge (8 Mechanismusteile), A3 zweistufiges schrägverzahntes Getriebe (23 Teile,
+i=5,093, ε_tot 2,11/2,15), A4 Schaltgetriebe 2 Gänge + Leerlauf mit Klauenkupplung (25 Teile,
+i=5,078/3,110) und A5 Keilriemen-CVT (12 Teile, i=1,604…0,670 bei konstanter Riemenlänge).
+Dazu ein verifizierter Werkzeugvergleich der Assembly-Fähigkeiten der 7 Tools, fünf Figuren, fünf
+Dokumentationen und OSHW-Pakete (BOM, Aufbauanleitung, CERN-OHL-S-2.0) unter hardware/.

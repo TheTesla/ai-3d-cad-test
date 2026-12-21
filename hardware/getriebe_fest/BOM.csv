@@ -1,0 +1,24 @@
+part,qty,material,volume_mm3,mass_g,description
+deckel,1,Alu,116621.1,314.9,"Deckel 210×90×6 mit 8 Durchgangsbohrungen Ø5,4"
+gehaeuse,1,Alu,936057.7,2527.4,"Getriebegehäuse 210×90×125 (Wandstärke 10, Boden 12), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5"
+lager_ausgang_hinten,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+lager_ausgang_vorn,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+lager_eingang_hinten,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+lager_eingang_vorn,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+lager_zwischen_hinten,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+lager_zwischen_vorn,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)"
+schraube_1,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_2,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_3,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_4,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_5,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_6,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_7,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+schraube_8,1,Stahl,547.2,4.3,"Zylinderschraube M5×18 mit Kopf Ø8,4×3,5"
+welle_ausgang,1,Stahl,8164.8,64.1,Abtriebswelle Ø10×104
+welle_eingang,1,Stahl,8164.8,64.1,Antriebswelle Ø10×104
+welle_zwischen,1,Stahl,8164.8,64.1,Zwischenwelle Ø10×104
+zahnrad_z17,1,Stahl,13727.7,107.8,"Schrägzahnrad z=17, m_n=2, β=15° rechts, b=16, Bohrung Ø10,2, Backlash 0,06"
+zahnrad_z19,1,Stahl,19755.6,155.1,"Schrägzahnrad z=19, m_n=2, β=15° rechts, b=18, Bohrung Ø10,2"
+zahnrad_z35,1,Stahl,55831.5,438.3,"Schrägzahnrad z=35, m_n=2, β=15° links, b=14, Bohrung Ø10,2"
+zahnrad_z47,1,Stahl,101884.1,799.8,"Schrägzahnrad z=47, m_n=2, β=15° links, b=14, Bohrung Ø10,2"

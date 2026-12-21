@@ -209,6 +209,19 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   (5 mm Radius, 1,0 mm) sind `[ANNAHME]`-Heuristiken → `docs/SLICER_VALIDATION.md`,
   `figures/fig_n1_slicer.png`.
 
+## F22 Echte Mehrtteil-Baugruppen mit Kinematik (E17)
+- Fünf komplette Baugruppen gebaut, platziert und per exaktem Booleschem Schnitt geprüft:
+  A1 Schraubstock (13 Teile, 3 Zustände, 0 Interferenzen), A2 Schraubzwinge (8+2 Teile,
+  3 Zustände), A3 zweistufiges Schrägzahnradgetriebe (23 Teile, 12 Phasen, i=5,093,
+  ε_tot 2,11/2,15, Restkontakt ≤0,30 mm³), A4 Schaltgetriebe 2 Gänge + Leerlauf (25 Teile,
+  6 Zustände, i=5,078/3,110), A5 CVT (12 Teile, 3 Stellungen, i=1,604/1,000/0,670,
+  Riemenlänge 623,894 mm konstant). Mechanik-/Kinematikrechnungen (Selbsthemmung, η, Spannkraft,
+  Übersetzungen, Riemenlängengleichung) dokumentiert.
+- Baugruppen-Werkzeugvergleich (docs/ASSEMBLY_TOOLS.md): FreeCAD/CadQuery/build123d/SolidCraft
+  mehrteilfähig (CadQuery/SolidCraft mit Constraint-/Gelenk-API), OpenSCAD nur STL-Import,
+  xyzcadrs rendert mehrere getrennte Inseln in einem Feld nicht (zweite Box fehlte).
+- OSHW-Pakete mit BOM.csv, Aufbauanleitung und CERN-OHL-S-2.0-Hinweis unter hardware/.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

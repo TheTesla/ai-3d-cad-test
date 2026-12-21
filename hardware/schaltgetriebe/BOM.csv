@@ -1,0 +1,26 @@
+part,qty,material,volume_mm3,mass_g,description
+deckel,1,Alu,88455.9,238.8,"Deckel 118×124×6 mit 6 Bohrungen Ø5,4"
+gehaeuse,1,Alu,707937.0,1911.4,"Gehäuse 118×124×100 mit drei Querwänden (vorn/mitte/hinten), 4 Lagerbohrungen Ø19, 3 Durchführbohrungen Ø10,6, Schaltstangenbohrung Ø12,6; 6 M5-Gewinde"
+klauenhabe,1,Stahl,1726.8,13.6,Klauennabe Ø18×10 auf Abtriebswelle
+klauenhuelse,1,Stahl,1774.1,13.9,"Schaltmuffe Ø28/18,4×7 mit Ringnut und 4+4 Klauenzähnen (45° versetzt)"
+lager_1,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht) Ø18,6/10,4×9"
+lager_2,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht) Ø18,6/10,4×9"
+lager_3,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht) Ø18,6/10,4×9"
+lager_4,1,Stahl,1680.2,13.2,"Wälzlager (vereinfacht) Ø18,6/10,4×9"
+schaltgabel,1,Stahl,1612.7,12.7,"Schaltgabel (Sektor 70°, Radius 12,7–15,0) mit Stiel und Boss Ø18"
+schaltstange,1,Stahl,14696.6,115.4,"Schaltstange Ø12×130 bei (x=0, z=15)"
+schraube_1,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+schraube_2,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+schraube_3,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+schraube_4,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+schraube_5,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+schraube_6,1,Stahl,547.2,4.3,Zylinderschraube M5×18
+welle_ausgang,1,Stahl,4867.5,38.2,Abtriebswelle Ø10×62 (y +2…+64)
+welle_eingang,1,Stahl,4867.5,38.2,Antriebswelle Ø10×62 (y −64…−2)
+welle_vorgelege,1,Stahl,10048.9,78.9,Vorgelegewelle Ø10×128 (y −64…+64)
+zahnrad_z15,1,Stahl,4189.8,32.9,"Festrad Antrieb z=15, m=1,5, b=14"
+zahnrad_z17,1,Stahl,4926.0,38.7,"Festrad Vorgelege E1 z=17, m=1,5, b=12"
+zahnrad_z23,1,Stahl,9959.6,78.2,"Festrad Vorgelege E2 z=23, m=1,5, b=12"
+zahnrad_z29_klauen,1,Stahl,13977.1,109.7,Losrad Gang 2 z=29 mit 4 Klauenzähnen (−y)
+zahnrad_z35_klauen,1,Stahl,20731.7,162.7,Losrad Gang 1 z=35 mit 4 Klauenzähnen (+y)
+zahnrad_z37,1,Stahl,32292.7,253.5,"Festrad Vorgelege z=37, m=1,5, b=14"

@@ -357,3 +357,28 @@ Geometrie, Riemenlängengleichung, Übersetzungstabelle (r1/r2/i/Verschiebung/Ri
 
 Alle vom Nutzer genannten Aufbauten liegen als validierte Mehrtteil-Baugruppen vor: A1 Schraubstock (13 Teile, 3 Zustände), A2 Schraubzwinge (8+2 Teile, 3 Zustände), A3 schrägverzahntes Getriebe (23 Teile, 12 Phasen, εtot>2), A4 Schaltgetriebe (27 Teile, 6 Zustände), A5 CVT (12 Teile, 3 Zustände); Insgesamt 83 Teile-Instanzen, über 40 geprüfte Zustände, exakte Boolesche Interferenzprüfung, Kinematik-/Mechanik-Checks, 5 Figuren, 5 Dokumente.
 
+## Goal Checkpoint 72 — 2026-12-21T16:16:25+01:00
+**Phase:** Goal-Zyklus 72: E17 Werkzeugvergleich Baugruppenfähigkeit (7 Tools + eigenes Layer)
+
+experiments/e17_tool_assembly.py mit verifizierten Minimaltests: OpenSCAD (STL-Import + translate, 2 Körper) OK; CadQuery cq.Assembly (Namen/Farben/Constraint-API, STEP 33 KB) OK; build123d Compound/Pos (STEP 32 KB) OK, kein Assembly-Modul in 0.15; FreeCAD Part::Feature+Placement+App::Link (FCStd) OK; SolidCraft 2-Body-Session + STEP OK, joint.create/assembly.constraint.create/motion.simulate/joint.gear per sc.find inventarisiert; xyzcadrs: zwei getrennte Boxen im selben Feld → nur eine Box gerendert (1 Körper) = eingeschränkt; eigenes assembly_engine-Layer als Träger der E17-Baugruppen. Dokumentiert in docs/ASSEMBLY_TOOLS.md.
+
+## Goal Checkpoint 73 — 2026-12-21T16:16:25+01:00
+**Phase:** Goal-Zyklus 73: OSHW-Pakete hardware/ für alle fünf Baugruppen erzeugt
+
+experiments/make_hardware_packages.py erzeugt hardware/{schraubstock,schraubzwinge,getriebe_fest,schaltgetriebe,cvt}/ mit BOM.csv (13/8/23/25/12 Positionen), README.md (Beschreibung, Quellen-/Doku-Verweis, Aufbau-/Druckanleitung, Prüfh Hinweis, Attribution) und LICENSE.txt (CERN-OHL-S-2.0-Hinweis mit URL).
+
+## Goal Checkpoint 74 — 2026-12-21T16:16:25+01:00
+**Phase:** Goal-Zyklus 74: E17 in Publikation, Nature-Paper, FINDINGS, CONCLUSION, DIALOG, README und HTML integriert
+
+PUBLICATION §4.16 mit Beschreibung der fünf Baugruppen (Teilezahlen, Zustände, Übersetzungen, Interferenzergebnisse) und Abb. 19–23 (fig_e17_vise/clamp/gearbox/shiftbox/cvt); NATURE_PAPER neuer Abschnitt 9; FINDINGS F22, CONCLUSION-Absatz, DIALOG-Eintrag (Nutzer-Zitat + Nachtrag 57–76), README-Struktur/Kommandos; scripts/build_html.py neu gelaufen (PUBLICATION.html 92 KB, NATURE_PAPER.html 28 KB).
+
+## Goal Checkpoint 75 — 2026-12-21T16:16:25+01:00
+**Phase:** Goal-Zyklus 75: Abschluss-QA — Konsistenz, Artefakte, Teilzahl-Korrektur
+
+py_compile aller Skripte OK; Bildlink-Prüfung über 12 Markdown-Dateien ohne Fehler; verify_publication um 5 asm-JSONs, e17_tool_assembly.json, 6 ASSEMBLY-Dokumente und hardware-BOMs erweitert: alle Artefakte OK, 23 Bildlinks in PUBLICATION.md, 24 PNGs; Zahl im Schaltgetriebe überall von 27 auf tatsächliche 25 Teile korrigiert (Doku, Figur, Hardware-README, Publikation, Nature); .gitignore um experiments/asm_runs/ ergänzt, Scratch-Testordner entfernt.
+
+## Goal Checkpoint 76 — 2026-12-21T16:16:25+01:00
+**Phase:** Goal-Zyklus 76: Abschluss der 20-Zyklen-Runde 57–76 und Gesamtstand
+
+Zyklen 57–76 abgeschlossen: Assembly-Engine (manifold3d-Interferenz, multi-actor VTK-Renderer), fünf echte Mehrtteil-Baugruppen (A1 Schraubstock 13 Teile/3 Zustände, A2 Schraubzwinge 8+2/3, A3 zweistufiges Schrägzahnradgetriebe 23/12 Phasen i=5,093, A4 Schaltgetriebe 25/6 Zustände i=5,078/3,110, A5 Keilriemen-CVT 12/3 Stellungen i=1,604…0,670), über 40 geprüfte Zustände mit 0 Interferenzen, E17-Werkzeugvergleich, OSHW-Pakete, 5 Figuren, 6 Dokumente, Integration in Publikation/Nature/HTML; alle Commits auf main.
+

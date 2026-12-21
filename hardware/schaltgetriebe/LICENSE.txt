@@ -1,0 +1,11 @@
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0)
+
+Copyright (c) 2026 AI-CAD Research Lab (TheTesla/ai-3d-cad-test)
+
+This hardware design is licensed under CERN-OHL-S-2.0. The full legal text is available at
+https://ohwr.org/cern_ohl_s_v2.txt . You may use, modify and redistribute this design under the
+terms of that licence (share-alike, source availability for modified designs).
+
+Provenance: geometric and kinematic validation results are in experiments/results/asm_*.json;
+part sources are generated parametrically by the Python scripts named in README.md.
+These files are not certified for safety-critical use; see "Grenzen" in the linked doc.

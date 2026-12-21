@@ -36,7 +36,7 @@ def render_shift():
         im = ra.render_multi(items_for("shiftbox", parts, p, hide=hide), bounds=None, size=(900, 650), direction=(1.05, -1.05, 0.35))
         tiles.append((lab, im))
     out = ra.compose_grid(tiles, 2, os.path.join(ROOT, "publication", "figures", "fig_e17_shiftbox.png"),
-                          title="E17 Schaltgetriebe (2 Gänge + Leerlauf, Klauenkupplung, 27 Teile)",
+                          title="E17 Schaltgetriebe (2 Gänge + Leerlauf, Klauenkupplung, 25 Teile)",
                           subtitle="Constant-mesh: z15→z37 (Vorgelege), Vorgelege z17/z23 → Losräder z35/z29 auf Abtrieb; Schaltmuffe mit Klauenzahnung (45° versetzt), Schaltgabel + -stange; m=1,5, α=20°, a=39 mm",
                           foot="Befund: 3 Schaltstellungen × 2 Drehphasen (0°/15°) per Booleschem Schnitt: 0 Interferenzen; Klauen im Eingriff axial 2 mm verzahnt, im Leerlauf 1 mm Freigang je Seite; Übersetzungen i1=5,078, i2=3,110. Details: docs/ASSEMBLY_SHIFTBOX.md",
                           cell=(900, 650))

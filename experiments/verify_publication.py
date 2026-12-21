@@ -50,6 +50,20 @@ checks = {
     "n1_slice.json": "experiments/results/n1_slice.json",
     "SLICER_VALIDATION.md": "docs/SLICER_VALIDATION.md",
     "ENVIRONMENT.md": "docs/ENVIRONMENT.md",
+    "asm_vise.json": "experiments/results/asm_vise.json",
+    "asm_clamp.json": "experiments/results/asm_clamp.json",
+    "asm_gearbox.json": "experiments/results/asm_gearbox.json",
+    "asm_shiftbox.json": "experiments/results/asm_shiftbox.json",
+    "asm_cvt.json": "experiments/results/asm_cvt.json",
+    "e17_tool_assembly.json": "experiments/results/e17_tool_assembly.json",
+    "ASSEMBLY_VISE.md": "docs/ASSEMBLY_VISE.md",
+    "ASSEMBLY_CLAMP.md": "docs/ASSEMBLY_CLAMP.md",
+    "ASSEMBLY_GEARBOX.md": "docs/ASSEMBLY_GEARBOX.md",
+    "ASSEMBLY_SHIFTBOX.md": "docs/ASSEMBLY_SHIFTBOX.md",
+    "ASSEMBLY_CVT.md": "docs/ASSEMBLY_CVT.md",
+    "ASSEMBLY_TOOLS.md": "docs/ASSEMBLY_TOOLS.md",
+    "hardware/schraubstock/BOM.csv": "hardware/schraubstock/BOM.csv",
+    "hardware/cvt/BOM.csv": "hardware/cvt/BOM.csv",
 }
 ok = []
 for name, rel in checks.items():

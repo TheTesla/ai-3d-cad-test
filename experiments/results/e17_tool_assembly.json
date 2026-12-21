@@ -1,0 +1,51 @@
+{
+ "generated": "2026-12-21T16:15:27",
+ "results": {
+  "openscad": {
+   "ok": true,
+   "components": 2,
+   "bbox": [
+    88.0,
+    26.0,
+    26.0
+   ],
+   "api": "import() + translate()/rotate(); keine Baugruppen-Constraints, keine Kinematik, kein BOM",
+   "note": "Positionsplatzierung verifiziert (2 Körper im Ergebnis-STL)"
+  },
+  "cadquery": {
+   "ok": true,
+   "step_bytes": 33167,
+   "api": "cq.Assembly.add(name,color,loc) + constrain()/solve + save STEP; Names/Farben/Constraint-API vorhanden",
+   "note": "Mehrteil-Assembly mit STEP-Export verifiziert"
+  },
+  "build123d": {
+   "ok": true,
+   "step_bytes": 32430,
+   "api": "Pos()/Rot()/Location + Compound(children=…), STEP-Export; kein eigenes Assembly-/Constraint-Modul in 0.15.0",
+   "note": "Mehrteil-Compound mit STEP-Export verifiziert"
+  },
+  "freecad": {
+   "ok": true,
+   "fcstd_bytes": 3888,
+   "api": "Part::Feature/Part-Objekte, Placement(T,Rotation), App::Link, FCStd; Assembly-WB (Mates/Joints) nur interaktiv/GUI",
+   "note": "Mehrteil-Dokument mit Placement und Link verifiziert (stdout: \t\t\t\t\t\t(100 %))"
+  },
+  "solidcraft": {
+   "ok": true,
+   "step_bytes": 16613,
+   "api": "Komponenten/Bodies + joint.create(revolute/slider/…), assembly.constraint.create, motion.simulate, joint.gear; STEP/STL-Export",
+   "note": "Mehrkomponenten-Session mit STEP-Export verifiziert (stdout: bodies [['TeilA', 'TeilB']]); Gelenk-/Motion-API per sc.find inventarisiert, im Test nicht dynamisch ausgeführt"
+  },
+  "xyzcadrs": {
+   "ok": false,
+   "components": 1,
+   "api": "kein Baugruppenkonzept: ein Feld → ein STL (auch mehrkörperig); keine Platzierungen, Constraints, Kinematik, BOM",
+   "note": "zwei getrennte Boxen im selben Feld: xyzcadrs rendert nur eine Box (1 Körper, andere Komponente fehlt) — kein Mehrkomponenten-/Baugruppen-Rendering; Teile nur als separate Felder/Dateien möglich"
+  },
+  "eigenes_assm_layer": {
+   "ok": true,
+   "api": "assembly_engine.py: Teile-Registry (CadQuery-B-Rep), starre T/R-Platzierung je Zustand, exakte Interferenz per manifold3d-Boolean, Freigangs-/Kinematik-Checks, BOM/STL-Export; render_assembly.py (VTK)",
+   "note": "Für alle E17-Baugruppen verwendet (Schraubstock, Schraubzwinge, Getriebe, Schaltgetriebe, CVT)"
+  }
+ }
+}

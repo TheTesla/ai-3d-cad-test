@@ -656,6 +656,67 @@ Fläche (Marching-Cubes-Auflösung 0,5 mm). Details: `docs/SLICER_VALIDATION.md`
 *Abbildung 18: N1 — nicht gestützte Fläche je Bauteil (Überhang rot, Brücke orange) und
 Schichtflächenprofile von D8, D9, D6. [EIGENE ERKENNTNIS]*
 
+### 4.16 E17 — Echte Mehrtteil-Baugruppen mit Kinematik und Funktionsprüfung
+**[EIGENE ERKENNTNIS]** Auf die Frage nach „echten Aufbauten“ statt Einzelteilen wurden fünf
+vollständige Maschinenbaugruppen als parametrische B-Rep-Modelle gebaut, je Zustand starr
+platziert und **paarweise per exaktem Booleschem Schnitt (manifold3d) auf Interferenzen** geprüft;
+dazu Kinematik- und Auslegungsrechnungen (`experiments/asm_*.py`, `experiments/assembly_engine.py`):
+
+- **A1 Parallel-Schraubstock (13 Teile, 3 Zustände s=0/30/60 mm):** Grundkörper mit fester Backe
+  und Spindelschutzrohr, bewegliche Backe, Mutter TR16×4, Spindel mit Bund und Handgriff,
+  2 Führungsstangen, 2 Spannbacken mit V-Nuten, 4 M6-Schrauben; Kollisionsprüfung 0 Fehler;
+  Gewindeumschlingung konstant 16 mm; selbsthemmend (5,20° < 6,84°), η = 0,426, ~6,7 kN bei 10 N·m.
+- **A2 Schraubzwinge/F-Klemme (8 Mechanismusteile + Prüf-Werkstücke, 3 Zustände):** Schiene mit
+  12 Rastlöchern (Teilung 20 mm), Gleitbügel mit Schienen-Slot, Spindel TR12×3 mit Kugelkopf und
+  Schwenk-Druckplatte, Raststift; Grobverstellung + Feinspannung 0…206 mm; 0 Interferenzen;
+  Spannkraft ~3,6 kN bei 4 N·m.
+- **A3 Zweistufiges schrägverzahntes Getriebe (23 Teile, 12 Drehphasen):** m_n=2, β=15°, α=20°;
+  z17→z35 (a=53,834 mm) und z19→z47 (a=68,328 mm), i = **5,093**; echte Evolventen-Helixzahnräder
+  (transversales Profil aus der Evolventengleichung, lineare Rotation über die Breite, entgegengesetzte
+  Hand, Backlash 0,08 mm), Gehäuse mit 3 Wänden/Bohrungen, Deckel, 3 Wellen, 6 Lager, 8 Schrauben;
+  ε_α = 1,53/1,57 + ε_β = 0,58/0,58 → ε_tot = 2,11/2,15; in allen 12 Phasen 0 Interferenzen
+  (Restkontakt der facettierten Zahnflanken ≤0,30 mm³, Toleranz 0,6 mm³).
+- **A4 Schaltgetriebe 2 Gänge + Leerlauf (25 Teile, 6 Zustände):** Constant-mesh mit
+  koaxialen Ein-/Abtriebswellen, Vorgelege x=39 mm, z15→z37, Vorgelege z17/z23 → Losräder
+  z35/z29, Klauenmuffe mit 45°-Klauenzähnen (2 mm Eingriff / 1 mm Leerlauf-Freigang),
+  Schaltgabel in Ringnut, Schaltstange in 3 Wandlagern; i1 = **5,078**, i2 = **3,110**;
+  3 Schaltstellungen × 2 Drehphasen ohne Interferenz.
+- **A5 Keilriemen-CVT (2 Kegelscheibenpaare, 12 Teile, 3 Stellungen):** α = 12,4°, Scheiben Ø120,
+  Achsabstand 180 mm; zu r1 ∈ {32, 42, 50} wird r2 aus der exakten Riemenlängengleichung gelöst
+  (L = 623,894 mm konstant) → r2 = {51,34; 42,00; 33,52}, i = r2/r1 = **1,604 / 1,000 / 0,670**
+  (Spreizung 2,39), Verschiebungen ±2 mm, Riemenebenen-Versatz ≤0,15 mm, Umschlingung ≥167,7°,
+  0 Interferenzen.
+
+**[EIGENE ERKENNTNIS] Werkzeugvergleich E17:** In einem verifizierten Minimaltest je Tool
+(docs/ASSEMBLY_TOOLS.md) zeigen FreeCAD (Part::Feature/App::Link/Placement + Assembly-WB),
+CadQuery (cq.Assembly mit Namen/Farben/Constraint-API, STEP), build123d (Compound/Pos/STEP) und
+SolidCraft (Komponenten + joint.create/motion.simulate/assembly.bom) echte Mehrteilfähigkeiten;
+OpenSCAD kann nur STLs importieren/platzieren (keine Constraints/Kinematik), und xyzcadrs rendert
+von zwei getrennten Boxen im selben Feld nur eine (kein Baugruppenkonzept). Die Baugruppen selbst
+wurden daher auf einem eigenen deterministischen Assembly-Layer (CadQuery-B-Rep-Teile, Zustands-
+Platzierung, manifold3d-Interferenz, analytische Kinematik) gebaut; OSHW-Pakete (BOM.csv,
+Aufbauanleitung, CERN-OHL-S-2.0-Hinweis) liegen unter `hardware/`.
+
+![E17 Schraubstock (2×2: drei Zustände und Explosion)](figures/fig_e17_vise.png)
+
+*Abbildung 19: E17-A1 — Parallel-Schraubstock, 13 Teile, Kollisionsprüfung 0 Fehler. [EIGENE ERKENNTNIS]*
+
+![E17 Schraubzwinge (2×2: Klemmfälle, Maximalöffnung, Explosion)](figures/fig_e17_clamp.png)
+
+*Abbildung 20: E17-A2 — Schraubzwinge/F-Klemme mit Raststift und Kugelkopf-Spindel. [EIGENE ERKENNTNIS]*
+
+![E17 schrägverzahntes Getriebe (2×2: Gesamt, innen θ=0°/20°, Explosion)](figures/fig_e17_gearbox.png)
+
+*Abbildung 21: E17-A3 — zweistufiges Schrägzahnradgetriebe i=5,093, 23 Teile, 12 geprüfte Phasen. [EIGENE ERKENNTNIS]*
+
+![E17 Schaltgetriebe (2×2: Gesamt und drei Schaltstellungen innen)](figures/fig_e17_shiftbox.png)
+
+*Abbildung 22: E17-A4 — Schaltgetriebe mit Klauenkupplung, Gänge i=5,078 / 3,110 und Leerlauf. [EIGENE ERKENNTNIS]*
+
+![E17 Keilriemen-CVT (2×2: Gesamt und drei Übersetzungsstellungen)](figures/fig_e17_cvt.png)
+
+*Abbildung 23: E17-A5 — Keilriemen-CVT mit verschiebbaren Kegelscheiben, i=1,604…0,670 bei konstanter Riemenlänge. [EIGENE ERKENNTNIS]*
+
 ---
 
 ## 5. Diskussion
