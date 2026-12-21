@@ -1,0 +1,929 @@
+{
+  "generated": "2026-12-21T15:42:10",
+  "records": [
+    {
+      "part": "D12_klemmplatte",
+      "tool": "build123d",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.424,
+          "peak_rss_mb": 333.1,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/build123d/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 18040,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23884.26011780313,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 5.7482070930091203e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.04656319290465632,
+            "smooth_frac_30": 0.9068736141906873,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "build123d",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.624,
+          "peak_rss_mb": 335.4,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/build123d/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 18040,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23884.26011780313,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 5.7482070930091203e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.04656319290465632,
+            "smooth_frac_30": 0.9068736141906873,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "build123d",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.419,
+        "peak_rss_mb": 328.8,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/build123d/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 18040,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23259.846221617336,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 1.7138530000156244e-05,
+          "bbox": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.04656319290465632,
+          "smooth_frac_30": 0.9068736141906873,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "cadquery",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.63,
+          "peak_rss_mb": 482.3,
+          "guard": "ok",
+          "loc": 11,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/cadquery/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 18040,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23884.26011673736,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 5.748202630534769e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.04656319290465632,
+            "smooth_frac_30": 0.9068736141906873,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "cadquery",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.625,
+          "peak_rss_mb": 475.2,
+          "guard": "ok",
+          "loc": 11,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/cadquery/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 18040,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23884.26011673736,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 5.748202630534769e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.04656319290465632,
+            "smooth_frac_30": 0.9068736141906873,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "cadquery",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 471.5,
+        "guard": "ok",
+        "loc": 11,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/cadquery/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 18040,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23259.84622055157,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 1.7138484179460056e-05,
+          "bbox": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.04656319290465632,
+          "smooth_frac_30": 0.9068736141906873,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "freecad",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 0.612,
+          "peak_rss_mb": 131.2,
+          "guard": "ok",
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/freecad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46160,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23883.316585092554,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 1.7975427553449516e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.03298671288272675,
+            "smooth_frac_30": 0.9338532640092432,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "freecad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 0.609,
+          "peak_rss_mb": 141.5,
+          "guard": "ok",
+          "loc": 19,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/freecad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 46160,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23883.316585092554,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 1.7975427553449516e-05,
+            "bbox": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.0,
+            "sharp_frac_45": 0.03298671288272675,
+            "smooth_frac_30": 0.9338532640092432,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "freecad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 0.622,
+        "peak_rss_mb": 132.7,
+        "guard": "ok",
+        "loc": 19,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/freecad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 46160,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23259.576118315177,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 5.525902437681438e-06,
+          "bbox": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 0.0,
+          "sharp_frac_45": 0.03298671288272675,
+          "smooth_frac_30": 0.9338532640092432,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "openscad",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 15.205,
+          "peak_rss_mb": 141.1,
+          "guard": "ok",
+          "loc": 28,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/openscad/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8208,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23871.155608684883,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.0004912166255306796,
+            "bbox": [
+              59.9928,
+              39.9928,
+              11.99278653
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.007213469999999944,
+            "sharp_frac_45": 0.10087719298245613,
+            "smooth_frac_30": 0.8438921377517868,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "openscad",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 14.999,
+          "peak_rss_mb": 145.0,
+          "guard": "ok",
+          "loc": 28,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/openscad/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 8208,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23871.155608684883,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.0004912166255306796,
+            "bbox": [
+              59.9928,
+              39.9928,
+              11.99278653
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 0.007213469999999944,
+            "sharp_frac_45": 0.10087719298245613,
+            "smooth_frac_30": 0.8438921377517868,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "openscad",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 14.603,
+        "peak_rss_mb": 140.1,
+        "guard": "ok",
+        "loc": 28,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/openscad/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 8208,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23243.278774132414,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 0.0006951504193231618,
+          "bbox": [
+            59.9904,
+            39.9904,
+            11.99038204
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 0.009617959999999925,
+          "sharp_frac_45": 0.10477582846003898,
+          "smooth_frac_30": 0.8432423651721898,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "solidcraft",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.426,
+          "peak_rss_mb": 180.1,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/solidcraft/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 42258,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23876.453067730286,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.0002694068006422412,
+            "bbox": [
+              60.0,
+              40.0,
+              12.000000000000037
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 3.730349362740526e-14,
+            "sharp_frac_45": 0.017779670910439048,
+            "smooth_frac_30": 0.9799485698960355,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "solidcraft",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.429,
+          "peak_rss_mb": 185.8,
+          "guard": "ok",
+          "loc": 12,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/solidcraft/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 42258,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23876.453067730286,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.0002694068006422412,
+            "bbox": [
+              60.0,
+              40.0,
+              12.000000000000037
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 3.730349362740526e-14,
+            "sharp_frac_45": 0.017779670910439048,
+            "smooth_frac_30": 0.9799485698960355,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "solidcraft",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.623,
+        "peak_rss_mb": 185.2,
+        "guard": "ok",
+        "loc": 12,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/solidcraft/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 59088,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23256.74729510432,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 0.00011609449288975785,
+          "bbox": [
+            60.0,
+            40.0,
+            12.000000000000037
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 3.730349362740526e-14,
+          "sharp_frac_45": 0.012433432620272588,
+          "smooth_frac_30": 0.9857500676956404,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "xyzcadrs",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.014,
+          "peak_rss_mb": 172.7,
+          "guard": "ok",
+          "loc": 33,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 106708,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23873.56601412017,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.00039029057722550633,
+            "bbox": [
+              60.0,
+              40.0,
+              11.99999998703003
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 1.2969969986897922e-08,
+            "sharp_frac_45": 0.00017493221376716522,
+            "smooth_frac_30": 0.9925091527033275,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "xyzcadrs",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.017,
+          "peak_rss_mb": 172.7,
+          "guard": "ok",
+          "loc": 33,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 106708,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23873.56601412017,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.00039029057722550633,
+            "bbox": [
+              60.0,
+              40.0,
+              11.99999998703003
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 1.2969969986897922e-08,
+            "sharp_frac_45": 0.00017493221376716522,
+            "smooth_frac_30": 0.9925091527033275,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "xyzcadrs",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.017,
+        "peak_rss_mb": 172.5,
+        "guard": "ok",
+        "loc": 33,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 106272,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23250.378730101267,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 0.00038990000691660264,
+          "bbox": [
+            60.0,
+            40.0,
+            11.99999998703003
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 1.2969969986897922e-08,
+          "sharp_frac_45": 0.0001756499046471946,
+          "smooth_frac_30": 0.9925097862089732,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    },
+    {
+      "part": "D12_klemmplatte",
+      "tool": "xyzcadrs_fuzzyometry",
+      "base": [
+        {
+          "part": "D12_klemmplatte",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_0",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 172.8,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs_fuzzyometry/base_0/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 106708,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23873.56601412017,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.00039029057722550633,
+            "bbox": [
+              60.0,
+              40.0,
+              11.99999998703003
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 1.2969969986897922e-08,
+            "sharp_frac_45": 0.00017493221376716522,
+            "smooth_frac_30": 0.9925091527033275,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        },
+        {
+          "part": "D12_klemmplatte",
+          "tool": "xyzcadrs_fuzzyometry",
+          "variant": false,
+          "tag": "base_1",
+          "exit_code": 0,
+          "time_s": 1.015,
+          "peak_rss_mb": 171.7,
+          "guard": "ok",
+          "loc": 34,
+          "val": {
+            "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs_fuzzyometry/base_1/out.stl",
+            "stl_exists": true,
+            "load_ok": true,
+            "triangles": 106708,
+            "watertight": true,
+            "components": 1,
+            "sliver_removed": false,
+            "repaired_faces": 0,
+            "filled_loops": 0,
+            "volume": 23873.56601412017,
+            "volume_ref": 23882.887279982486,
+            "volume_err_rel": 0.00039029057722550633,
+            "bbox": [
+              60.0,
+              40.0,
+              11.99999998703003
+            ],
+            "bbox_ref": [
+              60.0,
+              40.0,
+              12.0
+            ],
+            "bbox_err_mm": 1.2969969986897922e-08,
+            "sharp_frac_45": 0.00017493221376716522,
+            "smooth_frac_30": 0.9925091527033275,
+            "probes_correct": 14,
+            "probes_total": 14,
+            "probe_acc": 1.0,
+            "failed_probes": []
+          }
+        }
+      ],
+      "variant": {
+        "part": "D12_klemmplatte",
+        "tool": "xyzcadrs_fuzzyometry",
+        "variant": true,
+        "tag": "variant",
+        "exit_code": 0,
+        "time_s": 1.018,
+        "peak_rss_mb": 171.5,
+        "guard": "ok",
+        "loc": 34,
+        "val": {
+          "stl": "/home/shelmert/ai-cad-lab/experiments/ambitious_runs/D12_klemmplatte/xyzcadrs_fuzzyometry/variant/out.stl",
+          "stl_exists": true,
+          "load_ok": true,
+          "triangles": 106272,
+          "watertight": true,
+          "components": 1,
+          "sliver_removed": false,
+          "repaired_faces": 0,
+          "filled_loops": 0,
+          "volume": 23250.378730101267,
+          "volume_ref": 23259.447588877047,
+          "volume_err_rel": 0.00038990000691660264,
+          "bbox": [
+            60.0,
+            40.0,
+            11.99999998703003
+          ],
+          "bbox_ref": [
+            60.0,
+            40.0,
+            12.0
+          ],
+          "bbox_err_mm": 1.2969969986897922e-08,
+          "sharp_frac_45": 0.0001756499046471946,
+          "smooth_frac_30": 0.9925097862089732,
+          "probes_correct": 14,
+          "probes_total": 14,
+          "probe_acc": 1.0,
+          "failed_probes": []
+        }
+      }
+    }
+  ]
+}

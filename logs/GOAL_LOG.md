@@ -202,3 +202,23 @@ Auf Anregung: keine Stufenzähne mehr, sondern die Evolventengleichung inv(α_r)
 
 D11 (M=3, N=15, α=20°, Breite 12, Nabe, Bohrung mit Nut, 6 Leichtbaulöcher; Variante N=17): alle 7 Tools wasserdicht, 1 Körper, 100 % Probes, Bbox-Fehler ≤0,024 mm, Volumenfehler ≤0,06 %; alle Varianten bestehen. Punkte: FreeCAD 89,3 vor SolidCraft 88,1, xyzcadrs 85,5, fuzzy 85,2, OpenSCAD 83,8, build123d 78,0, CadQuery 76,6.
 
+## Goal Checkpoint 41 — 2026-12-21T15:38:45+01:00
+**Phase:** Goal-Zyklus 41: Analyse/Scoring um D8–D11 erweitert, AMBITIOUS_PARTS.md regeneriert
+
+analyze_ambitious.py um benchmark3/4 erweitert (PARTS_ALL, FIGMAP, RES_FILES); docs/AMBITIOUS_PARTS.md enthält nun 8 Werkstücke D4–D11 mit Ranglisten. Punktsieger D8–D10 jeweils FreeCAD (97,8/97,0/96,1), D11 FreeCAD 89,3 vor SolidCraft 88,1. Zusätzlich Render-Skript korrigiert: Variantenzeile zeigt keine Basis-Probes mehr (Varianten werden per Bbox/Volumen/Wasserdichtigkeit/1-Körper validiert), sondern Vol/Bbox/wasserdicht.
+
+## Goal Checkpoint 42 — 2026-12-21T15:42:23+01:00
+**Phase:** Goal-Zyklus 42: Alle E16-Bilder (D4–D11) neu gerendert, Variantenzeile korrigiert und visuell geprüft
+
+Render-Pipeline: Variantenzeile zeigt Vol/Bbox/wasserdicht statt Basis-Probes (Varianten prüfen keine Basiskoordinaten). Alle 8 D4–D11-Figuren neu erzeugt; vision_analyze: Titel/Untertitel/Rubrik/Zeilenlabels vollständig, 14/14 Zellen intakt, echte Evolventenverzahnung bei D11 sichtbar, keine Überlappung.
+
+## Goal Checkpoint 43 — 2026-12-21T15:42:23+01:00
+**Phase:** Goal-Zyklus 43: D12 Verrundete Klemmplatte mit Fasen — alle 7 Tools, exakte analytische Volumina
+
+D12 (60×40×12, alle 12 Außenkanten R3, Zentralbohrung Ø16 + 4×Ø6 mit 1,5-mm-Fasen; Variante R=4): in allen 7 Tools idiomatisch gebaut — CadQuery .edges().fillet/.edges('%CIRCLE').chamfer, build123d fillet/chamfer, FreeCAD makeFillet/makeChamfer, SolidCraft solid.fillet/solid.chamfer, OpenSCAD hull() aus 8 Kugeln + Kegelschnitte, xyzcadrs exaktes Rounded-Box-SDF + analytischer Fasenradius. Alle 21 Kombinationen: wasserdicht, 1 Körper, 100 % Probes, Volumenfehler ≤0,05 % am analytischen Steiner-Referenzvolumen (23882,9 mm³; Variante 23259,4 mm³). Auffällig: OpenSCAD hull() braucht 15,0–15,2 s, alle anderen 0,61–1,63 s.
+
+## Goal Checkpoint 44 — 2026-12-21T15:42:23+01:00
+**Phase:** Goal-Zyklus 44: D12 in Scoring/AMBITIOUS_PARTS.md und Figur integriert
+
+analyze_ambitious um benchmark5 erweitert, docs/AMBITIOUS_PARTS.md enthält 9 Werkstücke D4–D12; Sieger D12: FreeCAD 95,8 vor SolidCraft 88,2, xyzcadrs 85,5, fuzzy 85,4, build123d 84,4, CadQuery 83,6, OpenSCAD 79,3 (hull-Zeit). Figur fig_e16_d12_klemmplatte.png gerendert.
+

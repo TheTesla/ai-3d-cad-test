@@ -9,7 +9,7 @@ import render_figures as rf
 import ambitious_benchmark as ab
 
 TOOLS, TOOL_SHORT = rf.TOOLS, rf.TOOL_SHORT
-RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json", "ambitious_benchmark3.json", "ambitious_benchmark4.json")]
+RES_FILES = [os.path.join(ROOT, "experiments", "results", f) for f in ("ambitious_benchmark.json", "ambitious_benchmark2.json", "ambitious_benchmark3.json", "ambitious_benchmark4.json", "ambitious_benchmark5.json")]
 SUM = os.path.join(ROOT, "experiments", "results", "ambitious_summary.json")
 CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4_zahnrad.png",
                        "title": "E16 D4 Getriebe — Zahnrad (N=17, Variante N=19) in allen 7 CAD-Tools",
@@ -38,7 +38,11 @@ CFG = {"D4_getriebe": {"center": (0, 0, 12.0), "diag": 75.0, "file": "fig_e16_d4
        "D11_evolventenzahnrad": {"center": (0, 0, 13.0), "diag": 94.0, "file": "fig_e16_d11_evolventenrad.png",
                                  "title": "E16 D11 Evolventen-Stirnzahnrad (echte Evolventenflanken, α=20°) in allen 7 CAD-Tools",
                                  "sub": "Modul 3, N=15, α=20°, Breite 12 — Flanken aus der Evolventengleichung: BSpline (CadQuery/build123d/FreeCAD), natives gear.insert (SolidCraft), Polygon (OpenSCAD), implizites Feld mit inv(α_r) (xyzcadrs); Variante N=17.",
-                                 "row_labels": ("Basis N=15", "Variante N=17")}}
+                                 "row_labels": ("Basis N=15", "Variante N=17")},
+       "D12_klemmplatte": {"center": (0, 0, 6.0), "diag": 88.0, "file": "fig_e16_d12_klemmplatte.png",
+                           "title": "E16 D12 Verrundete Klemmplatte mit Fasen in allen 7 CAD-Tools",
+                           "sub": "Klemmplatte 60×40×12, alle 12 Außenkanten R3 verrundet, Zentralbohrung Ø16 + 4 Bohrungen Ø6 mit 1,5-mm-Fasen oben/unten; Tool-idiomatisch: fillet/chamfer (CadQuery/build123d/FreeCAD/SolidCraft), hull-Kugeln (OpenSCAD), SDF (xyzcadrs); Variante R=4.",
+                           "row_labels": ("Basis R=3", "Variante R=4")}}
 
 
 def render_fixed(stl, center, diag, size=(360, 270)):
@@ -99,7 +103,7 @@ def main():
                 l2 = f"Zeit {vv.get('time_s', 0):.0f}? · Nein" if False else f"Zeit {s.get('time_median_s') or 0:.2f} s · RSS {s.get('peak_rss_mb') or 0:.0f} MB · LOC {s.get('loc')}"
             else:
                 status = "Variante ✓" if ok else "Variante ✗"
-                l1 = f"Probes {vv.get('probe_acc',0):.2f} · Vol {100*(vv.get('volume_err_rel') or 0):.1f}% · Bbox {vv.get('bbox_err_mm',0):.2f} mm"
+                l1 = f"Vol {100*(vv.get('volume_err_rel') or 0):.1f}% · Bbox {vv.get('bbox_err_mm',0):.2f} mm · wasserdicht {vv.get('watertight')}"
                 l2 = f"Build {(r['variant'].get('time_s') or 0):.2f} s · RSS {r['variant'].get('peak_rss_mb') or 0:.0f} MB"
             d.text((cx+4, y), status, font=rf.FONT(14, True), fill=col)
             d.text((cx+4, y+20), l1, font=rf.FONT(12), fill=rf.DARK)

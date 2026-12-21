@@ -146,3 +146,21 @@ Geometrie: Stirnzahnrad aus der Evolventen-Gleichung: Modul 3, N=15, α=20°, Br
 
 **[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (89.3 P.), vor SolidCraft (88.1 P.). Alle Tools: FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzy, OpenSCAD, build123d, CadQuery.
 
+## D12 Verrundete Klemmplatte mit Fasen (Konstruktion/Fertigung)
+
+![D12 Verrundete Klemmplatte mit Fasen (Konstruktion/Fertigung)](../publication/figures/fig_e16_d12_klemmplatte.png)
+
+Geometrie: Klemmplatte 60×40×12: alle 12 Außenkanten mit R3 verrundet, Zentralbohrung Ø16 und 4 Bohrungen Ø6 bei (±20, ±11) mit 1,5-mm-Fasen oben/unten. Bbox [60.0, 40.0, 12.0] mm, Referenzvolumen 23883 mm³ (Variante: Bbox [60.0, 40.0, 12.0], Volumen 23259 mm³).
+
+| Rang | Tool | spec_ok | Probe-Acc | Vol-Fehler | Bbox mm | Zeit s | RSS MB | LOC | Variante | Punkte |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | FreeCAD | ✓ | 1.00 | 0.00% | 0.00 | 0.61 | 142 | 19 | ✓ | **95.8** |
+| 2 | SolidCraft | ✓ | 1.00 | 0.03% | 0.00 | 1.43 | 186 | 12 | ✓ | **88.2** |
+| 3 | xyzcadrs | ✓ | 1.00 | 0.04% | 0.00 | 1.02 | 173 | 33 | ✓ | **85.5** |
+| 4 | xyzcadrs+fuzzy | ✓ | 1.00 | 0.04% | 0.00 | 1.01 | 173 | 34 | ✓ | **85.4** |
+| 5 | build123d | ✓ | 1.00 | 0.01% | 0.00 | 1.52 | 335 | 12 | ✓ | **84.4** |
+| 6 | CadQuery | ✓ | 1.00 | 0.01% | 0.00 | 1.63 | 482 | 11 | ✓ | **83.6** |
+| 7 | OpenSCAD | ✓ | 1.00 | 0.05% | 0.01 | 15.10 | 145 | 28 | ✓ | **79.3** |
+
+**[EIGENE ERKENNTNIS]** Sieger: **FreeCAD** (95.8 P.), vor SolidCraft (88.2 P.). Alle Tools: FreeCAD, SolidCraft, xyzcadrs, xyzcadrs+fuzzy, build123d, CadQuery, OpenSCAD.
+
