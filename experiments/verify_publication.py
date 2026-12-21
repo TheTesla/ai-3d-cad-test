@@ -72,6 +72,9 @@ checks = {
     "E19_PARAM_VARIANTS.md": "docs/E19_PARAM_VARIANTS.md",
     "maintainability_final.json": "experiments/results/maintainability_final.json",
     "MAINTAINABILITY.md": "docs/MAINTAINABILITY.md",
+    "e20_vise_all_tools.json": "experiments/results/e20_vise_all_tools.json",
+    "e20_vise_all_tools_summary.json": "experiments/results/e20_vise_all_tools_summary.json",
+    "E20_VISE_ALL_TOOLS.md": "docs/E20_VISE_ALL_TOOLS.md",
 }
 ok = []
 for name, rel in checks.items():

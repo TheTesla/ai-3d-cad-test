@@ -772,6 +772,41 @@ Zahlenliteral-Überschuss der fünf `asm_*`-Module 512 → 302 (−41 %), Docstr
 32–100 %, LOC +61…+124; der radon-MI sinkt von 34–49 auf 21–31, weil Quelltext-Generatoren als
 Komplexität zählen — alle Module bleiben Grade A.
 
+### 4.19 E20 — Kompletter Schraubstock (13 Teile) in allen 7 Tools, mit Baugruppenprüfung
+**[EIGENE ERKENNTNIS]** Die fünf E17-Baugruppen existierten bisher nur als CadQuery-B-Rep plus
+eigenes Assembly-Layer; die sechs anderen Tools liefen nur im 2-Quader-Fähigkeitstest (E17) und
+im Vergleich von vier Einzelkomponenten (E18). E20 schließt diese Lücke: alle 13 Teile des
+Parallel-Schraubstocks (Grundkörper, bewegliche Backe, Mutter, Spindel, Handgriff, 2
+Führungsstangen, 2 Spannbacken mit V-Nuten und Senkbohrungen, 4 Schrauben) wurden in allen sieben
+Tools idiomatisch und mit vollem Detailgrad nachgebaut und gegen die B-Rep-Referenz geprüft; die
+Baugruppe wurde je Tool mit den asm_vise-Posen in drei Zuständen (0/30/60 mm) montiert und exakt
+(Boolescher Schnitt, manifold3d) auf Interferenzen geprüft (`docs/E20_VISE_ALL_TOOLS.md`,
+`experiments/results/e20_vise_all_tools.json`):
+
+| Tool | Ø Punkte (13 Teile) | Teile konform | Σ Zeit s | max RAM MB | Σ LOC | Baugruppe (3 Zustände) |
+|---|---|---|---|---|---|---|
+| FreeCAD | 98,7 | 13/13 | 3,7 | 92 | 93 | PASS |
+| OpenSCAD | 94,2 | 13/13 | 8,1 | 76 | 83 | PASS |
+| SolidCraft | 90,9 | 13/13 | 5,9 | 155 | 105 | PASS |
+| build123d | 86,7 | 13/13 | 20,5 | 320 | 89 | PASS |
+| CadQuery | 86,3 | 13/13 | 20,9 | 473 | 94 | PASS |
+| xyzcadrs | 85,3 | 13/13 | 16,0 | 634 | 198 | FAIL (0,39 mm³) |
+| xyzcadrs+fuzzyometry | 85,1 | 13/13 | 16,7 | 640 | 211 | FAIL (0,39 mm³) |
+
+**Befunde:** 91/91 Teileläufe spezifikationskonform (exit 0, wasserdicht, 1 Körper, 100 %
+Punktproben, Volumen in Toleranz, Bbox ≤ 1 mm). Fünf der sieben Werkzeuge bestehen die komplette
+Baugruppenprüfung mit 0 Interferenzen; `xyzcadrs` (+fuzzyometry) bauen alle Teile korrekt, melden
+beim exakten Schnitt aber `grundkoerper|mutter` mit 0,39 mm³ Überlappung, weil die Nominalspalte
+zwischen Mutter (Ø30) und Muttertasche (Ø30,3) nur 0,15 mm beträgt und die implizite
+Felddarstellung mit 0,35/0,15 mm Auflösung gerendert wurde (feinere Auflösung 0,2/0,1 mm: 12 s /
+1,6 GB für den Grundkörper, Rest-Überlapp, OOM der Baugruppenprüfung in der 4-GB-Session —
+zurückgenommen). FreeCAD ist auch über alle 13 Teile das schnellste und punktbeste Werkzeug,
+OpenSCAD Zweiter; CadQuery/build123d liefern die exakten B-Rep-Referenzen brauchen aber 320–473 MB
+und ~20 s Summe; SolidCraft setzt die Spannbacken-Profilskizze mit `solid.extrude` um (kein
+rotierbarer Wedge). Die Baugruppe ist damit erstmals auch außerhalb der CadQuery-Referenz
+vollständig und kollisionsfrei (5/7 Tools) gebaut — die verbleibende Einschränkung ist die
+Auflösungsgrenze des Feldrenderers an 0,15-mm-Spalten, nicht die Teilegeometrie.
+
 ## 5. Diskussion
 
 ### 5.1 Hypothesenprüfung

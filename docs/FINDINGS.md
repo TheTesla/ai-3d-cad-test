@@ -251,6 +251,21 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   docs/E19_PARAM_VARIANTS.md, docs/MAINTAINABILITY.md, Daten:
   experiments/results/e19_param_variants.json.
 
+## F25 Kompletter Schraubstock in allen 7 Tools (E20)
+- Alle 13 Teile des E17-A1-Schraubstocks (voller Detailgrad: V-Nuten, Senkbohrungen, Bunde,
+  Endknäufe, alle Bohrungen) in allen 7 Tools gebaut: 91/91 Teileläufe spezifikationskonform
+  (wasserdicht, 1 Körper, Proben 100 %, Volumen in Toleranz, Bbox ≤ 1 mm).
+- Baugruppenprüfung (asm_vise-Posen, 3 Zustände, exakter Boolescher Schnitt): 5/7 Tools PASS mit
+  0 Interferenzen (OpenSCAD, CadQuery, build123d, FreeCAD, SolidCraft); xyzcadrs und
+  xyzcadrs+fuzzyometry FAIL mit 0,39 mm³ Überlappung grundkoerper|mutter — 0,15-mm-Spalt vs.
+  implizite Auflösung 0,35/0,15 mm; feinere Auflösung (0,2/0,1) → 12 s/1,6 GB und OOM der
+  Baugruppenprüfung in der 4-GB-Session, zurückgenommen.
+- Punkte Ø (13 Teile): FreeCAD 98,7 · OpenSCAD 94,2 · SolidCraft 90,9 · build123d 86,7 ·
+  CadQuery 86,3 · xyzcadrs 85,3 · xyzcadrs+fuzzy 85,1; Zeiten 3,7–20,9 s gesamt, RAM 76–640 MB,
+  LOC 83–211. SolidCraft baut die Spannbacke als XZ-Skizze mit solid.extrude.
+- Doku: docs/E20_VISE_ALL_TOOLS.md; Generator experiments/e20_vise_all_tools.py, Daten
+  experiments/results/e20_vise_all_tools{,_summary}.json.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

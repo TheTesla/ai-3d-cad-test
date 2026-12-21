@@ -25,6 +25,7 @@ Open Source Hardware (OSHW)? Vergleich zweier lokaler Modelle (GLM-5.3-Flash, De
 - `hardware/` — OSHW-Pakete der fünf Baugruppen (BOM.csv, Aufbauanleitung, Lizenz, Quellenverweis)
 - `docs/E18_E17_TOOL_MATRIX.md` — E18: E17-Komponenten im 7-Tool-Vergleich (Erfolgsmatrix, Punkte, Befunde)
 - `docs/E19_PARAM_VARIANTS.md` — E19: fünf parametrische Varianten der Baugruppen (Ein-Quelle-Parameter verifiziert)
+- `docs/E20_VISE_ALL_TOOLS.md` — E20: kompletter Schraubstock (13 Teile) in allen 7 Tools, mit Baugruppen-Interferenzprüfung
 - `docs/MAINTAINABILITY.md`, `docs/MAINTAINABILITY_NOTES.md` — Wartbarkeitsmetriken (radon/AST, Baseline vs. final)
 - `logs/GOAL_LOG.md` — Ziel-Checkpoints via `scripts/goal "Phase" "Reflexion"`
 - `artifacts/` — Smoke-Tests und Zwischenprodukte
@@ -59,6 +60,9 @@ xvfb-run -a .venv/bin/python experiments/render_ambitious_figure.py D4_getriebe
 .venv/bin/python experiments/e18_e17_tool_matrix.py  # E18 E17-Komponenten in 7 Tools (Session: gpu run -g 0)
 .venv/bin/python experiments/analyze_e18_matrix.py   # E18 Auswertung -> docs/E18_E17_TOOL_MATRIX.md
 .venv/bin/python experiments/e19_param_variants.py  # E19 parametrische Varianten (Session: gpu run -g 0)
+.venv/bin/python experiments/e20_vise_all_tools.py  # E20 kompletter Schraubstock in 7 Tools (Session: gpu run -g 0)
+.venv/bin/python experiments/e20_vise_all_tools.py assembly  # E20 Baugruppenprüfung je Tool (Session: gpu run -g 0)
+.venv/bin/python experiments/analyze_e20.py        # E20 Auswertung -> docs/E20_VISE_ALL_TOOLS.md
 .venv/bin/python scripts/maintainability_report.py final  # Wartbarkeitsbilanz -> docs/MAINTAINABILITY.md
 .venv/bin/python experiments/make_hardware_packages.py  # OSHW-Pakete hardware/
 .venv/bin/python experiments/slice_analysis.py      # N1 Schichtanalyse (Session: gpu run -g 0)

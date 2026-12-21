@@ -156,6 +156,17 @@ helical gearbox — rebuilt and validated with zero interference, exposing three
 phase-rotation check). Numeric-literal duplication in the assembly modules fell by 41 %
 (512→302) and docstring coverage rose from 0–18 % to 32–100 %.
 
+**Complete multi-part vise in all seven tools (E20).** To close the gap that the E17
+assemblies existed only as CadQuery B-Rep, all 13 parts of the vise were rebuilt idiomatically
+in all seven tools at full detail and validated against the reference (91/91 part builds
+watertight, single body, 100 % probes, volume within tolerance, bbox ≤ 1 mm). Assembling each
+tool's parts with the reference poses and checking exact boolean interference in three states
+(0/30/60 mm) passes for five tools (0 failures); xyzcadrs(+fuzzyometry) show a 0.39 mm³ overlap
+at the 0.15 mm nut–pocket clearance because the implicit field was rendered at 0.35/0.15 mm
+resolution (finer 0.2/0.1 mm raised the body to 12 s/1.6 GB and the assembly check ran out of
+memory in the 4 GB session). Mean part scores: FreeCAD 98.7 (3.7 s total), OpenSCAD 94.2,
+SolidCraft 90.9, build123d 86.7, CadQuery 86.3, xyzcadrs 85.3, xyzcadrs+fuzzyometry 85.1.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

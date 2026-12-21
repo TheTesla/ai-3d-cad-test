@@ -98,3 +98,10 @@ validieren mit 0 Interferenzen. Die Parametrisierung deckte drei latente Fehler 
 (Spindelspitze, Überdeckung, Phasenkriterium) und senkte die Zahlenliteral-Duplikation um
 41 %; der radon-MI sinkt durch die Quelltextgeneratoren (Metrik-Artefakt), alle Module bleiben
 Grade A.
+
+**[EIGENE ERKENNTNIS] Kompletter Schraubstock in allen 7 Tools (E20):** Erstmals wurde eine
+komplette E17-Baugruppe (13 Teile, voller Detailgrad) in allen sieben Tools gebaut — 91/91
+Teileläufe spezifikationskonform; die montierte Baugruppe besteht die exakte
+Interferenzprüfung in 5/7 Tools mit 0 Fehlern. xyzcadrs(+fuzzyometry) scheitern nur an der
+0,15-mm-Spalte Mutter/Muttertasche (0,39 mm³ Restschnitt bei impliziter Auflösung 0,35/0,15 mm).
+FreeCAD bleibt mit 98,7 P. und 3,7 s für 13 Teile das effizienteste Tool.

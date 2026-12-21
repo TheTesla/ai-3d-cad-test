@@ -195,6 +195,16 @@ helical gearbox — rebuilt and validated with zero interference, exposing three
 (spindle-tip collision in the XL tube, ε_tot &lt; 2 at β = 10°, and a sign error in the gearbox
 phase-rotation check). Numeric-literal duplication in the assembly modules fell by 41 %
 (512→302) and docstring coverage rose from 0–18 % to 32–100 %.</p>
+<p><strong>Complete multi-part vise in all seven tools (E20).</strong> To close the gap that the E17
+assemblies existed only as CadQuery B-Rep, all 13 parts of the vise were rebuilt idiomatically
+in all seven tools at full detail and validated against the reference (91/91 part builds
+watertight, single body, 100 % probes, volume within tolerance, bbox ≤ 1 mm). Assembling each
+tool's parts with the reference poses and checking exact boolean interference in three states
+(0/30/60 mm) passes for five tools (0 failures); xyzcadrs(+fuzzyometry) show a 0.39 mm³ overlap
+at the 0.15 mm nut–pocket clearance because the implicit field was rendered at 0.35/0.15 mm
+resolution (finer 0.2/0.1 mm raised the body to 12 s/1.6 GB and the assembly check ran out of
+memory in the 4 GB session). Mean part scores: FreeCAD 98.7 (3.7 s total), OpenSCAD 94.2,
+SolidCraft 90.9, build123d 86.7, CadQuery 86.3, xyzcadrs 85.3, xyzcadrs+fuzzyometry 85.1.</p>
 <h2 id="discussion">Discussion</h2>
 <p>Three insights emerge. First, <strong>the bottleneck is semantic geometry, not compilation</strong>: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.</p>
 <p>Second, <strong>model and kernel rankings are task-dependent</strong>. GLM was weaker on varied simple tasks (10/21) but matched or exceeded DeepSeek on a fully coordinate-specified complex bearing block (7/7 vs. 6/7) and solved more Organic cells than expected; conversely, kernels showed clear discipline specialisation (FreeCAD in mechanics/electronics, xyzcadrs/fuzzyometry in organic geometry, OpenSCAD strong in CSG gears but costly for many-sphere booleans). Reporting a single universal winner would be misleading; the right unit is the model–kernel–task triple.</p>

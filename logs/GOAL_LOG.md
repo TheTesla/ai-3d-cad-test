@@ -442,3 +442,23 @@ PUBLICATION §4.18 mit Variantentabelle und Befunden, NATURE-Paper-Absatz, FINDI
 
 Zyklus 81–88 abgeschlossen: asm_vise/asm_clamp/asm_shift/asm_cvt auf Ein-Quelle-Parameter refaktoriert (Nominalergebnisse identisch zur Baseline verifiziert), Wartbarkeitsbilanz final (Literal-Duplikation asm_* 512→302 = −41 %, Doc-Quote 0–18 %→32–100 %, MI 21–31 Grade A), E19 mit fünf validierten Varianten und drei aufgedeckten/korrigierten Fehlern, alle Dokumentationen/HTML/Artefakte aktualisiert und geprüft; Commit auf main gepusht.
 
+## Goal Checkpoint 89 — 2026-12-21T18:23:02+01:00
+**Phase:** Goal-Zyklus 89: E20 — kompletter Schraubstock (13 Teile) in allen 7 Tools gebaut und validiert
+
+experiments/e20_vise_all_tools.py: 8 Teilgeometrien (Grundkörper, bewegliche Backe, Mutter, Spindel, Handgriff, Führungsstange, Spannbacke mit V-Nuten+Senkungen, Schraube) als 13 Teile × 7 Tools idiomatisch erzeugt (OpenSCAD/CadQuery/build123d/FreeCAD/SolidCraft inkl. XZ-Skizze+extrude für die V-Nuten/xyzcadrs(+fuzzy) als implizite Felder); 91/91 Läufe exit 0, wasserdicht, 1 Körper, Punktproben 100 %, Volumen in Toleranz, Bbox ≤ 1 mm (zwei eigene Probe-Fehler korrigiert: Senkungstiefe, Führungsbohrung; xyz-Auflösung Grundkörper 0,35/Mutter 0,15).
+
+## Goal Checkpoint 90 — 2026-12-21T18:23:02+01:00
+**Phase:** Goal-Zyklus 90: E20 — Baugruppen-Interferenzprüfung je Tool (5/7 PASS, xyzcadrs-Auflösungsgrenze)
+
+Alle 13 tool-gebauten Teile mit asm_vise-Posen in 3 Zuständen montiert und exakt (manifold3d) geprüft: OpenSCAD/CadQuery/build123d/FreeCAD/SolidCraft PASS mit 0 Fehlern (BBox 235×150×84, Volumen ~641 000 mm³); xyzcadrs und xyzcadrs+fuzzyometry FAIL mit je 0,39 mm³ Überlappung grundkoerper|mutter (0,15-mm-Spalt Mutter/Tasche vs. implizite Auflösung 0,35/0,15 mm). Feinere Auflösung (0,2/0,1 mm) getestet: Grundkörper 12 s/1,6 GB, Assembly-Prüfung OOM in 4-GB-Session (Job 3125) → zurückgenommen und dokumentiert. analyze_e20.py: Matrix 13×7 = 91/91 spezifikationskonform, Ø FreeCAD 98,7 · OpenSCAD 94,2 · SolidCraft 90,9 · build123d 86,7 · CadQuery 86,3 · xyzcadrs 85,3 · fuzzy 85,1; doc + summary JSON.
+
+## Goal Checkpoint 91 — 2026-12-21T18:23:02+01:00
+**Phase:** Goal-Zyklus 91: E20 in Publikation/Nature/FINDINGS/CONCLUSION/DIALOG/README integriert, QA
+
+PUBLICATION §4.19 (Tabelle je Tool + Befunde), NATURE-Absatz, FINDINGS F25, CONCLUSION-Absatz, DIALOG-Eintrag (Nutzerkritik + Nachtrag E20), README-Eintrag und Kommandos; verify_publication um e20-Artefakte erweitert (alle OK), build_html neu (PUBLICATION 100 KB, NATURE 31 KB), py_compile OK, Bildlinks OK.
+
+## Goal Checkpoint 92 — 2026-12-21T18:23:02+01:00
+**Phase:** Goal-Zyklus 92: Abschluss Runde 89–92 — Lücke Baugruppen-Toolvergleich geschlossen
+
+E20 belegt: der komplette Schraubstock (13 Teile, voller Detailgrad) ist in allen 7 Tools baubar (91/91 Teile konform); 5/7 Tools bestehen die exakte Baugruppenprüfung kollisionsfrei, xyzcadrs scheitert nur an der 0,15-mm-Spaltstelle wegen Auflösungsgrenze des Feldrenderers. Commits auf main gepusht.
+

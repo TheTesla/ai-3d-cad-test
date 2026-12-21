@@ -179,3 +179,13 @@ neues Schaltgetriebe 17/35·19/33·25/27, CVT a=200 mm, Getriebe β=10°) neu ge
 Interferenzen validiert — dabei drei latente Fehler gefunden und korrigiert (Spindelspitze,
 Überdeckung, ratio_ok-Vorzeichen). Wartbarkeit: Literal-Duplikation −41 %, Doc-Quote 32–100 %
 (docs/MAINTAINABILITY.md, docs/E19_PARAM_VARIANTS.md).
+
+**Nutzer:** aber schraubstock etc. wurden doch gar nicht mit unterschiedlichen tools und hohem detailgrad gebaut?
+
+**Nachtrag E20 (Goal-Zyklen 89–92):** Berechtigte Lücke — die fünf Baugruppen existierten nur
+als CadQuery-B-Rep; andere Tools nur im 2-Quader-Test (E17) und mit vier Einzelkomponenten (E18).
+E20 holt das für den komplett detailgetreuen Schraubstock nach: alle 13 Teile in allen 7 Tools
+(91/91 Läufe konform: wasserdicht, 1 Körper, Proben 100 %, Volumen/Bbox in Toleranz), Baugruppe
+je Tool in 3 Zuständen montiert und exakt interferenzgeprüft: 5/7 PASS (0 Fehler), xyzcadrs(+fuzzy)
+FAIL mit 0,39 mm³ an der 0,15-mm-Spaltstelle Mutter/Tasche (Auflösungsgrenze des Feldrenderers).
+Details: docs/E20_VISE_ALL_TOOLS.md, PUBLICATION §4.19.
