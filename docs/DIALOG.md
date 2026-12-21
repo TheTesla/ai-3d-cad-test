@@ -162,3 +162,10 @@ i=5,093, ε_tot 2,11/2,15), A4 Schaltgetriebe 2 Gänge + Leerlauf mit Klauenkupp
 i=5,078/3,110) und A5 Keilriemen-CVT (12 Teile, i=1,604…0,670 bei konstanter Riemenlänge).
 Dazu ein verifizierter Werkzeugvergleich der Assembly-Fähigkeiten der 7 Tools, fünf Figuren, fünf
 Dokumentationen und OSHW-Pakete (BOM, Aufbauanleitung, CERN-OHL-S-2.0) unter hardware/.
+
+**Nutzer:** Warum fehlt da eine Aufstellung, wie erfolgreich sie mit den Tools gebaut werden konnten?
+
+**Nachtrag:** Nachtrag E18: Die vier repräsentativen E17-Komponenten wurden nachträglich in allen
+sieben Tools nachgebaut und bewertet (docs/E18_E17_TOOL_MATRIX.md, PUBLICATION §4.17): 27/28
+spezifikationskonform, 1 eingeschränkt (SolidCraft Schrägzahnrad: natives gear.insert nur als
+Stirnrad um Z), 0 Fehlschläge.

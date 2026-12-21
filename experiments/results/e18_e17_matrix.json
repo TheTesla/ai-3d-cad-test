@@ -1,0 +1,1190 @@
+{
+  "generated": "2026-12-21T16:50:42",
+  "records": [
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "openscad",
+      "exit_code": 0,
+      "time_s": 2.437,
+      "peak_rss_mb": 75.6,
+      "guard": "ok",
+      "loc": 15,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/openscad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 3372,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361537.99422947114,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 3.372990107800879e-05,
+        "bbox": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.33254250691973114,
+        "smooth_frac_30": 0.6674574930802689,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "cadquery",
+      "exit_code": 0,
+      "time_s": 2.05,
+      "peak_rss_mb": 465.6,
+      "guard": "ok",
+      "loc": 16,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/cadquery/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 6596,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361525.8143520411,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 3.969852531143813e-08,
+        "bbox": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.3329290479078229,
+        "smooth_frac_30": 0.667070952092177,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "build123d",
+      "exit_code": 0,
+      "time_s": 1.828,
+      "peak_rss_mb": 319.7,
+      "guard": "ok",
+      "loc": 15,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/build123d/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 6596,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361525.81435204117,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 3.969852547244368e-08,
+        "bbox": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.3329290479078229,
+        "smooth_frac_30": 0.667070952092177,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "freecad",
+      "exit_code": 0,
+      "time_s": 0.61,
+      "peak_rss_mb": 77.6,
+      "guard": "ok",
+      "loc": 17,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/freecad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 11952,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361522.87995444314,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 8.077004620001671e-06,
+        "bbox": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.3331102186523873,
+        "smooth_frac_30": 0.6668897813476127,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "solidcraft",
+      "exit_code": 0,
+      "time_s": 0.613,
+      "peak_rss_mb": 148.6,
+      "guard": "ok",
+      "loc": 17,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/solidcraft/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 24580,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361602.7900868834,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 0.00021295876223335352,
+        "bbox": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.033957146731760236,
+        "smooth_frac_30": 0.9660428532682398,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "xyzcadrs",
+      "exit_code": 0,
+      "time_s": 2.029,
+      "peak_rss_mb": 298.6,
+      "guard": "ok",
+      "loc": 31,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/xyzcadrs/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 433820,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361521.6678732363,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 1.1429687075433762e-05,
+        "bbox": [
+          235.0,
+          90.0,
+          83.99999995384216
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 4.615783666395146e-08,
+        "sharp_frac_45": 0.008138552087655402,
+        "smooth_frac_30": 0.9886481336345335,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E1_schraubstock_koerper",
+      "tool": "xyzcadrs_fuzzyometry",
+      "exit_code": 0,
+      "time_s": 2.029,
+      "peak_rss_mb": 298.7,
+      "guard": "ok",
+      "loc": 32,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E1_schraubstock_koerper/xyzcadrs_fuzzyometry/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 433820,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 361521.6678732363,
+        "volume_ref": 361525.8,
+        "volume_err_rel": 1.1429687075433762e-05,
+        "bbox": [
+          235.0,
+          90.0,
+          83.99999995384216
+        ],
+        "bbox_ref": [
+          235.0,
+          90.0,
+          84.0
+        ],
+        "bbox_err_mm": 4.615783666395146e-08,
+        "sharp_frac_45": 0.008138552087655402,
+        "smooth_frac_30": 0.9886481336345335,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "openscad",
+      "exit_code": 0,
+      "time_s": 4.459,
+      "peak_rss_mb": 242.4,
+      "guard": "ok",
+      "loc": 6,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/openscad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 14536,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13733.55004008195,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 0.0004261485960465674,
+        "bbox": [
+          39.1913,
+          16.0,
+          39.1992
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.00809013394282232,
+        "sharp_frac_45": 0.09943129700972299,
+        "smooth_frac_30": 0.900568702990277,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "cadquery",
+      "exit_code": 0,
+      "time_s": 2.62,
+      "peak_rss_mb": 542.5,
+      "guard": "ok",
+      "loc": 13,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/cadquery/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 117550,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13727.447539154267,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 1.8390615014413703e-05,
+        "bbox": [
+          39.29342079162598,
+          16.0,
+          39.402530670166016
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.20314053622319506,
+        "sharp_frac_45": 0.04647667659152134,
+        "smooth_frac_30": 0.9429179072735007,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "build123d",
+      "exit_code": 0,
+      "time_s": 2.943,
+      "peak_rss_mb": 404.6,
+      "guard": "ok",
+      "loc": 14,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/build123d/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 134344,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13728.674757571682,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 7.100661958529388e-05,
+        "bbox": [
+          39.292306900024414,
+          16.0,
+          39.402421951293945
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.20303181735112474,
+        "sharp_frac_45": 0.041688997399710194,
+        "smooth_frac_30": 0.9500436689890629,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "freecad",
+      "exit_code": 0,
+      "time_s": 3.381,
+      "peak_rss_mb": 369.2,
+      "guard": "ok",
+      "loc": 14,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/freecad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 334850,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13728.809988076042,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 8.085754176163455e-05,
+        "bbox": [
+          39.2936,
+          16.0,
+          39.402879999999996
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.20348986605717556,
+        "sharp_frac_45": 0.025054004280523616,
+        "smooth_frac_30": 0.9676312776865263,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "solidcraft",
+      "exit_code": 0,
+      "time_s": 0.61,
+      "peak_rss_mb": 154.4,
+      "guard": "ok",
+      "loc": 5,
+      "feature_note": "Stirnrad statt Schrägzahnrad (gear.insert ohne Helix-Option)",
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/solidcraft/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 27494,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13981.190347232483,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 0.018465609478097732,
+        "bbox": [
+          37.771446228027344,
+          37.93326187133789,
+          16.0
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 23.19939013394282,
+        "sharp_frac_45": 0.05155064135205257,
+        "smooth_frac_30": 0.9484493586479474,
+        "probes_correct": 5,
+        "probes_total": 9,
+        "probe_acc": 0.5555555555555556,
+        "failed_probes": [
+          {
+            "p": [
+              17.59969506697141,
+              0,
+              0
+            ],
+            "want": "solid",
+            "note": "Zahnteilkreis"
+          },
+          {
+            "p": [
+              19.29969506697141,
+              0,
+              0
+            ],
+            "want": "solid",
+            "note": "Zahnkopf"
+          },
+          {
+            "p": [
+              15.727569594942429,
+              0,
+              2.9399922850651254
+            ],
+            "want": "void",
+            "note": "Zahnlücke"
+          },
+          {
+            "p": [
+              18.971081082934994,
+              0,
+              3.546309662562838
+            ],
+            "want": "void",
+            "note": "Zahnlücke Kopf"
+          }
+        ]
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "xyzcadrs",
+      "exit_code": 0,
+      "time_s": 1.014,
+      "peak_rss_mb": 168.7,
+      "guard": "ok",
+      "loc": 30,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/xyzcadrs/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 94104,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13731.160171021673,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 0.00025205759316360843,
+        "bbox": [
+          39.17325782775879,
+          16.0,
+          39.197486877441406
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.026132306184031506,
+        "sharp_frac_45": 0.02891835982884185,
+        "smooth_frac_30": 0.9482558304287455,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "xyzcadrs_fuzzyometry",
+      "exit_code": 0,
+      "time_s": 1.015,
+      "peak_rss_mb": 171.5,
+      "guard": "ok",
+      "loc": 31,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/xyzcadrs_fuzzyometry/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 94104,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13731.160171021673,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 0.00025205759316360843,
+        "bbox": [
+          39.17325782775879,
+          16.0,
+          39.197486877441406
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.026132306184031506,
+        "sharp_frac_45": 0.02891835982884185,
+        "smooth_frac_30": 0.9482558304287455,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "openscad",
+      "exit_code": 0,
+      "time_s": 1.826,
+      "peak_rss_mb": 65.4,
+      "guard": "ok",
+      "loc": 5,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/openscad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 3132,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56311.4019714336,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 0.00010505072180737272,
+        "bbox": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.32950191570881227,
+        "smooth_frac_30": 0.6704980842911877,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "cadquery",
+      "exit_code": 0,
+      "time_s": 1.835,
+      "peak_rss_mb": 463.1,
+      "guard": "ok",
+      "loc": 6,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/cadquery/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 6108,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56307.01835024241,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 2.719647665848661e-05,
+        "bbox": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.33136869679109365,
+        "smooth_frac_30": 0.6686313032089064,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "build123d",
+      "exit_code": 0,
+      "time_s": 1.826,
+      "peak_rss_mb": 316.2,
+      "guard": "ok",
+      "loc": 5,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/build123d/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 6108,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56307.01835024241,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 2.719647665848661e-05,
+        "bbox": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.33136869679109365,
+        "smooth_frac_30": 0.6686313032089064,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "freecad",
+      "exit_code": 0,
+      "time_s": 0.406,
+      "peak_rss_mb": 80.0,
+      "guard": "ok",
+      "loc": 6,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/freecad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 11052,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56305.95463946087,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 8.304698299514992e-06,
+        "bbox": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.3322475570032573,
+        "smooth_frac_30": 0.6677524429967426,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "solidcraft",
+      "exit_code": 0,
+      "time_s": 0.406,
+      "peak_rss_mb": 140.6,
+      "guard": "ok",
+      "loc": 7,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/solidcraft/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 11130,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56343.41138930322,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 0.0006735462548844573,
+        "bbox": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.05947888589398023,
+        "smooth_frac_30": 0.9405211141060198,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "xyzcadrs",
+      "exit_code": 0,
+      "time_s": 1.015,
+      "peak_rss_mb": 195.2,
+      "guard": "ok",
+      "loc": 15,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/xyzcadrs/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 176092,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56260.74014613071,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 0.0007947163873459912,
+        "bbox": [
+          300.00000002536774,
+          25.0,
+          7.999999974632264
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 2.5367739908688236e-08,
+        "sharp_frac_45": 0.0163740166125283,
+        "smooth_frac_30": 0.9764782045748813,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E3_schraubzwinge_schiene",
+      "tool": "xyzcadrs_fuzzyometry",
+      "exit_code": 0,
+      "time_s": 1.018,
+      "peak_rss_mb": 196.0,
+      "guard": "ok",
+      "loc": 16,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E3_schraubzwinge_schiene/xyzcadrs_fuzzyometry/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 176092,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 56260.74014613071,
+        "volume_ref": 56305.4870393784,
+        "volume_err_rel": 0.0007947163873459912,
+        "bbox": [
+          300.00000002536774,
+          25.0,
+          7.999999974632264
+        ],
+        "bbox_ref": [
+          300.0,
+          25.0,
+          8.0
+        ],
+        "bbox_err_mm": 2.5367739908688236e-08,
+        "sharp_frac_45": 0.0163740166125283,
+        "smooth_frac_30": 0.9764782045748813,
+        "probes_correct": 10,
+        "probes_total": 10,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "openscad",
+      "exit_code": 0,
+      "time_s": 1.014,
+      "peak_rss_mb": 55.9,
+      "guard": "ok",
+      "loc": 9,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/openscad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 1344,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164872.4411076909,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 9.132828327867611e-05,
+        "bbox": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.2857142857142857,
+        "smooth_frac_30": 0.7142857142857143,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "cadquery",
+      "exit_code": 0,
+      "time_s": 1.824,
+      "peak_rss_mb": 456.7,
+      "guard": "ok",
+      "loc": 7,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/cadquery/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 2142,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164887.52423008808,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 1.4694921129972893e-07,
+        "bbox": [
+          119.96269989013672,
+          26.15999984741211,
+          120.0
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.03730010986328125,
+        "sharp_frac_45": 0.23529411764705882,
+        "smooth_frac_30": 0.7647058823529411,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "build123d",
+      "exit_code": 0,
+      "time_s": 1.823,
+      "peak_rss_mb": 304.9,
+      "guard": "ok",
+      "loc": 7,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/build123d/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 2190,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164897.1407304009,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 5.846853400585174e-05,
+        "bbox": [
+          120.0,
+          26.15999984741211,
+          119.96269989013672
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.03730010986328125,
+        "sharp_frac_45": 0.23013698630136986,
+        "smooth_frac_30": 0.7698630136986301,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "freecad",
+      "exit_code": 0,
+      "time_s": 0.203,
+      "peak_rss_mb": 3.9,
+      "guard": "ok",
+      "loc": 7,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/freecad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 5342,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164968.2323460553,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 0.0004896207781384374,
+        "bbox": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.0,
+        "sharp_frac_45": 0.17521527517783603,
+        "smooth_frac_30": 0.824784724822164,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "solidcraft",
+      "exit_code": 0,
+      "time_s": 0.407,
+      "peak_rss_mb": 150.6,
+      "guard": "ok",
+      "loc": 8,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/solidcraft/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 11710,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164942.28541720277,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 0.0003322593720128743,
+        "bbox": [
+          119.99995040893555,
+          26.15999984741211,
+          119.99845123291016
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.00154876708984375,
+        "sharp_frac_45": 0.03148306290919442,
+        "smooth_frac_30": 0.9685169370908056,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "xyzcadrs",
+      "exit_code": 0,
+      "time_s": 1.421,
+      "peak_rss_mb": 242.2,
+      "guard": "ok",
+      "loc": 20,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/xyzcadrs/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 261724,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164961.87926861865,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 0.0004510910082246975,
+        "bbox": [
+          120.0,
+          26.15999984741211,
+          119.99938201904297
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.00061798095703125,
+        "sharp_frac_45": 0.0070990814751417525,
+        "smooth_frac_30": 0.9868309109341648,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    },
+    {
+      "part": "E4_cvt_scheibe",
+      "tool": "xyzcadrs_fuzzyometry",
+      "exit_code": 0,
+      "time_s": 1.622,
+      "peak_rss_mb": 247.2,
+      "guard": "ok",
+      "loc": 21,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E4_cvt_scheibe/xyzcadrs_fuzzyometry/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 261724,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 164961.87926861865,
+        "volume_ref": 164887.5,
+        "volume_err_rel": 0.0004510910082246975,
+        "bbox": [
+          120.0,
+          26.15999984741211,
+          119.99938201904297
+        ],
+        "bbox_ref": [
+          120.0,
+          26.16,
+          120.0
+        ],
+        "bbox_err_mm": 0.00061798095703125,
+        "sharp_frac_45": 0.0070990814751417525,
+        "smooth_frac_30": 0.9868309109341648,
+        "probes_correct": 12,
+        "probes_total": 12,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    }
+  ]
+}

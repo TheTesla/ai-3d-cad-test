@@ -1,17 +1,17 @@
 {
  "mech": "gearbox",
- "generated": "2026-12-21T16:06:07",
+ "generated": "2026-12-21T16:45:52",
  "parts": {
   "gehaeuse": {
    "ok": true,
-   "volume_mm3": 936057.7,
-   "mass_g": 2527.4,
+   "volume_mm3": 930403.9,
+   "mass_g": 2512.1,
    "bbox": [
-    218.0,
+    216.4,
     90.0,
     137.0
    ],
-   "triangles": 7108,
+   "triangles": 7116,
    "components_raw": 1,
    "repair": {
     "sliver_removed": false,
@@ -22,10 +22,10 @@
   },
   "deckel": {
    "ok": true,
-   "volume_mm3": 116621.1,
-   "mass_g": 314.9,
+   "volume_mm3": 115768.0,
+   "mass_g": 312.6,
    "bbox": [
-    218.0,
+    216.4,
     90.0,
     6.0
    ],
@@ -421,9 +421,9 @@
   "states": {
    "phase_00": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -442,9 +442,9 @@
    },
    "phase_01": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -463,9 +463,9 @@
    },
    "phase_02": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -484,9 +484,9 @@
    },
    "phase_03": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -505,9 +505,9 @@
    },
    "phase_04": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -526,9 +526,9 @@
    },
    "phase_05": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -547,9 +547,9 @@
    },
    "phase_06": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -568,9 +568,9 @@
    },
    "phase_07": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -589,9 +589,9 @@
    },
    "phase_08": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -610,9 +610,9 @@
    },
    "phase_09": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -631,9 +631,9 @@
    },
    "phase_10": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -652,9 +652,9 @@
    },
    "phase_11": {
     "interference_failures": [],
-    "assembly_volume_mm3": 1282830.7,
+    "assembly_volume_mm3": 1276323.6,
     "bbox_mm": [
-     218.0,
+     216.4,
      104.0,
      146.5
     ],
@@ -726,19 +726,58 @@
    "ratio_gt_5": true
   }
  },
+ "params": {
+  "M_N": 2.0,
+  "BETA": 15.0,
+  "ALPHA_N": 20.0,
+  "BACKLASH": 0.08,
+  "Z1": 17,
+  "Z2": 35,
+  "Z3": 19,
+  "Z4": 47,
+  "B1": 16.0,
+  "B2": 14.0,
+  "B3": 18.0,
+  "B4": 14.0,
+  "YC1": -14.0,
+  "YC2": -15.0,
+  "YC3": 17.0,
+  "YC4": 15.0,
+  "NSAMP": 8,
+  "NROOT": 2,
+  "NSECT": 5,
+  "N_PHASES": 12,
+  "WALL_T": 10.0,
+  "CLEAR": 2.0,
+  "WALL_H": 125.0,
+  "BASE_T": 12.0,
+  "Y_HALF": 45.0,
+  "WALL_Y": 35.0,
+  "COVER_T": 6.0
+ },
  "phases0_deg": [
   -12.212,
   -178.787,
   13.268,
   -188.563
  ],
+ "layout": {
+  "x0": -31.59969506697141,
+  "x1": 184.8205697676637,
+  "total_w": 216.4202648346351,
+  "left_inner": -21.59969506697141,
+  "right_inner": 174.8205697676637,
+  "top": 125.0,
+  "cover_z": 125.0,
+  "y_wall_cy": 40.0
+ },
  "parts_meta": {
   "gehaeuse": {
-   "desc": "Getriebegehäuse 210×90×125 (Wandstärke 10, Boden 12), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5",
+   "desc": "Gehäuse 216×90×125 (Wand 10, Boden 12), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5",
    "material": "Alu"
   },
   "deckel": {
-   "desc": "Deckel 210×90×6 mit 8 Durchgangsbohrungen Ø5,4",
+   "desc": "Deckel 216×90×6 mit 8 Durchgangsbohrungen Ø5,4",
    "material": "Alu"
   },
   "welle_eingang": {
@@ -754,75 +793,75 @@
    "material": "Stahl"
   },
   "zahnrad_z17": {
-   "desc": "Schrägzahnrad z=17, m_n=2, β=15° rechts, b=16, Bohrung Ø10,2, Backlash 0,06",
+   "desc": "Schrägzahnrad z=17, m_n=2.0, β=15.0° rechts, b=16.0, Bohrung Ø10,2, Backlash 0.08",
    "material": "Stahl"
   },
   "zahnrad_z35": {
-   "desc": "Schrägzahnrad z=35, m_n=2, β=15° links, b=14, Bohrung Ø10,2",
+   "desc": "Schrägzahnrad z=35, m_n=2.0, β=15.0° links, b=14.0, Bohrung Ø10,2",
    "material": "Stahl"
   },
   "zahnrad_z19": {
-   "desc": "Schrägzahnrad z=19, m_n=2, β=15° rechts, b=18, Bohrung Ø10,2",
+   "desc": "Schrägzahnrad z=19, m_n=2.0, β=15.0° rechts, b=18.0, Bohrung Ø10,2",
    "material": "Stahl"
   },
   "zahnrad_z47": {
-   "desc": "Schrägzahnrad z=47, m_n=2, β=15° links, b=14, Bohrung Ø10,2",
+   "desc": "Schrägzahnrad z=47, m_n=2.0, β=15.0° links, b=14.0, Bohrung Ø10,2",
    "material": "Stahl"
   },
   "lager_eingang_vorn": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "lager_eingang_hinten": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "lager_zwischen_vorn": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "lager_zwischen_hinten": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "lager_ausgang_vorn": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "lager_ausgang_hinten": {
-   "desc": "",
+   "desc": "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)",
    "material": "Stahl"
   },
   "schraube_1": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_2": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_3": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_4": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_5": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_6": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_7": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   },
   "schraube_8": {
-   "desc": "",
+   "desc": "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5",
    "material": "Stahl"
   }
  }

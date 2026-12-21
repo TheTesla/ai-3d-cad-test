@@ -382,3 +382,23 @@ py_compile aller Skripte OK; Bildlink-Prüfung über 12 Markdown-Dateien ohne Fe
 
 Zyklen 57–76 abgeschlossen: Assembly-Engine (manifold3d-Interferenz, multi-actor VTK-Renderer), fünf echte Mehrtteil-Baugruppen (A1 Schraubstock 13 Teile/3 Zustände, A2 Schraubzwinge 8+2/3, A3 zweistufiges Schrägzahnradgetriebe 23/12 Phasen i=5,093, A4 Schaltgetriebe 25/6 Zustände i=5,078/3,110, A5 Keilriemen-CVT 12/3 Stellungen i=1,604…0,670), über 40 geprüfte Zustände mit 0 Interferenzen, E17-Werkzeugvergleich, OSHW-Pakete, 5 Figuren, 6 Dokumente, Integration in Publikation/Nature/HTML; alle Commits auf main.
 
+## Goal Checkpoint 77 — 2026-12-21T16:51:12+01:00
+**Phase:** Goal-Zyklus 77: Wartbarkeits-Grundlage — radon-Metriken, Literal-Audit
+
+scripts/maintainability_report.py erstellt: radon 6.0.1 CC/MI, AST-Docstring-Quote, LOC/Funktionen, Zahlenliteral-Duplikation für 48 Python-Module; Baseline in experiments/results/maintainability_baseline.json + docs/MAINTAINABILITY.md (Assembly-Module MI 34–49, Doc-Abdeckung 0–39 %, hohe Literal-Duplikation als Drift-Indikator).
+
+## Goal Checkpoint 78 — 2026-12-21T16:51:12+01:00
+**Phase:** Goal-Zyklus 78: asm_gearbox auf Ein-Quelle-Parameter refaktoriert, Baseline validiert
+
+DEFAULTS/PARAMS + ASM_GEARBOX_PARAMS/ASM_VARIANT_SUFFIX; Gehäuse, Deckel, Schrauben, Posen, prüfbare Constraint-Funktion constraints() aus Parametern abgeleitet; Layout 216,4×90×125, 23 Teile, 12 Phasen -> VALIDATION PASS, a1=53,834, a2=68,328, i=5,0929, eps_tot 2,107/2,145; Hardware-BOM neu erzeugt.
+
+## Goal Checkpoint 79 — 2026-12-21T16:51:12+01:00
+**Phase:** Goal-Zyklus 79: E18 — E17-Komponenten im 7-Tool-Vergleich (Erfolgsmatrix)
+
+Vier komplexe E17-Bauteile (Schraubstock-Grundkörper, Schrägzahnrad z17, Schienenprofil mit 12 Rastlöchern, CVT-Kegelscheibe) in allen 7 Tools idiomatisch nachgebaut (experiments/e18_e17_tool_matrix.py, 28 Läufe). Ergebnis: 28/28 exit 0/wasserdicht/1 Körper, 27/28 voll spezifikationskonform, 1 eingeschränkt (SolidCraft Schrägzahnrad: gear.insert nur Stirnrad um Z, 53,9 P.); Ø Punkte FreeCAD 95,8 / OpenSCAD 89,9 / build123d 87,5 / xyzcadrs 87,2 / fuzzy 87,0 / CadQuery 86,9 / SolidCraft 84,0; Output docs/E18_E17_TOOL_MATRIX.md + e18_e17_matrix{,_summary}.json.
+
+## Goal Checkpoint 80 — 2026-12-21T16:51:12+01:00
+**Phase:** Goal-Zyklus 80: E18 in Publikation/Nature/FINDINGS/DIALOG/README integriert und QA
+
+PUBLICATION §4.17 mit Erfolgsmatrix, NATURE Tool-Success-Absatz, FINDINGS F23, DIALOG-Eintrag, README-Einträge; verify_publication um E18-Artefakte + maintainability_baseline erweitert (alle OK, 23 Bildlinks, 24 PNG); make_hardware_packages + build_html neu; py_compile OK.
+

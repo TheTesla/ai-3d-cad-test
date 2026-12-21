@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-21T16:50:42",
+  "records": [
+    {
+      "part": "E2_schraegzahnrad_z17",
+      "tool": "openscad",
+      "exit_code": 0,
+      "time_s": 4.459,
+      "peak_rss_mb": 242.4,
+      "guard": "ok",
+      "loc": 6,
+      "feature_note": null,
+      "val": {
+        "stl": "/home/shelmert/ai-cad-lab/experiments/e18_runs/E2_schraegzahnrad_z17/openscad/out.stl",
+        "stl_exists": true,
+        "load_ok": true,
+        "triangles": 14536,
+        "watertight": true,
+        "components": 1,
+        "sliver_removed": false,
+        "repaired_faces": 0,
+        "filled_loops": 0,
+        "volume": 13733.55004008195,
+        "volume_ref": 13727.7,
+        "volume_err_rel": 0.0004261485960465674,
+        "bbox": [
+          39.1913,
+          16.0,
+          39.1992
+        ],
+        "bbox_ref": [
+          39.19939013394282,
+          16.0,
+          39.19939013394282
+        ],
+        "bbox_err_mm": 0.00809013394282232,
+        "sharp_frac_45": 0.09943129700972299,
+        "smooth_frac_30": 0.900568702990277,
+        "probes_correct": 9,
+        "probes_total": 9,
+        "probe_acc": 1.0,
+        "failed_probes": []
+      }
+    }
+  ]
+}

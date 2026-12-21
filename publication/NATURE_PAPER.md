@@ -134,6 +134,18 @@ OpenSCAD only imports and places STLs and xyzcadrs failed to render two separate
 field (one box missing).** Open hardware packages (BOM, build instructions, CERN-OHL-S-2.0
 notice) are provided under `hardware/`.
 
+**Tool-success matrix for the E17 components (E18).** Four representative assembly
+components (vise body, helical involute gear z17, clamp bar with 12 locking holes, CVT cone
+sheave) were rebuilt in all seven tools and validated against CadQuery B-Rep references
+(docs/E18_E17_TOOL_MATRIX.md). All 28 builds completed watertight as single bodies; 27/28 met the
+full specification (100 % probes, bbox ≤1 mm, volume in tolerance), the only partial being
+SolidCraft's helical gear (native `gear.insert` yields a spur gear about the Z axis: 53.9/100,
+vol.err 1.9 %, bbox offset 23.2 mm). Mean scores: FreeCAD 95.8, OpenSCAD 89.9, build123d 87.5,
+xyzcadrs 87.2, xyzcadrs+fuzzyometry 87.0, CadQuery 86.9, SolidCraft 84.0. FreeCAD is fastest on
+CSG components (0.20–0.61 s), SolidCraft fastest overall (0.51 s mean), whereas CadQuery/build123d
+provide the exact B-Rep references at 305–543 MB peak RAM; xyzcadrs models the involute helical
+gear analytically as an implicit field in 1.0 s with 0.025 % volume error.
+
 ## Discussion
 
 Three insights emerge. First, **the bottleneck is semantic geometry, not compilation**: 10 of 12 non-compliant baseline cells built an STL, and the complex task produced an inverted-volume/duplicate-body CSG failure that no syntax check could catch. Deterministic mesh and probe validation is therefore not an optional evaluator but the epistemic foundation of any LLM-CAD claim.

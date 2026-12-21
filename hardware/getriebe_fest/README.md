@@ -10,7 +10,7 @@ Status: **Open Source Hardware Design Package** (Quellen, BOM, Lizenz, Aufbau- u
 
 ## Stückliste
 
-Vollständig in `BOM.csv` (23 Positionen, Gesamtmasse 4649.2 g).
+Vollständig in `BOM.csv` (23 Positionen, Gesamtmasse 4631.6 g).
 
 ## Aufbau / Fertigung
 

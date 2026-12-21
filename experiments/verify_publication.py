@@ -64,6 +64,10 @@ checks = {
     "ASSEMBLY_TOOLS.md": "docs/ASSEMBLY_TOOLS.md",
     "hardware/schraubstock/BOM.csv": "hardware/schraubstock/BOM.csv",
     "hardware/cvt/BOM.csv": "hardware/cvt/BOM.csv",
+    "e18_e17_matrix.json": "experiments/results/e18_e17_matrix.json",
+    "e18_e17_matrix_summary.json": "experiments/results/e18_e17_matrix_summary.json",
+    "e18_e17_tool_matrix": "docs/E18_E17_TOOL_MATRIX.md",
+    "maintainability_baseline.json": "experiments/results/maintainability_baseline.json",
 }
 ok = []
 for name, rel in checks.items():

@@ -1,13 +1,12 @@
-"""E17-A3: Baugruppe zweistufiges schrägverzahntes Getriebe (feste Übersetzung).
+"""E17-A3 (parametric): zweistufiges schrägverzahntes Getriebe.
 
-Normalmodul m_n=2, Schrägungswinkel beta=15 deg, alpha_n=20 deg:
-  Stufe 1: z1=17 (Antrieb) -> z2=35 (Zwischenwelle), a1 = 53.835 mm
-  Stufe 2: z3=19 (Zwischenwelle) -> z4=47 (Abtrieb), a2 = 68.329 mm
-  Gesamtübersetzung i = (35/17)*(47/19) = 5.090
-Gears are exact involute helices: transverse involute profile with m_t=m_n/cos(beta),
-alpha_t=atan(tan alpha_n/cos beta), rotated linearly along the axis (constant lead), lofted in
-5 sections (chord error <0.01 mm); opposite hands on mating pairs; backlash 0.06 mm per gear.
-All shafts are parallel to the Y axis; axes at z=60 mm in the housing.
+Normalmodul M_N=2, Schrägungswinkel BETA=15°, ALPHA_N=20°:
+  Stufe 1: Z1→Z2, Stufe 2: Z3→Z4; Achsabstände A1, A2 aus der Geometrie berechnet.
+  Gesamtübersetzung i = (Z2/Z1)*(Z4/Z3).
+Alle Parameter stehen in DEFAULTS/PARAMS (eine Quelle); Umgebung `ASM_GEARBOX_PARAMS` (JSON)
+überschreibt sie, `ASM_VARIANT_SUFFIX` trennt Run-Verzeichnisse/Ergebnisse von Varianten.
+Gehäuse, Deckel, Schrauben und Posen werden aus den Parametern abgeleitet; ein
+Constraint-Validator prüft Eingriffsverhältnisse und Maße vor dem Build.
 """
 from __future__ import annotations
 import json, math, os, sys
@@ -16,13 +15,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import assembly_engine as ae
 
-MECH = "gearbox"
-M_N, BETA, ALPHA_N = 2.0, 15.0, 20.0
-BACKLASH = 0.08
-NSAMP, NROOT, NSECT = 8, 2, 5
-Z1, Z2, Z3, Z4 = 17, 35, 19, 47
-B1, B2, B3, B4 = 16.0, 14.0, 18.0, 14.0
-YC1, YC2, YC3, YC4 = -14.0, -15.0, 17.0, 15.0
+DEFAULTS = dict(M_N=2.0, BETA=15.0, ALPHA_N=20.0, BACKLASH=0.08, Z1=17, Z2=35, Z3=19, Z4=47,
+                B1=16.0, B2=14.0, B3=18.0, B4=14.0, YC1=-14.0, YC2=-15.0, YC3=17.0, YC4=15.0,
+                NSAMP=8, NROOT=2, NSECT=5, N_PHASES=12, WALL_T=10.0, CLEAR=2.0, WALL_H=125.0,
+                BASE_T=12.0, Y_HALF=45.0, WALL_Y=35.0, COVER_T=6.0)
+PARAMS = dict(DEFAULTS)
+if os.environ.get("ASM_GEARBOX_PARAMS"):
+    PARAMS.update(json.loads(os.environ["ASM_GEARBOX_PARAMS"]))
+MECH = "gearbox" + os.environ.get("ASM_VARIANT_SUFFIX", "")
+
+M_N = float(PARAMS["M_N"]); BETA = float(PARAMS["BETA"]); ALPHA_N = float(PARAMS["ALPHA_N"])
+BACKLASH = float(PARAMS["BACKLASH"])
+Z1, Z2, Z3, Z4 = int(PARAMS["Z1"]), int(PARAMS["Z2"]), int(PARAMS["Z3"]), int(PARAMS["Z4"])
+B1, B2, B3, B4 = float(PARAMS["B1"]), float(PARAMS["B2"]), float(PARAMS["B3"]), float(PARAMS["B4"])
+YC1, YC2, YC3, YC4 = float(PARAMS["YC1"]), float(PARAMS["YC2"]), float(PARAMS["YC3"]), float(PARAMS["YC4"])
+NSAMP, NROOT, NSECT = int(PARAMS["NSAMP"]), int(PARAMS["NROOT"]), int(PARAMS["NSECT"])
+N_PHASES = int(PARAMS["N_PHASES"])
+WALL_T, CLEAR, WALL_H, BASE_T = float(PARAMS["WALL_T"]), float(PARAMS["CLEAR"]), float(PARAMS["WALL_H"]), float(PARAMS["BASE_T"])
+Y_HALF, WALL_Y, COVER_T = float(PARAMS["Y_HALF"]), float(PARAMS["WALL_Y"]), float(PARAMS["COVER_T"])
 
 
 def dims(z):
@@ -42,6 +52,82 @@ A1 = D15["rp"] + D35["rp"]
 A2 = D19["rp"] + D47["rp"]
 AXES = {"eingang": (0.0, 60.0), "zwischen": (A1, 60.0), "ausgang": (A1 + A2, 60.0)}
 RATIO = (Z2 / Z1) * (Z4 / Z3)
+ZAX = 60.0
+GEAR_NAMES = {"zahnrad_z17": Z1, "zahnrad_z35": Z2, "zahnrad_z19": Z3, "zahnrad_z47": Z4}
+_NM = {k: f"zahnrad_z{z}" for k, z in GEAR_NAMES.items()}
+
+
+def constraints(P=None):
+    p = dict(PARAMS if P is None else P)
+    errs = []
+    zs = [int(p["Z1"]), int(p["Z2"]), int(p["Z3"]), int(p["Z4"])]
+    if any(z < 12 for z in zs):
+        errs.append("Zähnezahl < 12 (Unterschnitt)")
+    if not (-30.0 <= float(p["BETA"]) <= 30.0):
+        errs.append("BETA außerhalb ±30°")
+    if any(float(p[k]) <= 0 for k in ("M_N", "B1", "B2", "B3", "B4")):
+        errs.append("Modul/Breiten müssen positiv sein")
+    if float(p["BACKLASH"]) < 0.0:
+        errs.append("BACKLASH negativ")
+    if errs:
+        return errs
+    beta = math.radians(float(p["BETA"])); an = math.radians(float(p["ALPHA_N"]))
+    m_n = float(p["M_N"]); m_t = m_n / math.cos(beta); at = math.atan(math.tan(an) / math.cos(beta))
+
+    def eps(za, zb, b):
+        rp_a = m_t * za / 2; rp_b = m_t * zb / 2
+        rb_a = rp_a * math.cos(at); rb_b = rp_b * math.cos(at)
+        rt_a = rp_a + m_n; rt_b = rp_b + m_n
+        a = rp_a + rp_b
+        ea = (math.sqrt(rt_a ** 2 - rb_a ** 2) + math.sqrt(rt_b ** 2 - rb_b ** 2) - a * math.sin(at)) / (math.pi * m_t * math.cos(at))
+        eb = b * math.sin(beta) / (math.pi * m_n)
+        return ea, eb
+    ea1, eb1 = eps(zs[0], zs[1], min(float(p["B1"]), float(p["B2"])))
+    ea2, eb2 = eps(zs[2], zs[3], min(float(p["B3"]), float(p["B4"])))
+    if ea1 + eb1 < 1.5:
+        errs.append(f"Stufe 1: Gesamtüberdeckung {ea1+eb1:.2f} < 1,5")
+    if ea2 + eb2 < 1.5:
+        errs.append(f"Stufe 2: Gesamtüberdeckung {ea2+eb2:.2f} < 1,5")
+    return errs
+
+
+def phase_consts():
+    def k(z):
+        return math.tan(math.radians(BETA)) / dims(z)["rp"]
+    p1 = k(Z1) * YC1
+    k2 = -k(Z2)
+    p2 = -(math.pi + math.pi / Z2) + k2 * YC2
+    p3 = k(Z3) * YC3
+    k4 = -k(Z4)
+    p4 = -(math.pi + math.pi / Z4) + k4 * YC4
+    return p1, p2, p3, p4
+
+
+PH0 = phase_consts()
+
+
+def layout():
+    xs = [0.0, A1, A1, A1 + A2]
+    rts = [D15["rt"], D35["rt"], D19["rt"], D47["rt"]]
+    x_min = min(cx - rt for cx, rt in zip(xs, rts))
+    x_max = max(cx + rt for cx, rt in zip(xs, rts))
+    left_inner = x_min - CLEAR
+    x0 = left_inner - WALL_T
+    right_inner = x_max + CLEAR
+    x1 = right_inner + WALL_T
+    total_w = x1 - x0
+    xs_wall_l = x0 + WALL_T / 2.0
+    xs_wall_r = x1 - WALL_T / 2.0
+    y_wall_cy = (Y_HALF - WALL_T / 2.0)
+    screw_pos = [(xs_wall_l, 20.0), (xs_wall_l, -20.0), (xs_wall_r, 20.0), (xs_wall_r, -20.0),
+                 (x0 + total_w * 0.285, y_wall_cy), (x0 + total_w * 0.285, -y_wall_cy),
+                 (x0 + total_w * 0.56, y_wall_cy), (x0 + total_w * 0.56, -y_wall_cy)]
+    return {"x0": x0, "x1": x1, "total_w": total_w, "left_inner": left_inner, "right_inner": right_inner,
+            "top": WALL_H, "cover_z": WALL_H, "screw_pos": screw_pos, "y_wall_cy": y_wall_cy}
+
+
+LAY = layout()
+COVER_Z = WALL_H + COVER_T
 
 
 def profile_pts(z, nsamp=NSAMP, nroot=NROOT):
@@ -76,11 +162,10 @@ def profile_pts(z, nsamp=NSAMP, nroot=NROOT):
 
 
 def gear_code(z, width, hand=1, bore_r=5.1):
-    pts_src = ",".join(f"({x:.4f},{y:.4f})" for x, y in profile_pts(z))
     d = dims(z)
-    rp = d["rp"]
+    pts_src = ",".join(f"({x:.4f},{y:.4f})" for x, y in profile_pts(z))
     return f'''import cadquery as cq, math
-Z={z}; W={width}; RP={rp:.6f}; TANB={hand*math.tan(math.radians(BETA)):.8f}; NSEC={NSECT}
+Z={z}; W={width}; RP={d["rp"]:.6f}; TANB={hand*math.tan(math.radians(BETA)):.8f}; NSEC={NSECT}
 pts=[{pts_src}]
 K = TANB / RP
 wires=[]
@@ -97,102 +182,82 @@ cq.exporters.export(p, "out.stl")
 '''
 
 
-_SRC = {}
-_SRC["gehaeuse"] = '''import cadquery as cq
-p = cq.Solid.makeBox(218, 90, 12, cq.Vector(-32, -45, -12))
-for x0, x1 in ((-32, -22), (176, 186)):
-    p = p.fuse(cq.Solid.makeBox(10, 90, 125, cq.Vector(x0, -45, 0)))
-for y0, y1 in ((-45, -35), (35, 45)):
-    p = p.fuse(cq.Solid.makeBox(218, 10, 125, cq.Vector(-32, y0, 0)))
-for xs in (0.0, 53.835, 122.164):
-    for ya in (-46, 34):
-        p = p.cut(cq.Solid.makeCylinder(9.5, 12, cq.Vector(xs, ya, 60), cq.Vector(0, 1, 0)))
-for sx, sy in ((-27, 20), (-27, -20), (181, 20), (181, -20), (30, 40), (30, -40), (90, 40), (90, -40)):
-    p = p.cut(cq.Solid.makeCylinder(2.6, 15, cq.Vector(sx, sy, 111), cq.Vector(0, 0, 1)))
-p = p.clean()
-cq.exporters.export(p, "out.stl")
-'''
-_SRC["deckel"] = '''import cadquery as cq
-p = cq.Solid.makeBox(218, 90, 6, cq.Vector(-32, -45, 125))
-for sx, sy in ((-27, 20), (-27, -20), (181, 20), (181, -20), (30, 40), (30, -40), (90, 40), (90, -40)):
-    p = p.cut(cq.Solid.makeCylinder(2.7, 8, cq.Vector(sx, sy, 124), cq.Vector(0, 0, 1)))
-p = p.clean()
-cq.exporters.export(p, "out.stl")
-'''
-_SHAFT = '''import cadquery as cq
-p = cq.Solid.makeCylinder(5.0, 104.0, cq.Vector(0, -52, 0), cq.Vector(0, 1, 0))
-p = p.clean()
-cq.exporters.export(p, "out.stl")
-'''
-for nm in ("welle_eingang", "welle_zwischen", "welle_ausgang"):
-    _SRC[nm] = _SHAFT
-_SRC["lager"] = '''import cadquery as cq
-p = cq.Solid.makeCylinder(9.3, 9.0, cq.Vector(0, -4.5, 0), cq.Vector(0, 1, 0))
-p = p.cut(cq.Solid.makeCylinder(5.2, 11.0, cq.Vector(0, -5.5, 0), cq.Vector(0, 1, 0)))
-p = p.clean()
-cq.exporters.export(p, "out.stl")
-'''
-_SRC["schraube"] = '''import cadquery as cq
-p = cq.Solid.makeCylinder(2.5, 18.0, cq.Vector(0, 0, -18), cq.Vector(0, 0, 1))
-p = p.fuse(cq.Solid.makeCylinder(4.2, 3.5, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1)))
-p = p.clean()
-cq.exporters.export(p, "out.stl")
-'''
-for nm, z, w, hd in (("zahnrad_z17", Z1, B1, 1), ("zahnrad_z35", Z2, B2, -1), ("zahnrad_z19", Z3, B3, 1), ("zahnrad_z47", Z4, B4, -1)):
-    _SRC[nm] = gear_code(z, w, hd)
+def housing_code():
+    L = LAY
+    x0, yh = L["x0"], Y_HALF
+    lines = ["import cadquery as cq",
+             f"p = cq.Solid.makeBox({L['total_w']:.3f}, {2*yh:.3f}, {BASE_T:.3f}, cq.Vector({x0:.3f}, {-yh:.3f}, {-BASE_T:.3f}))",
+             f"p = p.fuse(cq.Solid.makeBox({WALL_T:.3f}, {2*yh:.3f}, {WALL_H:.3f}, cq.Vector({x0:.3f}, {-yh:.3f}, 0)))",
+             f"p = p.fuse(cq.Solid.makeBox({WALL_T:.3f}, {2*yh:.3f}, {WALL_H:.3f}, cq.Vector({L['x1'] - WALL_T:.3f}, {-yh:.3f}, 0)))"]
+    for y0 in (-yh, yh - WALL_T):
+        lines.append(f"p = p.fuse(cq.Solid.makeBox({L['total_w']:.3f}, {WALL_T:.3f}, {WALL_H:.3f}, cq.Vector({x0:.3f}, {y0:.3f}, 0)))")
+    for xs in (0.0, A1, A1 + A2):
+        for ya in (-yh - 1.0, yh - WALL_T - 1.0):
+            lines.append(f"p = p.cut(cq.Solid.makeCylinder(9.5, {WALL_T + 2.0:.3f}, cq.Vector({xs:.4f}, {ya:.3f}, {ZAX:.3f}), cq.Vector(0, 1, 0)))")
+    for sx, sy in L["screw_pos"]:
+        lines.append(f"p = p.cut(cq.Solid.makeCylinder(2.6, 15.0, cq.Vector({sx:.3f}, {sy:.3f}, {WALL_H - 14.0:.3f}), cq.Vector(0, 0, 1)))")
+    lines += ["p = p.clean()", 'cq.exporters.export(p, "out.stl")', ""]
+    return "\n".join(lines)
+
+
+def cover_code():
+    L = LAY
+    lines = ["import cadquery as cq",
+             f"p = cq.Solid.makeBox({L['total_w']:.3f}, {2*Y_HALF:.3f}, {COVER_T:.3f}, cq.Vector({L['x0']:.3f}, {-Y_HALF:.3f}, {WALL_H:.3f}))"]
+    for sx, sy in L["screw_pos"]:
+        lines.append(f"p = p.cut(cq.Solid.makeCylinder(2.7, 8.0, cq.Vector({sx:.3f}, {sy:.3f}, {WALL_H - 1.0:.3f}), cq.Vector(0, 0, 1)))")
+    lines += ["p = p.clean()", 'cq.exporters.export(p, "out.stl")', ""]
+    return "\n".join(lines)
+
+
+def shaft_code():
+    return ("import cadquery as cq\np = cq.Solid.makeCylinder(5.0, 104.0, cq.Vector(0, -52, 0), cq.Vector(0, 1, 0))\n"
+            "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
+
+
+def bearing_code():
+    return ("import cadquery as cq\np = cq.Solid.makeCylinder(9.3, 9.0, cq.Vector(0, -4.5, 0), cq.Vector(0, 1, 0))\n"
+            "p = p.cut(cq.Solid.makeCylinder(5.2, 11.0, cq.Vector(0, -5.5, 0), cq.Vector(0, 1, 0)))\n"
+            "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
+
+
+def screw_code():
+    return ("import cadquery as cq\np = cq.Solid.makeCylinder(2.5, 18.0, cq.Vector(0, 0, -18), cq.Vector(0, 0, 1))\n"
+            "p = p.fuse(cq.Solid.makeCylinder(4.2, 3.5, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1)))\n"
+            "p = p.clean()\ncq.exporters.export(p, 'out.stl')\n")
+
+
+_SRC = {"gehaeuse": housing_code(), "deckel": cover_code(),
+        "welle_eingang": shaft_code(), "welle_zwischen": shaft_code(), "welle_ausgang": shaft_code(),
+        _NM["zahnrad_z17"]: gear_code(Z1, B1, 1), _NM["zahnrad_z35"]: gear_code(Z2, B2, -1),
+        _NM["zahnrad_z19"]: gear_code(Z3, B3, 1), _NM["zahnrad_z47"]: gear_code(Z4, B4, -1),
+        "lager": bearing_code(), "schraube": screw_code()}
 
 _META = {
-    "gehaeuse": ("Alu", "Getriebegehäuse 210×90×125 (Wandstärke 10, Boden 12), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5", "#7c8ba1", True),
-    "deckel": ("Alu", "Deckel 210×90×6 mit 8 Durchgangsbohrungen Ø5,4", "#9aa7b8", True),
-    "welle_eingang": ("Stahl", "Antriebswelle Ø10×104", "#c0c4c8", True),
-    "welle_zwischen": ("Stahl", "Zwischenwelle Ø10×104", "#c0c4c8", True),
-    "welle_ausgang": ("Stahl", "Abtriebswelle Ø10×104", "#c0c4c8", True),
-    "zahnrad_z17": ("Stahl", "Schrägzahnrad z=17, m_n=2, β=15° rechts, b=16, Bohrung Ø10,2, Backlash 0,06", "#b7c4d6", True),
-    "zahnrad_z35": ("Stahl", "Schrägzahnrad z=35, m_n=2, β=15° links, b=14, Bohrung Ø10,2", "#a3b3c9", True),
-    "zahnrad_z19": ("Stahl", "Schrägzahnrad z=19, m_n=2, β=15° rechts, b=18, Bohrung Ø10,2", "#b7c4d6", True),
-    "zahnrad_z47": ("Stahl", "Schrägzahnrad z=47, m_n=2, β=15° links, b=14, Bohrung Ø10,2", "#a3b3c9", True),
-    "lager": ("Stahl", "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)", "#8f9aa3", True),
-    "schraube": ("Stahl", "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5", "#60666e", True),
+    "gehaeuse": ("Alu", f"Gehäuse {LAY['total_w']:.0f}×{2*Y_HALF:.0f}×{WALL_H:.0f} (Wand {WALL_T:.0f}, Boden {BASE_T:.0f}), 6 Lagerbohrungen Ø19, 8 Gewindebohrungen M5", "#7c8ba1"),
+    "deckel": ("Alu", f"Deckel {LAY['total_w']:.0f}×{2*Y_HALF:.0f}×{COVER_T:.0f} mit 8 Durchgangsbohrungen Ø5,4", "#9aa7b8"),
+    "welle_eingang": ("Stahl", "Antriebswelle Ø10×104", "#c0c4c8"),
+    "welle_zwischen": ("Stahl", "Zwischenwelle Ø10×104", "#c0c4c8"),
+    "welle_ausgang": ("Stahl", "Abtriebswelle Ø10×104", "#c0c4c8"),
+    _NM["zahnrad_z17"]: ("Stahl", f"Schrägzahnrad z={Z1}, m_n={M_N}, β={BETA}° rechts, b={B1}, Bohrung Ø10,2, Backlash {BACKLASH}", "#b7c4d6"),
+    _NM["zahnrad_z35"]: ("Stahl", f"Schrägzahnrad z={Z2}, m_n={M_N}, β={BETA}° links, b={B2}, Bohrung Ø10,2", "#a3b3c9"),
+    _NM["zahnrad_z19"]: ("Stahl", f"Schrägzahnrad z={Z3}, m_n={M_N}, β={BETA}° rechts, b={B3}, Bohrung Ø10,2", "#b7c4d6"),
+    _NM["zahnrad_z47"]: ("Stahl", f"Schrägzahnrad z={Z4}, m_n={M_N}, β={BETA}° links, b={B4}, Bohrung Ø10,2", "#a3b3c9"),
+    "lager": ("Stahl", "Wälzlager (vereinfacht als Ring Ø18,6/10,4×9)", "#8f9aa3"),
+    "schraube": ("Stahl", "Zylinderschraube M5×18 mit Kopf Ø8,4×3,5", "#60666e"),
 }
-PARTS = {}
-for nm, src in _SRC.items():
-    PARTS[nm] = {"code": src, "material": _META[nm][0], "desc": _META[nm][1], "color": _META[nm][2]}
-# instances for repeated parts
-for i, axis in enumerate(("eingang", "zwischen", "ausgang")):
+PARTS = {nm: {"code": src, "material": _META[nm][0], "desc": _META[nm][1], "color": _META[nm][2]} for nm, src in _SRC.items()}
+for axis in ("eingang", "zwischen", "ausgang"):
     for j, ys in enumerate((-40.0, 40.0)):
-        nm = f"lager_{axis}_{'vorn' if j == 0 else 'hinten'}"
-        PARTS[nm] = dict(PARTS["lager"], material="Stahl")
-_SCREW_POS = [(-27, 20), (-27, -20), (181, 20), (181, -20), (30, 40), (30, -40), (90, 40), (90, -40)]
-for i, (sx, sy) in enumerate(_SCREW_POS):
+        PARTS[f"lager_{axis}_{'vorn' if j == 0 else 'hinten'}"] = dict(PARTS["lager"], material="Stahl")
+for i, (sx, sy) in enumerate(LAY["screw_pos"]):
     PARTS[f"schraube_{i+1}"] = dict(PARTS["schraube"])
 PARTS.pop("lager"); PARTS.pop("schraube")
 PART_META = {k: (v["material"], v["desc"], v["color"]) for k, v in PARTS.items()}
 ALLOW_CONTACT = [("gehaeuse", "deckel")] + [(f"lager_{ax}_{side}", "gehaeuse") for ax in ("eingang", "zwischen", "ausgang") for side in ("vorn", "hinten")]
 
 
-def _k(z):
-    return math.tan(math.radians(BETA)) / dims(z)["rp"]
-
-
-def phase0():
-    """Initial pose angles so that teeth/gaps align at world plane y=0 (opposite hands)."""
-    # gear1 (input, right hand +k): phi1 = k1*yc1  -> effective 0
-    p1 = _k(Z1) * YC1
-    # wheel2 (left hand): k2 = -k(Z2) (opposite sign to driver)
-    k2 = -_k(Z2)
-    p2 = -(math.pi + math.pi / Z2) + k2 * YC2
-    # intermediate pinion3 (right hand)
-    p3 = _k(Z3) * YC3
-    k4 = -_k(Z4)
-    p4 = -(math.pi + math.pi / Z4) + k4 * YC4
-    return p1, p2, p3, p4
-
-
-PH0 = phase0()
-
-
 def poses(theta_deg):
-    """theta_deg = input shaft rotation (deg). Returns all 23 part poses."""
     th = math.radians(theta_deg)
     ph1 = PH0[0] + th
     phm = -th * Z1 / Z2
@@ -201,34 +266,33 @@ def poses(theta_deg):
     p = {
         "gehaeuse": {"T": [0, 0, 0]},
         "deckel": {"T": [0, 0, 0]},
-        "welle_eingang": {"T": [0, 0, 60]},
-        "welle_zwischen": {"T": [A1, 0, 60]},
-        "welle_ausgang": {"T": [A1 + A2, 0, 60]},
-        "zahnrad_z17": {"T": [0, YC1, 60], "R": [0, math.degrees(ph1), 0]},
-        "zahnrad_z35": {"T": [A1, YC2, 60], "R": [0, math.degrees(PH0[1] + phm), 0]},
-        "zahnrad_z19": {"T": [A1, YC3, 60], "R": [0, math.degrees(ph3), 0]},
-        "zahnrad_z47": {"T": [A1 + A2, YC4, 60], "R": [0, math.degrees(PH0[3] + pho), 0]},
+        "welle_eingang": {"T": [0, 0, ZAX]},
+        "welle_zwischen": {"T": [A1, 0, ZAX]},
+        "welle_ausgang": {"T": [A1 + A2, 0, ZAX]},
+        _NM["zahnrad_z17"]: {"T": [0, YC1, ZAX], "R": [0, math.degrees(ph1), 0]},
+        _NM["zahnrad_z35"]: {"T": [A1, YC2, ZAX], "R": [0, math.degrees(PH0[1] + phm), 0]},
+        _NM["zahnrad_z19"]: {"T": [A1, YC3, ZAX], "R": [0, math.degrees(ph3), 0]},
+        _NM["zahnrad_z47"]: {"T": [A1 + A2, YC4, ZAX], "R": [0, math.degrees(PH0[3] + pho), 0]},
     }
     for ax, xs in (("eingang", 0.0), ("zwischen", A1), ("ausgang", A1 + A2)):
         for side, ys in (("vorn", -40.0), ("hinten", 40.0)):
-            p[f"lager_{ax}_{side}"] = {"T": [xs, ys, 60]}
-    for i, (sx, sy) in enumerate(_SCREW_POS):
-        p[f"schraube_{i+1}"] = {"T": [sx, sy, 131]}
+            p[f"lager_{ax}_{side}"] = {"T": [xs, ys, ZAX]}
+    for i, (sx, sy) in enumerate(LAY["screw_pos"]):
+        p[f"schraube_{i+1}"] = {"T": [sx, sy, COVER_Z]}
     return p
 
 
 def gear_checks():
     beta = math.radians(BETA)
+
     def eps_pair(za, zb):
         da, db = dims(za), dims(zb)
         at = da["alpha_t"]; m_t = da["m_t"]
         a = da["rp"] + db["rp"]
-        num = (math.sqrt(da["rt"] ** 2 - da["rb"] ** 2) + math.sqrt(db["rt"] ** 2 - db["rb"] ** 2)
-               - a * math.sin(at))
-        e_alpha = num / (math.pi * m_t * math.cos(at))
-        return e_alpha
-    e1 = eps_pair(Z1, Z2); e2 = eps_pair(Z3, Z4)
-    bmin1 = min(B1, B2); bmin2 = min(B3, B4)
+        num = (math.sqrt(da["rt"] ** 2 - da["rb"] ** 2) + math.sqrt(db["rt"] ** 2 - db["rb"] ** 2) - a * math.sin(at))
+        return num / (math.pi * m_t * math.cos(at))
+    e1, e2 = eps_pair(Z1, Z2), eps_pair(Z3, Z4)
+    bmin1, bmin2 = min(B1, B2), min(B3, B4)
     eb1 = bmin1 * math.sin(beta) / (math.pi * M_N)
     eb2 = bmin2 * math.sin(beta) / (math.pi * M_N)
     return {"a1_mm": round(A1, 3), "a2_mm": round(A2, 3), "ratio_total": round(RATIO, 4),
@@ -241,21 +305,29 @@ def gear_checks():
                        "ratio_gt_5": bool(RATIO > 5.0)}}
 
 
-def make_states(n_phases=12):
+def make_states(n_phases=None):
+    n_phases = n_phases or N_PHASES
     st = {}
     for i in range(n_phases):
         th = 360.0 * i / n_phases
-        st[f"phase_{i:02d}"] = {"poses": poses(th), "vars": {"input_deg": round(th, 1),
-                                                             "intermediate_deg": round(-th * Z1 / Z2, 2),
-                                                             "output_deg": round(th * Z1 * Z3 / (Z2 * Z4), 2)},
+        st[f"phase_{i:02d}"] = {"poses": poses(th),
+                                "vars": {"input_deg": round(th, 1),
+                                         "intermediate_deg": round(-th * Z1 / Z2, 2),
+                                         "output_deg": round(th * Z1 * Z3 / (Z2 * Z4), 2)},
                                 "checks": {"ratio_ok": abs((th * Z1 * Z3 / (Z2 * Z4)) - (-(-th * Z1 / Z2) * (-Z3 / Z4))) < 1e-6}}
     return st
 
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    errs = constraints()
+    if errs:
+        print("PARAMETER CONSTRAINTS VIOLATED:")
+        for e in errs:
+            print(" -", e)
+        sys.exit(2)
     if mode in ("build", "all"):
-        print("== build parts")
+        print("== build parts", MECH)
         built = ae.build_parts(MECH, PARTS)
         json.dump(built, open(os.path.join(ae.RUN_ROOT, MECH, "parts.json"), "w"), indent=1, ensure_ascii=False)
     else:
@@ -263,15 +335,17 @@ def main():
     states = make_states()
     if mode in ("validate", "all"):
         print("== validate states")
-        ptol = {("zahnrad_z17", "zahnrad_z35"): 0.6, ("zahnrad_z19", "zahnrad_z47"): 0.6}
+        ptol = {(_NM["zahnrad_z17"], _NM["zahnrad_z35"]): 0.6, (_NM["zahnrad_z19"], _NM["zahnrad_z47"]): 0.6}
         val = ae.validate_states(MECH, PARTS, states, allow_contact=ALLOW_CONTACT, pair_tol=ptol)
         ec = gear_checks()
-        extra = {"gears": ec, "phases0_deg": [round(math.degrees(x), 3) for x in PH0],
-                 "parts_meta": {k: {"desc": _META.get(k, ("", "", ""))[1], "material": PARTS[k]["material"]} for k in PARTS}}
+        extra = {"gears": ec, "params": PARAMS, "phases0_deg": [round(math.degrees(x), 3) for x in PH0],
+                 "layout": {k: (v if not isinstance(v, tuple) else list(v)) for k, v in LAY.items() if k != "screw_pos"},
+                 "parts_meta": {k: {"desc": PARTS[k]["desc"], "material": PARTS[k]["material"]} for k in PARTS}}
         ae.save_results(MECH, built, val, states, extra=extra)
         ok = val["pass"] and all(ec["checks"].values())
-        print("VALIDATION", "PASS" if ok else "FAIL")
+        print("VALIDATION", "PASS" if ok else "FAIL", MECH)
         print(json.dumps(ec, ensure_ascii=False))
+        sys.exit(0 if ok else 1)
     if mode in ("export", "all"):
         ae.save_posed_stls(MECH, PARTS, states)
 

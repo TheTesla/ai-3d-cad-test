@@ -222,6 +222,19 @@ Diese Fehler sind typisch räumlich-dimensionale Semantikfehler, die ein reiner 
   xyzcadrs rendert mehrere getrennte Inseln in einem Feld nicht (zweite Box fehlte).
 - OSHW-Pakete mit BOM.csv, Aufbauanleitung und CERN-OHL-S-2.0-Hinweis unter hardware/.
 
+## F23 E17-Komponenten im 7-Tool-Vergleich (E18)
+- Vier E17-Komponenten (Schraubstockkörper, Schrägzahnrad z17, Schienenprofil, CVT-Kegelscheibe)
+  in allen 7 Tools gebaut: 28/28 Läufe exit 0, wasserdicht, 1 Körper; 27/28 voll
+  spezifikationskonform (Proben 100 %, Bbox ≤ 1 mm, Volumen in Toleranz).
+- Einzige Einschränkung: SolidCraft beim Schrägzahnrad (◐ 53,9 P.; natives gear.insert = Stirnrad
+  um Z, keine Helix-/Achsparameter; Vol.err 1,85 %, Bbox-Abweichung 23,2 mm).
+- Mittelwerte (100-P.-Rubrik): FreeCAD 95,8 · OpenSCAD 89,9 · build123d 87,5 · xyzcadrs 87,2 ·
+  xyzcadrs+fuzzy 87,0 · CadQuery 86,9 · SolidCraft 84,0. Schnellstes CSG-Tool FreeCAD
+  (0,20–0,61 s), schnellstes Mittel SolidCraft (0,51 s); CadQuery/build123d exakte B-Rep-Referenz
+  mit 305–543 MB RAM; xyzcadrs baut das Evolventen-Schrägzahnrad als Analytisches Feld in 1,0 s
+  (Vol.err 0,025 %); OpenSCAD exakt via linear_extrude(twist=…) mit Twist-Phasenkompensation.
+- Doku: docs/E18_E17_TOOL_MATRIX.md, Daten: experiments/results/e18_e17_matrix.json.
+
 ## Limitationen (eigene Einordnung)
 - Kleine Stichprobe (42 Zellen, 3 Aufgaben, je 1 Lauf außer E8), zwei Modelle, ein Temperatur-
   Default; keine physischen Drucktests, kein Slicer; Probes sind handgewählte Punkte, keine

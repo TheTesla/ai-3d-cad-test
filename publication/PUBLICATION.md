@@ -717,6 +717,31 @@ Aufbauanleitung, CERN-OHL-S-2.0-Hinweis) liegen unter `hardware/`.
 
 *Abbildung 23: E17-A5 — Keilriemen-CVT mit verschiebbaren Kegelscheiben, i=1,604…0,670 bei konstanter Riemenlänge. [EIGENE ERKENNTNIS]*
 
+### 4.17 E18 — E17-Komponenten im 7-Tool-Vergleich: Wie erfolgreich bauen die Tools die Baugruppen?
+**[EIGENE ERKENNTNIS]** Vier repräsentative Komponenten der E17-Baugruppen — Schraubstock-
+Grundkörper (mehrachsige CSG-Bohrungen), schrägverzahntes Evolventenzahnrad z17, Schraubzwingen-
+Schiene mit 12 Rastlöchern und CVT-Kegelscheibe — wurden in allen sieben Tools idiomatisch
+nachgebaut und gegen die CadQuery-B-Rep-Referenz geprüft (Details: `docs/E18_E17_TOOL_MATRIX.md`,
+Rohdaten: `experiments/results/e18_e17_matrix.json`).
+
+| Bauteil | OpenSCAD | CadQuery | build123d | FreeCAD | SolidCraft | xyzcadrs | xyzcadrs+fuzzy |
+|---|---|---|---|---|---|---|---|
+| E1 Schraubstockkörper | ✓ 92,5 | ✓ 88,5 | ✓ 89,5 | ✓ 99,3 | ✓ 96,9 | ✓ 86,7 | ✓ 86,6 |
+| E2 Schrägzahnrad z17 | ✓ 88,7 | ✓ 85,7 | ✓ 85,8 | ✓ 85,7 | ◐ 53,9 | ✓ 91,4 | ✓ 91,3 |
+| E3 Schienenprofil | ✓ 92,2 | ✓ 87,1 | ✓ 88,3 | ✓ 98,3 | ✓ 95,9 | ✓ 87,3 | ✓ 87,2 |
+| E4 CVT-Kegelscheibe | ✓ 86,2 | ✓ 86,2 | ✓ 86,2 | ✓ 100,0 | ✓ 89,5 | ✓ 83,3 | ✓ 83,0 |
+
+*Erfolgsquote: 27/28 voll spezifikationskonform, 1/28 eingeschränkt, 0/28 Fehlschläge. ✓ = spezifikationskonform, ◐ = gebaut mit Abweichung.*
+
+**Befunde:** Alle sieben Tools bauen alle vier Bauteile geometrisch korrekt; die einzige Abweichung
+ist SolidCraft beim Schrägzahnrad (◐ 53,9): das native `gear.insert` erzeugt ein Stirnrad um die
+Z-Achse (keine Helix-Option, kein Achsparameter). FreeCAD ist bei CSG-Bauteilen am schnellsten
+(0,20–0,61 s) und erreicht den höchsten Durchschnitt (95,8 P.), SolidCraft ist am schnellsten im
+Mittel (0,51 s, aber Feature-Abweichung), OpenSCAD liefert das Schrägzahnrad exakt über
+`linear_extrude(twist=…)` mit Twist-Phasenkompensation (88,7 P.), und xyzcadrs (+fuzzyometry)
+baut sogar das Evolventen-Schrägzahnrad als analytisches Feld in 1,0 s (Vol.err 0,025 %). CadQuery
+und build123d liefern die exakten B-Rep-Referenzen (Vol.err ≤ 0,007 %), brauchen aber 305–543 MB RAM.
+
 ---
 
 ## 5. Diskussion

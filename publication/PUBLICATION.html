@@ -1054,6 +1054,77 @@ Aufbauanleitung, CERN-OHL-S-2.0-Hinweis) liegen unter <code>hardware/</code>.</p
 <p><em>Abbildung 22: E17-A4 — Schaltgetriebe mit Klauenkupplung, Gänge i=5,078 / 3,110 und Leerlauf. [EIGENE ERKENNTNIS]</em></p>
 <p><img alt="E17 Keilriemen-CVT (2×2: Gesamt und drei Übersetzungsstellungen)" src="figures/fig_e17_cvt.png" /></p>
 <p><em>Abbildung 23: E17-A5 — Keilriemen-CVT mit verschiebbaren Kegelscheiben, i=1,604…0,670 bei konstanter Riemenlänge. [EIGENE ERKENNTNIS]</em></p>
+<h3 id="417-e18-e17-komponenten-im-7-tool-vergleich-wie-erfolgreich-bauen-die-tools-die-baugruppen">4.17 E18 — E17-Komponenten im 7-Tool-Vergleich: Wie erfolgreich bauen die Tools die Baugruppen?</h3>
+<p><strong>[EIGENE ERKENNTNIS]</strong> Vier repräsentative Komponenten der E17-Baugruppen — Schraubstock-
+Grundkörper (mehrachsige CSG-Bohrungen), schrägverzahntes Evolventenzahnrad z17, Schraubzwingen-
+Schiene mit 12 Rastlöchern und CVT-Kegelscheibe — wurden in allen sieben Tools idiomatisch
+nachgebaut und gegen die CadQuery-B-Rep-Referenz geprüft (Details: <code>docs/E18_E17_TOOL_MATRIX.md</code>,
+Rohdaten: <code>experiments/results/e18_e17_matrix.json</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Bauteil</th>
+<th>OpenSCAD</th>
+<th>CadQuery</th>
+<th>build123d</th>
+<th>FreeCAD</th>
+<th>SolidCraft</th>
+<th>xyzcadrs</th>
+<th>xyzcadrs+fuzzy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 Schraubstockkörper</td>
+<td>✓ 92,5</td>
+<td>✓ 88,5</td>
+<td>✓ 89,5</td>
+<td>✓ 99,3</td>
+<td>✓ 96,9</td>
+<td>✓ 86,7</td>
+<td>✓ 86,6</td>
+</tr>
+<tr>
+<td>E2 Schrägzahnrad z17</td>
+<td>✓ 88,7</td>
+<td>✓ 85,7</td>
+<td>✓ 85,8</td>
+<td>✓ 85,7</td>
+<td>◐ 53,9</td>
+<td>✓ 91,4</td>
+<td>✓ 91,3</td>
+</tr>
+<tr>
+<td>E3 Schienenprofil</td>
+<td>✓ 92,2</td>
+<td>✓ 87,1</td>
+<td>✓ 88,3</td>
+<td>✓ 98,3</td>
+<td>✓ 95,9</td>
+<td>✓ 87,3</td>
+<td>✓ 87,2</td>
+</tr>
+<tr>
+<td>E4 CVT-Kegelscheibe</td>
+<td>✓ 86,2</td>
+<td>✓ 86,2</td>
+<td>✓ 86,2</td>
+<td>✓ 100,0</td>
+<td>✓ 89,5</td>
+<td>✓ 83,3</td>
+<td>✓ 83,0</td>
+</tr>
+</tbody>
+</table>
+<p><em>Erfolgsquote: 27/28 voll spezifikationskonform, 1/28 eingeschränkt, 0/28 Fehlschläge. ✓ = spezifikationskonform, ◐ = gebaut mit Abweichung.</em></p>
+<p><strong>Befunde:</strong> Alle sieben Tools bauen alle vier Bauteile geometrisch korrekt; die einzige Abweichung
+ist SolidCraft beim Schrägzahnrad (◐ 53,9): das native <code>gear.insert</code> erzeugt ein Stirnrad um die
+Z-Achse (keine Helix-Option, kein Achsparameter). FreeCAD ist bei CSG-Bauteilen am schnellsten
+(0,20–0,61 s) und erreicht den höchsten Durchschnitt (95,8 P.), SolidCraft ist am schnellsten im
+Mittel (0,51 s, aber Feature-Abweichung), OpenSCAD liefert das Schrägzahnrad exakt über
+<code>linear_extrude(twist=…)</code> mit Twist-Phasenkompensation (88,7 P.), und xyzcadrs (+fuzzyometry)
+baut sogar das Evolventen-Schrägzahnrad als analytisches Feld in 1,0 s (Vol.err 0,025 %). CadQuery
+und build123d liefern die exakten B-Rep-Referenzen (Vol.err ≤ 0,007 %), brauchen aber 305–543 MB RAM.</p>
 <hr />
 <h2 id="5-diskussion">5. Diskussion</h2>
 <h3 id="51-hypothesenprufung">5.1 Hypothesenprüfung</h3>
